@@ -1,24 +1,20 @@
 # 永久專案交接
 
 ## 專案與目標
-Project Epoch：React 網頁遊戲；學習開發，日式賽博龐克、多時代、暗黑霓虹、2D 手繪、即時動作、探索、經營、製造、NPC 隱藏故事與未來玩家交易。美術由使用者以 Flow 製作。
+Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情與未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch 001–011 已合併；main CI 46276365788、Pages 46276365805 均成功。main 基準 4ce0005b5dd4f9e0042b6f07cc01637c94f482b2。Batch 012 分支 batch/012-combat-and-mastery，PR #12。僅使用者 Merge；預覽 https://syzdesignlab.github.io/project-epoch/ 。以 GitHub 實況為準。
+Batch 001–012 已合併，main 09357ee6f931534b249a13bdd85b2f5880478e0a，CI 46277634630、Pages 46277634623 成功。Batch 013 分支 batch/013-combat-refinement，PR #13。僅使用者 Merge；預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
 ## 本次內容
-依使用者需求，基礎移速180降至135邏輯px/s。core/progression/mastery.ts 三項熟練度 running/attackSpeed/attackPower 各0–100整數點，線性比例加成上限25%/25%/40%；移速最高168.75，攻擊間隔650→520ms（攻擊頻率+25%），基礎攻擊5→7（向下取整，低數值呈階梯）。實際普通移動每100px +1奔跑；命中+1攻速、+1攻擊力，擊敗的最後一擊攻擊力+4取代+1；空揮、撞牆、閃避位移不給奔跑或攻擊熟練度。裝備/道具加成尚未實作，將來與熟練度分層並另設總上限。所有數值暫定。
-game/systems/combat.ts 單一純戰鬥步進，玩家 J/按鈕近距離65px環形攻擊，傷害max(1,攻擊-防禦)，冷卻650ms受熟練度影響；敵人45px攻擊範圍、400ms蓄力、1200ms攻擊後冷卻；K/按鈕200ms閃避，425px/s，1500ms冷卻，閃避期間免傷，沿目前方向，碰撞仍有效。命中檢查地形阻隔，玩家/敵人不互相阻擋。敵人蓄力變橘色、擊敗消失；玩家HP0停止移動與採集，可重新開始。Scene owns transient state，React透過bridge傳遞輸入並接收事件、血量及熟練度更新。敵人仍無完整尋路。
-熟練度在當次探索即時生效；探索頁「保存熟練度」手動CAS保存絕對點數（逐項max合併，重複保存不重複計數）。未保存點數離開/重試會失去，未滿100px餘數不保存；角色頁顯示已保存熟練度。Character.mastery為選用欄，schema2相容，舊檔視為0，驗證及codec保留。戰鬥HP、敵人、位置、冷卻只在場景內，重進恢復存檔HP，不扣永久物資；採集仍立即存檔，尚未改成探索結算。無掉落、角色等級EXP、裝備、道具、正式死亡懲罰或自動熟練度存檔。無新增依賴。未修改使用者實際存檔。
+使用者確認方案B及閃避熟練度。迅猛龍巡邏55維持、追擊115→100、蓄力400→500ms，玩家135不變。電腦 canvas 滑鼠左鍵單擊攻擊（非瞄準），左右Ctrl單獨按下再放開觸發閃避，組合鍵不攔截；放開觸發是避免快捷鍵誤動作的折衷。WASD/方向鍵、E、手機按鈕保留，J/K移除。熟練度新增 dodge 0–100：攻擊實際結算且仍受閃避保護、當前或閃避起點可被命中時+1；空閃及普通逃離不計。免傷200ms固定；冷卻1500→1200ms，距離85→93.5px，速度在啟動時鎖定；其他三技能不變。schema2舊三欄補dodge:0，無mastery仍視為全零；驗證拒絕超限，手動保存以逐項max CAS合併。角色頁/探索顯示四技能，探索熟練度預設收合；未保存仍會失去。採集仍即時存檔、戰鬥HP暫時、無正式戰利品/結算。
+HUD/石頭素材規格：docs/design/HUD_ASSET_SPEC.md。提案沉浸式探索、左上HP、右上小地圖、左下搖桿、右下情境互動/攻擊/閃避、取得通知在操作區上方。正式HUD尚未實作，採集通知位置未改。使用者兩張石頭圖為美術參考，不上傳、不修改原圖。正式資產路徑與透明輸出規格待整合。
 
-## HUD 與使用者偏好
-保留採集通知目前暫時網頁右下位置，正式探索HUD建議移入遊戲視窗右側操作區上方。現攻擊、閃避與熟練度面板為工程預覽；正式2D手繪、鏡頭跟隨、沉浸HUD待後續確認。使用者希望其他技能亦有受限熟練度與道具提升，後續採集、製造、防禦等應共用此成長概念而非無限疊加。
-
-## 測試與限制
-前批135項通過；本批新增combatMastery測試並調整移速測試。程式 commit 957500a3 的 CI 46277252395 全通過：npm ci、typecheck、lint、test、build；17個測試檔146項成功，新增11項。最後文件提交以最新 PR Checks 為準。真實瀏覽器、觸控、戰鬥手感、技能保存尚未人工驗收。Vite chunk >500 kB及格式檢查非CI閘門仍存在。離線資產不可信任為線上交易。
+## 測試及限制
+前批146項測試通過。本批新增閃避上限、舊檔遷移、空閃/普通逃離、免傷過期測試；CI待確認。真實瀏覽器、快捷鍵、手機、手感未人工驗收。無新依賴、無schema版本變更；舊版可能拒絕四欄熟練度，不應降版。Vite大chunk、格式檢查非CI閘門及敵人無完整尋路仍存在。未操作使用者實際存檔。
 
 ## 下一批
-使用者合併PR #12且CI/Pages成功後，Batch 013探索結算：設計進出副本、成功撤離/戰敗、戰利品與熟練度的保存時機、HP與死亡代價，兼容既有立即採集及本地存檔。不可提前實作014隨機地圖。正式死亡損失仍待確認。
+依使用者新增需求插入Batch013，原013及之後順延一批，暫定36批。PR #13合併且CI/Pages成功後，Batch014探索結算：撤離/戰敗、戰利品、熟練度與HP保存規則、既有存檔相容。原014隨機地圖為015，其他項目依序順延。正式死亡損失未定案，不提前開始。
 
 ## 文件索引
-AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、GAME_ENGINE.md、ENEMY_AI.md、COMBAT_MASTERY.md、GATHERING.md、INVENTORY.md、PAGES_PREVIEW.md、docs/batches/batch-012.md。
+AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-013.md、docs/design/GDD.md、HUD_ASSET_SPEC.md、docs/architecture/COMBAT_MASTERY.md、ENEMY_AI.md、GAME_ENGINE.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md、PAGES_PREVIEW.md。

@@ -56,3 +56,5 @@ npm run build
 探索新增幼年迅猛龍巡邏、追蹤、返回領地及生命值顯示；暫不攻擊或扣血。見 [敵人 AI 技術規格](docs/architecture/ENEMY_AI.md)。
 
 Batch 012: J 攻擊、K 閃避，手機使用按鈕；奔跑、攻速、攻擊力熟練度有上限，離開前使用「保存熟練度」。戰鬥HP只在本場景內，正式結算待開發。見 [戰鬥與熟練度](docs/architecture/COMBAT_MASTERY.md)。
+
+Batch 013: 畫布滑鼠左鍵攻擊、單按Ctrl放開閃避，手機按鈕不變；迅猛龍追擊速度與蓄力調整，第四項閃避熟練度。見 [規格書](docs/batches/batch-013.md) 與 [HUD/素材提案](docs/design/HUD_ASSET_SPEC.md)。

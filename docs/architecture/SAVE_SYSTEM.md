@@ -27,3 +27,7 @@ mutateState accepts optional onCommitted callback, invoked only after successful
 ## Batch 012
 
 Optional Character.mastery with three integer 0–100 fields; schema2 codec preserves, missing means zero. Explicit mastery save uses componentwise max and existing CAS; repeated save idempotent. Combat HP not persisted, unsaved mastery lost when leaving/retrying. Gathering retains immediate writes. Settlement pending Batch 013; do not downgrade older client.
+
+## Batch 013
+
+Schema2 mastery accepts previous three keys or all four validated keys; decode normalizes dodge to0 if absent in old mastery. No mastery object remains absent. Manual componentwise-max checkpoint includes dodge. Older clients may reject four keys, do not downgrade.

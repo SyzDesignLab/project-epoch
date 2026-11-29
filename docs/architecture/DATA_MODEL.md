@@ -32,3 +32,7 @@ Three additional primitive material definitions (flint, clay, berries) and corre
 ## Batch 012
 
 Character.mastery?: {running, attackSpeed, attackPower} each integer0–100. Caps and derived stats in core/progression/mastery.ts; no permanent base stat mutation. Optional field maintains schema2 compatibility.
+
+## Batch 013
+
+Mastery adds dodge integer0–100; codec upgrades legacy three-key values without discarding existing points. No save schema version bump.
