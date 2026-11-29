@@ -6,24 +6,22 @@ Project Epoch：React 網頁遊戲；學習開發，日式賽博龐克、多時�
 
 ## 批次狀態
 
-Batch 001–005 已合併；PR #5 CI 46265783357、main CI 46265988739、Pages 46265988706 均成功。main 基準 c9ddf9782cc2d357d62e57924cbe89d286ea42ce。Batch 006 分支 batch/006-inventory；不得替使用者 Merge。CI、合併、部署以 GitHub 實況為準。
-
-Pages 開發預覽：https://syzdesignlab.github.io/project-epoch/ 。已確認 Batch 005 部署工作成功及輸出 URL；未執行真實瀏覽器操作。每批 main 合併後由 Pages workflow 建置。
+Batch 001–006 已合併；PR #6 CI 46266778451、main CI 46267227079、Pages 46267227076 均成功。main 基準 e4c97b076268c1e5443796c8e1e51ab21636eb7d。Batch 007 分支 batch/007-phaser-and-inventory-ui。不得代替使用者 Merge；CI、合併與部署以 GitHub 實況為準。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
 ## 本次內容
 
-src/core/inventory/operations.ts 提供不可變新增、拆分、移除、整理及堆疊相容性。相同定義、稀有度、名稱、製作者與效果（順序無關）才可堆疊；裝備 maxStack=1；新 ID 驗證前綴與單背包唯一。src/features/inventory 分 UI 與邏輯；InventoryPage 接入 App 的單一 save hook。24 格分頁（不是容量上限）、搜尋、分類/稀有度、詳情、拆分、合併、明確確認丟棄。mutateState 在已載入有效槽位與同步操作鎖內計算及 CAS 保存，成功才顯示新資料。
+依使用者回饋，點擊物品以原生 dialog.showModal 開啟置中可捲動視窗，詳細資料及手動數量、±10、拆分、丟棄二次確認、ESC/遮罩/關閉按鈕（忙碌時禁止關閉），保存成功後顯示更新。數量快捷鍵限制 1 到現有數量，拆分不得等於全堆疊。保留 ID 底層，角色和物品進階識別資訊預設收合並說明非密碼。兩個篩選 select 保持原生功能，CSS 自訂箭頭右側內縮 1rem，高對比模式恢復原生箭頭。存檔 schema 不變。
 
-採集前提供一次性、玩家主動領取的開發預覽補給（8 類樣本）。GameState 新增可選 previewSuppliesClaimed: true，schema 2 舊檔可讀，codec 保留；同一交易同時寫入物品與標記。匯入較舊備份或修改離線資料可能重置標記，不是防作弊。無自動改寫舊角色、無裝備/消耗/製造/實際交易。無新增依賴。
+Phaser 3.90.0 整合：src/game/config、bridge、scenes、createGame；ExplorePage 與 GameViewport 以非同步 import 於探索頁啟動，卸載時清理 game 及獨立 host，FIT 16:9 縮放，WebGL/Canvas AUTO。測試場景繪製格線、地形及靜止角色出生點，點擊/觸控回傳世界座標，沒有角色移動、碰撞、資源、戰鬥或存檔修改。未使用正式美術。
 
 ## 測試與限制
 
-前批 56 項測試通過。本批新增背包規則、領取標記、過濾及 codec 測試；程式 commit ff8666b9 的 CI 46266666664 全部成功：npm ci、typecheck、lint、test、build；8 個測試檔共 73 項通過，本批新增 17 項。後續純文件提交以最新 PR Checks 為準。未執行真實瀏覽器或觸控測試；格式檢查非 CI 閘門。單次新增最多 10000 件，24 格是顯示分頁而非容量；保留既有 1 MiB 存檔上限。正式經濟、容量與補給退場規則尚未定案；離線 ID/物資不可作可信交易資產。
+前批 73 項測試通過。本批新增數量規則與座標契約測試。首輪 CI 待驗證；暫用 npm install 生成 Phaser 依賴 lockfile，取回後改回 npm ci。未進行真實瀏覽器、手機、畫布生命週期或圖2視覺驗收；格式檢查仍非 CI 閘門。離線存檔不可信任為線上資產。
 
 ## 下一批
 
-確認 Batch 006 已合併後才開始 Batch 007：Phaser 2D 引擎整合與 React 場景生命週期、畫布及縮放、預留鍵盤/觸控、無正式美術。Batch 008 才做角色移動和碰撞。應先檢查 Batch 006 Pages 部署及 CI。
+確認 Batch 007 合併與 Pages 部署後，Batch 008 角色移動與碰撞：沿用場景/bridge/viewport，鍵盤 WASD/方向鍵、手機控制、世界邊界及障礙碰撞，尚不加入採集。每批更新永久交接，不直接修改 main。
 
 ## 文件索引
 
-AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md、INVENTORY.md（架構目錄）、docs/batches/batch-006.md 及既有批次紀錄。
+AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md、INVENTORY.md、GAME_ENGINE.md、docs/batches/batch-007.md 及既有批次紀錄。

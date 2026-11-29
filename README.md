@@ -1,6 +1,6 @@
 # Project Epoch
 
-跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前提供角色建立、角色屬性、背包操作、本機存檔與介面導航；戰鬥與其他遊戲玩法尚未開放。
+跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前提供角色建立、角色屬性、背包操作、本機存檔與介面導航；另提供 Phaser 探索測試場景；移動、採集與戰鬥尚未開放。
 
 ## 開發方式
 
@@ -35,8 +35,12 @@ npm run build
 
 - [GitHub Pages 開發預覽](docs/architecture/PAGES_PREVIEW.md)
 
-開發預覽網址：https://syzdesignlab.github.io/project-epoch/ 。Batch 005 部署工作已成功，每批合併後自動部署。Batch 006 需合併後才更新。
+開發預覽網址：https://syzdesignlab.github.io/project-epoch/ 。Batch 005 部署工作已成功，每批合併後自動部署。Batch 006 部署成功；Batch 007 需合併後更新。
 
 - [背包架構](docs/architecture/INVENTORY.md)
 
 建立角色後可進入背包領取一次性預覽補給，搜尋、篩選、拆分、整理及確認丟棄。操作成功後自動存檔。
+
+- [Phaser 引擎架構](docs/architecture/GAME_ENGINE.md)
+
+點擊背包物品開啟詳情彈窗，手動輸入或 ±10 調整操作數量。探索頁可檢視測試場景及點擊座標。
