@@ -93,7 +93,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
           if (next.enemy.health.current===0 && !expeditionRef.current.enemyDefeated) {
             const updated=recordVictory(expeditionRef.current);
             expeditionRef.current=updated; setExpedition(updated);
-            for(const line of RAPTOR_LOOT) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity);
+            for(const line of RAPTOR_LOOT) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity,line.id);
           }
           if(next.health.current===0) { outcomeRef.current='defeated'; setOutcome('defeated'); }
         },
@@ -141,7 +141,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     if(!node)return;
     const next=collectNode(expeditionRef.current,node.id,location);
     expeditionRef.current=next;setExpedition(next);
-    notify(node.label,node.quantity);
+    notify(node.label,node.quantity,node.itemId);
   }
 
   return (

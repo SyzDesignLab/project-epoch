@@ -8,6 +8,8 @@ import { nearestResource } from '../systems/gathering';
 import { startCombat, stepCombat, type CombatState } from '../systems/combat';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import type { EnemyMode } from '../systems/enemyAI';
+import { assetVariant, rockSprites } from '../../data/assets';
+import { preloadSceneArt, sceneImage } from '../entities/SceneArt';
 import { ResourceEntity } from '../entities/ResourceEntity';
 
 /** Scene emits position and proximity only; React owns the persistent grant. */
@@ -24,6 +26,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     super('primitive-preview');
   }
 
+  preload() { preloadSceneArt(this); }
+
   create() {
     const grid = this.add.graphics();
     grid.fillStyle(0x142522, 1);
@@ -39,12 +43,14 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     grid.strokeRect(8, 8, WORLD_WIDTH - 16, WORLD_HEIGHT - 16);
     const terrain = this.add.graphics();
     terrain.fillStyle(0x294238, 1);
-    for (const { x, y, radius } of this.bridge.map.obstacles) {
+    for (const [index, { x, y, radius }] of this.bridge.map.obstacles.entries()) {
+      const art=sceneImage(this,assetVariant(rockSprites,this.bridge.map.seed,'rock.'+index),x,y+radius*0.75,radius*2,radius*2);
+      if (art) { art.setDepth(1); continue; }
       terrain.fillCircle(x, y, radius);
       terrain.lineStyle(2, 0x5b8670, 1);
       terrain.strokeCircle(x, y, radius);
     }
-    this.resources = this.bridge.map.resources.map((node) => new ResourceEntity(this, node));
+    this.resources = this.bridge.map.resources.map((node) => new ResourceEntity(this, node,this.bridge.map.seed));
     this.previousGathered = undefined;
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
