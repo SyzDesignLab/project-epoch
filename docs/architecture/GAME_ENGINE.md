@@ -31,3 +31,7 @@ Scene owns pure combat step and entities render snapshots. J/K or buttons enqueu
 ## Batch 014
 
 Scene readPaused freezes combat after withdrawal/defeat. EnemyEntity renders windup progress above HP. Expedition-local loot and settlement in EXPEDITION.md. No final art, camera or procedural maps yet.
+
+## Batch 015
+
+SceneBridge passes one PrimitiveMap snapshot to scene, combat, AI and resource rules. Seeded placement, fixed world size. See PROCEDURAL_MAP.md.

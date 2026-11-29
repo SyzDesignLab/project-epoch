@@ -1,5 +1,5 @@
 import { WORLD_WIDTH, WORLD_HEIGHT, type WorldPoint } from '../config/dimensions';
-import { PLAYER_RADIUS, PLAYER_SPEED, WORLD_INSET, primitiveObstacles } from '../config/primitiveTerrain';
+import { PLAYER_RADIUS, PLAYER_SPEED, WORLD_INSET, primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
 
 export type Direction = 'up' | 'down' | 'left' | 'right';
 
@@ -20,26 +20,26 @@ export function directionFromKey(key: string): Direction | undefined {
   }
 }
 
-export function isWalkable(point: WorldPoint): boolean {
+export function isWalkable(point: WorldPoint, obstacles: readonly Obstacle[] = primitiveObstacles): boolean {
   const edge = WORLD_INSET + PLAYER_RADIUS;
   return Number.isFinite(point.x) && Number.isFinite(point.y) &&
     point.x >= edge && point.x <= WORLD_WIDTH - edge &&
     point.y >= edge && point.y <= WORLD_HEIGHT - edge &&
-    primitiveObstacles.every((obstacle) =>
+    obstacles.every((obstacle) =>
       Math.hypot(point.x - obstacle.x, point.y - obstacle.y) >= obstacle.radius + PLAYER_RADIUS);
 }
 
 /** Bounded time steps and axis-separated collision allow sliding without crossing obstacles. */
-export function movePlayer(position: WorldPoint, directions: ReadonlySet<Direction>, deltaMs: number, speed = PLAYER_SPEED): WorldPoint {
+export function movePlayer(position: WorldPoint, directions: ReadonlySet<Direction>, deltaMs: number, speed = PLAYER_SPEED, obstacles: readonly Obstacle[] = primitiveObstacles): WorldPoint {
   if (!Number.isFinite(deltaMs) || deltaMs <= 0) return position;
   const vector = directionVector(directions);
   if (!vector.x && !vector.y) return position;
   const distance = speed * Math.min(deltaMs, 100) / 1000;
-  return moveWithCollision(position, vector, distance);
+  return moveWithCollision(position, vector, distance, obstacles);
 }
 
 /** Shared collision for actors with the preview player radius. */
-export function moveWithCollision(position: WorldPoint, vector: WorldPoint, distance: number): WorldPoint {
+export function moveWithCollision(position: WorldPoint, vector: WorldPoint, distance: number, obstacles: readonly Obstacle[] = primitiveObstacles): WorldPoint {
   if (!Number.isFinite(distance) || distance <= 0 || !Number.isFinite(vector.x) || !Number.isFinite(vector.y)) return position;
   const steps = Math.max(1, Math.ceil(distance / 4));
   const edge = WORLD_INSET + PLAYER_RADIUS;
@@ -48,9 +48,9 @@ export function moveWithCollision(position: WorldPoint, vector: WorldPoint, dist
     const x = Math.max(edge, Math.min(WORLD_WIDTH - edge, current.x + vector.x * distance / steps));
     const y = Math.max(edge, Math.min(WORLD_HEIGHT - edge, current.y + vector.y * distance / steps));
     const horizontal = { x, y: current.y };
-    if (isWalkable(horizontal)) current = horizontal;
+    if (isWalkable(horizontal, obstacles)) current = horizontal;
     const vertical = { x: current.x, y };
-    if (isWalkable(vertical)) current = vertical;
+    if (isWalkable(vertical, obstacles)) current = vertical;
   }
   return current;
 }

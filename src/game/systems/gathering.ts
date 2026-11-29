@@ -3,13 +3,14 @@ import type { Catalog } from '../../core/model/catalog';
 import { addItems, createItemId, type ItemIdFactory } from '../../core/inventory/operations';
 import { GATHER_RANGE, primitiveResources, type ResourceNode } from '../../data/resourceNodes';
 import type { WorldPoint } from '../config/dimensions';
+import { primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
 import { isWalkable } from './movement';
 
-export function nearestResource(position: WorldPoint, gathered: readonly string[]): ResourceNode | undefined {
-  if (!isWalkable(position)) return undefined;
+export function nearestResource(position: WorldPoint, gathered: readonly string[], resources: readonly ResourceNode[] = primitiveResources, obstacles: readonly Obstacle[] = primitiveObstacles): ResourceNode | undefined {
+  if (!isWalkable(position, obstacles)) return undefined;
   let distance = GATHER_RANGE;
   let nearest: ResourceNode | undefined;
-  for (const node of primitiveResources) {
+  for (const node of resources) {
     if (gathered.includes(node.id)) continue;
     const next = Math.hypot(position.x - node.x, position.y - node.y);
     if (next <= distance && (!nearest || next < distance)) { nearest = node; distance = next; }

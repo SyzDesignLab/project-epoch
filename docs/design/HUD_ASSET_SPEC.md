@@ -20,3 +20,7 @@
 ## Batch 014 follow-up
 
 Stone drawings remain references, no image imported yet. Incremental art integration before formal art batch is recommended as suitable transparent assets become available. Enemy windup bar is an implemented preview telegraph; navigation hidden in exploration for settlement flow, not final HUD. Loot notifications remain provisional.
+
+## Batch 015 素材交付
+
+使用者可在聊天上傳透明PNG/WebP並標示用途，或獨立GitHub素材分支上傳；預留 public/assets/icons/items/primitive/stone.png 與 public/assets/sprites/resources/primitive/stone.png。建議256×256圖示、512×512場景，保留原圖；實際尺寸待測。目錄README已建立，尚未導入圖片或載入器；上傳本身不會替換幾何圖示。
