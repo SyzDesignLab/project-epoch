@@ -29,3 +29,7 @@ src/core/inventory 提供純物品變更規則；features/inventory 包含預覽
 ## Batch 007 引擎與介面回饋
 
 src/game 提供 Phaser 建立、場景、座標與 bridge；GameViewport 非同步載入並管理生命週期。背包 ItemActionDialog 封裝物品詳情與數量操作；詳見 [GAME_ENGINE.md](GAME_ENGINE.md)、[INVENTORY.md](INVENTORY.md)。
+
+## Batch 008
+
+src/game/entities and systems separate PlayerEntity rendering from pure movement/collision rules; direction controls and GameViewport own input lifecycle. ResetCharacterPanel uses the existing single save hook with CAS delete, no authentication. See GAME_ENGINE.md and SAVE_SYSTEM.md.

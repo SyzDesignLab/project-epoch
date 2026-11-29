@@ -1,0 +1,50 @@
+import { WORLD_WIDTH, WORLD_HEIGHT, type WorldPoint } from '../config/dimensions';
+import { PLAYER_RADIUS, PLAYER_SPEED, WORLD_INSET, primitiveObstacles } from '../config/primitiveTerrain';
+
+export type Direction = 'up' | 'down' | 'left' | 'right';
+
+export function directionVector(directions: ReadonlySet<Direction>): WorldPoint {
+  const x = Number(directions.has('right')) - Number(directions.has('left'));
+  const y = Number(directions.has('down')) - Number(directions.has('up'));
+  const length = Math.hypot(x, y);
+  return length ? { x: x / length, y: y / length } : { x: 0, y: 0 };
+}
+
+export function directionFromKey(key: string): Direction | undefined {
+  switch (key.toLowerCase()) {
+    case 'w': case 'arrowup': return 'up';
+    case 's': case 'arrowdown': return 'down';
+    case 'a': case 'arrowleft': return 'left';
+    case 'd': case 'arrowright': return 'right';
+    default: return undefined;
+  }
+}
+
+export function isWalkable(point: WorldPoint): boolean {
+  const edge = WORLD_INSET + PLAYER_RADIUS;
+  return Number.isFinite(point.x) && Number.isFinite(point.y) &&
+    point.x >= edge && point.x <= WORLD_WIDTH - edge &&
+    point.y >= edge && point.y <= WORLD_HEIGHT - edge &&
+    primitiveObstacles.every((obstacle) =>
+      Math.hypot(point.x - obstacle.x, point.y - obstacle.y) >= obstacle.radius + PLAYER_RADIUS);
+}
+
+/** Bounded time steps and axis-separated collision allow sliding without crossing obstacles. */
+export function movePlayer(position: WorldPoint, directions: ReadonlySet<Direction>, deltaMs: number): WorldPoint {
+  if (!Number.isFinite(deltaMs) || deltaMs <= 0) return position;
+  const vector = directionVector(directions);
+  if (!vector.x && !vector.y) return position;
+  const distance = PLAYER_SPEED * Math.min(deltaMs, 100) / 1000;
+  const steps = Math.max(1, Math.ceil(distance / 4));
+  const edge = WORLD_INSET + PLAYER_RADIUS;
+  let current = position;
+  for (let i = 0; i < steps; i++) {
+    const x = Math.max(edge, Math.min(WORLD_WIDTH - edge, current.x + vector.x * distance / steps));
+    const y = Math.max(edge, Math.min(WORLD_HEIGHT - edge, current.y + vector.y * distance / steps));
+    const horizontal = { x, y: current.y };
+    if (isWalkable(horizontal)) current = horizontal;
+    const vertical = { x: current.x, y };
+    if (isWalkable(vertical)) current = vertical;
+  }
+  return current;
+}

@@ -9,7 +9,7 @@ class MemoryRepository implements SaveRepository {
   raw: string | null = null;
   failWrites = false;
   async read() { return this.raw; }
-  async replace(expected: string | null, next: string) {
+  async replace(expected: string | null, next: string | null) {
     if (this.failWrites) throw new Error('quota exceeded');
     if (this.raw !== expected) return false;
     this.raw = next;
@@ -82,5 +82,28 @@ describe('save service', () => {
     repository.failWrites = true;
     await expect(service.commitState({ ...state, currency: 2 }, slot)).rejects.toThrow('quota exceeded');
     expect(repository.raw).toBe(slot.raw);
+  });
+  it('clears a valid slot and permits a fresh character', async () => {
+    const { service } = setup();
+    const first = await service.commitState(state, await service.load());
+    const empty = await service.resetCharacter(first);
+    expect(await service.load()).toEqual({ kind: 'empty', raw: null });
+    const next = await service.commitState(createInitialGameState('player.new', '新人'), empty);
+    expect(next.envelope.state.character.id).toBe('player.new');
+    expect(next.envelope.state.inventory).toEqual([]);
+  });
+  it('does not reset a slot changed by another session', async () => {
+    const { service } = setup();
+    const first = await service.commitState(state, await service.load());
+    const second = await service.commitState({ ...state, currency: 20 }, first);
+    await expect(service.resetCharacter(first)).rejects.toBeInstanceOf(SaveConflictError);
+    expect(await service.load()).toEqual(second);
+  });
+  it('preserves the original slot if deletion fails', async () => {
+    const { repository, service } = setup();
+    const first = await service.commitState(state, await service.load());
+    repository.failWrites = true;
+    await expect(service.resetCharacter(first)).rejects.toThrow('quota exceeded');
+    expect(await service.load()).toEqual(first);
   });
 });

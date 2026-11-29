@@ -25,4 +25,14 @@ describe('IndexedDB repository (simulated IndexedDB)', () => {
   it('reports missing IndexedDB', async () => {
     await expect(new IndexedDbSaveRepository(() => undefined).read()).rejects.toThrow('IndexedDB unavailable');
   });
+  it('deletes only the expected record atomically', async () => {
+    const factory = new IDBFactory();
+    const repo = new IndexedDbSaveRepository(() => factory);
+    await repo.replace(null, 'old');
+    expect(await repo.replace('stale', null)).toBe(false);
+    expect(await repo.read()).toBe('old');
+    expect(await repo.replace('old', null)).toBe(true);
+    expect(await new IndexedDbSaveRepository(() => factory).read()).toBeNull();
+    expect(await repo.replace('old', 'stale')).toBe(false);
+  });
 });

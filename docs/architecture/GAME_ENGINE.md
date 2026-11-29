@@ -7,3 +7,7 @@ Logical world 960 × 540, grid 60, center spawn. Phaser AUTO renderer with FIT a
 Acceptance: repeated entry/exit should leave one canvas only, desktop/mobile resize should preserve aspect ratio and pointer mapping, ready/error states should be clear. No actual browser or device checks performed in this batch unless subsequently recorded.
 
 Build warning: Vite reports a chunk exceeding 500 kB after minification. Dynamic loading isolates the engine from initial navigation; actual network and low-end mobile performance remain unmeasured.
+
+## Batch 008
+
+PlayerEntity renders a temporary circle, direction marker and saved character name. Exploration requires valid local character. Input source map preserves separate keyboard and pointer sources, normalizes direction vectors, clears on blur/visibility changes/unmount. Direction controls use pointer capture with cancellation; keyboard is scoped to focused viewport. SceneBridge reads directions and passes name. Movement is pure TS: 180 logical px/s, max 100ms delta, <=4px substeps, axis-separated circle collision and inset bounds with player radius. No Arcade Physics, combat, gathering, or position persistence. Character creation still uses a placeholder; final full-body preview and directional sprite assets remain planned. Browser and touch acceptance required.
