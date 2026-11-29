@@ -46,6 +46,12 @@ export class SaveService {
     return this.write(result.envelope.state, previous.raw);
   }
 
+  /** Explicitly confirmed local reset; compare against the last loaded record. */
+  async resetCharacter(previous: Extract<SaveSlot, { kind: 'valid' }>): Promise<SaveSlot> {
+    if (!(await this.repository.replace(previous.raw, null))) throw new SaveConflictError();
+    return { kind: 'empty', raw: null };
+  }
+
   private async write(state: GameState, expected: string | null): Promise<Extract<SaveSlot, { kind: 'valid' }>> {
     const raw = encodeSave(state, this.catalog, this.now());
     const decoded = decodeSave(raw, this.catalog);

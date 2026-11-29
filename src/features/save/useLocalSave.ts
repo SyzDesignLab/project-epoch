@@ -62,6 +62,11 @@ export function useLocalSave() {
     await run(() => service.commitState(createCharacterState(name), slot), '角色已建立並自動存檔。');
   }
 
+  async function resetCharacter() {
+    if (slot?.kind !== 'valid' || running.current) return;
+    await run(() => service.resetCharacter(slot), '本機角色已刪除，可重新建立角色。');
+  }
+
   function manualSave() {
     if (slot?.kind !== 'valid') return;
     return commitState(slot.envelope.state, '手動存檔成功。');
@@ -88,5 +93,5 @@ export function useLocalSave() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return { slot, busy, message, error, reload, commitState, mutateState, createCharacter, manualSave, importFile, exportFile };
+  return { slot, busy, message, error, reload, commitState, mutateState, createCharacter, resetCharacter, manualSave, importFile, exportFile };
 }

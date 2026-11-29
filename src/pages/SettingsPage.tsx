@@ -1,3 +1,4 @@
+import { ResetCharacterPanel } from '../features/save/components/ResetCharacterPanel';
 import { Panel } from '../components/ui/Panel';
 import type { useLocalSave } from '../features/save/useLocalSave';
 import { SAVE_VERSION } from '../core/save/codec';
@@ -55,6 +56,7 @@ export function SettingsPage({ save }: { save: ReturnType<typeof useLocalSave> }
         {message && <p role="status">{message}</p>}
         <p className="muted">瀏覽器清除網站資料、無痕模式或裝置故障可能造成存檔遺失，請定期匯出備份。離線存檔不代表可信的線上交易資產。</p>
       </Panel>
+      <ResetCharacterPanel key={slot?.kind === 'valid' ? slot.envelope.state.character.id : 'empty'} save={save} />
     </div>
   );
 }

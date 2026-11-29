@@ -15,7 +15,7 @@ export function App() {
     <GameShell active={route}>
       {route === 'home' ? <HomePage save={save} /> :
         route === 'character' ? <CharacterPage save={save} /> :
-        route === 'explore' ? <ExplorePage /> :
+        route === 'explore' ? <ExplorePage save={save} /> :
         route === 'inventory' ? <InventoryPage save={save} /> :
         route === 'settings' ? <SettingsPage save={save} /> :
         <SystemPreviewPage route={route} />}

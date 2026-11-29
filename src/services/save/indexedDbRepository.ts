@@ -49,7 +49,7 @@ export class IndexedDbSaveRepository implements SaveRepository {
     } finally { db.close(); }
   }
 
-  async replace(expected: string | null, next: string): Promise<boolean> {
+  async replace(expected: string | null, next: string | null): Promise<boolean> {
     const db = await this.open();
     try {
       return await new Promise<boolean>((resolve, reject) => {
@@ -62,7 +62,8 @@ export class IndexedDbSaveRepository implements SaveRepository {
         request.onsuccess = () => {
           const current: unknown = request.result;
           if ((current === undefined ? null : current) !== expected) return;
-          store.put(next, KEY);
+          if (next === null) store.delete(KEY);
+          else store.put(next, KEY);
           changed = true;
         };
       });
