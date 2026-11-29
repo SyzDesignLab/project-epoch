@@ -1,6 +1,6 @@
 # Project Epoch
 
-跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前提供介面導航、核心資料模型與本機存檔設定頁；正式角色與遊戲玩法尚未開放。
+跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前提供角色建立、角色屬性、本機存檔與介面導航；戰鬥與其他遊戲玩法尚未開放。
 
 ## 開發方式
 
@@ -31,4 +31,8 @@ npm run build
 
 - [存檔架構](docs/architecture/SAVE_SYSTEM.md)
 
-設定頁可建立測試存檔、重新整理後讀取、手動存檔及匯入匯出 JSON。存檔依網站來源與瀏覽器保存；請自行備份。
+首頁引導建立角色；設定頁可重新讀取、手動存檔及匯入匯出 JSON。存檔依網站來源與瀏覽器保存；請自行備份。
+
+- [GitHub Pages 開發預覽](docs/architecture/PAGES_PREVIEW.md)
+
+預計預覽網址：https://syzdesignlab.github.io/project-epoch/ 。需管理者先在 Settings > Pages 選 GitHub Actions，合併後部署；尚未驗證上線。

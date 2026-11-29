@@ -2,7 +2,7 @@
 
 現有：React、TypeScript strict、Vite、Vitest、ESLint、Prettier。暫定後續：Phaser 3、Zustand、React Router、CSS Modules、IndexedDB、Playwright；依功能需求與相容性再加入。
 
-src/app 負責初始化、導航清單與 useRoute hash 訂閱；src/components/layout 與 ui 為共用布局與元件；src/pages 為頁面；src/core 為純 TypeScript 規則；src/styles/tokens.css 為設計 tokens，shell.css 為布局，global.css 為基礎樣式。當前用原生 hash 導航以支援靜態主機，暫不引入路由套件。八頁均為預留入口，尚無遊戲資料。
+src/app 負責初始化、導航清單與 useRoute hash 訂閱；src/components/layout 與 ui 為共用布局與元件；src/pages 為頁面；src/core 為純 TypeScript 規則；src/styles/tokens.css 為設計 tokens，shell.css 為布局，global.css 為基礎樣式。當前用原生 hash 導航以支援靜態主機，暫不引入路由套件。九個頁面入口，角色與設定已接入本機資料；其他系統仍為預留。
 
 未來按需求建立 src/features/{character,inventory,crafting,shop,market,civilization,npc,quests,housing}、game/{scenes,entities,systems,maps,effects}、data、stores、services、hooks、types、utils。各 feature 可細分 components、logic、hooks、services、types、tests。禁止為目錄而建立空檔案。
 
@@ -17,3 +17,7 @@ src/core/model 為純 TypeScript 資料契約；src/core/validation 為驗證；
 ## Batch 004 存檔層
 
 純 TypeScript codec / service / repository 契約放 src/core/save；IndexedDB adapter 放 src/services/save；React hook 放 src/features/save，設定頁提供單槽操作。見 [SAVE_SYSTEM.md](SAVE_SYSTEM.md)。
+
+## Batch 005 角色與預覽
+
+src/features/character/logic 為純角色建立邏輯，components 為表單與檔案顯示，CharacterPage 組合存檔狀態。App 保持單一 useLocalSave，角色建立只允許空槽並透過 SaveService 原子寫入。新增選用 appearance.outfitId（舊檔可缺省）。GitHub Pages workflow 僅部署已合併 main；見 [PAGES_PREVIEW.md](PAGES_PREVIEW.md)。
