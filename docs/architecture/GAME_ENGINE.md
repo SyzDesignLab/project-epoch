@@ -19,3 +19,7 @@ Circular VirtualJoystick replaces D-pad; normalized displacement with 22% dead z
 ## Batch 010
 
 Resource HUD and loot notices are React overlays; scene bridge unchanged. Future proposal (not implemented): hand-drawn top-down terrain and player sprites, camera follow, immersive HUD with health/minimap, mobile joystick and attack/dodge/interact; current fixed 960x540 grid is placeholder. Enemy/combat/expedition/random-map batches precede formal asset integration and mobile optimization. User supplies Flow art.
+
+## Batch 011
+
+EnemyEntity and pure enemyAI/health systems add one juvenile raptor with patrol, chase, return and defeated mode, shared static terrain collisions and temporary health display. React receives mode transitions, shows stored player HP; no damage or enemy save writes. See ENEMY_AI.md. Future loot HUD anchored inside game viewport above right-side action buttons, not page bottom; current toast location stays provisional until HUD layout review.

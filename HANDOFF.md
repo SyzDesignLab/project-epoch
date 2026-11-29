@@ -4,21 +4,19 @@
 Project Epoch：React 網頁遊戲；學習開發，日式賽博龐克、多時代、暗黑霓虹、2D 手繪、即時動作、探索、經營、製造、NPC 隱藏故事與未來玩家交易。美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch 001–009 已合併；PR #9 CI 46272568391、main CI 46273575509、Pages 46273575502 均成功。main 基準 54b02b5200e01790a9b65d2df93c1dd25b864185。Batch 010 分支 batch/010-primitive-content-and-ux，PR #10。僅使用者 Merge；CI、合併、部署以 GitHub 實況為準。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch 001–010 已合併；PR #10 CI 46274759802、main CI 46275047269、Pages 46275047391 均成功。main 基準 d3428c144e03f80efec08746ea61ccc7fb27a449。Batch 011 分支 batch/011-enemy-ai-and-health，PR #11。僅使用者 Merge；預覽 https://syzdesignlab.github.io/project-epoch/ 。CI、合併、部署以 GitHub 實況為準。
 
 ## 本次內容
-依使用者需求，背包加入 mergeStacks 純規則，只合併指定來源/目標，保留目標 ID，超過 maxStack 的數量保留來源，拒絕不相容、已滿、重複或不存在的 ID。useStackDrag 使用 pointer capture、8px 拖曳門檻、命中測試、拖曳影子與目標高亮；支援滑鼠/觸控、一般點擊詳情、選擇兩堆合併的替代模式。拖曳限同時可見格子，跨頁可使用選擇模式；無交換格位或空格移動。仍走 mutateState/CAS，保留整理全部功能。
-探索畫布右上角 ResourcePopup 非阻塞浮窗，於 70 邏輯 px 互動範圍內顯示最近可採集資源名稱、數量、普通稀有度、分類、來源與操作提示；離開範圍或採完消失。保留 E/採集按鈕，非自動採集。LootNotifications 於成功提交後才顯示右下角已採集通知，3.2 秒自動消失、最多四則；手機位置預留底部導覽。useLocalSave.mutateState 增選用 onCommitted callback，失敗/忙碌不觸發。未真實瀏覽器驗證。
-擴充原始材料燧石、黏土、野生莓果，三個新節點，合計 9 處 29 件；原六處數值/ID 不變。全部採完後可手動重新整理本區資源，清除本區耗盡標記而非物品，保留其他資源標記，CAS 保存。非自動重生、不需等待；僅開發預覽供應規則，後續副本/經濟再平衡。原始時代以外拒絕。無新套件或 schema 變更，舊存檔不需重建；既有 depleted flags 保留。
+新增資料驅動測試敵人幼年迅猛龍（Lv1、HP30、攻擊4、防禦1、巡邏55/追蹤115 px/s、感知140、失去目標210、領地240、停止距離38）。src/data/enemies.ts 定義；game/systems/enemyAI.ts 純狀態機 patrol/chase/return/defeated；巡邏四個路點、近距離追蹤、脫離範圍返回出生點、回程不重新鎖定；與玩家共用半徑17、邊界與障礙碰撞、100ms 上限及4px子步進。EnemyEntity 渲染紅色幾何標記、警戒色、名稱與血條；SceneBridge 僅回報模式變更；ExplorationStatus 顯示既有角色 HP 與敵人狀態。health.ts 純血量建立、傷害下限、死亡判定供下批使用。本批無實際攻擊、扣血、閃避、掉落、死亡損失或敵人持久化；退出場景重置敵人。簡單直線/軸分離避障不是完整尋路，可能被地形卡住；敵人不阻擋玩家移動，無正式素材。既有角色、背包、採集、通知、資源更新保留。無 schema 變更或新增套件。
 
-## 探索畫面方向
-現為 960×540 固定格線工程測試，非正式美術。提案：2D 手繪俯視，角色 sprite、地形、鏡頭跟隨、手機沉浸式 HUD（左搖桿、右攻擊/閃避/互動、HP 與小地圖）、桌面鍵盤。正式素材由使用者提供；方向仍待確認，不聲稱已實作。Batch 011–014 優先敵人、戰鬥、結算、隨機地圖；美術與手機優化正式批次 031–035。
+## 使用者回饋與 HUD 規劃
+使用者確認目前右下採集通知位置是否暫定：是。保留 Batch 010 網頁固定定位、3.2 秒消失；正式探索 HUD 提案將取得通知置於遊戲視窗內、右側互動/攻擊/閃避操作區上方，避免遮住按鈕、角色及底部導覽。左上 HP/頭像、右上小地圖、左下搖桿、右下動作；最終位置待使用者確認及桌面/手機驗收。本批不改通知位置，不宣稱正式 HUD 已實作。正式美術與沉浸式手機布局仍待後續整合。
 
 ## 測試與限制
-前批 118 項測試通過。本批新增指定合併與資源更新測試、擴充現有資源測試；程式 commit f1e8c057 的 CI 46274527813 全部成功：npm ci、typecheck、lint、test、build；15 個測試檔共 124 項通過，新增 6 項（指定合併 3、資源更新 3）。最後文件提交以最新 PR Checks 為準。未實際操作真實手機/瀏覽器、拖曳、浮窗或通知。Vite chunk >500 kB 與格式檢查非 CI 閘門保留。未修改使用者實際存檔。離線資料不是可信交易資產。
+前批 124 項測試通過。本批新增 AI、碰撞與血量測試；CI 待驗證。未執行真實瀏覽器、觸控、Phaser 渲染驗收。Vite chunk >500 kB 警告與格式檢查非 CI 閘門保留。未修改使用者實際存檔。
 
 ## 下一批
-使用者合併 PR #10 並確認 CI/Pages 後，Batch 011 敵人 AI 與生命值：暫定敵人實體、巡邏/追蹤、生命值狀態與可測試規則，攻擊/閃避留 Batch 012。不得提前開始。
+確認 PR #11 已合併且 main CI/Pages 成功後，Batch 012 即時攻擊與閃避：玩家與敵人攻擊、距離/冷卻/傷害、閃避與狀態，明確處理臨時生命值和存檔規則；不可提前加入 Batch 013 結算。正式死亡與掉落規則仍待確認。
 
 ## 文件索引
-AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md、INVENTORY.md、GAME_ENGINE.md、GATHERING.md、docs/batches/batch-010.md。
+AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md、INVENTORY.md、GAME_ENGINE.md、GATHERING.md、ENEMY_AI.md、docs/batches/batch-011.md。
