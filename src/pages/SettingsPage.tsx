@@ -14,7 +14,7 @@ export function SettingsPage({ save }: { save: ReturnType<typeof useLocalSave> }
       </div>
       <Panel>
         <h2>遊戲進度</h2>
-        <p className="muted">正式角色建立將於下一批加入。測試角色只用於驗證存檔。</p>
+        <p className="muted">角色建立請至角色頁；此處提供存檔管理。</p>
         {busy && <p role="status">處理中…</p>}
         {!slot && !busy && <p>尚未取得儲存狀態，請重新讀取。</p>}
         {slot?.kind === 'empty' && <p>目前沒有本機存檔。</p>}
@@ -34,7 +34,7 @@ export function SettingsPage({ save }: { save: ReturnType<typeof useLocalSave> }
           </>
         )}
         <div className="save-actions">
-          {slot?.kind === 'empty' && <button disabled={busy} onClick={save.createPreview}>建立測試存檔</button>}
+          {slot?.kind === 'empty' && <a className="action-link" href="#/character">建立角色</a>}
           <button disabled={busy || slot?.kind !== 'valid'} onClick={save.manualSave}>手動存檔</button>
           <button disabled={busy} onClick={save.reload}>重新讀取</button>
           <button disabled={busy || !slot || slot.kind === 'empty'} onClick={save.exportFile}>

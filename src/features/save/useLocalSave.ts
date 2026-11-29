@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createInitialGameState } from '../../core/model/gameState';
+import { createCharacterState } from '../character/logic/createCharacter';
 import type { GameState } from '../../core/model/gameState';
 import { MAX_SAVE_BYTES } from '../../core/save/codec';
 import { SaveService, type SaveSlot } from '../../core/save/service';
@@ -52,9 +52,9 @@ export function useLocalSave() {
     return run(() => service.commitState(state, slot), success);
   }
 
-  function createPreview() {
-    if (slot?.kind !== 'empty') return;
-    return commitState(createInitialGameState('player.local_preview', '旅人'), '測試角色已建立並自動存檔。');
+  async function createCharacter(name: string): Promise<void> {
+    if (slot?.kind !== 'empty' || running.current) return;
+    await run(() => service.commitState(createCharacterState(name), slot), '角色已建立並自動存檔。');
   }
 
   function manualSave() {
@@ -83,5 +83,5 @@ export function useLocalSave() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return { slot, busy, message, error, reload, commitState, createPreview, manualSave, importFile, exportFile };
+  return { slot, busy, message, error, reload, commitState, createCharacter, manualSave, importFile, exportFile };
 }

@@ -23,6 +23,9 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
     if (!isName(character.name)) add('character.name', 'Invalid name');
     if (!isInteger(character.level, 1)) add('character.level', 'Invalid level');
     if (!isInteger(character.experience)) add('character.experience', 'Invalid experience');
+    if (character.appearance !== undefined && (!isRecord(character.appearance) || !hasIdPrefix(character.appearance.outfitId, 'outfit'))) {
+      add('character.appearance', 'Invalid outfit reference');
+    }
     const stats = character.stats;
     if (!isRecord(stats)) add('character.stats', 'Expected stats object');
     else {
