@@ -9,3 +9,5 @@ SaveRepository.replace(expected, next) 在單一 readwrite transaction 比對原
 匯入以 JSON 檔案、檔案大小檢查、驗證與明確覆寫確認；匯出下載當前原始字串（含舊版或損毀備份）。瀏覽器儲存可能被清除，無跨裝置同步、無保證永久留存。單槽不代表線上玩家身分；禁止信任匯入資料為線上可交易資產。
 
 Batch 005 新增選用 character.appearance.outfitId，schema 2 舊檔仍可讀；新 codec 保留該欄位，較早版本可能略去。不要用舊版程式覆寫新存檔。Pages 與 localhost 是不同 origin，需以匯出匯入搬移進度。
+
+Batch 006 新增 mutateState(transform, success)：僅有效槽位且無進行中操作時，在 run 保護與 CAS 寫入內執行狀態變更，錯誤不更新畫面；新增選用 previewSuppliesClaimed: true，與物品同時保存。舊 schema 2 可讀；匯入領取前備份可重置補給標記。
