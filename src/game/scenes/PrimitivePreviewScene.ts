@@ -7,11 +7,16 @@ import { PlayerEntity } from '../entities/PlayerEntity';
 
 import { primitiveResources } from '../../data/resourceNodes';
 import { nearestResource } from '../systems/gathering';
+import { EnemyEntity } from '../entities/EnemyEntity';
+import { primitiveEnemy } from '../../data/enemies';
+import type { EnemyMode } from '../systems/enemyAI';
 import { ResourceEntity } from '../entities/ResourceEntity';
 
 /** Scene emits position and proximity only; React owns the persistent grant. */
 export class PrimitivePreviewScene extends Phaser.Scene {
   private player?: PlayerEntity;
+  private enemy?: EnemyEntity;
+  private enemyMode: EnemyMode = 'patrol';
   private resources: ResourceEntity[] = [];
   private previousNear: string | null = null;
   private previousGathered?: readonly string[];
@@ -44,6 +49,9 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.previousGathered = undefined;
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
+    this.enemy = new EnemyEntity(this, primitiveEnemy);
+    this.enemyMode = 'patrol';
+    this.bridge.onEnemyMode('patrol');
     this.add.text(24, 24, 'ERA 01 / PRIMITIVE PREVIEW', { fontSize: '18px', color: '#8de9df' });
     const marker = this.add.circle(0, 0, 12).setStrokeStyle(2, 0xf2a4d8).setVisible(false);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
@@ -59,6 +67,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.player.update(this.bridge.readDirections(), delta);
     const position = this.player.position;
     this.bridge.onPosition(position);
+    const mode = this.enemy?.update(position, delta);
+    if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
     const near = nearestResource(position, gathered)?.id ?? null;
     if (near !== this.previousNear || gathered !== this.previousGathered) {
