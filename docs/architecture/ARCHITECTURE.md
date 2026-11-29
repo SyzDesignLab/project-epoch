@@ -33,3 +33,7 @@ src/game 提供 Phaser 建立、場景、座標與 bridge；GameViewport 非同�
 ## Batch 008
 
 src/game/entities and systems separate PlayerEntity rendering from pure movement/collision rules; direction controls and GameViewport own input lifecycle. ResetCharacterPanel uses the existing single save hook with CAS delete, no authentication. See GAME_ENGINE.md and SAVE_SYSTEM.md.
+
+## Batch 009
+
+game/systems/joystick and gathering contain pure input and interaction rules; ResourceEntity renders resources, data/resourceNodes defines content, GameViewport bridges input and persistent mutations. See GATHERING.md and GAME_ENGINE.md.

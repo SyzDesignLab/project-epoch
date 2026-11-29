@@ -1,6 +1,6 @@
 # Project Epoch
 
-跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前提供角色建立、角色屬性、背包操作、本機存檔與介面導航；另提供 Phaser 探索測試場景；可操控角色移動及測試碰撞；採集與戰鬥尚未開放。
+跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前提供角色建立、角色屬性、背包操作、本機存檔與介面導航；另提供 Phaser 探索測試場景；可操控角色移動及測試碰撞；可採集資源並保存；戰鬥尚未開放。
 
 ## 開發方式
 
@@ -35,7 +35,7 @@ npm run build
 
 - [GitHub Pages 開發預覽](docs/architecture/PAGES_PREVIEW.md)
 
-開發預覽網址：https://syzdesignlab.github.io/project-epoch/ 。Batch 005 部署工作已成功，每批合併後自動部署。Batch 006 部署成功；Batch 007 部署成功；Batch 008 需合併後更新。
+開發預覽網址：https://syzdesignlab.github.io/project-epoch/ 。Batch 005 部署工作已成功，每批合併後自動部署。Batch 006 部署成功；Batch 007 部署成功；Batch 008 部署成功；Batch 009 需合併後更新。
 
 - [背包架構](docs/architecture/INVENTORY.md)
 
@@ -45,4 +45,8 @@ npm run build
 
 點擊背包物品開啟詳情彈窗，手動輸入或 ±10 調整操作數量。探索頁可檢視測試場景及點擊座標。
 
-探索頁點擊畫布後使用 WASD / 方向鍵，或長按方向按鈕。離開場景會重置位置。設定頁可先備份，再以文字確認刪除本機角色並建立新角色；沒有線上帳號或登出功能。
+探索頁點擊畫布後使用 WASD / 方向鍵，或拖曳虛擬搖桿。離開場景會重置位置。設定頁可先備份，再以文字確認刪除本機角色並建立新角色；沒有線上帳號或登出功能。
+
+- [資源採集架構](docs/architecture/GATHERING.md)
+
+靠近資源點按 E 或採集按鈕，獲得物品並保存耗盡標記；本批每個資源點僅可採一次。綠色大圓仍為障礙；返回據點位於探索頁上下方。
