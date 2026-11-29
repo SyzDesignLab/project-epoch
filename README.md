@@ -64,3 +64,5 @@ Batch 014: 採集與擊敗敵人先加入當次探索背包，撤離/戰敗確�
 Batch 015: 每次探索生成新seed與地圖配置，現有結算規則不變。見 [隨機地圖](docs/architecture/PROCEDURAL_MAP.md) 與 [美術交付規格](docs/design/HUD_ASSET_SPEC.md)。
 
 Batch 016 石頭素材：已建立載入程式及檔案校驗，七張PNG已上傳並修正路徑，完整CI與SHA256校驗成功；合併部署後待遊戲畫面驗收。見 [素材管線](docs/architecture/ASSET_PIPELINE.md) 與 [批次規格](docs/batches/batch-016.md)。
+
+Batch 017: 工坊領取開發預覽圖紙、消耗一份學習、查看已學配方與永久背包材料，製造尚未開放。見 [圖紙與配方](docs/architecture/BLUEPRINTS_RECIPES.md)。

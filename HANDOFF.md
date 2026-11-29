@@ -1,21 +1,20 @@
 # 永久專案交接
 
 ## 專案與目標
-Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情與未來玩家交易。學習開發，美術由使用者以 Flow 製作。
+Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch 001–015 已合併。main 6a2860009447d4624b672b65bf0f539de9aca31a；CI 46287746884、Pages 46287746974 成功。Batch 016 分支 batch/016-stone-assets，PR #16，素材已齊且程式與完整校驗成功，待最終文件 CI 及使用者合併；使用者自行 Merge。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch 001–016 已合併，main d7179495c6eefafd8f13cd0a6d9c940700bd2302，CI 46289770151、Pages 46289770080 成功。Batch 017 分支 batch/017-blueprints-recipes，PR #17，僅使用者 Merge。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
 ## 本次內容
-使用者選聊天直接提供素材，先只導入石頭。已在工作容器實際檢查五張 PNG 的透明通道並整理七張 PNG：圖1物品Icon 256×256、圖2場景stone-a、圖3三視圖分切stone-b/c/d、圖4/5大型岩塊a/b，場景長邊512，保留比例及透明邊距，未重繪原圖。整理包 project-epoch-stone-assets.zip 包含 public/assets/ 內完整相對路徑。使用者已上傳七張 PNG（commit e1c9a189），原放在 project-epoch-stone-assets/public/assets/，造成 CI 46289263452 失敗。commit 36bb2eb6 將七張圖片移到正確 public/assets/ 路徑，保留原 Git blob，與整理包逐一比對一致，不需重新上傳。檔案清單及 SHA256 位於 docs/assets/stone-sha256.txt，CI 最後執行 sha256sum -c，七張均 OK；校驗閘門保留。
-src/data/assets.ts 集中映射 item.stone、4 個資源 sprite 與2個障礙 sprite；Vite BASE_URL 相容 Pages；依地圖種子及節點ID/障礙索引決定外觀，不影響地圖生成或掉落。ItemIcon 元件用於背包、詳情、拖曳影子、資源浮窗、取得通知及探索背包/結算，缺圖回退既有符號。SceneArt preload 載入場景圖，保持比例、底部錨點，缺圖回退幾何圖形。原障礙碰撞圓、資源互動半徑、資源/敵人/熟練度/結算/存檔不改。非石頭資產保留符號，商店配方尚未實作。畫布尺寸及最終HUD不變。無新依賴或 schema 變更。
-前批隨機地圖960×540，4障礙、9資源、1迅猛龍、seed決定配置。撤離100%、戰敗各物資保留50%向下取整、熟練度全保留、HP回滿；未結算記憶體資料刷新可能遺失。敵人簡易尋路、Vite大chunk與格式技術債仍存在；CI另有2項React hooks lint警告與GitHub Actions Node runtime棄用警告，非失敗項。
+沿用既有 recipeDefinitions：石刀（石頭2、植物纖維1）、石斧（石頭2、木材1）、烤恐龍肉（恐龍肉1），各產出1，原始時代、追加材料欄1、允許自訂名稱（後兩者預留）。不新增或改平衡數值。core/recipes/operations.ts 純規則：inspectRecipe 依 knownRecipeIds、文明 unlockedEraIds（配方及圖紙使用時代）與永久背包圖紙/材料計數，材料跨堆疊、稀有度合計。claimPreviewBlueprint 僅 data/previewBlueprints.ts 白名單，未學習且未持有、文明符合時免費給1份不可交易類型圖紙；已領或已學不重複給，丟棄未學圖紙可再次領取，暫定開發預覽供應，非正式探索掉落/任務/市場。既有補給石斧圖紙可直接使用。learnRecipe 指定物品實例 ID，核對配方與圖紙關係、文明、未知/未學、持有，消耗1張圖紙並寫入 knownRecipeIds，同一 CAS 保存；不扣製造材料或貨幣、不產出成品。重複學習、無圖紙、錯誤實例與未解鎖文明拒絕；額外圖紙保留。UI工坊取代 placeholder（crafting 路由），三張配方卡、全部/已學/未學篩選、已學數量、持有/需求/缺少材料、學習/領取、錯誤與重讀存檔。重用 ItemIcon，石頭正式圖示，其他尚為符號。背包圖紙詳情指向工坊操作。無新增依賴或 schema 變更；現有 knownRecipeIds 已由 codec 與驗證保存；既有存檔及庫存無需重置。
+Batch016 七張PNG已於main正確 public/assets 路徑，SHA256 CI 閘門保留。石頭圖示/四場景變體/兩障礙岩塊，碰撞不變；尚未人工畫面驗收。其他素材使用者逐一交付。現有探索960×540、4障礙9資源1迅猛龍、隨機seed；撤離100%、戰敗各物資50%向下取整、熟練度全保留、HP回滿、未結算資料僅記憶體。戰鬥數值與規則未改。
 
 ## 驗證與限制
-前批162項測試通過。本批新增4項素材映射/URL/決定性變體/比例測試；CI 46288490852：npm ci/typecheck/lint（2 warnings，0 errors）/test（20檔166項，新增4）/build 成功；最後SHA256閘門因七張PNG缺檔失敗。使用者上傳後 CI 46289263452 因多一層資料夾仍失敗；修正路徑 commit 36bb2eb6 的 CI 46289381485 全部通過：npm ci、typecheck、lint（2 warnings，0 errors）、20檔166項測試、build、七張PNG SHA256全部OK。最新純文件提交以PR Checks為準。未執行真實瀏覽器或手機驗收、未改使用者存檔。素材上傳與完整CI條件已滿足，最終文件檢查成功後開放PR審查。合併部署後人工驗證各圖、透明度、缺圖回退、採集、堆疊拖曳、通知、岩塊碰撞與不同seed；若未完成，不開始下一批。
+前批166項通過。新增9項配方純測試與1項CAS測試；CI待確認。人工驗收：既有角色（含舊石斧圖紙）、領取/學習/重讀、重複拒絕、丟棄後重新領取、材料跨堆疊與短缺、篩選、圖示與窄屏、失敗重試/多分頁。未進行實際瀏覽器/手機及使用者存檔操作。免費圖紙為預覽，正式來源及經濟未定；離線存檔不可信任為線上市場資產。既有React hooks lint警告、Vite大chunk、Actions runtime、格式檢查非CI閘門及敵人尋路技術債仍待處理。
 
 ## 下一批
-依使用者需求插入石頭素材批次，總37批。Batch 016 完整素材/CI驗證及使用者合併、Pages成功後，Batch 017 圖紙與配方（取得、學習、材料需求；不提前做018製造）。之後批次依序順延。
+使用者合併PR #17且 main CI/Pages成功後，Batch018物品製造：已學配方/文明/材料校驗、指定材料扣除與製成品發放同一CAS、數量/堆疊、創作者識別及預覽品質規則；自定義追加材料、概率失敗、品質及特殊效果順延019。不得提前開始。總37批。
 
 ## 文件索引
-AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-016.md、docs/design/GDD.md、HUD_ASSET_SPEC.md、docs/architecture/ASSET_PIPELINE.md、docs/assets/stone-sha256.txt、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、GAME_ENGINE.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
+AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-017.md、docs/design/GDD.md、HUD_ASSET_SPEC.md、docs/architecture/BLUEPRINTS_RECIPES.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、GAME_ENGINE.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
