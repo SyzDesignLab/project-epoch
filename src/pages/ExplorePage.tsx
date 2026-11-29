@@ -22,7 +22,7 @@ export function ExplorePage({ save }: { save: ReturnType<typeof useLocalSave> })
         ) : slot?.kind === 'empty' ? (
           <><p>請先建立角色，再進入探索場景。</p><a href={routeHref('character')}>建立角色</a></>
         ) : <><p>無法讀取角色，請先處理存檔。</p><a href={routeHref('settings')}>前往設定</a></>}
-        <p className="muted">綠色大圓是地形障礙；木材、石頭及植物纖維標記是採集點。每個資源點暫定只能採集一次，重新進入不會重生。角色位置離開場景後重置，已採集物品會保存。</p>
+        <p className="muted">綠色大圓是地形障礙；彩色圖示是採集點。靠近會顯示資源詳情；本區全部採完後可手動更新資源，重新進入不會自動重生。角色位置離開場景後重置，已採集物品會保存。</p>
         <a className="explore-return" href={routeHref('home')}>← 返回據點</a>
       </Panel>
     </div>

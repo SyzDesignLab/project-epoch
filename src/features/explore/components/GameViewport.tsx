@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SPAWN_POINT, type WorldPoint } from '../../../game/config/dimensions';
 import { directionFromKey, type Direction } from '../../../game/systems/movement';
-import { gatherResource, nearestResource } from '../../../game/systems/gathering';
+import { gatherResource, nearestResource, renewPrimitiveResources } from '../../../game/systems/gathering';
 import { primitiveResources } from '../../../data/resourceNodes';
 import { gameCatalog } from '../../../data/catalog';
 import type { useLocalSave } from '../../save/useLocalSave';
+import { ResourcePopup } from './ResourcePopup';
+import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { VirtualJoystick } from './DirectionControls';
 
 export function GameViewport({ playerName, save }: { playerName: string; save: ReturnType<typeof useLocalSave> }) {
+  const { notices, notify } = useLootNotifications();
   const held = useRef(new Map<string, Direction>());
   const stick = useRef<readonly Direction[]>([]);
   const position = useRef<WorldPoint>(SPAWN_POINT);
@@ -21,6 +24,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
   const state = save.slot?.kind === 'valid' ? save.slot.envelope.state : undefined;
   const gatheredIds = state?.gatheredResourceIds;
   const nearby = primitiveResources.find((node) => node.id === nearbyId && !gatheredIds?.includes(node.id));
+  const allDepleted = primitiveResources.every((node) => gatheredIds?.includes(node.id));
   const canGather = status === 'ready' && !save.busy && state?.civilization.currentEra === 'primitive' && Boolean(nearby);
   const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = directions; }, []);
 
@@ -75,7 +79,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     const node = nearestResource(location, state.gatheredResourceIds ?? []);
     if (!node) return;
     void save.mutateState((current) => gatherResource(current, gameCatalog, node.id, location),
-      '已採集 ' + node.label + ' ×' + node.quantity + '，並自動存檔。');
+      '已採集 ' + node.label + ' ×' + node.quantity + '，並自動存檔。', () => notify(node.label, node.quantity));
   }
 
   return (
@@ -91,7 +95,10 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     }} onKeyUp={(event) => {
       if (directionFromKey(event.key)) { event.preventDefault(); held.current.delete('key:' + event.code); }
     }}>
+      <div className="explore-map-wrap">
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => event.currentTarget.focus({ preventScroll: true })} aria-label="原始時代探索場景，方向鍵或 WASD 移動，E 採集" />
+      {status === 'ready' && nearby && <ResourcePopup node={nearby} />}
+      </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { setStatus('loading'); setError(''); setPoint(null); setNearbyId(null); setAttempt((value) => value + 1); }}>重新載入場景</button></div>}
       <div className="explore-controls">
@@ -102,6 +109,8 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
           <small className="muted">已採集 {primitiveResources.filter((node) => gatheredIds?.includes(node.id)).length} / {primitiveResources.length} 處</small>
         </div>
       </div>
+      {allDepleted && <div className="save-actions"><button type="button" disabled={save.busy} onClick={() => void save.mutateState(renewPrimitiveResources, '本區資源已更新，原有物品保留。')}>重新整理本區資源</button></div>}
+      <LootNotifications notices={notices} />
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}
       {point && <small className="muted">檢視座標 X {point.x} / Y {point.y}</small>}

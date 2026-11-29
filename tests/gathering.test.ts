@@ -12,9 +12,9 @@ const node = primitiveResources[0]!;
 const generate = () => 'instance.gather_test' as const;
 
 describe('resource gathering', () => {
-  it('defines six unique accessible resources with valid material rewards', () => {
-    expect(primitiveResources).toHaveLength(6);
-    expect(new Set(primitiveResources.map((entry) => entry.id)).size).toBe(6);
+  it('defines nine unique accessible resources with valid material rewards', () => {
+    expect(primitiveResources).toHaveLength(9);
+    expect(new Set(primitiveResources.map((entry) => entry.id)).size).toBe(9);
     for (const entry of primitiveResources) {
       expect(isWalkable(entry)).toBe(true);
       expect(gameCatalog.items.get(entry.itemId)?.category).toBe('material');

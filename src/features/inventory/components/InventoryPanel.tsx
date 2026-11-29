@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Panel } from '../../../components/ui/Panel';
 import type { GameState } from '../../../core/model/gameState';
 import type { ItemInstanceId } from '../../../core/model/ids';
-import { consolidateInventory } from '../../../core/inventory/operations';
+import { canStack, consolidateInventory, mergeStacks } from '../../../core/inventory/operations';
 import { gameCatalog } from '../../../data/catalog';
 import { previewSupplies } from '../../../data/previewSupplies';
 import { claimPreviewSupplies } from '../logic/claimSupplies';
 import { categoryIcons, categoryLabels, filterInventory, rarityLabels } from '../logic/presentation';
 import { ItemActionDialog } from './ItemActionDialog';
+
+import { useStackDrag } from './useStackDrag';
 
 const PAGE_SIZE = 24;
 type Mutate = (transform: (state: GameState) => GameState, success: string) => Promise<void>;
@@ -18,6 +20,19 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
   const [rarity, setRarity] = useState('all');
   const [page, setPage] = useState(0);
   const [selectedId, setSelectedId] = useState<ItemInstanceId | null>(null);
+  const [mergeMode, setMergeMode] = useState(false);
+  const [mergeSource, setMergeSource] = useState<ItemInstanceId | null>(null);
+  function merge(source: ItemInstanceId, target: ItemInstanceId) {
+    setMergeSource(null); setMergeMode(false);
+    void mutate((current) => mergeStacks(current, gameCatalog, source, target), '指定堆疊已合併並自動存檔。');
+  }
+  function select(id: ItemInstanceId) {
+    if (!mergeMode) { setSelectedId(id); return; }
+    if (!mergeSource || mergeSource === id) { setMergeSource(id); return; }
+    merge(mergeSource, id);
+  }
+  const drag = useStackDrag(merge, select, busy);
+  const dragItem = state.inventory.find((item) => item.id === drag.source);
   const filtered = filterInventory(state.inventory, gameCatalog, query, category, rarity);
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const activePage = Math.min(page, pageCount - 1);
@@ -32,7 +47,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
         <Panel>
           <span className="preview-tag">開發預覽 · 一次性補給</span>
           <h2>旅人的測試補給</h2>
-          <p>採集系統尚未開放，可先領取以下測試物品，練習整理、拆分與丟棄。</p>
+          <p>也可領取以下測試物品，練習整理、拆分與丟棄。</p>
           <p className="muted">{previewSupplies.map((item) => (gameCatalog.items.get(item.definitionId)?.name ?? item.definitionId) + ' ×' + item.quantity).join('、')}</p>
           <button className="character-primary" disabled={busy} onClick={() => void mutate((current) => claimPreviewSupplies(current, gameCatalog), '補給已領取並自動存檔。')}>領取預覽補給</button>
         </Panel>
@@ -48,15 +63,20 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
         <div className="save-actions">
           <button disabled={busy || !state.inventory.length} onClick={() => void mutate((current) => consolidateInventory(current, gameCatalog), '相容堆疊已整理並自動存檔。')}>整理背包（合併堆疊）</button>
         </div>
+        <p className="muted">點擊查看詳情；拖曳一個堆疊至另一個相容堆疊即可合併。可使用下方選擇模式替代拖曳。</p>
+        <div className="save-actions"><button disabled={busy} aria-pressed={mergeMode} onClick={() => { setMergeMode(!mergeMode); setMergeSource(null); }}>{mergeMode ? '取消選擇合併' : '選擇兩個堆疊合併'}</button></div>
+        {mergeMode && <p role="status">{mergeSource ? '請選擇目標堆疊' : '請選擇來源堆疊'}</p>}
         {!visible.length && <p>{state.inventory.length ? '沒有符合條件的物品。' : '背包空空如也。'}</p>}
         <div className="inventory-grid" aria-label="背包物品">
           {visible.map((item) => {
             const entry = gameCatalog.items.get(item.definitionId);
             if (!entry) return null;
+            const isTarget = drag.target === item.id && drag.source !== item.id;
+            const compatible = dragItem && canStack(dragItem, item, gameCatalog) && item.quantity < entry.maxStack;
             return (
-              <button key={item.id} type="button" className={'inventory-slot rarity-' + item.rarity}
+              <button key={item.id} type="button" className={'inventory-slot rarity-' + item.rarity + (drag.source === item.id || mergeSource === item.id ? ' stack-source' : '') + (isTarget ? compatible ? ' stack-target' : ' stack-invalid' : '')} data-stack-id={item.id} disabled={busy}
                 aria-haspopup="dialog" aria-pressed={selectedId === item.id} aria-label={(item.customName ?? entry.name) + '，' + rarityLabels[item.rarity] + '，數量 ' + item.quantity}
-                onClick={() => setSelectedId(item.id)}>
+                {...drag.bind(item.id)}>
                 <span className="item-symbol" aria-hidden="true">{categoryIcons[entry.category]}</span>
                 <span className="item-name">{item.customName ?? entry.name}</span>
                 <span className="item-count">×{item.quantity}</span>
@@ -65,6 +85,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
           })}
           {Array.from({ length: PAGE_SIZE - visible.length }, (_, i) => <div key={'empty-' + i} className="inventory-slot empty-slot" aria-hidden="true" />)}
         </div>
+        {drag.cursor && dragItem && <div className="stack-drag-ghost" aria-hidden="true" style={{ left: drag.cursor.x, top: drag.cursor.y }}>{dragItem.customName ?? gameCatalog.items.get(dragItem.definitionId)?.name} ×{dragItem.quantity}</div>}
         <div className="inventory-pagination save-actions">
           <button disabled={activePage === 0} onClick={() => { setPage(activePage - 1); setSelectedId(null); }}>上一頁</button>
           <span>第 {activePage + 1} / {pageCount} 頁</span>

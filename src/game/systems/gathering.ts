@@ -29,3 +29,13 @@ export function gatherResource(state: GameState, catalog: Catalog, nodeId: strin
   const next = addItems(state, catalog, { definitionId: node.itemId, quantity: node.quantity, rarity: 'common', effects: [] }, generate);
   return { ...next, gatheredResourceIds: [...(state.gatheredResourceIds ?? []), node.id] };
 }
+
+/** Preview renewal is explicit and only available once every current node is exhausted. */
+export function renewPrimitiveResources(state: GameState): GameState {
+  const current = new Set<string>(primitiveResources.map((node) => node.id));
+  const gathered = state.gatheredResourceIds ?? [];
+  if (state.civilization.currentEra !== 'primitive' || !primitiveResources.every((node) => gathered.includes(node.id))) {
+    throw new Error('請先完成本區所有資源採集。');
+  }
+  return { ...state, gatheredResourceIds: gathered.filter((id) => !current.has(id)) };
+}

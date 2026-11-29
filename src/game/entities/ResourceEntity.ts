@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import type { ResourceNode } from '../../data/resourceNodes';
 
-const colors = { wood: 0xc49a61, stone: 0xa7b8d1, fiber: 0x9bd584 };
+const colors = { wood: 0xc49a61, stone: 0xa7b8d1, fiber: 0x9bd584, flint: 0xbb9ae6, clay: 0xcf967c, berries: 0xe78cbe };
 
 export class ResourceEntity {
   private readonly marker: Phaser.GameObjects.Container;
@@ -16,8 +16,13 @@ export class ResourceEntity {
     if (node.kind === 'wood') {
       symbol.fillRect(-5, -11, 10, 22);
       symbol.fillCircle(0, -10, 7);
-    } else if (node.kind === 'stone') {
+    } else if (node.kind === 'stone' || node.kind === 'flint') {
       symbol.fillPoints([{ x: -11, y: 8 }, { x: -8, y: -7 }, { x: 5, y: -11 }, { x: 12, y: 4 }, { x: 7, y: 10 }], true);
+    } else if (node.kind === 'clay') {
+      symbol.fillEllipse(0, 4, 24, 13);
+      symbol.fillEllipse(0, -4, 17, 13);
+    } else if (node.kind === 'berries') {
+      symbol.fillCircle(-6, -3, 6); symbol.fillCircle(6, -3, 6); symbol.fillCircle(0, 7, 6);
     } else {
       symbol.fillEllipse(-6, -3, 9, 18);
       symbol.fillEllipse(6, -5, 9, 20);

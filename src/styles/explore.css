@@ -17,3 +17,10 @@
 .gather-controls { display: grid; gap: 0.5rem; flex: 1 1 145px; max-width: 18rem; min-width: 0; }
 .explore-return { display: inline-flex; justify-content: center; align-items: center; justify-self: start; min-height: 44px; padding: 0.6rem 1rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--surface-raised); color: var(--accent); text-decoration: none; font-weight: 600; }
 @media (max-width: 360px) { .virtual-joystick { width: 108px; height: 108px; flex-basis: 108px; } }
+
+.explore-map-wrap { position: relative; min-width: 0; }
+.resource-popup { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: grid; gap: 0.15rem; max-width: min(12rem, 68%); padding: 0.5rem 0.7rem; font-size: clamp(0.65rem, 2vw, 0.85rem); color: var(--text); background: rgb(25 22 38 / 94%); border: 1px solid var(--accent); border-radius: var(--radius); pointer-events: none; }
+.resource-popup strong { color: var(--accent); }
+.loot-notifications { position: fixed; bottom: max(1.25rem, env(safe-area-inset-bottom)); right: 1rem; z-index: 4; display: grid; gap: 0.4rem; width: max-content; max-width: calc(100vw - 2rem); pointer-events: none; }
+.loot-notice { color: var(--accent); background: var(--surface-raised); border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.65rem 0.9rem; box-shadow: 0 4px 16px #0008; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .loot-notifications { bottom: calc(8.5rem + env(safe-area-inset-bottom)); } }
