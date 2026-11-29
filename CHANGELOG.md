@@ -1,11 +1,18 @@
 # Changelog
 
-## 0.0.3 — Batch 003 (proposed)
+## 0.0.4 — Batch 004 (proposed)
+
+- 版本化存檔 codec、合成舊版遷移、IndexedDB 單槽與原子衝突保護。
+- 啟動讀取、提交即自動存檔、設定頁手動存檔、JSON 匯入匯出。
+- 錯誤處理、測試角色入口、codec/service/模擬 IndexedDB 測試。
+- 首輪 CI 全通過（43 項測試）；已補齊 lockfile，鎖定依賴後 npm ci 與全部 CI 檢查再次成功，待使用者手動驗收及合併。
+
+## 0.0.3 — Batch 003 (merged)
 
 - 角色、文明、物品定義與實例、配方及 GameState 核心模型。
 - 資料驅動樣本 catalog、關聯驗證與錯誤資料測試。
 - 更新技術架構、資料模型、永久交接與批次紀錄。
-- 程式 CI 全部成功（23 項測試），待使用者合併。
+- PR #3 已合併，最新 CI 成功（23 項測試）。
 
 ## 0.0.2 — Batch 002 (merged)
 

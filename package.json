@@ -1,6 +1,6 @@
 {
   "name": "project-epoch",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "private": true,
   "type": "module",
   "engines": {
@@ -32,6 +32,7 @@
     "typescript": "5.9.2",
     "typescript-eslint": "8.42.0",
     "vite": "7.1.4",
-    "vitest": "3.2.4"
+    "vitest": "3.2.4",
+    "fake-indexeddb": "6.2.2"
   }
 }

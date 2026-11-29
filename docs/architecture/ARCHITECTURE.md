@@ -13,3 +13,7 @@ React 管理 UI，Phaser 管理逐幀遊戲與碰撞；透過明確事件介面�
 ## Batch 003 資料層
 
 src/core/model 為純 TypeScript 資料契約；src/core/validation 為驗證；src/data 為內容定義與 catalog 組合。核心層不依賴 React、Phaser 或 src/data，UI 未接入資料。詳細契約見 [DATA_MODEL.md](DATA_MODEL.md)。
+
+## Batch 004 存檔層
+
+純 TypeScript codec / service / repository 契約放 src/core/save；IndexedDB adapter 放 src/services/save；React hook 放 src/features/save，設定頁提供單槽操作。見 [SAVE_SYSTEM.md](SAVE_SYSTEM.md)。
