@@ -41,3 +41,7 @@ game/systems/joystick and gathering contain pure input and interaction rules; Re
 ## Batch 010
 
 Targeted stack rules in core/inventory; useStackDrag handles pointer UI. ResourcePopup and LootNotifications separate from GameViewport; notification triggered by commit success. Expanded data catalog/resource definitions and gathering renewal. See INVENTORY.md and GATHERING.md.
+
+## Batch 011
+
+Enemy definition in data/enemies; game/systems/enemyAI and health hold transient rules, game/entities/EnemyEntity handles rendering, shared moveWithCollision preserves terrain constraints. ExplorationStatus renders saved player HP and scene mode. See ENEMY_AI.md.

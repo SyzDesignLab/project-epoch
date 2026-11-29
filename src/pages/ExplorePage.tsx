@@ -11,10 +11,10 @@ export function ExplorePage({ save }: { save: ReturnType<typeof useLocalSave> })
         <a className="explore-return" href={routeHref('home')}>← 返回據點</a>
         <span className="eyebrow">SYSTEM / EXPLORATION</span>
         <h1>原始時代 · 探索場景</h1>
-        <p className="muted">移動、碰撞與資源採集開發預覽</p>
+        <p className="muted">移動、採集與敵人 AI 開發預覽</p>
       </div>
       <Panel>
-        <span className="preview-tag">採集測試 · 尚未開放戰鬥</span>
+        <span className="preview-tag">敵人巡邏與追蹤測試 · 尚未開放攻擊</span>
         {slot?.kind === 'valid' && slot.envelope.state.civilization.currentEra === 'primitive' ? (
           <GameViewport key={slot.envelope.state.character.id} playerName={slot.envelope.state.character.name} save={save} />
         ) : save.busy ? <p role="status">讀取角色中…</p> : slot?.kind === 'valid' ? (
@@ -22,7 +22,7 @@ export function ExplorePage({ save }: { save: ReturnType<typeof useLocalSave> })
         ) : slot?.kind === 'empty' ? (
           <><p>請先建立角色，再進入探索場景。</p><a href={routeHref('character')}>建立角色</a></>
         ) : <><p>無法讀取角色，請先處理存檔。</p><a href={routeHref('settings')}>前往設定</a></>}
-        <p className="muted">綠色大圓是地形障礙；彩色圖示是採集點。靠近會顯示資源詳情；本區全部採完後可手動更新資源，重新進入不會自動重生。角色位置離開場景後重置，已採集物品會保存。</p>
+        <p className="muted">紅色圓形是幼年迅猛龍，靠近會追蹤，但本批不會攻擊或扣血。綠色大圓是地形障礙；彩色圖示是採集點。靠近會顯示資源詳情；本區全部採完後可手動更新資源，重新進入不會自動重生。角色位置離開場景後重置，已採集物品會保存。</p>
         <a className="explore-return" href={routeHref('home')}>← 返回據點</a>
       </Panel>
     </div>

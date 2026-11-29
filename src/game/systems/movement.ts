@@ -35,6 +35,12 @@ export function movePlayer(position: WorldPoint, directions: ReadonlySet<Directi
   const vector = directionVector(directions);
   if (!vector.x && !vector.y) return position;
   const distance = PLAYER_SPEED * Math.min(deltaMs, 100) / 1000;
+  return moveWithCollision(position, vector, distance);
+}
+
+/** Shared collision for actors with the preview player radius. */
+export function moveWithCollision(position: WorldPoint, vector: WorldPoint, distance: number): WorldPoint {
+  if (!Number.isFinite(distance) || distance <= 0 || !Number.isFinite(vector.x) || !Number.isFinite(vector.y)) return position;
   const steps = Math.max(1, Math.ceil(distance / 4));
   const edge = WORLD_INSET + PLAYER_RADIUS;
   let current = position;

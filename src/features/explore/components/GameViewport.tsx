@@ -5,6 +5,8 @@ import { gatherResource, nearestResource, renewPrimitiveResources } from '../../
 import { primitiveResources } from '../../../data/resourceNodes';
 import { gameCatalog } from '../../../data/catalog';
 import type { useLocalSave } from '../../save/useLocalSave';
+import type { EnemyMode } from '../../../game/systems/enemyAI';
+import { ExplorationStatus } from './ExplorationStatus';
 import { ResourcePopup } from './ResourcePopup';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { VirtualJoystick } from './DirectionControls';
@@ -18,6 +20,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
   const root = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [error, setError] = useState('');
+  const [enemyMode, setEnemyMode] = useState<EnemyMode>('patrol');
   const [point, setPoint] = useState<WorldPoint | null>(null);
   const [nearbyId, setNearbyId] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -53,6 +56,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       }, 15000);
       game = createGame(host, {
         playerName,
+        onEnemyMode: (mode) => { if (active) setEnemyMode(mode); },
         readDirections: () => new Set([...held.current.values(), ...stick.current]),
         readGathered: () => gathered.current,
         onPosition: (next) => { if (active) position.current = next; },
@@ -95,6 +99,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     }} onKeyUp={(event) => {
       if (directionFromKey(event.key)) { event.preventDefault(); held.current.delete('key:' + event.code); }
     }}>
+      {state && <ExplorationStatus character={state.character} mode={enemyMode} />}
       <div className="explore-map-wrap">
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => event.currentTarget.focus({ preventScroll: true })} aria-label="原始時代探索場景，方向鍵或 WASD 移動，E 採集" />
       {status === 'ready' && nearby && <ResourcePopup node={nearby} />}
