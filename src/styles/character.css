@@ -1,0 +1,16 @@
+.character-create { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+.character-avatar { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius); background: radial-gradient(ellipse at center, #40254d, var(--surface)); font-size: 3rem; color: var(--accent); }
+.character-intro { display: grid; gap: var(--space-1); min-width: 0; }
+.character-form { display: grid; gap: var(--space-1); max-width: 32rem; }
+.character-form input { min-height: 48px; padding: 0.75rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.character-form input:focus-visible { outline: 3px solid var(--focus); }
+.character-primary { min-height: 48px; padding: 0.75rem 1rem; color: var(--bg); background: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius); font: inherit; font-weight: 700; cursor: pointer; }
+.character-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.health-summary { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1); }
+.health-summary progress { grid-column: 1 / -1; width: 100%; height: 1rem; accent-color: var(--accent); }
+.character-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin: 0; }
+.character-stats div { padding: var(--space-1); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.character-stats dt { color: var(--muted); font-size: 0.85rem; }
+.character-stats dd { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
+.character-id p { overflow-wrap: anywhere; }
+@media (max-width: 420px) { .character-create { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } .character-avatar { max-width: 7rem; } }

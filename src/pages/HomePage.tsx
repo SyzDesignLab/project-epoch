@@ -1,7 +1,8 @@
 import { navigation, routeHref } from '../app/navigation';
+import type { useLocalSave } from '../features/save/useLocalSave';
 import { Panel } from '../components/ui/Panel';
 
-export function HomePage() {
+export function HomePage({ save }: { save: ReturnType<typeof useLocalSave> }) {
   return (
     <div className="page-stack">
       <section className="hero">
@@ -11,8 +12,15 @@ export function HomePage() {
         <span className="preview-tag">原始時代 · 概念預覽</span>
       </section>
       <Panel>
+        {save.busy ? <p role="status">讀取角色中…</p> : save.slot?.kind === 'valid' ? (
+          <><h2>歡迎回來，{save.slot.envelope.state.character.name}</h2><p>Lv. {save.slot.envelope.state.character.level} · HP {save.slot.envelope.state.character.stats.health}/{save.slot.envelope.state.character.stats.maxHealth}</p><a className="action-link" href={routeHref('character')}>查看角色</a></>
+        ) : save.slot?.kind === 'empty' ? (
+          <><h2>開啟你的旅程</h2><p>建立你的第一個角色。</p><a className="action-link" href={routeHref('character')}>前往建立角色 →</a></>
+        ) : <><h2>存檔需要處理</h2><p>未能載入進度，請前往設定。</p><a href={routeHref('settings')}>前往設定</a></>}
+      </Panel>
+      <Panel>
         <h2>旅程入口</h2>
-        <p className="muted">選擇一個系統查看開發方向。目前尚未開放遊戲玩法。</p>
+        <p className="muted">選擇一個系統查看開發方向。目前可建立角色與管理存檔，其他玩法仍在開發。</p>
         <div className="portal-grid">
           {navigation.filter((entry) => entry.id !== 'home').map((entry) => (
             <a className="portal" key={entry.id} href={routeHref(entry.id)}>

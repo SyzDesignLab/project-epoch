@@ -7,10 +7,15 @@ export interface CharacterStats {
   readonly defense: number;
 }
 
+export interface CharacterAppearance {
+  readonly outfitId: `outfit.${string}`;
+}
+
 export interface Character {
   readonly id: PlayerId;
   readonly name: string;
   readonly level: number;
   readonly experience: number;
   readonly stats: CharacterStats;
+  readonly appearance?: CharacterAppearance;
 }

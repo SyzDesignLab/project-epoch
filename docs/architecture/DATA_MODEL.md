@@ -12,3 +12,7 @@ Batch 003 定義資料契約，不代表玩法定案。
 ID 使用 player.*、item.*、instance.*、recipe.* 前綴，後綴小寫英數、底線、連字號，最長 80 字元。角色與自訂商品名稱暫定 48 Unicode code points；這不是線上內容審核。稀有度及數值只是可調整範例。單一背包不允許重複 instance ID，跨玩家全域唯一及授權由未來後端確立。未指定跨時代購買與使用的實際判定；資料欄位已分離。
 
 Batch 004 需建立版本化存檔 envelope、解析與遷移，驗證不能代替信任邊界。市場須以伺服器管理的資產為準，不可匯入未受信任的離線資產。
+
+## Batch 005
+
+Character 新增選用 appearance.outfitId（outfit.* 格式，尚無素材目錄及穿戴規則）；新角色預設 outfit.primitive_default，舊檔可缺省。新建名稱 trim/NFC、48 Unicode code points、拒絕控制及格式字元。player.* 以本機 UUID v4 產生，非線上身分驗證；現有 preview ID 不改寫。等級與屬性只顯示，成長公式後續確認。

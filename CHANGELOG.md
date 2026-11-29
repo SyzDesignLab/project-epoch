@@ -1,11 +1,18 @@
 # Changelog
 
-## 0.0.4 — Batch 004 (proposed)
+## 0.0.5 — Batch 005 (proposed)
+
+- 角色建立、名稱驗證、本機 UUID、角色屬性頁與首頁引導。
+- 選用外觀欄位、舊存檔相容及自動保存。
+- 提前加入 GitHub Pages 開發預覽工作流，待使用者設定與合併。
+- 程式 CI 全通過（56 項測試），待最新文件 CI、手動驗收與使用者合併。
+
+## 0.0.4 — Batch 004 (merged)
 
 - 版本化存檔 codec、合成舊版遷移、IndexedDB 單槽與原子衝突保護。
 - 啟動讀取、提交即自動存檔、設定頁手動存檔、JSON 匯入匯出。
 - 錯誤處理、測試角色入口、codec/service/模擬 IndexedDB 測試。
-- 首輪 CI 全通過（43 項測試）；已補齊 lockfile，鎖定依賴後 npm ci 與全部 CI 檢查再次成功，待使用者手動驗收及合併。
+- 首輪 CI 全通過（43 項測試）；已補齊 lockfile，鎖定依賴後 npm ci 與全部 CI 檢查再次成功，PR #4 已合併，最新 CI 成功（43 項測試）。
 
 ## 0.0.3 — Batch 003 (merged)
 
