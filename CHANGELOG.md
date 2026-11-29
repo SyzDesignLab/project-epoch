@@ -5,7 +5,7 @@
 - 版本化存檔 codec、合成舊版遷移、IndexedDB 單槽與原子衝突保護。
 - 啟動讀取、提交即自動存檔、設定頁手動存檔、JSON 匯入匯出。
 - 錯誤處理、測試角色入口、codec/service/模擬 IndexedDB 測試。
-- 待 CI 驗證與使用者合併。
+- 首輪 CI 全通過（43 項測試）；已補齊 lockfile，待最新 npm ci 驗證及使用者合併。
 
 ## 0.0.3 — Batch 003 (merged)
 

@@ -14,7 +14,7 @@ src/core/save 定義版本化 JSON codec、SaveRepository 與 SaveService；src/
 
 ## 測試與限制
 
-前批 23 項測試通過。本批新增 codec、service、fake-indexeddb 模擬交易測試；暫時 CI 使用 npm install 生成加入測試依賴的 lockfile，取回後改回 npm ci。尚未執行本機或真實瀏覽器驗收；模擬 IndexedDB 不能取代手機／瀏覽器測試。沒有雲端、多人角色、定時／離頁存檔；未來遊戲變更需呼叫 commitState，只有持久化成功才提交狀態。格式檢查仍非 CI 閘門。
+前批 23 項測試通過。本批新增 codec、service、fake-indexeddb 模擬交易測試；首輪 CI 46264669309（503f8b75）npm install、typecheck、lint、test、build 全通過，6 個測試檔 43 項成功，本批新增 20 項。已提交 CI 實際生成的 lockfile（fake-indexeddb 6.2.2，僅開發依賴），移除輸出並恢復 npm ci；待最新 CI 驗證。尚未執行本機或真實瀏覽器驗收；模擬 IndexedDB 不能取代手機／瀏覽器測試。沒有雲端、多人角色、定時／離頁存檔；未來遊戲變更需呼叫 commitState，只有持久化成功才提交狀態。格式檢查仍非 CI 閘門。
 
 ## 下一批
 
