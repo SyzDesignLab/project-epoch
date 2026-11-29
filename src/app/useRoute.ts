@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { routeFromHash } from './navigation';
+import { routeFromHash, type RouteId } from './navigation';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('hashchange', onChange);
@@ -10,6 +10,6 @@ function getSnapshot() {
   return routeFromHash(window.location.hash);
 }
 
-export function useRoute() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => 'home');
+export function useRoute(): RouteId {
+  return useSyncExternalStore<RouteId>(subscribe, getSnapshot, () => 'home');
 }

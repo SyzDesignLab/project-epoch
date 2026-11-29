@@ -7,7 +7,7 @@
 需 Node.js 22.12+ 與 npm。
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run typecheck
 npm run lint
@@ -17,7 +17,7 @@ npm run build
 
 `npm run preview` 預覽建置結果。`npm run format` 整理格式。
 
-目前尚未提交生成的 lockfile；本批嘗試透過 CI 取得後改用 npm ci。
+已提交 npm 實際生成的 package-lock.json；請使用 npm ci 重現依賴安裝。
 
 ## 文件入口
 

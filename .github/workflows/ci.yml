@@ -13,10 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - name: Export generated lockfile for Batch 002
-        run: |
-          base64 -w 120 package-lock.json | sed 's/^/EPOCH_LOCK_CHUNK:/'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
