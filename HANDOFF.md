@@ -16,7 +16,7 @@ Phaser 3.90.0 整合：src/game/config、bridge、scenes、createGame；ExploreP
 
 ## 測試與限制
 
-前批 73 項測試通過。本批新增數量規則與座標契約測試。首輪 CI 待驗證；暫用 npm install 生成 Phaser 依賴 lockfile，取回後改回 npm ci。未進行真實瀏覽器、手機、畫布生命週期或圖2視覺驗收；格式檢查仍非 CI 閘門。離線存檔不可信任為線上資產。
+前批 73 項測試通過。本批新增數量規則與座標契約測試。程式 commit 767a0adc 的 CI 46268644318 全通過：npm install、typecheck、lint、test、build，10 個測試檔 87 項通過，新增 14 項。已提交 CI 真正生成的 Phaser 3.90.0 lockfile，恢復 npm ci；待鎖定後 CI。Vite 提示 chunk 大於 500 kB（非失敗）；Phaser 已動態載入，後續需評估下載與低階手機效能。未進行真實瀏覽器、手機、畫布生命週期或圖2視覺驗收；格式檢查仍非 CI 閘門。離線存檔不可信任為線上資產。
 
 ## 下一批
 

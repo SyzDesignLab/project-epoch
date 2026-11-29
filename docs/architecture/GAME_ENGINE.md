@@ -5,3 +5,5 @@ Phaser 3.90.0 is loaded only on the exploration route through a dynamic import. 
 Logical world 960 × 540, grid 60, center spawn. Phaser AUTO renderer with FIT and CENTER_BOTH; responsive host 16:9. PrimitivePreviewScene draws provisional geometric terrain and a stationary spawn marker; a pointer press displays a marker and clamped logical coordinates. No character movement, physics, keyboard control, resource grants, or save writes. Batch 008 will add movement and collisions, keyboard and touch controls. Formal art not included.
 
 Acceptance: repeated entry/exit should leave one canvas only, desktop/mobile resize should preserve aspect ratio and pointer mapping, ready/error states should be clear. No actual browser or device checks performed in this batch unless subsequently recorded.
+
+Build warning: Vite reports a chunk exceeding 500 kB after minification. Dynamic loading isolates the engine from initial navigation; actual network and low-end mobile performance remain unmeasured.
