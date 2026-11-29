@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ItemIcon } from '../../../components/ui/ItemIcon';
 import { Panel } from '../../../components/ui/Panel';
 import type { GameState } from '../../../core/model/gameState';
 import type { ItemInstanceId } from '../../../core/model/ids';
@@ -77,7 +78,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
               <button key={item.id} type="button" className={'inventory-slot rarity-' + item.rarity + (drag.source === item.id || mergeSource === item.id ? ' stack-source' : '') + (isTarget ? compatible ? ' stack-target' : ' stack-invalid' : '')} data-stack-id={item.id} disabled={busy}
                 aria-haspopup="dialog" aria-pressed={selectedId === item.id} aria-label={(item.customName ?? entry.name) + '，' + rarityLabels[item.rarity] + '，數量 ' + item.quantity}
                 {...drag.bind(item.id)}>
-                <span className="item-symbol" aria-hidden="true">{categoryIcons[entry.category]}</span>
+                <ItemIcon id={item.definitionId} fallback={categoryIcons[entry.category]} size={42} />
                 <span className="item-name">{item.customName ?? entry.name}</span>
                 <span className="item-count">×{item.quantity}</span>
               </button>
@@ -85,7 +86,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
           })}
           {Array.from({ length: PAGE_SIZE - visible.length }, (_, i) => <div key={'empty-' + i} className="inventory-slot empty-slot" aria-hidden="true" />)}
         </div>
-        {drag.cursor && dragItem && <div className="stack-drag-ghost" aria-hidden="true" style={{ left: drag.cursor.x, top: drag.cursor.y }}>{dragItem.customName ?? gameCatalog.items.get(dragItem.definitionId)?.name} ×{dragItem.quantity}</div>}
+        {drag.cursor && dragItem && <div className="stack-drag-ghost" aria-hidden="true" style={{ left: drag.cursor.x, top: drag.cursor.y }}><ItemIcon id={dragItem.definitionId} size={24} />{dragItem.customName ?? gameCatalog.items.get(dragItem.definitionId)?.name} ×{dragItem.quantity}</div>}
         <div className="inventory-pagination save-actions">
           <button disabled={activePage === 0} onClick={() => { setPage(activePage - 1); setSelectedId(null); }}>上一頁</button>
           <span>第 {activePage + 1} / {pageCount} 頁</span>

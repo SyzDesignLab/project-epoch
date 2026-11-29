@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { assetVariant, stoneSprites } from '../../data/assets';
+import { sceneImage } from './SceneArt';
 import type { ResourceNode } from '../../data/resourceNodes';
 
 const colors = { wood: 0xc49a61, stone: 0xa7b8d1, fiber: 0x9bd584, flint: 0xbb9ae6, clay: 0xcf967c, berries: 0xe78cbe };
@@ -8,7 +10,7 @@ export class ResourceEntity {
   private readonly ring: Phaser.GameObjects.Arc;
   private readonly label: Phaser.GameObjects.Text;
 
-  constructor(scene: Phaser.Scene, readonly node: ResourceNode) {
+  constructor(scene: Phaser.Scene, readonly node: ResourceNode, seed=0) {
     const color = colors[node.kind];
     this.ring = scene.add.circle(0, 0, 20, 0x182a26).setStrokeStyle(2, color);
     const symbol = scene.add.graphics();
@@ -28,8 +30,10 @@ export class ResourceEntity {
       symbol.fillEllipse(6, -5, 9, 20);
       symbol.fillRect(-1, -5, 2, 17);
     }
+    const art = node.kind === 'stone' ? sceneImage(scene,assetVariant(stoneSprites,seed,node.id),0,12,42,52) : undefined;
+    if (art) { symbol.setVisible(false); this.ring.setFillStyle(0x182a26,0.18); }
     this.label = scene.add.text(0, 26, node.label, { fontSize: '15px', color: '#f5efff' }).setOrigin(0.5, 0);
-    this.marker = scene.add.container(node.x, node.y, [this.ring, symbol, this.label]).setDepth(2);
+    this.marker = scene.add.container(node.x, node.y, [this.ring, symbol, ...(art ? [art] : []), this.label]).setDepth(2);
   }
 
   refresh(depleted: boolean, near: boolean) {

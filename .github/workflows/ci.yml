@@ -19,3 +19,4 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: sha256sum -c docs/assets/stone-sha256.txt

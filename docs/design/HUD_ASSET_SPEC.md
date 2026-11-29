@@ -24,3 +24,7 @@ Stone drawings remain references, no image imported yet. Incremental art integra
 ## Batch 015 素材交付
 
 使用者可在聊天上傳透明PNG/WebP並標示用途，或獨立GitHub素材分支上傳；預留 public/assets/icons/items/primitive/stone.png 與 public/assets/sprites/resources/primitive/stone.png。建議256×256圖示、512×512場景，保留原圖；實際尺寸待測。目錄README已建立，尚未導入圖片或載入器；上傳本身不會替換幾何圖示。
+
+## Batch 016 石頭素材
+
+五張使用者PNG已在工作容器整理成七張：Icon 256×256、場景stone-a/b/c/d與大型岩塊a/b（最長邊512，透明），保留原畫。七張PNG已上傳至 batch/016-stone-assets 並修正目錄，SHA256全數成功，檔案清單及校驗見 docs/assets/stone-sha256.txt。程式映射與回退見 ASSET_PIPELINE.md。最終HUD未修改；其他物品後續逐一補圖。

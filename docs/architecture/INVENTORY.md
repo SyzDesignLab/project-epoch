@@ -21,3 +21,7 @@ ItemActionDialog uses native modal dialog, scrollable content, manual quantity p
 ## Batch 010
 
 mergeStacks transfers only the selected source into the selected compatible target, retaining target ID and overflow in source; validates and persists via CAS. useStackDrag uses pointer capture, 8px movement threshold, hit-testing visible tiles, ghost and target highlighting, suppresses click after drag; normal click opens details. Explicit two-stack selection mode supports keyboard/click and cross-page selection. Drag only between visible occupied tiles, no empty-slot move or reorder. Bulk consolidate remains separate. Browser/touch validation outstanding.
+
+## Batch 016
+
+Reusable ItemIcon maps stone definition to a decorative image with fallback; slots, detail, drag ghost, exploration popup, notification and report use it. Item names and interaction stay unchanged. PNG uploaded and checksum verified; browser acceptance pending.

@@ -1,0 +1,7 @@
+1df5effa036e3504321526e8e860c44a74c9c817a9bf591665fd9a37d8acaee2  public/assets/environments/primitive/rocks/rock-large-a.png
+7699776b698847f694d0cc1d7d6ee3d97172ad5352ca4ed28f4849d0a1046781  public/assets/environments/primitive/rocks/rock-large-b.png
+a962861e14e5f43806e25d5b5d6f65714e856d5e4e2992c0c7ff6996f5624f9a  public/assets/icons/items/primitive/stone.png
+31806979fc37c1c6ed880f77262896a85dd68510ba36d3a0840f216cb155aa1c  public/assets/sprites/resources/primitive/stone-a.png
+058fd5698ac6d6349b5f778d063aa41e557efe6f3efaee2403f711440c4f5e51  public/assets/sprites/resources/primitive/stone-b.png
+aac7d6a620880ff4221db060794c7dfea1ef3236d7db1bb5460bcde67a219bb5  public/assets/sprites/resources/primitive/stone-c.png
+220b1e17c135adea6da6b0e7dc9b8ef8c11521527a92b2958b15c1355a43313d  public/assets/sprites/resources/primitive/stone-d.png

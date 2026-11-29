@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-interface LootNotice { id: number; label: string; quantity: number }
+import { ItemIcon } from '../../../components/ui/ItemIcon';
+import type { ItemDefinitionId } from '../../../core/model/ids';
+
+interface LootNotice { id: number; label: string; quantity: number; itemId: ItemDefinitionId }
 
 export function useLootNotifications() {
   const [notices, setNotices] = useState<LootNotice[]>([]);
@@ -12,10 +15,10 @@ export function useLootNotifications() {
     const pending = timers.current;
     return () => { alive.current = false; pending.forEach(clearTimeout); pending.clear(); };
   }, []);
-  const notify = useCallback((label: string, quantity: number) => {
+  const notify = useCallback((label: string, quantity: number, itemId: ItemDefinitionId) => {
     if (!alive.current) return;
     const id = ++next.current;
-    setNotices((old) => [...old.slice(-3), { id, label, quantity }]);
+    setNotices((old) => [...old.slice(-3), { id, label, quantity, itemId }]);
     timers.current.set(id, setTimeout(() => {
       timers.current.delete(id);
       if (alive.current) setNotices((old) => old.filter((notice) => notice.id !== id));
@@ -26,6 +29,6 @@ export function useLootNotifications() {
 
 export function LootNotifications({ notices }: { notices: readonly LootNotice[] }) {
   return <div className="loot-notifications" role="log" aria-live="polite" aria-label="採集通知">
-    {notices.map((notice) => <div className="loot-notice" key={notice.id}>✓ 探索取得：{notice.label} ×{notice.quantity}</div>)}
+    {notices.map((notice) => <div className="loot-notice item-art-row" key={notice.id}><ItemIcon id={notice.itemId} size={26} /><span>✓ 探索取得：{notice.label} ×{notice.quantity}</span></div>)}
   </div>;
 }
