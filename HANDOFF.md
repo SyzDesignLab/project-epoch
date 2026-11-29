@@ -1,27 +1,21 @@
 # 永久專案交接
 
 ## 專案與目標
-
 Project Epoch：React 網頁遊戲；學習開發，日式賽博龐克、多時代、暗黑霓虹、2D 手繪、即時動作、探索、經營、製造、NPC 隱藏故事與未來玩家交易。美術由使用者以 Flow 製作。
 
 ## 批次狀態
-
-Batch 001–006 已合併；PR #6 CI 46266778451、main CI 46267227079、Pages 46267227076 均成功。main 基準 e4c97b076268c1e5443796c8e1e51ab21636eb7d。Batch 007 分支 batch/007-phaser-and-inventory-ui。不得代替使用者 Merge；CI、合併與部署以 GitHub 實況為準。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch 001–007 已合併；PR #7 CI 46268937503、main CI 46269194178、Pages 46269194165 均成功。main 基準 754e7bf6e29a3657ea1851af1da1115f868b90ef。Batch 008 分支 batch/008-movement-and-local-reset。僅使用者 Merge；CI、合併、部署以 GitHub 實況為準。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
 ## 本次內容
+Phaser 玩家實體 PlayerEntity 使用已載入角色名稱、幾何圓形及方向標記；探索需有效角色。src/game/systems/movement.ts 純移動、斜向正規化、180 邏輯 px/s、100ms delta 上限、4px 子步進、軸分離圓形障礙碰撞與世界邊界。障礙與半徑集中 primitiveTerrain.ts。GameViewport 持有按鍵及觸控來源 Map，畫布聚焦後 WASD/方向鍵、方向按鈕可長按與多指；失焦、visibilitychange、pointercancel/丟失 capture、卸載清除。SceneBridge 讀取輸入，不逐幀更新 React。點擊座標檢視保留。每次進入由中心出生點開始，位置不存檔；未加入採集、戰鬥、行走動畫、正式素材。
 
-依使用者回饋，點擊物品以原生 dialog.showModal 開啟置中可捲動視窗，詳細資料及手動數量、±10、拆分、丟棄二次確認、ESC/遮罩/關閉按鈕（忙碌時禁止關閉），保存成功後顯示更新。數量快捷鍵限制 1 到現有數量，拆分不得等於全堆疊。保留 ID 底層，角色和物品進階識別資訊預設收合並說明非密碼。兩個篩選 select 保持原生功能，CSS 自訂箭頭右側內縮 1rem，高對比模式恢復原生箭頭。存檔 schema 不變。
-
-Phaser 3.90.0 整合：src/game/config、bridge、scenes、createGame；ExplorePage 與 GameViewport 以非同步 import 於探索頁啟動，卸載時清理 game 及獨立 host，FIT 16:9 縮放，WebGL/Canvas AUTO。測試場景繪製格線、地形及靜止角色出生點，點擊/觸控回傳世界座標，沒有角色移動、碰撞、資源、戰鬥或存檔修改。未使用正式美術。
+依使用者詢問新增設定頁本機角色重置：訪客模式不是帳號登入，IndexedDB 單槽自動讀取。ResetCharacterPanel 提供匯出備份提醒、開啟確認、輸入「刪除」後才允許執行。SaveService.resetCharacter 僅有效槽位，透過同交易 CAS 將指定記錄刪除，成功才回空槽；失敗保留原檔，跨分頁衝突需重新讀取。可再建角色或匯入備份。不刪除其他網站資料、不自動刪除玩家存檔。無 schema 變更、無新套件、無帳號或雲端；正式帳號仍 Batch 026。建立角色畫面仍為暫時符號，角色立繪與 sprite 資產規格後續確認。
 
 ## 測試與限制
-
-前批 73 項測試通過。本批新增數量規則與座標契約測試。程式 commit 767a0adc 的 CI 46268644318 全通過：npm install、typecheck、lint、test、build，10 個測試檔 87 項通過，新增 14 項。已提交 CI 真正生成的 Phaser 3.90.0 lockfile，恢復 npm ci；鎖定後 CI 46268841736（ee3419f4）npm ci、typecheck、lint、test（87 項）、build 全通過。最後純文件提交以最新 PR Checks 為準。Vite 提示 chunk 大於 500 kB（非失敗）；Phaser 已動態載入，後續需評估下載與低階手機效能。未進行真實瀏覽器、手機、畫布生命週期或圖2視覺驗收；格式檢查仍非 CI 閘門。離線存檔不可信任為線上資產。
+前批 87 項通過；本批新增純移動、存檔 reset 與模擬 IndexedDB CAS 刪除測試，CI 待驗證。尚未執行真實瀏覽器/觸控/畫布驗收；既有 Vite chunk >500 kB 警告及格式檢查非 CI 閘門保留。移動採自訂純 TS 碰撞，非 Arcade Physics；日後複雜物理需求再評估。
 
 ## 下一批
-
-確認 Batch 007 合併與 Pages 部署後，Batch 008 角色移動與碰撞：沿用場景/bridge/viewport，鍵盤 WASD/方向鍵、手機控制、世界邊界及障礙碰撞，尚不加入採集。每批更新永久交接，不直接修改 main。
+使用者合併且確認 CI 後 Batch 009 地圖互動與資源採集：資料驅動資源點、近距離判定、互動控制、與背包/存檔原子提交、資源重複領取規則及測試。先確認本批 Pages 部署。不提前進入 Batch 010。
 
 ## 文件索引
-
-AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md、INVENTORY.md、GAME_ENGINE.md、docs/batches/batch-007.md 及既有批次紀錄。
+AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md、INVENTORY.md、GAME_ENGINE.md、docs/batches/batch-008.md。
