@@ -11,7 +11,7 @@ describe('enemy AI', () => {
     const state = spawnEnemy(def);
     expect(state.mode).toBe('patrol');
     expect(state.health).toEqual({ current: 30, max: 30 });
-    expect([def.spawn, ...def.patrol].every(isWalkable)).toBe(true);
+    expect([def.spawn, ...def.patrol].every(point => isWalkable(point))).toBe(true);
   });
   it('patrols toward the next waypoint at patrol speed', () => {
     const state = tickEnemy(spawnEnemy(def), def, far, 100);

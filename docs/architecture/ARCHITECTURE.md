@@ -53,3 +53,7 @@ core/progression/mastery owns capped growth and derived stats; game/systems/comb
 ## Batch 014
 
 Pure expedition rules derive loot and settlement; React owns session and confirmed CAS commit. Scene receives pause flag, renders windup. Normal nav hidden during exploration. See EXPEDITION.md.
+
+## Batch 015
+
+game/maps/primitiveMap owns deterministic layout; shared snapshot passed across bridge and pure rules. Legacy fixed map defaults for old tests. See PROCEDURAL_MAP.md.

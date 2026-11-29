@@ -13,3 +13,7 @@ Added flint x2, clay x3, wild berries x4; 9 nodes, 29 total units. Original six 
 ## Batch 014
 
 Active exploration now uses expedition-local node depletion and temporary loot. No immediate permanent grant or manual renewal; new expedition resets nodes. Legacy saved flags retained but ignored by this scene. See EXPEDITION.md.
+
+## Batch 015
+
+Runtime proximity and collect use generated map resource positions and obstacles, same IDs/quantities. Legacy gatherResource remains fixed-map helper for regression tests.
