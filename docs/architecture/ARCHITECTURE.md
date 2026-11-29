@@ -45,3 +45,7 @@ Targeted stack rules in core/inventory; useStackDrag handles pointer UI. Resourc
 ## Batch 011
 
 Enemy definition in data/enemies; game/systems/enemyAI and health hold transient rules, game/entities/EnemyEntity handles rendering, shared moveWithCollision preserves terrain constraints. ExplorationStatus renders saved player HP and scene mode. See ENEMY_AI.md.
+
+## Batch 012
+
+core/progression/mastery owns capped growth and derived stats; game/systems/combat owns pure preview state transitions; entities render, CombatControls and CharacterProfile display progress. Existing CAS saves optional mastery explicitly. See COMBAT_MASTERY.md.
