@@ -12,7 +12,7 @@ Phaser 玩家實體 PlayerEntity 使用已載入角色名稱、幾何圓形及�
 依使用者詢問新增設定頁本機角色重置：訪客模式不是帳號登入，IndexedDB 單槽自動讀取。ResetCharacterPanel 提供匯出備份提醒、開啟確認、輸入「刪除」後才允許執行。SaveService.resetCharacter 僅有效槽位，透過同交易 CAS 將指定記錄刪除，成功才回空槽；失敗保留原檔，跨分頁衝突需重新讀取。可再建角色或匯入備份。不刪除其他網站資料、不自動刪除玩家存檔。無 schema 變更、無新套件、無帳號或雲端；正式帳號仍 Batch 026。建立角色畫面仍為暫時符號，角色立繪與 sprite 資產規格後續確認。
 
 ## 測試與限制
-前批 87 項通過；本批新增純移動、存檔 reset 與模擬 IndexedDB CAS 刪除測試，CI 待驗證。尚未執行真實瀏覽器/觸控/畫布驗收；既有 Vite chunk >500 kB 警告及格式檢查非 CI 閘門保留。移動採自訂純 TS 碰撞，非 Arcade Physics；日後複雜物理需求再評估。
+前批 87 項通過；本批新增純移動、存檔 reset 與模擬 IndexedDB CAS 刪除測試，程式 commit 23bb8fff 的 CI 46270601426 全部成功：npm ci、typecheck、lint、test、build，11 個測試檔 101 項成功，新增 14 項（移動 10、save reset 3、IndexedDB CAS 1）。最後純文件提交以最新 PR Checks 為準。尚未執行真實瀏覽器/觸控/畫布驗收；既有 Vite chunk >500 kB 警告及格式檢查非 CI 閘門保留。移動採自訂純 TS 碰撞，非 Arcade Physics；日後複雜物理需求再評估。
 
 ## 下一批
 使用者合併且確認 CI 後 Batch 009 地圖互動與資源採集：資料驅動資源點、近距離判定、互動控制、與背包/存檔原子提交、資源重複領取規則及測試。先確認本批 Pages 部署。不提前進入 Batch 010。
