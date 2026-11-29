@@ -2,24 +2,24 @@
 
 ## 專案與目標
 
-Project Epoch：React 網頁遊戲，學習程式與遊戲開發；日式賽博龐克、多時代、暗黑霓虹、2D 手繪、即時動作、探索、經營、製造、NPC 隱藏故事及未來玩家交易。
+Project Epoch：React 網頁遊戲，學習程式與遊戲開發；日式賽博龐克、多時代、暗黑霓虹、2D 手繪、即時動作、探索、經營、製造、NPC 隱藏故事及未來玩家交易。美術由使用者使用 Flow 製作。
 
-## 目前批次
+## 批次狀態
 
-Batch 001 工程基礎，分支 batch/001-project-foundation。前一批：無。合併狀態請查 GitHub PR，不得以本檔推定已合併。main 初始 README 是空 Repo 啟動 PR 流程的唯一例外。
+Batch 001 PR #1 已合併（1c00b35608d60ca75467d7ec44e185d23a4f2f96），PR CI run 46260484910 成功。Batch 002 分支 batch/002-game-shell，合併與檢查結果以 GitHub 實況為準。不得代替使用者 Merge。
 
 ## 本次內容
 
-React、TypeScript strict、Vite、ESLint、Prettier、Vitest、CI 設定及最小啟動畫面。src/app 為介面、src/core 為共用規則入口、src/styles 為樣式；tests 為基礎測試。尚無遊戲功能。
+八個頁面入口與 hash 導航、桌面側欄／手機底部導航、焦點與鍵盤操作、暗黑霓虹 tokens、首頁和預留系統頁。src/app/navigation.ts 為路由清單，useRoute.ts 訂閱 hashchange；components/layout、components/ui、pages、styles 各自分層。沒有實際玩家資料、存檔、戰鬥或交易。設計為暫定 UI，未使用正式素材。
 
 ## 測試與限制
 
-已撰寫測試及 CI；建立時尚未執行 npm 安裝、型別、lint、測試、建置。以 PR Checks 實際結果為準。未生成 package-lock.json，現用固定直接套件版本及 npm install，仍有傳遞依賴漂移風險。應在驗收前或本批修正時提交真正生成的 lockfile，切換 npm ci。格式檢查指令已提供，未列為本次 CI 閘門。
+Batch 001 CI 已通過。本批新增導航規則測試；本機無 npm 網路，未執行本機建置或瀏覽器測試。本批以 PR CI 結果為準。暫時 CI 輸出真正生成的 package-lock.json 以便取回並提交；取得後移除此步驟、改用 npm ci。格式檢查非 CI 閘門，先前格式技術債仍存在。手機觸控、實際視覺與無障礙仍需人工驗收。
 
 ## 下一批
 
-確認 Batch 001 合併後，Batch 002 遊戲介面框架與響應式版面：手機與桌面布局、導航、設計 tokens、鍵盤操作；不實作遊戲經濟與戰鬥。若本批檢查失敗先修正。
+本批合併後，Batch 003 核心遊戲資料模型：物品定義／實例、文明、角色等型別及資料規則；先確認本批檢查與 lockfile。不得開始未合併的下一批。
 
 ## 文件索引
 
-AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、docs/batches/batch-001.md。
+AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、docs/batches/batch-001.md、docs/batches/batch-002.md。

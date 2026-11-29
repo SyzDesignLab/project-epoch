@@ -1,12 +1,13 @@
-import { projectInfo } from '../core/projectInfo';
+import { GameShell } from '../components/layout/GameShell';
+import { HomePage } from '../pages/HomePage';
+import { SystemPreviewPage } from '../pages/SystemPreviewPage';
+import { useRoute } from './useRoute';
 
 export function App() {
+  const route = useRoute();
   return (
-    <main>
-      <p>PROJECT / 001</p>
-      <h1>{projectInfo.name}</h1>
-      <p>工程基礎測試頁面 · 尚未開始遊戲內容</p>
-      <p>Version {projectInfo.version}</p>
-    </main>
+    <GameShell active={route}>
+      {route === 'home' ? <HomePage /> : <SystemPreviewPage route={route} />}
+    </GameShell>
   );
 }

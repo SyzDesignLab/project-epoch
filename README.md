@@ -1,6 +1,6 @@
 # Project Epoch
 
-跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前僅為工程基礎。
+跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前為介面導航預覽，尚無可玩系統。
 
 ## 開發方式
 
@@ -17,7 +17,7 @@ npm run build
 
 `npm run preview` 預覽建置結果。`npm run format` 整理格式。
 
-目前尚未提交經 npm 生成的 lockfile；應在可執行 npm 的環境生成並提交，之後 CI 改用 npm ci。
+目前尚未提交生成的 lockfile；本批嘗試透過 CI 取得後改用 npm ci。
 
 ## 文件入口
 

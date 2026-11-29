@@ -1,0 +1,33 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { projectInfo } from '../../core/projectInfo';
+import { type RouteId } from '../../app/navigation';
+import { GameNavigation } from './GameNavigation';
+
+export function GameShell({ active, children }: { active: RouteId; children: ReactNode }) {
+  const main = useRef<HTMLElement>(null);
+  const previous = useRef(active);
+  useEffect(() => {
+    if (previous.current !== active) {
+      main.current?.focus();
+      previous.current = active;
+    }
+  }, [active]);
+
+  return (
+    <div className="game-shell">
+      <button className="skip-link" onClick={() => main.current?.focus()}>跳至主要內容</button>
+      <header className="game-header">
+        <div className="brand">
+          <span aria-hidden="true" className="brand-mark">◈</span>
+          <div><strong>{projectInfo.name}</strong><small>文明紀元 / EPOCH</small></div>
+        </div>
+        <span className="version-tag">DEV · {projectInfo.version}</span>
+      </header>
+      <GameNavigation active={active} />
+      <main id="main-content" className="game-main" tabIndex={-1} ref={main}>
+        {children}
+      </main>
+      <footer className="game-footer">開發預覽 · 目前僅提供介面導航</footer>
+    </div>
+  );
+}
