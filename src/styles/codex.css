@@ -1,0 +1,6 @@
+.codex-slot { min-height:112px; font-size:.8rem; }
+.codex-locked { background:var(--bg); border-color:color-mix(in srgb,var(--rarity),var(--bg) 55%); }
+.codex-locked .game-item-icon,.codex-locked .item-symbol { filter:grayscale(1); opacity:.28; }
+.codex-locked .item-name { color:var(--muted); }
+.codex-unlocked { box-shadow:inset 0 0 12px color-mix(in srgb,var(--rarity),transparent 82%); }
+.codex-unknown { font-size:2rem; color:var(--muted); line-height:1.2; }
