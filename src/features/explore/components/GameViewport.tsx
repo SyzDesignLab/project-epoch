@@ -17,6 +17,7 @@ import { VirtualJoystick } from './DirectionControls';
 
 export function GameViewport({ playerName, save }: { playerName: string; save: ReturnType<typeof useLocalSave> }) {
   const { notices, notify } = useLootNotifications();
+  const soloCtrl = useRef<string | null>(null);
   const actionQueue = useRef(new Set<CombatAction>());
   const characterRef = useRef<Character | undefined>(undefined);
   const [combat, setCombat] = useState<CombatState | null>(null);
@@ -43,7 +44,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
 
   useEffect(() => { gathered.current = gatheredIds ?? []; }, [gatheredIds]);
   useEffect(() => {
-    const clear = () => { held.current.clear(); stick.current = []; actionQueue.current.clear(); };
+    const clear = () => { held.current.clear(); stick.current = []; actionQueue.current.clear(); soloCtrl.current = null; };
     window.addEventListener('blur', clear);
     document.addEventListener('visibilitychange', clear);
     return () => { window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', clear); clear(); };
@@ -83,7 +84,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     });
     return () => {
       active = false;
-      held.current.clear(); stick.current = []; actionQueue.current.clear();
+      held.current.clear(); stick.current = []; actionQueue.current.clear(); soloCtrl.current = null;
       clearTimeout(timer);
       game?.destroy(true);
       host.remove();
@@ -107,21 +108,26 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
 
   return (
     <div className="explore-viewport" onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) { held.current.clear(); stick.current = []; actionQueue.current.clear(); }
+      if (!event.currentTarget.contains(event.relatedTarget)) { held.current.clear(); stick.current = []; actionQueue.current.clear(); soloCtrl.current = null; }
     }} onKeyDown={(event) => {
+      if (event.key === 'Control') {
+        if (!event.repeat && event.target === root.current && !event.altKey && !event.metaKey && !event.shiftKey) soloCtrl.current = soloCtrl.current ? null : event.code;
+        return;
+      }
+      soloCtrl.current = null;
       if (status !== 'ready' || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (['j','k'].includes(event.key.toLowerCase())) { event.preventDefault(); if (!event.repeat) act(event.key.toLowerCase()==='j'?'attack':'dodge'); return; }
       if (event.key.toLowerCase() === 'e') { event.preventDefault(); if (!event.repeat) gather(); return; }
       const direction = directionFromKey(event.key);
       if (!direction) return;
       event.preventDefault();
       held.current.set('key:' + event.code, direction);
     }} onKeyUp={(event) => {
+      if (event.key === 'Control') { if (soloCtrl.current === event.code) act('dodge'); soloCtrl.current = null; return; }
       if (directionFromKey(event.key)) { event.preventDefault(); held.current.delete('key:' + event.code); }
     }}>
       {state && <ExplorationStatus character={state.character} mode={enemyMode} health={combat?.health ?? startCombat(state.character).health} />}
       <div className="explore-map-wrap">
-      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => event.currentTarget.focus({ preventScroll: true })} aria-label="原始時代探索場景，方向鍵或 WASD 移動，E 採集" />
+      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label="原始時代探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集" />
       {status === 'ready' && nearby && <ResourcePopup node={nearby} />}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
@@ -141,7 +147,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}
       {point && <small className="muted">檢視座標 X {point.x} / Y {point.y}</small>}
-      <p className="muted">拖曳搖桿移動；電腦點擊畫布後使用 WASD／方向鍵，靠近資源按 E 或採集按鈕；J 攻擊、K 閃避。離開前請保存熟練度。</p>
+      <p className="muted">拖曳搖桿移動；電腦點擊畫布後使用 WASD／方向鍵，靠近資源按 E 或採集按鈕；滑鼠左鍵攻擊、單按 Ctrl（放開觸發）閃避。離開前請保存熟練度。</p>
     </div>
   );
 }

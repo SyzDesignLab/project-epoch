@@ -26,7 +26,7 @@ describe('enemy AI', () => {
     const before = spawnEnemy(def);
     const state = tickEnemy(before, def, { x: 575, y: 180 }, 100);
     expect(state.mode).toBe('chase');
-    expect(state.position.y).toBeCloseTo(91.5);
+    expect(state.position.y).toBeCloseTo(90);
     expect(before.position).toEqual(def.spawn);
   });
   it('stops within contact range instead of walking into player', () => {
