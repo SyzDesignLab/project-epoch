@@ -14,7 +14,7 @@ Batch 001 PR #1 已合併（1c00b35608d60ca75467d7ec44e185d23a4f2f96），PR CI 
 
 ## 測試與限制
 
-Batch 001 CI 已通過。本批新增導航規則測試；本機無 npm 網路，未執行本機建置或瀏覽器測試。本批以 PR CI 結果為準。首次 CI run 46261511084 安裝成功，但 useRoute 回傳型別推論過寬造成 TS2322；已明確指定 RouteId 修正。已取回 CI 實際生成的 package-lock.json 並檢查 JSON 版本與 React 依賴，移除暫時輸出步驟、CI 改用 npm ci。修正後 CI 尚待驗證。格式檢查非 CI 閘門，先前格式技術債仍存在。手機觸控、實際視覺與無障礙仍需人工驗收。
+Batch 001 CI 已通過。本批新增導航規則測試；本機無 npm 網路，未執行本機建置或瀏覽器測試。本批以 PR CI 結果為準。首次 CI run 46261511084 安裝成功，但 useRoute 回傳型別推論過寬造成 TS2322；已明確指定 RouteId 修正。已取回 CI 實際生成的 package-lock.json 並檢查 JSON 版本與 React 依賴，移除暫時輸出步驟、CI 改用 npm ci。修正後程式版本 025e7b2 的 CI run 46261737656 全部成功（npm ci、typecheck、lint、test、build）；後續純文件提交仍以最新 PR Checks 為準。格式檢查非 CI 閘門，先前格式技術債仍存在。手機觸控、實際視覺與無障礙仍需人工驗收。
 
 ## 下一批
 
