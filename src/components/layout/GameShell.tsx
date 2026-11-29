@@ -14,7 +14,7 @@ export function GameShell({ active, children }: { active: RouteId; children: Rea
   }, [active]);
 
   return (
-    <div className="game-shell">
+    <div className={active==='explore'?'game-shell exploration-shell':'game-shell'}>
       <button className="skip-link" onClick={() => main.current?.focus()}>跳至主要內容</button>
       <header className="game-header">
         <div className="brand">
@@ -23,7 +23,7 @@ export function GameShell({ active, children }: { active: RouteId; children: Rea
         </div>
         <span className="version-tag">DEV · {projectInfo.version}</span>
       </header>
-      <GameNavigation active={active} />
+      {active !== 'explore' && <GameNavigation active={active} />}
       <main id="main-content" className="game-main" tabIndex={-1} ref={main}>
         {children}
       </main>

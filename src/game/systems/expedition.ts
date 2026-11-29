@@ -1,0 +1,53 @@
+import type { GameState } from '../../core/model/gameState';
+import type { Catalog } from '../../core/model/catalog';
+import type { ItemDefinitionId, PlayerId } from '../../core/model/ids';
+import { addItems, createItemId, type ItemIdFactory } from '../../core/inventory/operations';
+import { mergeMastery, normalizeMastery, type Mastery } from '../../core/progression/mastery';
+import { primitiveResources, GATHER_RANGE } from '../../data/resourceNodes';
+import type { WorldPoint } from '../config/dimensions';
+import { isWalkable } from './movement';
+
+export type Outcome = 'withdrawn' | 'defeated';
+export interface Expedition {
+  readonly playerId: PlayerId;
+  readonly gathered: readonly string[];
+  readonly enemyDefeated: boolean;
+}
+export interface LootLine { readonly id: ItemDefinitionId; readonly quantity: number }
+export interface SettlementLine extends LootLine { readonly kept: number; readonly lost: number }
+export const DEFEAT_KEEP_RATIO = 0.5;
+export const RAPTOR_LOOT: readonly LootLine[] = [
+  { id: 'item.dinosaur_meat', quantity: 4 },
+  { id: 'item.bone', quantity: 2 },
+];
+export function startExpedition(playerId: PlayerId): Expedition {
+  return { playerId, gathered: [], enemyDefeated: false };
+}
+export function collectNode(expedition: Expedition, id: string, position: WorldPoint): Expedition {
+  const node = primitiveResources.find(entry => entry.id === id);
+  if (!node || expedition.gathered.includes(id) || !isWalkable(position) ||
+    Math.hypot(position.x-node.x,position.y-node.y)>GATHER_RANGE) throw new Error('資源不可採集。');
+  return { ...expedition, gathered: [...expedition.gathered, id] };
+}
+export function recordVictory(expedition: Expedition): Expedition {
+  return expedition.enemyDefeated ? expedition : { ...expedition, enemyDefeated: true };
+}
+export function expeditionLoot(expedition: Expedition): LootLine[] {
+  const totals = new Map<ItemDefinitionId,number>();
+  for (const node of primitiveResources) if (expedition.gathered.includes(node.id)) totals.set(node.itemId,(totals.get(node.itemId)??0)+node.quantity);
+  if (expedition.enemyDefeated) for (const line of RAPTOR_LOOT) totals.set(line.id,(totals.get(line.id)??0)+line.quantity);
+  return Array.from(totals,([id,quantity])=>({id,quantity}));
+}
+export function settlementLines(expedition: Expedition, outcome: Outcome): SettlementLine[] {
+  return expeditionLoot(expedition).map(line=>{
+    const kept=outcome==='withdrawn'?line.quantity:Math.floor(line.quantity*DEFEAT_KEEP_RATIO);
+    return {...line,kept,lost:line.quantity-kept};
+  });
+}
+/** Apply once using the save hook's compare-and-swap. Does not mutate the input. */
+export function settleExpedition(state: GameState, catalog: Catalog, expedition: Expedition, outcome: Outcome, mastery: Mastery, generate: ItemIdFactory=createItemId): GameState {
+  if(state.character.id!==expedition.playerId || state.civilization.currentEra!=='primitive') throw new Error('探索角色或時代已變更。');
+  let result: GameState={...state,character:{...state.character,mastery:mergeMastery(normalizeMastery(state.character.mastery),mastery),stats:{...state.character.stats,health:state.character.stats.maxHealth}}};
+  for(const line of settlementLines(expedition,outcome)) if(line.kept>0) result=addItems(result,catalog,{definitionId:line.id,quantity:line.kept,rarity:'common',effects:[]},generate);
+  return result;
+}

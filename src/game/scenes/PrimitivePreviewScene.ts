@@ -67,13 +67,13 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number) {
-    if (!this.player || !this.combat) return;
+    if (!this.player || !this.combat || this.bridge.readPaused()) return;
     const before = this.combat;
     this.combat = stepCombat(before, this.bridge.readCharacter(), this.bridge.readDirections(), this.bridge.readActions(), delta);
     this.player.render(this.combat);
     const position = this.combat.position;
     this.bridge.onPosition(position);
-    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft > 0);
+    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft);
     if (before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) this.bridge.onCombat(this.combat);
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();

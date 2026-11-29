@@ -1,22 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SPAWN_POINT, type WorldPoint } from '../../../game/config/dimensions';
 import { directionFromKey, type Direction } from '../../../game/systems/movement';
-import { gatherResource, nearestResource, renewPrimitiveResources } from '../../../game/systems/gathering';
+import { nearestResource } from '../../../game/systems/gathering';
 import { primitiveResources } from '../../../data/resourceNodes';
 import { gameCatalog } from '../../../data/catalog';
 import type { useLocalSave } from '../../save/useLocalSave';
 import type { EnemyMode } from '../../../game/systems/enemyAI';
 import { startCombat, type CombatAction, type CombatState } from '../../../game/systems/combat';
-import { emptyMastery, mergeMastery } from '../../../core/progression/mastery';
+import { normalizeMastery } from '../../../core/progression/mastery';
 import type { Character } from '../../../core/model/character';
 import { CombatControls } from './CombatControls';
 import { ExplorationStatus } from './ExplorationStatus';
 import { ResourcePopup } from './ResourcePopup';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
+import { ExpeditionPanel } from './ExpeditionPanel';
+import { startExpedition, collectNode, recordVictory, settleExpedition, RAPTOR_LOOT, type Outcome } from '../../../game/systems/expedition';
 import { VirtualJoystick } from './DirectionControls';
 
 export function GameViewport({ playerName, save }: { playerName: string; save: ReturnType<typeof useLocalSave> }) {
   const { notices, notify } = useLootNotifications();
+  const initialCharacter = save.slot?.kind === 'valid' ? save.slot.envelope.state.character : undefined;
+  const [expedition, setExpedition] = useState(() => startExpedition(initialCharacter!.id));
+  const expeditionRef = useRef(expedition);
+  const [initialMastery] = useState(() => normalizeMastery(initialCharacter?.mastery));
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const outcomeRef = useRef<Outcome | null>(null);
+  const [committed, setCommitted] = useState(false);
+  const committing = useRef(false);
+  const committedRef = useRef(false);
+  const combatRef = useRef<CombatState | null>(null);
   const soloCtrl = useRef<string | null>(null);
   const actionQueue = useRef(new Set<CombatAction>());
   const characterRef = useRef<Character | undefined>(undefined);
@@ -24,7 +36,6 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
   const held = useRef(new Map<string, Direction>());
   const stick = useRef<readonly Direction[]>([]);
   const position = useRef<WorldPoint>(SPAWN_POINT);
-  const gathered = useRef<readonly string[]>([]);
   const root = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [error, setError] = useState('');
@@ -35,14 +46,17 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
   const state = save.slot?.kind === 'valid' ? save.slot.envelope.state : undefined;
   const currentCharacter = state?.character;
   useEffect(() => { characterRef.current = currentCharacter; }, [currentCharacter]);
-  const alive = !combat || combat.health.current > 0;
-  const gatheredIds = state?.gatheredResourceIds;
+  const alive = !outcome && (!combat || combat.health.current > 0);
+  const gatheredIds = expedition.gathered;
   const nearby = primitiveResources.find((node) => node.id === nearbyId && !gatheredIds?.includes(node.id));
-  const allDepleted = primitiveResources.every((node) => gatheredIds?.includes(node.id));
   const canGather = alive && status === 'ready' && !save.busy && state?.civilization.currentEra === 'primitive' && Boolean(nearby);
   const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = directions; }, []);
 
-  useEffect(() => { gathered.current = gatheredIds ?? []; }, [gatheredIds]);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => { if (!committedRef.current && (expeditionRef.current.gathered.length || expeditionRef.current.enemyDefeated || combatRef.current?.mastery !== initialMastery)) { event.preventDefault(); event.returnValue = ''; } };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [initialMastery]);
   useEffect(() => {
     const clear = () => { held.current.clear(); stick.current = []; actionQueue.current.clear(); soloCtrl.current = null; };
     window.addEventListener('blur', clear);
@@ -67,12 +81,22 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       }, 15000);
       game = createGame(host, {
         playerName,
+        readPaused: () => outcomeRef.current !== null,
         readCharacter: () => { if (!characterRef.current) throw new Error('角色尚未載入'); return characterRef.current; },
         readActions: () => { const next = new Set(actionQueue.current); actionQueue.current.clear(); return next; },
-        onCombat: (next) => { if (active) setCombat(next); },
+        onCombat: (next) => {
+          if (!active || outcomeRef.current) return;
+          combatRef.current=next; setCombat(next);
+          if (next.enemy.health.current===0 && !expeditionRef.current.enemyDefeated) {
+            const updated=recordVictory(expeditionRef.current);
+            expeditionRef.current=updated; setExpedition(updated);
+            for(const line of RAPTOR_LOOT) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity);
+          }
+          if(next.health.current===0) { outcomeRef.current='defeated'; setOutcome('defeated'); }
+        },
         onEnemyMode: (mode) => { if (active) setEnemyMode(mode); },
         readDirections: () => new Set([...held.current.values(), ...stick.current]),
-        readGathered: () => gathered.current,
+        readGathered: () => expeditionRef.current.gathered,
         onPosition: (next) => { if (active) position.current = next; },
         onNearby: (id) => { if (active) setNearbyId(id); },
         onReady: () => { clearTimeout(timer); if (active) setStatus('ready'); },
@@ -89,21 +113,32 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       game?.destroy(true);
       host.remove();
     };
-  }, [attempt, playerName]);
+  }, [attempt, playerName, notify]);
 
-  function act(action: CombatAction) { if (status === 'ready' && alive) actionQueue.current.add(action); }
-  function checkpoint() {
-    if (!combat || !state || save.busy) return;
-    const earned = combat.mastery;
-    void save.mutateState(current => ({ ...current, character: { ...current.character, mastery: mergeMastery(current.character.mastery ?? emptyMastery, earned) } }), '熟練度已保存。');
+  function act(action: CombatAction) { if (status === 'ready' && alive && !outcomeRef.current) actionQueue.current.add(action); }
+  function withdraw() {
+    if (status!=='ready' || outcomeRef.current || !combatRef.current) return;
+    if (!window.confirm('確定撤離？本次探索將結束並進入結算。')) return;
+    outcomeRef.current='withdrawn'; setOutcome('withdrawn');
+    held.current.clear(); stick.current=[]; actionQueue.current.clear();
+  }
+  async function settle() {
+    const result=outcomeRef.current, snapshot=combatRef.current;
+    if (!result || !snapshot || committing.current || committedRef.current || save.busy) return;
+    committing.current=true;
+    try {
+      await save.mutateState(current=>settleExpedition(current,gameCatalog,expeditionRef.current,result,snapshot.mastery),
+        '探索結算已保存。',()=>{committedRef.current=true;setCommitted(true);});
+    } finally { committing.current=false; }
   }
   function gather() {
-    if (!alive || status !== 'ready' || save.busy || !state || state.civilization.currentEra !== 'primitive') return;
-    const location = position.current;
-    const node = nearestResource(location, state.gatheredResourceIds ?? []);
-    if (!node) return;
-    void save.mutateState((current) => gatherResource(current, gameCatalog, node.id, location),
-      '已採集 ' + node.label + ' ×' + node.quantity + '，並自動存檔。', () => notify(node.label, node.quantity));
+    if (!alive || outcomeRef.current || status!=='ready' || save.busy || !state || state.civilization.currentEra!=='primitive') return;
+    const location=position.current;
+    const node=nearestResource(location,expeditionRef.current.gathered);
+    if(!node)return;
+    const next=collectNode(expeditionRef.current,node.id,location);
+    expeditionRef.current=next;setExpedition(next);
+    notify(node.label,node.quantity);
   }
 
   return (
@@ -115,7 +150,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
         return;
       }
       soloCtrl.current = null;
-      if (status !== 'ready' || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (outcomeRef.current || status !== 'ready' || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key.toLowerCase() === 'e') { event.preventDefault(); if (!event.repeat) gather(); return; }
       const direction = directionFromKey(event.key);
       if (!direction) return;
@@ -125,29 +160,30 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       if (event.key === 'Control') { if (soloCtrl.current === event.code) act('dodge'); soloCtrl.current = null; return; }
       if (directionFromKey(event.key)) { event.preventDefault(); held.current.delete('key:' + event.code); }
     }}>
+      {!outcome && <button type="button" className="explore-return" disabled={status!=='ready'} onClick={withdraw}>撤離並結算 → 返回據點</button>}
       {state && <ExplorationStatus character={state.character} mode={enemyMode} health={combat?.health ?? startCombat(state.character).health} />}
       <div className="explore-map-wrap">
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label="原始時代探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集" />
-      {status === 'ready' && nearby && <ResourcePopup node={nearby} />}
+      {!outcome && status === 'ready' && nearby && <ResourcePopup node={nearby} />}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { setStatus('loading'); setError(''); setPoint(null); setNearbyId(null); setAttempt((value) => value + 1); }}>重新載入場景</button></div>}
-      <div className="explore-controls">
+      {!outcome && <div className="explore-controls">
         <VirtualJoystick disabled={!alive || status !== 'ready'} onDirections={onDirections} />
         <div className="gather-controls">
           <p aria-live="polite">{nearby ? '附近：' + nearby.label + ' ×' + nearby.quantity : '靠近資源點即可採集'}</p>
           <button type="button" className="character-primary" disabled={!canGather} onClick={gather}>{save.busy ? '儲存中…' : '採集資源（E）'}</button>
-          <small className="muted">已採集 {primitiveResources.filter((node) => gatheredIds?.includes(node.id)).length} / {primitiveResources.length} 處</small>
+          <small className="muted">本次已採集 {primitiveResources.filter((node) => gatheredIds?.includes(node.id)).length} / {primitiveResources.length} 處</small>
         </div>
-      </div>
-      {combat && state && <CombatControls combat={combat} saved={state.character.mastery ?? emptyMastery} baseAttack={state.character.stats.attack} ready={status==='ready'} busy={save.busy} act={act} checkpoint={checkpoint} />}
-      {!alive && <div className="save-actions"><p role="alert">本次戰鬥失敗。可先保存熟練度，再重新進入測試。</p><button type="button" disabled={save.busy} onClick={() => { if (window.confirm('重新開始會捨棄尚未保存的熟練度，確定？')) { setCombat(null); setStatus('loading'); setNearbyId(null); setAttempt(v=>v+1); } }}>重新開始戰鬥</button></div>}
-      {alive && allDepleted && <div className="save-actions"><button type="button" disabled={save.busy} onClick={() => void save.mutateState(renewPrimitiveResources, '本區資源已更新，原有物品保留。')}>重新整理本區資源</button></div>}
+      </div>}
+      {!outcome && combat && state && <CombatControls combat={combat} baseAttack={state.character.stats.attack} ready={status==='ready'} act={act} />}
+      {combat && <ExpeditionPanel expedition={expedition} outcome={outcome} committed={committed} busy={save.busy} mastery={combat.mastery} initial={initialMastery} settle={()=>void settle()} />}
+      {!committed && outcome && save.error && <button type="button" disabled={save.busy} onClick={()=>void save.reload()}>重新讀取存檔（保留待結算內容）</button>}
       <LootNotifications notices={notices} />
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}
       {point && <small className="muted">檢視座標 X {point.x} / Y {point.y}</small>}
-      <p className="muted">拖曳搖桿移動；電腦點擊畫布後使用 WASD／方向鍵，靠近資源按 E 或採集按鈕；滑鼠左鍵攻擊、單按 Ctrl（放開觸發）閃避。離開前請保存熟練度。</p>
+      <p className="muted">拖曳搖桿移動；電腦點擊畫布後使用 WASD／方向鍵，靠近資源按 E 或採集按鈕；滑鼠左鍵攻擊、單按 Ctrl（放開觸發）閃避。請撤離或戰敗結算後再離開；直接刷新或瀏覽器返回可能失去未結算進度。</p>
     </div>
   );
 }
