@@ -16,3 +16,7 @@ Batch 004 需建立版本化存檔 envelope、解析與遷移，驗證不能代�
 ## Batch 005
 
 Character 新增選用 appearance.outfitId（outfit.* 格式，尚無素材目錄及穿戴規則）；新角色預設 outfit.primitive_default，舊檔可缺省。新建名稱 trim/NFC、48 Unicode code points、拒絕控制及格式字元。player.* 以本機 UUID v4 產生，非線上身分驗證；現有 preview ID 不改寫。等級與屬性只顯示，成長公式後續確認。
+
+## Batch 006
+
+GameState 可選 previewSuppliesClaimed: true，缺省代表未領取；codec 保存，schema 2 相容。相容堆疊需比對 definitionId、rarity、customName、craftedBy 與效果集合，裝備不可堆疊。詳見 INVENTORY.md。舊版程式可能丟失選用欄位，不應降版覆寫。

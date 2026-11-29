@@ -52,6 +52,11 @@ export function useLocalSave() {
     return run(() => service.commitState(state, slot), success);
   }
 
+  async function mutateState(transform: (state: GameState) => GameState, success: string): Promise<void> {
+    if (slot?.kind !== 'valid' || running.current) return;
+    await run(() => service.commitState(transform(slot.envelope.state), slot), success);
+  }
+
   async function createCharacter(name: string): Promise<void> {
     if (slot?.kind !== 'empty' || running.current) return;
     await run(() => service.commitState(createCharacterState(name), slot), '角色已建立並自動存檔。');
@@ -83,5 +88,5 @@ export function useLocalSave() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return { slot, busy, message, error, reload, commitState, createCharacter, manualSave, importFile, exportFile };
+  return { slot, busy, message, error, reload, commitState, mutateState, createCharacter, manualSave, importFile, exportFile };
 }

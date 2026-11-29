@@ -1,0 +1,24 @@
+import type { ItemDefinition, ItemInstance } from '../../../core/model/item';
+import { gameCatalog } from '../../../data/catalog';
+import { categoryLabels, effectLabels, rarityLabels } from '../logic/presentation';
+
+export function ItemDetails({ item, definition }: { item: ItemInstance; definition: ItemDefinition }) {
+  return (
+    <div className="item-detail">
+      <h2>{item.customName ?? definition.name}</h2>
+      <p className={'item-rarity rarity-' + item.rarity}>{rarityLabels[item.rarity]} · {categoryLabels[definition.category]}</p>
+      <dl className="save-details">
+        {item.customName && <><dt>基礎物品</dt><dd>{definition.name}</dd></>}
+        <dt>數量</dt><dd>{item.quantity} / {definition.maxStack}</dd>
+        <dt>來源時代</dt><dd>{gameCatalog.eras.get(definition.originEra)?.name}</dd>
+        <dt>使用需求</dt><dd>{gameCatalog.eras.get(definition.requiredUseEra)?.name}</dd>
+        <dt>交易資格（預留）</dt><dd>{definition.tradeable ? '可交易類型' : '不可交易類型'}</dd>
+        {item.craftedBy && <><dt>製作者 ID</dt><dd>{item.craftedBy}</dd></>}
+        <dt>基礎效果</dt><dd>{'baseEffects' in definition && definition.baseEffects.length ? definition.baseEffects.map((effect) => effectLabels[effect.kind] + ' +' + effect.value).join('、') : '無'}</dd>
+        <dt>附加效果</dt><dd>{item.effects.length ? item.effects.map((effect) => effectLabels[effect.kind] + ' +' + effect.value).join('、') : '無'}</dd>
+      </dl>
+      <details><summary>物品識別資訊</summary><p className="item-id">{item.id}</p></details>
+      <p className="muted">裝備、使用、製作與交易尚未開放。</p>
+    </div>
+  );
+}
