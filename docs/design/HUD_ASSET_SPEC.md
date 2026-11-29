@@ -27,4 +27,4 @@ Stone drawings remain references, no image imported yet. Incremental art integra
 
 ## Batch 016 石頭素材
 
-五張使用者PNG已在工作容器整理成七張：Icon 256×256、場景stone-a/b/c/d與大型岩塊a/b（最長邊512，透明），保留原畫。二進位檔待上傳至 batch/016-stone-assets，檔案清單及校驗見 docs/assets/stone-sha256.txt。程式映射與回退見 ASSET_PIPELINE.md。最終HUD未修改；其他物品後續逐一補圖。
+五張使用者PNG已在工作容器整理成七張：Icon 256×256、場景stone-a/b/c/d與大型岩塊a/b（最長邊512，透明），保留原畫。七張PNG已上傳至 batch/016-stone-assets 並修正目錄，SHA256全數成功，檔案清單及校驗見 docs/assets/stone-sha256.txt。程式映射與回退見 ASSET_PIPELINE.md。最終HUD未修改；其他物品後續逐一補圖。

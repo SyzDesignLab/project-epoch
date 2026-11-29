@@ -38,4 +38,4 @@ SceneBridge passes one PrimitiveMap snapshot to scene, combat, AI and resource r
 
 ## Batch 016
 
-SceneArt preloads registered scene textures and draws aspect-fit bottom-centered images when available. ResourceEntity and terrain use deterministic seed variants. Collision unchanged, missing images use existing geometry. See ASSET_PIPELINE.md; binaries pending.
+SceneArt preloads registered scene textures and draws aspect-fit bottom-centered images when available. ResourceEntity and terrain use deterministic seed variants. Collision unchanged, missing images use existing geometry. See ASSET_PIPELINE.md; all seven binaries uploaded and verified by CI; actual browser rendering pending.
