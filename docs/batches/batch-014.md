@@ -9,4 +9,4 @@ Add Phaser enemy windup bar over HP, orange during 500ms windup; dodge during fi
 Unit: distance/depletion, one victory, aggregation/rounding, mastery and inventory conservation, HP restore, wrong player, failed write and stale duplicate CAS. CI npm ci/typecheck/lint/test/build. Manual desktop/mobile: gather and inspect temporary loot, kill raptor, retreat and confirm, permanent bag updated only once; defeat, floor rounding, mastery, HP recovery, re-enter and new nodes; retry failed save, refresh warning; windup bar and Ctrl release timing. Verify existing saves and no normal route exit during active expedition. Browser history/refresh cannot be fully blocked; report limitations. Real device checks outstanding.
 
 ## Next
-Batch 015 random maps only after user merges #14 and main/Pages verified. CI pending.
+Batch 015 random maps only after user merges #14 and main/Pages verified. Initial CI 46282255970 failed due to test instance ID typing; fixed. Commit 9c6934a3 CI 46282470317 succeeded: npm ci, typecheck, lint, test (157 across 18 files, 7 new), build. Verify latest documentation-only checks before merge.
