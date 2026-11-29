@@ -2,7 +2,7 @@ import type { RecipeDefinition } from '../core/model/recipe';
 
 export const recipeDefinitions: readonly RecipeDefinition[] = [
   {
-    id: 'recipe.stone_blade', name: '石刀', blueprintId: 'item.blueprint_blade',
+    id: 'recipe.stone_blade', name: '石刀', blueprintRarity: 'common', blueprintId: 'item.blueprint_blade',
     requiredEra: 'primitive', ingredients: [
       { definitionId: 'item.stone', quantity: 2 },
       { definitionId: 'item.fiber', quantity: 1 },
@@ -11,7 +11,7 @@ export const recipeDefinitions: readonly RecipeDefinition[] = [
     allowCustomName: true,
   },
   {
-    id: 'recipe.stone_axe', name: '石斧', blueprintId: 'item.blueprint_axe',
+    id: 'recipe.stone_axe', name: '石斧', blueprintRarity: 'rare', blueprintId: 'item.blueprint_axe',
     requiredEra: 'primitive', ingredients: [
       { definitionId: 'item.stone', quantity: 2 },
       { definitionId: 'item.wood', quantity: 1 },
@@ -20,7 +20,7 @@ export const recipeDefinitions: readonly RecipeDefinition[] = [
     allowCustomName: true,
   },
   {
-    id: 'recipe.roasted_meat', name: '烤恐龍肉', blueprintId: 'item.blueprint_roast',
+    id: 'recipe.roasted_meat', name: '烤恐龍肉', blueprintRarity: 'uncommon', blueprintId: 'item.blueprint_roast',
     requiredEra: 'primitive', ingredients: [{ definitionId: 'item.dinosaur_meat', quantity: 1 }],
     optionalMaterialSlots: 1, output: { definitionId: 'item.roasted_meat', quantity: 1 },
     allowCustomName: true,

@@ -63,6 +63,9 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
     add('gatheredResourceIds', 'Invalid gathered resource IDs');
   }
 
+  const discovered = value.discoveredItems;
+  if (discovered !== undefined && (!Array.isArray(discovered) || discovered.some(entry => !isRecord(entry) || typeof entry.definitionId !== 'string' || !catalog.items.has(entry.definitionId) || !rarities.some(q=>q===entry.rarity)) || hasDuplicates(discovered.map(entry=>entry.definitionId+':'+entry.rarity)))) add('discoveredItems','Invalid discovery history');
+
   const known = value.knownRecipeIds;
   if (!Array.isArray(known) || hasDuplicates(known) ||
       known.some((id) => typeof id !== 'string' || !catalog.recipes.has(id))) {

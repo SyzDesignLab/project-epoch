@@ -1,3 +1,4 @@
+import { recordDiscoveries } from '../codex/discovery';
 import type { Catalog } from '../model/catalog';
 import type { GameState } from '../model/gameState';
 import { hasIdPrefix, type ItemInstanceId } from '../model/ids';
@@ -63,7 +64,7 @@ export function addItems(state: GameState, catalog: Catalog, grant: ItemGrant, g
     inventory.push({ ...grant, id, quantity, effects: grant.effects.map((effect) => ({ ...effect })) });
     remaining -= quantity;
   }
-  return checked({ ...state, inventory }, catalog);
+  return checked(recordDiscoveries({ ...recordDiscoveries(state), inventory }), catalog);
 }
 
 export function splitStack(state: GameState, catalog: Catalog, id: ItemInstanceId, quantity: number, generate: ItemIdFactory = createItemId): GameState {
@@ -85,7 +86,7 @@ export function removeItems(state: GameState, catalog: Catalog, id: ItemInstance
   if (!source || quantity > source.quantity) throw new Error('物品不存在或數量不足。');
   const inventory = state.inventory.flatMap((item) => item.id !== id ? [item]
     : item.quantity === quantity ? [] : [{ ...item, quantity: item.quantity - quantity }]);
-  return checked({ ...state, inventory }, catalog);
+  return checked({ ...recordDiscoveries(state), inventory }, catalog);
 }
 
 /** Fill compatible stacks in existing order; never merge equipment or distinct metadata. */

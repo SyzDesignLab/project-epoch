@@ -4,6 +4,7 @@ const primitive = { originEra: 'primitive', requiredUseEra: 'primitive', tradeab
 
 /** Small provisional catalog for model validation, not final balance or artwork. */
 export const itemDefinitions: readonly ItemDefinition[] = [
+  { ...primitive, id: 'item.resin', name: '樹脂', category: 'material', maxStack: 99 },
   { ...primitive, id: 'item.stone', name: '石頭', category: 'material', maxStack: 99 },
   { ...primitive, id: 'item.wood', name: '木材', category: 'material', maxStack: 99 },
   { ...primitive, id: 'item.bone', name: '恐龍骨', category: 'material', maxStack: 99 },
