@@ -1,3 +1,4 @@
+import { normalizeMastery } from '../progression/mastery';
 import type { Catalog } from '../model/catalog';
 import type { GameState } from '../model/gameState';
 import { validateGameState } from '../validation/gameState';
@@ -60,7 +61,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
       level: valid.character.level,
       experience: valid.character.experience,
       ...(valid.character.appearance === undefined ? {} : { appearance: { outfitId: valid.character.appearance.outfitId } }),
-      ...(valid.character.mastery === undefined ? {} : { mastery: { ...valid.character.mastery } }),
+      ...(valid.character.mastery === undefined ? {} : { mastery: normalizeMastery(valid.character.mastery) }),
       stats: {
         maxHealth: valid.character.stats.maxHealth,
         health: valid.character.stats.health,

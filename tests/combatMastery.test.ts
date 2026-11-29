@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
-import { emptyMastery, trainMastery, effectiveStats, mergeMastery, validMastery } from '../src/core/progression/mastery';
+import { emptyMastery, trainMastery, effectiveStats, mergeMastery, validMastery, effectiveDodge } from '../src/core/progression/mastery';
 import { startCombat, stepCombat, canHit, type CombatAction } from '../src/game/systems/combat';
 import type { Direction } from '../src/game/systems/movement';
 import { encodeSave, decodeSave } from '../src/core/save/codec';
@@ -13,10 +13,22 @@ const actions = (...a: CombatAction[]) => new Set(a);
 const start = () => { const s = startCombat(character); return { ...s, position: { x:575,y:120 }, enemy: { ...s.enemy, mode:'chase' as const } }; };
 describe('bounded mastery',()=>{
   it('limits each skill and computes the designed caps',()=>{
-    const m = { running:100, attackSpeed:100, attackPower:100 };
+    const m = { running:100, attackSpeed:100, attackPower:100, dodge:100 };
     expect(trainMastery(m,'running',50)).toEqual(m);
     expect(effectiveStats(5,m)).toEqual({ speed:168.75, attackInterval:520, attack:7 });
     expect(effectiveStats(5,emptyMastery)).toEqual({ speed:135, attackInterval:650, attack:5 });
+  });
+  it('bounds dodge cooldown and distance',()=>{
+    const max = trainMastery(emptyMastery,'dodge',200);
+    expect(max.dodge).toBe(100);
+    expect(effectiveDodge(max).cooldown).toBe(1200);
+    expect(effectiveDodge(max).speed*0.2).toBeCloseTo(93.5);
+  });
+  it('migrates older three-skill saves without losing points',()=>{
+    const old = {...initial,character:{...character,mastery:{running:12,attackSpeed:5,attackPower:8}}};
+    const raw = JSON.stringify({format:'project-epoch',schemaVersion:2,savedAt:'2026-01-01T00:00:00.000Z',state:old});
+    expect(decodeSave(raw,gameCatalog)).toMatchObject({ok:true,envelope:{state:{character:{mastery:{...old.character.mastery,dodge:0}}}}});
+    expect(validMastery({...emptyMastery,dodge:101})).toBe(false);
   });
   it('rejects invalid values and preserves other skills',()=>{
     expect(validMastery({ ...emptyMastery,running:101 })).toBe(false);
@@ -51,8 +63,8 @@ describe('combat preview',()=>{
   it('does not hit through terrain',()=>expect(canHit({x:60,y:110},{x:190,y:110},150)).toBe(false));
   it('telegraphs before damaging and clamps HP',()=>{
     let s=stepCombat(start(),character,none,actions(),16);
-    expect(s.windupLeft).toBe(400);
-    for(let i=0;i<4;i++)s=stepCombat(s,character,none,actions(),100);
+    expect(s.windupLeft).toBe(500);
+    for(let i=0;i<5;i++)s=stepCombat(s,character,none,actions(),100);
     expect(s.health.current).toBe(96);
     const dying={...start(),health:{current:1,max:100},windupLeft:1};
     const dead=stepCombat(dying,character,none,actions(),16);
@@ -63,8 +75,20 @@ describe('combat preview',()=>{
     const s=stepCombat({...start(),windupLeft:1},character,none,actions('dodge'),16);
     expect(s.health.current).toBe(100);
     expect(s.dodgeWait).toBe(1500);
+    expect(s.mastery.dodge).toBe(1);
     expect(s.position.y).toBeGreaterThan(120);
     expect(stepCombat(s,character,none,actions('dodge'),100).dodgeWait).toBe(1400);
+  });
+  it('does not train empty dodges or normal escapes',()=>{
+    expect(stepCombat(startCombat(character),character,none,actions('dodge'),16).mastery.dodge).toBe(0);
+    const far = {...start(),position:{x:575,y:170},windupLeft:1};
+    expect(stepCombat(far,character,none,actions(),16).mastery.dodge).toBe(0);
+  });
+  it('does not grant immunity after the dodge expires before impact',()=>{
+    const s = {...start(),dodgeLeft:1,dodgeDirection:{x:0,y:1},dodgeOrigin:{x:575,y:120},windupLeft:20};
+    const next = stepCombat(s,character,none,actions(),30);
+    expect(next.health.current).toBe(96);
+    expect(next.mastery.dodge).toBe(0);
   });
   it('trains only actual normal movement, not idle or wall pushing',()=>{
     let s=startCombat(character);

@@ -22,7 +22,7 @@ export const primitiveEnemy: EnemyDefinition = {
   id: 'enemy.primitive_raptor',
   name: '幼年迅猛龍',
   level: 1, maxHealth: 30, attack: 4, defense: 1,
-  radius: 17, patrolSpeed: 55, chaseSpeed: 115,
+  radius: 17, patrolSpeed: 55, chaseSpeed: 100,
   detectRange: 140, loseRange: 210, leashRange: 240, stopRange: 38,
   spawn: { x: 575, y: 80 },
   patrol: [{ x: 675, y: 80 }, { x: 675, y: 150 }, { x: 575, y: 150 }, { x: 575, y: 80 }],

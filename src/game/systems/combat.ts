@@ -1,12 +1,12 @@
 import type { Character } from '../../core/model/character';
-import { emptyMastery, effectiveStats, trainMastery, type Mastery } from '../../core/progression/mastery';
+import { normalizeMastery, effectiveStats, effectiveDodge, DODGE_DURATION, BASE_DODGE_COOLDOWN, BASE_DODGE_SPEED, trainMastery, type Mastery } from '../../core/progression/mastery';
 import { primitiveEnemy } from '../../data/enemies';
 import { SPAWN_POINT, type WorldPoint } from '../config/dimensions';
 import { spawnEnemy, tickEnemy, type EnemyState } from './enemyAI';
 import { applyDamage, createHealth, isDefeated, type Health } from './health';
 import { directionVector, movePlayer, moveWithCollision, isWalkable, type Direction } from './movement';
 
-export const COMBAT = { attackRange: 65, enemyRange: 45, enemyInterval: 1200, windup: 400, dodgeDuration: 200, dodgeCooldown: 1500, dodgeSpeed: 425, distancePerPoint: 100 } as const;
+export const COMBAT = { attackRange: 65, enemyRange: 45, enemyInterval: 1200, windup: 500, dodgeDuration: DODGE_DURATION, dodgeCooldown: BASE_DODGE_COOLDOWN, dodgeSpeed: BASE_DODGE_SPEED, distancePerPoint: 100 } as const;
 export type CombatAction = 'attack' | 'dodge';
 export interface CombatState {
   readonly position: WorldPoint;
@@ -19,6 +19,8 @@ export interface CombatState {
   readonly dodgeWait: number;
   readonly dodgeLeft: number;
   readonly dodgeDirection: WorldPoint;
+  readonly dodgeOrigin: WorldPoint;
+  readonly dodgeSpeed: number;
   readonly enemyWait: number;
   readonly windupLeft: number;
   readonly event: string;
@@ -26,8 +28,8 @@ export interface CombatState {
 }
 export function startCombat(character: Character): CombatState {
   return { position: SPAWN_POINT, facing: { x: 0, y: 1 }, health: createHealth(character.stats.maxHealth, character.stats.health),
-    enemy: spawnEnemy(primitiveEnemy), mastery: character.mastery ?? emptyMastery, runRemainder: 0,
-    attackWait: 0, dodgeWait: 0, dodgeLeft: 0, dodgeDirection: { x: 0, y: 1 }, enemyWait: 0, windupLeft: 0, event: '', eventId: 0 };
+    enemy: spawnEnemy(primitiveEnemy), mastery: normalizeMastery(character.mastery), runRemainder: 0,
+    attackWait: 0, dodgeWait: 0, dodgeLeft: 0, dodgeDirection: { x: 0, y: 1 }, dodgeOrigin: SPAWN_POINT, dodgeSpeed: BASE_DODGE_SPEED, enemyWait: 0, windupLeft: 0, event: '', eventId: 0 };
 }
 const distance = (a: WorldPoint, b: WorldPoint) => Math.hypot(a.x-b.x,a.y-b.y);
 export function canHit(a: WorldPoint, b: WorldPoint, range: number): boolean {
@@ -47,12 +49,15 @@ export function stepCombat(previous: CombatState, character: Character, directio
   const say = (event: string) => { s = { ...s, event, eventId: s.eventId+1 }; };
   if (input.x || input.y) s.facing = input;
   if (actions.has('dodge') && s.dodgeWait === 0 && s.dodgeLeft === 0) {
-    s.dodgeLeft = COMBAT.dodgeDuration; s.dodgeWait = COMBAT.dodgeCooldown; s.dodgeDirection = s.facing; say('閃避');
+    const dodge = effectiveDodge(s.mastery);
+    s.dodgeLeft = COMBAT.dodgeDuration; s.dodgeWait = dodge.cooldown; s.dodgeDirection = s.facing;
+    s.dodgeOrigin = s.position; s.dodgeSpeed = dodge.speed; say('閃避');
   }
-  const dodging = s.dodgeLeft > 0;
+  const dodgeTime = s.dodgeLeft;
+  const dodging = dodgeTime > 0;
   if (dodging) {
     const duration = Math.min(dt,s.dodgeLeft);
-    s.position = moveWithCollision(s.position,s.dodgeDirection,COMBAT.dodgeSpeed*duration/1000);
+    s.position = moveWithCollision(s.position,s.dodgeDirection,s.dodgeSpeed*duration/1000);
     s.dodgeLeft -= duration;
   } else {
     const next = movePlayer(s.position,directions,dt,stats.speed);
@@ -76,7 +81,13 @@ export function stepCombat(previous: CombatState, character: Character, directio
     s.windupLeft = Math.max(0,s.windupLeft-dt);
     if (s.windupLeft === 0) {
       s.enemyWait = COMBAT.enemyInterval;
-      if (!dodging && canHit(s.enemy.position,s.position,COMBAT.enemyRange)) {
+      const protectedAtImpact = dodging && previous.windupLeft <= dodgeTime;
+      const wouldHit = canHit(s.enemy.position,s.position,COMBAT.enemyRange);
+      const dodgedFromRange = protectedAtImpact && canHit(s.enemy.position,s.dodgeOrigin,COMBAT.enemyRange);
+      if (protectedAtImpact && (wouldHit || dodgedFromRange)) {
+        s.mastery = trainMastery(s.mastery,'dodge',1);
+        say('成功閃避 · 閃避熟練度 +1（上限100）');
+      } else if (wouldHit && !protectedAtImpact) {
         const damage = damageAmount(primitiveEnemy.attack,character.stats.defense);
         s.health = applyDamage(s.health,damage);
         say(isDefeated(s.health)?'探索戰敗':'受到傷害 −'+damage);
