@@ -1,3 +1,4 @@
+import type { Rarity } from './item';
 import type { EraId } from './civilization';
 import type { ItemDefinitionId, RecipeId } from './ids';
 
@@ -9,6 +10,7 @@ export interface MaterialRequirement {
 export interface RecipeDefinition {
   readonly id: RecipeId;
   readonly name: string;
+  readonly blueprintRarity: Rarity;
   readonly blueprintId: ItemDefinitionId;
   readonly requiredEra: EraId;
   readonly ingredients: readonly MaterialRequirement[];

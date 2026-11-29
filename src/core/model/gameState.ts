@@ -1,3 +1,4 @@
+import type { Discovery } from '../codex/discovery';
 import type { Character } from './character';
 import type { CivilizationProgress } from './civilization';
 import type { PlayerId, RecipeId } from './ids';
@@ -8,6 +9,7 @@ export interface GameState {
   readonly civilization: CivilizationProgress;
   readonly inventory: readonly ItemInstance[];
   readonly knownRecipeIds: readonly RecipeId[];
+  readonly discoveredItems?: readonly Discovery[];
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];

@@ -3,6 +3,7 @@ import { HomePage } from '../pages/HomePage';
 import { CharacterPage } from '../pages/CharacterPage';
 import { ExplorePage } from '../pages/ExplorePage';
 import { InventoryPage } from '../pages/InventoryPage';
+import { CodexPage } from '../pages/CodexPage';
 import { WorkshopPage } from '../pages/WorkshopPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { SystemPreviewPage } from '../pages/SystemPreviewPage';
@@ -18,6 +19,7 @@ export function App() {
         route === 'character' ? <CharacterPage save={save} /> :
         route === 'explore' ? <ExplorePage save={save} /> :
         route === 'inventory' ? <InventoryPage save={save} /> :
+        route === 'codex' ? <CodexPage save={save} /> :
         route === 'crafting' ? <WorkshopPage save={save} /> :
         route === 'settings' ? <SettingsPage save={save} /> :
         <SystemPreviewPage route={route} />}

@@ -29,3 +29,7 @@ Reusable ItemIcon maps stone definition to a decorative image with fallback; slo
 ## Batch 017
 
 Blueprint item detail directs to workshop; learning consumes exact instance, not unrelated stacks or materials. Material inspection aggregates by definition. No manufacturing yet.
+
+## Batch 018
+
+Grants and removals preserve discovery history; codec backfills held items. Accessory category and shared codex filters. Resin test grant is separate, one per discovery history. See CODEX.md.

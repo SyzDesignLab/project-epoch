@@ -19,7 +19,7 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
   return <>
     <Panel>
       <h2>配方圖鑑 {state.knownRecipeIds.length} / {recipes.length}</h2>
-      <p>開發預覽：免費領取尚未學習且未持有的三種原始圖紙；若丟棄未學習圖紙可重新領取。正式取得途徑待後續開發。學習只消耗圖紙，不需要製造材料。</p>
+      <p>開發預覽：免費模擬取得尚未學習且未持有的三種原始圖紙（不代表正式掉落）；若丟棄未學習圖紙可重新領取。正式取得途徑待後續開發。學習只消耗圖紙，不需要製造材料。</p>
       <div className="recipe-filters" role="group" aria-label="配方篩選">
         {(['all','learned','unlearned'] as const).map(value=><button type="button" key={value} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{{all:'全部',learned:'已學習',unlearned:'未學習'}[value]}</button>)}
       </div>

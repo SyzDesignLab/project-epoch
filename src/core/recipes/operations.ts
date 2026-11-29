@@ -1,3 +1,4 @@
+import { blueprintQuality, canAcquireBlueprint, hideBlueprint, type BlueprintSource } from './quality';
 import type { Catalog } from '../model/catalog';
 import type { GameState } from '../model/gameState';
 import type { RecipeId, ItemInstanceId } from '../model/ids';
@@ -36,7 +37,18 @@ export function claimPreviewBlueprint(state: GameState, catalog: Catalog, id: Re
   const status = inspectRecipe(state,catalog,recipe);
   if (status.learned || status.copies.length) throw new Error('已學習或持有圖紙。');
   if (!status.eraReady) throw new Error('尚未解鎖所需文明。');
-  return addItems(state,catalog,{ definitionId:recipe.blueprintId,quantity:1,rarity:'common',effects:[] },generate);
+  const rarity=blueprintQuality(recipe);
+  if(hideBlueprint(rarity,false))throw new Error('高階圖紙不可由預覽補給取得。');
+  return addItems(state,catalog,{ definitionId:recipe.blueprintId,quantity:1,rarity,effects:[] },generate);
+}
+/** Caller must verify the actual chest/kill/NPC/quest/purchase event before granting. */
+export function grantBlueprint(state:GameState,catalog:Catalog,id:RecipeId,source:BlueprintSource,generate:ItemIdFactory=createItemId):GameState {
+  checkState(state,catalog);
+  const recipe=requireRecipe(catalog,id);
+  const rarity=blueprintQuality(recipe);
+  if(!canAcquireBlueprint(rarity,source))throw new Error('圖紙取得來源不符。');
+  if(!inspectRecipe(state,catalog,recipe).eraReady)throw new Error('尚未解鎖所需文明。');
+  return addItems(state,catalog,{definitionId:recipe.blueprintId,quantity:1,rarity,effects:[]},generate);
 }
 /** One blueprint is consumed and knowledge gained in a single state transition. */
 export function learnRecipe(state: GameState, catalog: Catalog, id: RecipeId, instanceId: ItemInstanceId): GameState {

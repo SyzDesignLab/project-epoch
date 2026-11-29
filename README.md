@@ -66,3 +66,5 @@ Batch 015: 每次探索生成新seed與地圖配置，現有結算規則不變�
 Batch 016 石頭素材：已建立載入程式及檔案校驗，七張PNG已上傳並修正路徑，完整CI與SHA256校驗成功；合併部署後待遊戲畫面驗收。見 [素材管線](docs/architecture/ASSET_PIPELINE.md) 與 [批次規格](docs/batches/batch-016.md)。
 
 Batch 017: 工坊領取開發預覽圖紙、消耗一份學習、查看已學配方與永久背包材料，製造尚未開放。見 [圖紙與配方](docs/architecture/BLUEPRINTS_RECIPES.md)。
+
+Batch 018：圖鑑四頁、物品取得歷史、圖紙學習與品質來源規則、匿名高階預留格、樹脂一次性測試。正式寶箱/怪物圖紙/NPC/購買待串接。見 [圖鑑](docs/architecture/CODEX.md)。

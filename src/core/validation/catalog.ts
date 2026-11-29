@@ -1,7 +1,7 @@
 import type { Catalog } from '../model/catalog';
 import { hasIdPrefix } from '../model/ids';
 import { isEraId } from '../model/civilization';
-import { effectKinds } from '../model/item';
+import { effectKinds, rarities } from '../model/item';
 import { hasDuplicates, isInteger, isName, isRecord } from './primitives';
 
 export function validEffects(value: unknown): boolean {
@@ -27,7 +27,7 @@ export function validateCatalog(catalog: Catalog): string[] {
         !isInteger(item.maxStack, 1) || typeof item.tradeable !== 'boolean') {
       errors.push('Invalid item: ' + id);
     }
-    if (item.category === 'weapon' || item.category === 'armor' || item.category === 'tool') {
+    if (item.category === 'weapon' || item.category === 'armor' || item.category === 'tool' || item.category === 'accessory') {
       if (item.maxStack !== 1 || !validEffects(item.baseEffects)) errors.push('Invalid gear: ' + id);
     }
     if (item.category === 'blueprint') {
@@ -38,7 +38,7 @@ export function validateCatalog(catalog: Catalog): string[] {
     const blueprint = catalog.items.get(recipe.blueprintId);
     const output = catalog.items.get(recipe.output.definitionId);
     if (id !== recipe.id || !hasIdPrefix(id, 'recipe') || !isName(recipe.name) ||
-        !catalog.eras.has(recipe.requiredEra) || !isInteger(recipe.optionalMaterialSlots) ||
+        !rarities.includes(recipe.blueprintRarity) || !catalog.eras.has(recipe.requiredEra) || !isInteger(recipe.optionalMaterialSlots) ||
         typeof recipe.allowCustomName !== 'boolean' ||
         blueprint?.category !== 'blueprint' || blueprint.recipeId !== id ||
         !output || output.category === 'blueprint' ||

@@ -26,7 +26,7 @@ interface BaseItemDefinition {
 
 export type ItemDefinition = BaseItemDefinition & (
   | { readonly category: 'material' | 'consumable' | 'decoration' }
-  | { readonly category: 'weapon' | 'armor' | 'tool'; readonly baseEffects: readonly ItemEffect[] }
+  | { readonly category: 'weapon' | 'armor' | 'tool' | 'accessory'; readonly baseEffects: readonly ItemEffect[] }
   | { readonly category: 'blueprint'; readonly recipeId: RecipeId }
 );
 

@@ -39,3 +39,7 @@ Settlement commits retained loot, mastery and restored HP together in one CAS, n
 ## Batch 017
 
 Learning consumes one blueprint and adds knownRecipeIds in same CAS. Existing schema2/codec unchanged. Failed write preserves original; stale writes rejected.
+
+## Batch 018
+
+Optional discoveredItems list of unique definitionId/rarity pairs, validated and codec merges currently held inventory. Old missing field accepted, no schema bump. History kept on removal, CAS persists with inventory changes. Import/reset replaces whole history. See CODEX.md.

@@ -40,3 +40,7 @@ Mastery adds dodge integer0–100; codec upgrades legacy three-key values withou
 ## Batch 017
 
 Existing RecipeDefinition, blueprint item and knownRecipeIds activated without schema changes. Knowledge is distinct from owned blueprint instance; materials advisory. See BLUEPRINTS_RECIPES.md.
+
+## Batch 018
+
+RecipeDefinition.blueprintRarity, accessory item category, optional GameState.discoveredItems (unique definitionId/rarity pairs). No schema bump; old instance rarity unchanged. See CODEX.md.

@@ -61,3 +61,7 @@ game/maps/primitiveMap owns deterministic layout; shared snapshot passed across 
 ## Batch 017
 
 core/recipes/operations owns pure acquisition, learning and material inspection; data/previewBlueprints temporary whitelist, WorkshopPage/RecipeCard UI and existing save CAS. See BLUEPRINTS_RECIPES.md.
+
+## Batch 018
+
+core/codex owns discovery and display projection, core/recipes/quality owns source policy, CodexPage reuses inventory presentation. No real source event integration yet.
