@@ -17,7 +17,7 @@ export function ItemDetails({ item, definition }: { item: ItemInstance; definiti
         <dt>基礎效果</dt><dd>{'baseEffects' in definition && definition.baseEffects.length ? definition.baseEffects.map((effect) => effectLabels[effect.kind] + ' +' + effect.value).join('、') : '無'}</dd>
         <dt>附加效果</dt><dd>{item.effects.length ? item.effects.map((effect) => effectLabels[effect.kind] + ' +' + effect.value).join('、') : '無'}</dd>
       </dl>
-      <details><summary>物品識別資訊</summary><p className="item-id">{item.id}</p></details>
+      <details><summary>進階識別資訊（開發用）</summary><p className="muted">此 ID 用於區分個別物品或堆疊，不是密碼。</p><p className="item-id">{item.id}</p></details>
       <p className="muted">裝備、使用、製作與交易尚未開放。</p>
     </div>
   );

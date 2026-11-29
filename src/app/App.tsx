@@ -1,6 +1,7 @@
 import { GameShell } from '../components/layout/GameShell';
 import { HomePage } from '../pages/HomePage';
 import { CharacterPage } from '../pages/CharacterPage';
+import { ExplorePage } from '../pages/ExplorePage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { SystemPreviewPage } from '../pages/SystemPreviewPage';
@@ -14,6 +15,7 @@ export function App() {
     <GameShell active={route}>
       {route === 'home' ? <HomePage save={save} /> :
         route === 'character' ? <CharacterPage save={save} /> :
+        route === 'explore' ? <ExplorePage /> :
         route === 'inventory' ? <InventoryPage save={save} /> :
         route === 'settings' ? <SettingsPage save={save} /> :
         <SystemPreviewPage route={route} />}
