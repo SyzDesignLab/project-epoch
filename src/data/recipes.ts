@@ -1,0 +1,28 @@
+import type { RecipeDefinition } from '../core/model/recipe';
+
+export const recipeDefinitions: readonly RecipeDefinition[] = [
+  {
+    id: 'recipe.stone_blade', name: '石刀', blueprintId: 'item.blueprint_blade',
+    requiredEra: 'primitive', ingredients: [
+      { definitionId: 'item.stone', quantity: 2 },
+      { definitionId: 'item.fiber', quantity: 1 },
+    ],
+    optionalMaterialSlots: 1, output: { definitionId: 'item.stone_blade', quantity: 1 },
+    allowCustomName: true,
+  },
+  {
+    id: 'recipe.stone_axe', name: '石斧', blueprintId: 'item.blueprint_axe',
+    requiredEra: 'primitive', ingredients: [
+      { definitionId: 'item.stone', quantity: 2 },
+      { definitionId: 'item.wood', quantity: 1 },
+    ],
+    optionalMaterialSlots: 1, output: { definitionId: 'item.stone_axe', quantity: 1 },
+    allowCustomName: true,
+  },
+  {
+    id: 'recipe.roasted_meat', name: '烤恐龍肉', blueprintId: 'item.blueprint_roast',
+    requiredEra: 'primitive', ingredients: [{ definitionId: 'item.dinosaur_meat', quantity: 1 }],
+    optionalMaterialSlots: 1, output: { definitionId: 'item.roasted_meat', quantity: 1 },
+    allowCustomName: true,
+  },
+];

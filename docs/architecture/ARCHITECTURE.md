@@ -9,3 +9,7 @@ src/app 負責初始化、導航清單與 useRoute hash 訂閱；src/components/
 React 管理 UI，Phaser 管理逐幀遊戲與碰撞；透過明確事件介面傳遞狀態，避免每幀觸發 React 渲染。遊戲內容採資料驅動，物品定義與實例分離，存檔需版本遷移。未來市場以伺服器權威資產、原子交易及驗證為原則；本機存檔不可直接成為可交易資產。
 
 素材放 public/assets 下依 characters、environments、items、audio 分類；記錄來源及授權。不得將秘密放進瀏覽器或 VITE_ 環境變數。
+
+## Batch 003 資料層
+
+src/core/model 為純 TypeScript 資料契約；src/core/validation 為驗證；src/data 為內容定義與 catalog 組合。核心層不依賴 React、Phaser 或 src/data，UI 未接入資料。詳細契約見 [DATA_MODEL.md](DATA_MODEL.md)。

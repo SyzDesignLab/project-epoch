@@ -1,0 +1,14 @@
+# 核心資料模型
+
+Batch 003 定義資料契約，不代表玩法定案。
+
+- ItemDefinition：固定內容資料；來源時代與使用所需時代分離，避免跨時代材料失去價值。tradeable 僅為企劃資格。
+- ItemInstance：個別物品／堆疊 ID、definitionId、quantity、rarity、customName、craftedBy、effects。基礎效果屬定義，附加效果屬實例。裝備 maxStack 為 1。合併堆疊規則留待背包系統，不能只比較 definitionId。
+- RecipeDefinition：圖紙雙向連結、必需材料、附加材料槽位、產物與自訂名稱開關。CraftingRequest 是預留契約，未計算成功率、未扣材料。
+- Character：玩家 ID、名稱、等級、經驗及生命／攻防。CivilizationProgress：當前時代必須已解鎖，原始時代必須存在；不強制線性科技樹。
+- GameState：角色、文明、背包實例、已學配方、貨幣。createInitialGameState 建立獨立的預設資料，不保存也不自動啟動。
+- Catalog：用 Map 索引內容，重複 ID 或缺少已知時代會拋出錯誤；validateCatalog 檢查編寫者提供的定義與參照。validateGameState 接受 unknown 並回傳路徑化問題，不改寫資料。
+
+ID 使用 player.*、item.*、instance.*、recipe.* 前綴，後綴小寫英數、底線、連字號，最長 80 字元。角色與自訂商品名稱暫定 48 Unicode code points；這不是線上內容審核。稀有度及數值只是可調整範例。單一背包不允許重複 instance ID，跨玩家全域唯一及授權由未來後端確立。未指定跨時代購買與使用的實際判定；資料欄位已分離。
+
+Batch 004 需建立版本化存檔 envelope、解析與遷移，驗證不能代替信任邊界。市場須以伺服器管理的資產為準，不可匯入未受信任的離線資產。
