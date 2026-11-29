@@ -49,3 +49,7 @@ Enemy definition in data/enemies; game/systems/enemyAI and health hold transient
 ## Batch 012
 
 core/progression/mastery owns capped growth and derived stats; game/systems/combat owns pure preview state transitions; entities render, CombatControls and CharacterProfile display progress. Existing CAS saves optional mastery explicitly. See COMBAT_MASTERY.md.
+
+## Batch 014
+
+Pure expedition rules derive loot and settlement; React owns session and confirmed CAS commit. Scene receives pause flag, renders windup. Normal nav hidden during exploration. See EXPEDITION.md.

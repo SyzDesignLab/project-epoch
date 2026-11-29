@@ -58,3 +58,5 @@ npm run build
 Batch 012: J 攻擊、K 閃避，手機使用按鈕；奔跑、攻速、攻擊力熟練度有上限，離開前使用「保存熟練度」。戰鬥HP只在本場景內，正式結算待開發。見 [戰鬥與熟練度](docs/architecture/COMBAT_MASTERY.md)。
 
 Batch 013: 畫布滑鼠左鍵攻擊、單按Ctrl放開閃避，手機按鈕不變；迅猛龍追擊速度與蓄力調整，第四項閃避熟練度。見 [規格書](docs/batches/batch-013.md) 與 [HUD/素材提案](docs/design/HUD_ASSET_SPEC.md)。
+
+Batch 014: 採集與擊敗敵人先加入當次探索背包，撤離/戰敗確認結算才存入永久背包與熟練度。戰敗暫定每種保留一半向下取整；未結算直接離開可能失去成果。敵人蓄力進度條接近填滿時閃避。見 [探索結算](docs/architecture/EXPEDITION.md)。

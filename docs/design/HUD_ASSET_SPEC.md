@@ -16,3 +16,7 @@
 ## 素材
 使用者提供石頭單物件灰底手繪圖，以及 FRONT/SIDE/BACK 三視圖（草地、山谷、荒漠背景）作為參考。單物件圖供 UI icon；三視圖供地形/場景一致性參考，不把含背景整張圖當 sprite。原圖保留、不擅改；本批未上傳原圖或正式素材。
 建議路徑 public/assets/icons/items/primitive/stone.webp、public/assets/sprites/resources/primitive/stone.webp，其他 characters/enemies/environments/ui/hud 分類。UI 輸出256×256透明 PNG/WebP，原始高解析另存；場景 sprite 獨立去背、統一俯視角與光源，落地錨點與碰撞範圍獨立，依小型採集物/大型障礙及環境變體管理。尺寸與視角須待實際素材及相機設定確認。美術由使用者製作，未提供授權的素材不提交。
+
+## Batch 014 follow-up
+
+Stone drawings remain references, no image imported yet. Incremental art integration before formal art batch is recommended as suitable transparent assets become available. Enemy windup bar is an implemented preview telegraph; navigation hidden in exploration for settlement flow, not final HUD. Loot notifications remain provisional.

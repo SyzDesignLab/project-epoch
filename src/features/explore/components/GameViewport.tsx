@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { routeHref } from '../../../app/navigation';
 import { SPAWN_POINT, type WorldPoint } from '../../../game/config/dimensions';
 import { directionFromKey, type Direction } from '../../../game/systems/movement';
 import { nearestResource } from '../../../game/systems/gathering';
@@ -7,7 +8,7 @@ import { gameCatalog } from '../../../data/catalog';
 import type { useLocalSave } from '../../save/useLocalSave';
 import type { EnemyMode } from '../../../game/systems/enemyAI';
 import { startCombat, type CombatAction, type CombatState } from '../../../game/systems/combat';
-import { normalizeMastery } from '../../../core/progression/mastery';
+import { normalizeMastery, masteryKeys } from '../../../core/progression/mastery';
 import type { Character } from '../../../core/model/character';
 import { CombatControls } from './CombatControls';
 import { ExplorationStatus } from './ExplorationStatus';
@@ -53,7 +54,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
   const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = directions; }, []);
 
   useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => { if (!committedRef.current && (expeditionRef.current.gathered.length || expeditionRef.current.enemyDefeated || combatRef.current?.mastery !== initialMastery)) { event.preventDefault(); event.returnValue = ''; } };
+    const warn = (event: BeforeUnloadEvent) => { if (!committedRef.current && (expeditionRef.current.gathered.length || expeditionRef.current.enemyDefeated || masteryKeys.some(key => (combatRef.current?.mastery[key] ?? initialMastery[key]) > initialMastery[key]))) { event.preventDefault(); event.returnValue = ''; } };
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [initialMastery]);
@@ -167,7 +168,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       {!outcome && status === 'ready' && nearby && <ResourcePopup node={nearby} />}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
-      {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { setStatus('loading'); setError(''); setPoint(null); setNearbyId(null); setAttempt((value) => value + 1); }}>重新載入場景</button></div>}
+      {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { setStatus('loading'); setError(''); setPoint(null); setNearbyId(null); setAttempt((value) => value + 1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
       {!outcome && <div className="explore-controls">
         <VirtualJoystick disabled={!alive || status !== 'ready'} onDirections={onDirections} />
         <div className="gather-controls">

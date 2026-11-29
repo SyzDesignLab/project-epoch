@@ -9,3 +9,7 @@ Manual acceptance: keyboard and touch, attack hit/miss/cooldown, enemy windup an
 ## Batch 013
 
 Dodge mastery 0–100, effective cooldown 1500*(1-0.2*points/100), speed 425*(1+0.1*points/100), duration200ms fixed. Dodge speed locked at action start. Award +1 only if actual enemy windup resolves during immunity and current or dodge-origin position is hittable. No empty dodge/ordinary escape award. Old 3-key mastery normalized to fourth key dodge:0. Canvas left mouse attack, solo Ctrl key release dodge, mobile buttons remain. Enemy chase100, windup500. Other rules and manual mastery checkpoint unchanged.
+
+## Batch 014
+
+Mastery now saved on confirmed withdrawal/defeat, not manual checkpoint. Both outcomes preserve earned mastery and restore HP. Orange windup progress bar exposes existing 500ms timing; dodge rule unchanged.
