@@ -5,9 +5,16 @@ import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint } from '../config/di
 import { primitiveObstacles } from '../config/primitiveTerrain';
 import { PlayerEntity } from '../entities/PlayerEntity';
 
-/** Movement preview; no rewards or save mutations. */
+import { primitiveResources } from '../../data/resourceNodes';
+import { nearestResource } from '../systems/gathering';
+import { ResourceEntity } from '../entities/ResourceEntity';
+
+/** Scene emits position and proximity only; React owns the persistent grant. */
 export class PrimitivePreviewScene extends Phaser.Scene {
   private player?: PlayerEntity;
+  private resources: ResourceEntity[] = [];
+  private previousNear: string | null = null;
+  private previousGathered?: readonly string[];
 
   constructor(private readonly bridge: SceneBridge) {
     super('primitive-preview');
@@ -33,6 +40,9 @@ export class PrimitivePreviewScene extends Phaser.Scene {
       terrain.lineStyle(2, 0x5b8670, 1);
       terrain.strokeCircle(x, y, radius);
     }
+    this.resources = primitiveResources.map((node) => new ResourceEntity(this, node));
+    this.previousGathered = undefined;
+    this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
     this.add.text(24, 24, 'ERA 01 / PRIMITIVE PREVIEW', { fontSize: '18px', color: '#8de9df' });
     const marker = this.add.circle(0, 0, 12).setStrokeStyle(2, 0xf2a4d8).setVisible(false);
@@ -45,6 +55,17 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number) {
-    this.player?.update(this.bridge.readDirections(), delta);
+    if (!this.player) return;
+    this.player.update(this.bridge.readDirections(), delta);
+    const position = this.player.position;
+    this.bridge.onPosition(position);
+    const gathered = this.bridge.readGathered();
+    const near = nearestResource(position, gathered)?.id ?? null;
+    if (near !== this.previousNear || gathered !== this.previousGathered) {
+      this.resources.forEach((resource) => resource.refresh(gathered.includes(resource.node.id), resource.node.id === near));
+      if (near !== this.previousNear) this.bridge.onNearby(near);
+      this.previousNear = near;
+      this.previousGathered = gathered;
+    }
   }
 }

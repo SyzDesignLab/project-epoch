@@ -6,4 +6,7 @@ export interface SceneBridge {
   readonly onReady: () => void;
   readonly onInspect: (point: WorldPoint) => void;
   readonly readDirections: () => ReadonlySet<Direction>;
+  readonly readGathered: () => readonly string[];
+  readonly onPosition: (point: WorldPoint) => void;
+  readonly onNearby: (id: string | null) => void;
 }

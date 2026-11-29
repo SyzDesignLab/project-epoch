@@ -11,3 +11,7 @@ Build warning: Vite reports a chunk exceeding 500 kB after minification. Dynamic
 ## Batch 008
 
 PlayerEntity renders a temporary circle, direction marker and saved character name. Exploration requires valid local character. Input source map preserves separate keyboard and pointer sources, normalizes direction vectors, clears on blur/visibility changes/unmount. Direction controls use pointer capture with cancellation; keyboard is scoped to focused viewport. SceneBridge reads directions and passes name. Movement is pure TS: 180 logical px/s, max 100ms delta, <=4px substeps, axis-separated circle collision and inset bounds with player radius. No Arcade Physics, combat, gathering, or position persistence. Character creation still uses a placeholder; final full-body preview and directional sprite assets remain planned. Browser and touch acceptance required.
+
+## Batch 009
+
+Circular VirtualJoystick replaces D-pad; normalized displacement with 22% dead zone and eight sectors feeds existing direction set, no variable speed. Pointer capture and reset on release, cancellation, blur and hidden tab. Keyboard retained. Previous screenshot showed only right button; exact browser rendering cause not verified. Scene emits current position and nearby node changes, reads persisted depletion list; ResourceEntity renders distinct temporary markers. Gathering details in GATHERING.md. Prominent return links top and bottom. No new physics.

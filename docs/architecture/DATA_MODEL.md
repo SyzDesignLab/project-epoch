@@ -20,3 +20,7 @@ Character 新增選用 appearance.outfitId（outfit.* 格式，尚無素材目�
 ## Batch 006
 
 GameState 可選 previewSuppliesClaimed: true，缺省代表未領取；codec 保存，schema 2 相容。相容堆疊需比對 definitionId、rarity、customName、craftedBy 與效果集合，裝備不可堆疊。詳見 INVENTORY.md。舊版程式可能丟失選用欄位，不應降版覆寫。
+
+## Batch 009
+
+Optional GameState.gatheredResourceIds records unique resource.* IDs. Prefix/duplicate validation, codec projection, old saves accepted. Data-driven primitive resource definitions live in src/data/resourceNodes.ts. See GATHERING.md.

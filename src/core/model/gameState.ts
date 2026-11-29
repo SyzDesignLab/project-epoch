@@ -10,6 +10,7 @@ export interface GameState {
   readonly knownRecipeIds: readonly RecipeId[];
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
+  readonly gatheredResourceIds?: readonly string[];
 }
 
 /** Provisional initial data; no persistence, combat or progression behavior. */

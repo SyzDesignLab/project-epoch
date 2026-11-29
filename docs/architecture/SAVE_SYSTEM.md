@@ -15,3 +15,7 @@ Batch 006 新增 mutateState(transform, success)：僅有效槽位且無進行�
 ## Batch 008 local reset
 
 Current visitor mode is a single IndexedDB save, not authenticated login. ResetCharacterPanel requires a deliberate two-step action and exact text 刪除, recommends export first. SaveService.resetCharacter accepts valid slot and repository.replace(expected, null) atomically deletes only matching record; success returns empty slot. Existing invalid slots retain recovery path. No schema change, other origin storage clearing, server deletion or automatic reset. New character has a new UUID. Restore only via existing backup import. Future account binding and server asset validation are deferred.
+
+## Batch 009
+
+Optional gatheredResourceIds (unique resource.* strings) stored by schema 2 codec; absence means none gathered. Gather grants items and records depletion in one mutateState/CAS, no optimistic reward. Imports of earlier backups may roll back depletion; no trust in offline assets. Old clients may drop optional fields; avoid downgrade.

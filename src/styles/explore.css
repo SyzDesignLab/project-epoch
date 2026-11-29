@@ -2,10 +2,18 @@
 .phaser-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; min-width: 0; overflow: hidden; background: #142522; border: 1px solid var(--line); border-radius: var(--radius); }
 .phaser-host { position: absolute; inset: 0; }
 .phaser-host canvas { display: block; }
-
 .phaser-frame:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.direction-controls { display: grid; grid-template: '. up .' 52px 'left down right' 52px / repeat(3, 52px); gap: 0.35rem; justify-content: center; touch-action: none; user-select: none; }
-.direction-controls button { color: var(--text); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius); font-size: 1.5rem; touch-action: none; cursor: pointer; }
-.direction-controls button:active { background: var(--accent); color: var(--bg); }
-.direction-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
-.direction-up { grid-area: up; } .direction-left { grid-area: left; } .direction-down { grid-area: down; } .direction-right { grid-area: right; }
+.explore-controls { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.virtual-joystick { position: relative; width: 124px; height: 124px; flex: 0 0 124px; border-radius: 50%; background: var(--surface-raised); border: 2px solid var(--line); padding: 0; touch-action: none; user-select: none; cursor: grab; color: var(--muted); }
+.virtual-joystick:active { cursor: grabbing; }
+.virtual-joystick:disabled { opacity: 0.45; cursor: not-allowed; }
+.joystick-ring { position: absolute; inset: 19%; border: 1px solid var(--line); border-radius: 50%; pointer-events: none; }
+.joystick-knob { position: absolute; transform: translate(-50%, -50%); width: 34%; height: 34%; border-radius: 50%; background: var(--accent); border: 2px solid var(--text); pointer-events: none; }
+.joystick-tick { position: absolute; font-size: 10px; line-height: 1; pointer-events: none; }
+.tick-top { left: 50%; top: 5%; transform: translateX(-50%); }
+.tick-bottom { left: 50%; bottom: 5%; transform: translateX(-50%); }
+.tick-left { top: 50%; left: 5%; transform: translateY(-50%); }
+.tick-right { top: 50%; right: 5%; transform: translateY(-50%); }
+.gather-controls { display: grid; gap: 0.5rem; flex: 1 1 145px; max-width: 18rem; min-width: 0; }
+.explore-return { display: inline-flex; justify-content: center; align-items: center; justify-self: start; min-height: 44px; padding: 0.6rem 1rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--surface-raised); color: var(--accent); text-decoration: none; font-weight: 600; }
+@media (max-width: 360px) { .virtual-joystick { width: 108px; height: 108px; flex-basis: 108px; } }
