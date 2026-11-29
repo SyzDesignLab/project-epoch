@@ -116,3 +116,20 @@ export function consolidateInventory(state: GameState, catalog: Catalog): GameSt
   }
   return checked({ ...state, inventory }, catalog);
 }
+
+/** Transfer only the selected source into the selected compatible target. */
+export function mergeStacks(state: GameState, catalog: Catalog, sourceId: ItemInstanceId, targetId: ItemInstanceId): GameState {
+  checked(state, catalog);
+  const source = state.inventory.find((item) => item.id === sourceId);
+  const target = state.inventory.find((item) => item.id === targetId);
+  if (!source || !target || sourceId === targetId) throw new Error('請選擇兩個不同的物品堆疊。');
+  if (!canStack(source, target, catalog)) throw new Error('兩個物品堆疊不相容。');
+  const maximum = catalog.items.get(target.definitionId)?.maxStack ?? 1;
+  const moved = Math.min(source.quantity, maximum - target.quantity);
+  if (moved <= 0) throw new Error('目標堆疊已滿。');
+  const inventory = state.inventory.flatMap((item) => {
+    if (item.id === sourceId) return moved === source.quantity ? [] : [{ ...item, quantity: item.quantity - moved }];
+    return item.id === targetId ? [{ ...item, quantity: item.quantity + moved }] : [item];
+  });
+  return checked({ ...state, inventory }, catalog);
+}

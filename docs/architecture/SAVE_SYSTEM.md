@@ -19,3 +19,7 @@ Current visitor mode is a single IndexedDB save, not authenticated login. ResetC
 ## Batch 009
 
 Optional gatheredResourceIds (unique resource.* strings) stored by schema 2 codec; absence means none gathered. Gather grants items and records depletion in one mutateState/CAS, no optimistic reward. Imports of earlier backups may roll back depletion; no trust in offline assets. Old clients may drop optional fields; avoid downgrade.
+
+## Batch 010
+
+mutateState accepts optional onCommitted callback, invoked only after successful CAS save. Targeted merge and renewal use existing atomic mutation path. Renewal removes only current primitive depletion IDs when all nine gathered; preserves inventory. No schema changes.

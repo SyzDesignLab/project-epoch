@@ -24,3 +24,7 @@ GameState 可選 previewSuppliesClaimed: true，缺省代表未領取；codec �
 ## Batch 009
 
 Optional GameState.gatheredResourceIds records unique resource.* IDs. Prefix/duplicate validation, codec projection, old saves accepted. Data-driven primitive resource definitions live in src/data/resourceNodes.ts. See GATHERING.md.
+
+## Batch 010
+
+Three additional primitive material definitions (flint, clay, berries) and corresponding stable resource IDs; old IDs retained. No shape/schema change. Renewal removes current resource IDs from gatheredResourceIds only, after full depletion.

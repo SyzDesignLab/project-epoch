@@ -37,3 +37,7 @@ src/game/entities and systems separate PlayerEntity rendering from pure movement
 ## Batch 009
 
 game/systems/joystick and gathering contain pure input and interaction rules; ResourceEntity renders resources, data/resourceNodes defines content, GameViewport bridges input and persistent mutations. See GATHERING.md and GAME_ENGINE.md.
+
+## Batch 010
+
+Targeted stack rules in core/inventory; useStackDrag handles pointer UI. ResourcePopup and LootNotifications separate from GameViewport; notification triggered by commit success. Expanded data catalog/resource definitions and gathering renewal. See INVENTORY.md and GATHERING.md.

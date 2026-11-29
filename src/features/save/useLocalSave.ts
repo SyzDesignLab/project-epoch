@@ -27,7 +27,7 @@ export function useLocalSave() {
   }, []);
 
   async function run(action: () => Promise<SaveSlot>, success: string) {
-    if (running.current) return;
+    if (running.current) return false;
     running.current = true;
     setBusy(true);
     setError('');
@@ -35,8 +35,10 @@ export function useLocalSave() {
     try {
       setSlot(await action());
       setMessage(success);
+      return true;
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : String(reason));
+      return false;
     } finally {
       running.current = false;
       setBusy(false);
@@ -52,9 +54,9 @@ export function useLocalSave() {
     return run(() => service.commitState(state, slot), success);
   }
 
-  async function mutateState(transform: (state: GameState) => GameState, success: string): Promise<void> {
+  async function mutateState(transform: (state: GameState) => GameState, success: string, onCommitted?: () => void): Promise<void> {
     if (slot?.kind !== 'valid' || running.current) return;
-    await run(() => service.commitState(transform(slot.envelope.state), slot), success);
+    if (await run(() => service.commitState(transform(slot.envelope.state), slot), success)) onCommitted?.();
   }
 
   async function createCharacter(name: string): Promise<void> {

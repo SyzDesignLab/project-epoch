@@ -15,3 +15,7 @@ PlayerEntity renders a temporary circle, direction marker and saved character na
 ## Batch 009
 
 Circular VirtualJoystick replaces D-pad; normalized displacement with 22% dead zone and eight sectors feeds existing direction set, no variable speed. Pointer capture and reset on release, cancellation, blur and hidden tab. Keyboard retained. Previous screenshot showed only right button; exact browser rendering cause not verified. Scene emits current position and nearby node changes, reads persisted depletion list; ResourceEntity renders distinct temporary markers. Gathering details in GATHERING.md. Prominent return links top and bottom. No new physics.
+
+## Batch 010
+
+Resource HUD and loot notices are React overlays; scene bridge unchanged. Future proposal (not implemented): hand-drawn top-down terrain and player sprites, camera follow, immersive HUD with health/minimap, mobile joystick and attack/dodge/interact; current fixed 960x540 grid is placeholder. Enemy/combat/expedition/random-map batches precede formal asset integration and mobile optimization. User supplies Flow art.

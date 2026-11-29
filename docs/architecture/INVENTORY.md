@@ -17,3 +17,7 @@ No equipment, consumption, crafting, trading or item-use effects yet. Formal art
 ## Batch 007 UX
 
 ItemActionDialog uses native modal dialog, scrollable content, manual quantity plus ±10 clamped to 1..current quantity, validated split and two-step discard, visible save feedback. Close by X, ESC or backdrop when not busy; native modal focus isolation and explicit focus restoration. Both native selects use an inset CSS chevron (1rem from right edge; forced-colors fallback). Advanced IDs remain collapsed with plain-language explanation; no changes to item or save contracts. Actual browser validation required.
+
+## Batch 010
+
+mergeStacks transfers only the selected source into the selected compatible target, retaining target ID and overflow in source; validates and persists via CAS. useStackDrag uses pointer capture, 8px movement threshold, hit-testing visible tiles, ghost and target highlighting, suppresses click after drag; normal click opens details. Explicit two-stack selection mode supports keyboard/click and cross-page selection. Drag only between visible occupied tiles, no empty-slot move or reorder. Bulk consolidate remains separate. Browser/touch validation outstanding.
