@@ -62,3 +62,5 @@ Batch 013: 畫布滑鼠左鍵攻擊、單按Ctrl放開閃避，手機按鈕不�
 Batch 014: 採集與擊敗敵人先加入當次探索背包，撤離/戰敗確認結算才存入永久背包與熟練度。戰敗暫定每種保留一半向下取整；未結算直接離開可能失去成果。敵人蓄力進度條接近填滿時閃避。見 [探索結算](docs/architecture/EXPEDITION.md)。
 
 Batch 015: 每次探索生成新seed與地圖配置，現有結算規則不變。見 [隨機地圖](docs/architecture/PROCEDURAL_MAP.md) 與 [美術交付規格](docs/design/HUD_ASSET_SPEC.md)。
+
+Batch 016 石頭素材：已建立載入程式及檔案校驗，七張PNG需上傳至本批分支才能通過完整CI。見 [素材管線](docs/architecture/ASSET_PIPELINE.md) 與 [批次規格](docs/batches/batch-016.md)。

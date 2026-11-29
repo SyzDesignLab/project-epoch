@@ -35,3 +35,7 @@ Scene readPaused freezes combat after withdrawal/defeat. EnemyEntity renders win
 ## Batch 015
 
 SceneBridge passes one PrimitiveMap snapshot to scene, combat, AI and resource rules. Seeded placement, fixed world size. See PROCEDURAL_MAP.md.
+
+## Batch 016
+
+SceneArt preloads registered scene textures and draws aspect-fit bottom-centered images when available. ResourceEntity and terrain use deterministic seed variants. Collision unchanged, missing images use existing geometry. See ASSET_PIPELINE.md; binaries pending.
