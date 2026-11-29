@@ -26,6 +26,6 @@ export function useLootNotifications() {
 
 export function LootNotifications({ notices }: { notices: readonly LootNotice[] }) {
   return <div className="loot-notifications" role="log" aria-live="polite" aria-label="採集通知">
-    {notices.map((notice) => <div className="loot-notice" key={notice.id}>✓ 已採集：{notice.label} ×{notice.quantity}</div>)}
+    {notices.map((notice) => <div className="loot-notice" key={notice.id}>✓ 探索取得：{notice.label} ×{notice.quantity}</div>)}
   </div>;
 }

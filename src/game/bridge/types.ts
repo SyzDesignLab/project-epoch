@@ -7,6 +7,7 @@ import type { Character } from '../../core/model/character';
 import type { CombatAction, CombatState } from '../systems/combat';
 
 export interface SceneBridge {
+  readonly readPaused: () => boolean;
   readonly readCharacter: () => Character;
   readonly readActions: () => ReadonlySet<CombatAction>;
   readonly onCombat: (state: CombatState) => void;

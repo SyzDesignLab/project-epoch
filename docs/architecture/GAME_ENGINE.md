@@ -27,3 +27,7 @@ EnemyEntity and pure enemyAI/health systems add one juvenile raptor with patrol,
 ## Batch 012
 
 Scene owns pure combat step and entities render snapshots. J/K or buttons enqueue one-shot actions; HUD updates on health, mastery and event changes. Movement base135, mastery capped. Temporary combat HP and explicit mastery checkpoint; see COMBAT_MASTERY.md.
+
+## Batch 014
+
+Scene readPaused freezes combat after withdrawal/defeat. EnemyEntity renders windup progress above HP. Expedition-local loot and settlement in EXPEDITION.md. No final art, camera or procedural maps yet.

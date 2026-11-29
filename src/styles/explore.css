@@ -35,3 +35,7 @@
 .combat-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.5rem; }
 .mastery-row { display:grid; gap:0.25rem; margin:0.5rem 0; font-size:0.85rem; }
 .mastery-row progress { width:100%; accent-color:var(--accent); }
+
+.expedition-panel { display:grid; gap:.5rem; padding:1rem; border:1px solid var(--line); border-radius:var(--radius); }
+.expedition-panel ul { margin:.25rem 0; padding-inline-start:1.5rem; }
+.exploration-shell .loot-notifications { bottom:max(1rem, env(safe-area-inset-bottom)); }

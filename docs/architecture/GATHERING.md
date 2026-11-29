@@ -9,3 +9,7 @@ Optional gatheredResourceIds persists in schema 2 and validates unique resource.
 ## Batch 010
 
 Added flint x2, clay x3, wild berries x4; 9 nodes, 29 total units. Original six IDs and quantities unchanged. All current nodes must be exhausted before explicit manual renewal via renewPrimitiveResources. Only primitive node IDs removed from depletion, inventory and unrelated markers preserved; no automatic refresh or reset on entering. Temporary repeatable supply for preview, final expedition/economy rules deferred. ResourcePopup appears on nearest available node within existing 70px range (non-blocking, no automatic harvest). LootNotifications displays success after persisted commit only, 3.2s dismissal, max 4 visible, fixed lower-right with mobile nav spacing. Schema unchanged.
+
+## Batch 014
+
+Active exploration now uses expedition-local node depletion and temporary loot. No immediate permanent grant or manual renewal; new expedition resets nodes. Legacy saved flags retained but ignored by this scene. See EXPEDITION.md.

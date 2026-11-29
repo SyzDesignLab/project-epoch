@@ -3,6 +3,8 @@ import { createInitialGameState } from '../src/core/model/gameState';
 import { encodeSave, SAVE_FORMAT } from '../src/core/save/codec';
 import type { SaveRepository } from '../src/core/save/repository';
 import { SaveConflictError, SaveService } from '../src/core/save/service';
+import { emptyMastery } from '../src/core/progression/mastery';
+import { startExpedition, recordVictory, settleExpedition } from '../src/game/systems/expedition';
 import { gameCatalog } from '../src/data/catalog';
 
 class MemoryRepository implements SaveRepository {
@@ -105,5 +107,24 @@ describe('save service', () => {
     repository.failWrites = true;
     await expect(service.resetCharacter(first)).rejects.toThrow('quota exceeded');
     expect(await service.load()).toEqual(first);
+  });
+});
+
+describe('expedition atomic persistence',()=>{
+  it('does not publish loot or mastery on failed write and rejects stale duplicate submission',async()=>{
+    const {service,repository}=setup();
+    const first=await service.commitState(state,await service.load());
+    const expedition=recordVictory(startExpedition(state.character.id));
+    let id=0;
+    const result=settleExpedition(first.envelope.state,gameCatalog,expedition,'withdrawn',{...emptyMastery,dodge:5},()=>`instance.reward_${++id}`);
+    repository.failWrites=true;
+    await expect(service.commitState(result,first)).rejects.toThrow();
+    expect(await service.load()).toEqual(first);
+    repository.failWrites=false;
+    const saved=await service.commitState(result,first);
+    await expect(service.commitState(result,first)).rejects.toBeInstanceOf(SaveConflictError);
+    expect(await service.load()).toEqual(saved);
+    expect(saved.envelope.state.inventory.reduce((sum,item)=>sum+item.quantity,0)).toBe(6);
+    expect(saved.envelope.state.character.mastery?.dodge).toBe(5);
   });
 });
