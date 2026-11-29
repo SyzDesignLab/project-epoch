@@ -1,41 +1,66 @@
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { sampleJoystick } from '../../../game/systems/joystick';
 import type { Direction } from '../../../game/systems/movement';
 
-const buttons: readonly { direction: Direction; label: string; symbol: string }[] = [
-  { direction: 'up', label: '向上', symbol: '↑' },
-  { direction: 'left', label: '向左', symbol: '←' },
-  { direction: 'down', label: '向下', symbol: '↓' },
-  { direction: 'right', label: '向右', symbol: '→' },
-];
+const CENTER = { x: 0, y: 0 };
 
-export function DirectionControls({ disabled, press, release }: {
+export function VirtualJoystick({ disabled, onDirections }: {
   disabled: boolean;
-  press: (source: string, direction: Direction) => void;
-  release: (source: string) => void;
+  onDirections: (directions: readonly Direction[]) => void;
 }) {
+  const pointer = useRef<number | null>(null);
+  const [offset, setOffset] = useState(CENTER);
+  const reset = useCallback(() => {
+    pointer.current = null;
+    setOffset(CENTER);
+    onDirections([]);
+  }, [onDirections]);
+
+  useEffect(() => {
+    window.addEventListener('blur', reset);
+    document.addEventListener('visibilitychange', reset);
+    return () => {
+      window.removeEventListener('blur', reset);
+      document.removeEventListener('visibilitychange', reset);
+      onDirections([]);
+    };
+  }, [reset, onDirections]);
+
+  useEffect(() => { if (disabled) reset(); }, [disabled, reset]);
+
+  function move(event: PointerEvent<HTMLButtonElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const radius = Math.min(bounds.width, bounds.height) * 0.30;
+    const sample = sampleJoystick((event.clientX - bounds.left - bounds.width / 2) / radius,
+      (event.clientY - bounds.top - bounds.height / 2) / radius);
+    setOffset({ x: sample.x * 30, y: sample.y * 30 });
+    onDirections(sample.directions);
+  }
+
+  function end(event: PointerEvent<HTMLButtonElement>) {
+    if (pointer.current !== event.pointerId) return;
+    reset();
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  }
+
   return (
-    <div className="direction-controls" aria-label="方向控制">
-      {buttons.map(({ direction, label, symbol }) => (
-        <button key={direction} type="button" className={'direction-' + direction} aria-label={label} disabled={disabled}
-          onPointerDown={(event) => {
-            event.preventDefault();
-            event.currentTarget.setPointerCapture(event.pointerId);
-            press('pointer:' + event.pointerId, direction);
-          }}
-          onPointerUp={(event) => release('pointer:' + event.pointerId)}
-          onPointerCancel={(event) => release('pointer:' + event.pointerId)}
-          onLostPointerCapture={(event) => release('pointer:' + event.pointerId)}
-          onKeyDown={(event) => {
-            if (event.key === ' ' || event.key === 'Enter') {
-              event.preventDefault();
-              press('button:' + direction, direction);
-            }
-          }}
-          onKeyUp={(event) => {
-            if (event.key === ' ' || event.key === 'Enter') release('button:' + direction);
-          }}
-          onBlur={() => release('button:' + direction)}
-        >{symbol}</button>
-      ))}
-    </div>
+    <button type="button" className="virtual-joystick" aria-label="移動搖桿，拖曳或使用方向鍵" disabled={disabled}
+      onPointerDown={(event) => {
+        if (disabled || pointer.current !== null || event.button !== 0) return;
+        event.preventDefault();
+        event.currentTarget.focus({ preventScroll: true });
+        pointer.current = event.pointerId;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        move(event);
+      }}
+      onPointerMove={(event) => { if (pointer.current === event.pointerId) move(event); }}
+      onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end} onBlur={reset}>
+      <span className="joystick-ring" aria-hidden="true" />
+      <span className="joystick-tick tick-top" aria-hidden="true">▲</span>
+      <span className="joystick-tick tick-left" aria-hidden="true">◀</span>
+      <span className="joystick-tick tick-right" aria-hidden="true">▶</span>
+      <span className="joystick-tick tick-bottom" aria-hidden="true">▼</span>
+      <span className="joystick-knob" aria-hidden="true" style={{ left: (50 + offset.x) + '%', top: (50 + offset.y) + '%' }} />
+    </button>
   );
 }

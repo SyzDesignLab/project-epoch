@@ -1,0 +1,31 @@
+import type { GameState } from '../../core/model/gameState';
+import type { Catalog } from '../../core/model/catalog';
+import { addItems, createItemId, type ItemIdFactory } from '../../core/inventory/operations';
+import { GATHER_RANGE, primitiveResources, type ResourceNode } from '../../data/resourceNodes';
+import type { WorldPoint } from '../config/dimensions';
+import { isWalkable } from './movement';
+
+export function nearestResource(position: WorldPoint, gathered: readonly string[]): ResourceNode | undefined {
+  if (!isWalkable(position)) return undefined;
+  let distance = GATHER_RANGE;
+  let nearest: ResourceNode | undefined;
+  for (const node of primitiveResources) {
+    if (gathered.includes(node.id)) continue;
+    const next = Math.hypot(position.x - node.x, position.y - node.y);
+    if (next <= distance && (!nearest || next < distance)) { nearest = node; distance = next; }
+  }
+  return nearest;
+}
+
+/** Compute inventory grant and depletion together; caller commits one CAS save. */
+export function gatherResource(state: GameState, catalog: Catalog, nodeId: string, position: WorldPoint, generate: ItemIdFactory = createItemId): GameState {
+  const node = primitiveResources.find((entry) => entry.id === nodeId);
+  if (!node) throw new Error('未知資源點。');
+  if (state.civilization.currentEra !== 'primitive') throw new Error('目前僅支援原始時代採集。');
+  if (state.gatheredResourceIds?.includes(nodeId)) throw new Error('這個資源點已採集。');
+  if (!isWalkable(position) || Math.hypot(position.x - node.x, position.y - node.y) > GATHER_RANGE) {
+    throw new Error('請靠近資源點後再採集。');
+  }
+  const next = addItems(state, catalog, { definitionId: node.itemId, quantity: node.quantity, rarity: 'common', effects: [] }, generate);
+  return { ...next, gatheredResourceIds: [...(state.gatheredResourceIds ?? []), node.id] };
+}

@@ -1,0 +1,35 @@
+import Phaser from 'phaser';
+import type { ResourceNode } from '../../data/resourceNodes';
+
+const colors = { wood: 0xc49a61, stone: 0xa7b8d1, fiber: 0x9bd584 };
+
+export class ResourceEntity {
+  private readonly marker: Phaser.GameObjects.Container;
+  private readonly ring: Phaser.GameObjects.Arc;
+  private readonly label: Phaser.GameObjects.Text;
+
+  constructor(scene: Phaser.Scene, readonly node: ResourceNode) {
+    const color = colors[node.kind];
+    this.ring = scene.add.circle(0, 0, 20, 0x182a26).setStrokeStyle(2, color);
+    const symbol = scene.add.graphics();
+    symbol.fillStyle(color);
+    if (node.kind === 'wood') {
+      symbol.fillRect(-5, -11, 10, 22);
+      symbol.fillCircle(0, -10, 7);
+    } else if (node.kind === 'stone') {
+      symbol.fillPoints([{ x: -11, y: 8 }, { x: -8, y: -7 }, { x: 5, y: -11 }, { x: 12, y: 4 }, { x: 7, y: 10 }], true);
+    } else {
+      symbol.fillEllipse(-6, -3, 9, 18);
+      symbol.fillEllipse(6, -5, 9, 20);
+      symbol.fillRect(-1, -5, 2, 17);
+    }
+    this.label = scene.add.text(0, 26, node.label, { fontSize: '15px', color: '#f5efff' }).setOrigin(0.5, 0);
+    this.marker = scene.add.container(node.x, node.y, [this.ring, symbol, this.label]).setDepth(2);
+  }
+
+  refresh(depleted: boolean, near: boolean) {
+    this.marker.setAlpha(depleted ? 0.24 : 1);
+    this.ring.setStrokeStyle(near && !depleted ? 4 : 2, near && !depleted ? 0xffffff : colors[this.node.kind]);
+    this.label.setText(depleted ? this.node.label + ' · 已採集' : this.node.label);
+  }
+}

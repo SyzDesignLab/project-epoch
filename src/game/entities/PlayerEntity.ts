@@ -18,6 +18,8 @@ export class PlayerEntity {
     }).setOrigin(0.5, 0).setDepth(5);
   }
 
+  get position() { return { x: this.body.x, y: this.body.y }; }
+
   update(directions: ReadonlySet<Direction>, delta: number) {
     const vector = directionVector(directions);
     const next = movePlayer({ x: this.body.x, y: this.body.y }, directions, delta);

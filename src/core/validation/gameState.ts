@@ -56,6 +56,11 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
   if (!isInteger(value.currency)) add('currency', 'Invalid currency');
   if (value.previewSuppliesClaimed !== undefined && value.previewSuppliesClaimed !== true) add('previewSuppliesClaimed', 'Invalid preview supply claim flag');
 
+  const gathered = value.gatheredResourceIds;
+  if (gathered !== undefined && (!Array.isArray(gathered) || hasDuplicates(gathered) || gathered.some((id) => !hasIdPrefix(id, 'resource')))) {
+    add('gatheredResourceIds', 'Invalid gathered resource IDs');
+  }
+
   const known = value.knownRecipeIds;
   if (!Array.isArray(known) || hasDuplicates(known) ||
       known.some((id) => typeof id !== 'string' || !catalog.recipes.has(id))) {

@@ -82,6 +82,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
     })),
     knownRecipeIds: [...valid.knownRecipeIds],
     currency: valid.currency,
+    ...(valid.gatheredResourceIds === undefined ? {} : { gatheredResourceIds: [...valid.gatheredResourceIds] }),
     ...(valid.previewSuppliesClaimed === true ? { previewSuppliesClaimed: true as const } : {}),
   };
   return {
