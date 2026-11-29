@@ -1,8 +1,8 @@
 # 技術架構
 
-現有：React、TypeScript strict、Vite、Vitest、ESLint、Prettier。暫定後續：Phaser 3、Zustand、React Router、CSS Modules、IndexedDB、Playwright；依功能需求與相容性再加入。
+現有：React、TypeScript strict、Vite、Vitest、ESLint、Prettier、Phaser 3.90.0。暫定後續：Zustand、React Router、CSS Modules、IndexedDB、Playwright；依功能需求與相容性再加入。
 
-src/app 負責初始化、導航清單與 useRoute hash 訂閱；src/components/layout 與 ui 為共用布局與元件；src/pages 為頁面；src/core 為純 TypeScript 規則；src/styles/tokens.css 為設計 tokens，shell.css 為布局，global.css 為基礎樣式。當前用原生 hash 導航以支援靜態主機，暫不引入路由套件。九個頁面入口，角色、背包與設定已接入本機資料；其他系統仍為預留。
+src/app 負責初始化、導航清單與 useRoute hash 訂閱；src/components/layout 與 ui 為共用布局與元件；src/pages 為頁面；src/core 為純 TypeScript 規則；src/styles/tokens.css 為設計 tokens，shell.css 為布局，global.css 為基礎樣式。當前用原生 hash 導航以支援靜態主機，暫不引入路由套件。九個頁面入口，角色、背包與設定已接入本機資料；探索提供 Phaser 測試場景，其他系統仍為預留。
 
 未來按需求建立 src/features/{character,inventory,crafting,shop,market,civilization,npc,quests,housing}、game/{scenes,entities,systems,maps,effects}、data、stores、services、hooks、types、utils。各 feature 可細分 components、logic、hooks、services、types、tests。禁止為目錄而建立空檔案。
 
@@ -25,3 +25,7 @@ src/features/character/logic 為純角色建立邏輯，components 為表單與�
 ## Batch 006 背包
 
 src/core/inventory 提供純物品變更規則；features/inventory 包含預覽補給、篩選與介面，InventoryPage 接入 useLocalSave.mutateState。物品與一次性補給標記以單一 CAS 保存。詳見 [INVENTORY.md](INVENTORY.md)。
+
+## Batch 007 引擎與介面回饋
+
+src/game 提供 Phaser 建立、場景、座標與 bridge；GameViewport 非同步載入並管理生命週期。背包 ItemActionDialog 封裝物品詳情與數量操作；詳見 [GAME_ENGINE.md](GAME_ENGINE.md)、[INVENTORY.md](INVENTORY.md)。

@@ -13,3 +13,7 @@ InventoryPanel is rendered only for a valid local character. 24 slots per page, 
 Explicit one-time local claim before gathering is implemented. Data in src/data/previewSupplies.ts, orchestration in features/inventory/logic/claimSupplies.ts. Eight definitions / 37 total units. Existing inventory preserved; same saved state commits both items and optional previewSuppliesClaimed: true. Old saves with absent marker remain valid, but importing a pre-claim backup may permit claim again. Not authenticated rewards. Earlier app versions may drop optional fields when rewriting; do not downgrade. Final game supply rules and retirement remain undecided.
 
 No equipment, consumption, crafting, trading or item-use effects yet. Formal art supplied later; present category glyphs only.
+
+## Batch 007 UX
+
+ItemActionDialog uses native modal dialog, scrollable content, manual quantity plus ±10 clamped to 1..current quantity, validated split and two-step discard, visible save feedback. Close by X, ESC or backdrop when not busy; native modal focus isolation and explicit focus restoration. Both native selects use an inset CSS chevron (1rem from right edge; forced-colors fallback). Advanced IDs remain collapsed with plain-language explanation; no changes to item or save contracts. Actual browser validation required.

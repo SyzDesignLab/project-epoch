@@ -1,0 +1,4 @@
+.explore-viewport { display: grid; gap: var(--space-2); min-width: 0; }
+.phaser-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; min-width: 0; overflow: hidden; background: #142522; border: 1px solid var(--line); border-radius: var(--radius); }
+.phaser-host { position: absolute; inset: 0; }
+.phaser-host canvas { display: block; }

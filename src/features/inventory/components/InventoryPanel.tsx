@@ -2,31 +2,28 @@ import { useState } from 'react';
 import { Panel } from '../../../components/ui/Panel';
 import type { GameState } from '../../../core/model/gameState';
 import type { ItemInstanceId } from '../../../core/model/ids';
-import { consolidateInventory, removeItems, splitStack } from '../../../core/inventory/operations';
+import { consolidateInventory } from '../../../core/inventory/operations';
 import { gameCatalog } from '../../../data/catalog';
 import { previewSupplies } from '../../../data/previewSupplies';
 import { claimPreviewSupplies } from '../logic/claimSupplies';
 import { categoryIcons, categoryLabels, filterInventory, rarityLabels } from '../logic/presentation';
-import { ItemDetails } from './ItemDetails';
+import { ItemActionDialog } from './ItemActionDialog';
 
 const PAGE_SIZE = 24;
 type Mutate = (transform: (state: GameState) => GameState, success: string) => Promise<void>;
 
-export function InventoryPanel({ state, busy, mutate }: { state: GameState; busy: boolean; mutate: Mutate }) {
+export function InventoryPanel({ state, busy, error, message, mutate }: { state: GameState; busy: boolean; error: string; message: string; mutate: Mutate }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [rarity, setRarity] = useState('all');
   const [page, setPage] = useState(0);
   const [selectedId, setSelectedId] = useState<ItemInstanceId | null>(null);
-  const [amount, setAmount] = useState('1');
   const filtered = filterInventory(state.inventory, gameCatalog, query, category, rarity);
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const activePage = Math.min(page, pageCount - 1);
   const visible = filtered.slice(activePage * PAGE_SIZE, (activePage + 1) * PAGE_SIZE);
   const selected = visible.find((item) => item.id === selectedId);
   const definition = selected && gameCatalog.items.get(selected.definitionId);
-  const quantity = Number(amount);
-  const validAmount = Number.isSafeInteger(quantity) && quantity >= 1;
   const total = state.inventory.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -58,8 +55,8 @@ export function InventoryPanel({ state, busy, mutate }: { state: GameState; busy
             if (!entry) return null;
             return (
               <button key={item.id} type="button" className={'inventory-slot rarity-' + item.rarity}
-                aria-pressed={selectedId === item.id} aria-label={(item.customName ?? entry.name) + '，' + rarityLabels[item.rarity] + '，數量 ' + item.quantity}
-                onClick={() => { setSelectedId(item.id); setAmount('1'); }}>
+                aria-haspopup="dialog" aria-pressed={selectedId === item.id} aria-label={(item.customName ?? entry.name) + '，' + rarityLabels[item.rarity] + '，數量 ' + item.quantity}
+                onClick={() => setSelectedId(item.id)}>
                 <span className="item-symbol" aria-hidden="true">{categoryIcons[entry.category]}</span>
                 <span className="item-name">{item.customName ?? entry.name}</span>
                 <span className="item-count">×{item.quantity}</span>
@@ -75,18 +72,8 @@ export function InventoryPanel({ state, busy, mutate }: { state: GameState; busy
         </div>
       </Panel>
       {selected && definition && (
-        <Panel>
-          <ItemDetails item={selected} definition={definition} />
-          <label className="inventory-amount">操作數量<input type="number" min="1" max={selected.quantity} step="1" value={amount} onChange={(e) => setAmount(e.target.value)} disabled={busy} /></label>
-          <div className="save-actions">
-            <button disabled={busy || !validAmount || quantity >= selected.quantity} onClick={() => void mutate((current) => splitStack(current, gameCatalog, selected.id, quantity), '物品已拆分並自動存檔。')}>拆分堆疊</button>
-            <button className="discard-item" disabled={busy || !validAmount || quantity > selected.quantity} onClick={() => {
-              if (window.confirm('確定丟棄 ' + (selected.customName ?? definition.name) + ' ×' + quantity + '？此操作不可復原。')) {
-                void mutate((current) => removeItems(current, gameCatalog, selected.id, quantity), '物品已丟棄並自動存檔。');
-              }
-            }}>丟棄物品</button>
-          </div>
-        </Panel>
+        <ItemActionDialog key={selected.id} item={selected} definition={definition} busy={busy}
+          error={error} message={message} mutate={mutate} onDismiss={() => setSelectedId(null)} />
       )}
     </div>
   );

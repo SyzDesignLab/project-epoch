@@ -20,7 +20,7 @@ export function HomePage({ save }: { save: ReturnType<typeof useLocalSave> }) {
       </Panel>
       <Panel>
         <h2>旅程入口</h2>
-        <p className="muted">選擇一個系統查看開發方向。目前可建立角色、管理背包與存檔，其他玩法仍在開發。</p>
+        <p className="muted">選擇一個系統查看開發方向。目前可建立角色、管理背包與存檔，並預覽 2D 探索場景。</p>
         <div className="portal-grid">
           {navigation.filter((entry) => entry.id !== 'home').map((entry) => (
             <a className="portal" key={entry.id} href={routeHref(entry.id)}>

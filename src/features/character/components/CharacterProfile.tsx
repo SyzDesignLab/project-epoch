@@ -29,7 +29,7 @@ export function CharacterProfile({ state }: { state: GameState }) {
         <div><dt>防禦力</dt><dd>{stats.defense}</dd></div>
         <div><dt>貨幣</dt><dd>{currency}</dd></div>
       </dl>
-      <details className="character-id"><summary>角色識別資訊</summary><p>{character.id}</p></details>
+      <details className="character-id"><summary>進階識別資訊（開發用）</summary><p className="muted">本機角色 ID，用於存檔及資料關聯，並非登入憑證。</p><p>{character.id}</p></details>
       <p className="muted">目前顯示實際存檔屬性；戰鬥與經驗成長機制尚未開放。</p>
     </Panel>
   );

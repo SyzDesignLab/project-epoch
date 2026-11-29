@@ -3,6 +3,7 @@
 @import './save.css';
 @import './character.css';
 @import './inventory.css';
+@import './explore.css';
 
 :root {
   font-family: system-ui, 'Noto Sans TC', sans-serif;
