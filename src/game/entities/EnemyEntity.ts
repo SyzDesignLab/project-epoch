@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import type { EnemyDefinition } from '../../data/enemies';
-import type { WorldPoint } from '../config/dimensions';
-import { spawnEnemy, tickEnemy, type EnemyState } from '../systems/enemyAI';
+import { spawnEnemy, type EnemyState } from '../systems/enemyAI';
 
 export class EnemyEntity {
   private state: EnemyState;
@@ -20,13 +19,13 @@ export class EnemyEntity {
     this.body = scene.add.container(definition.spawn.x, definition.spawn.y, [this.circle, face, background, this.bar, this.caption]).setDepth(4);
   }
 
-  update(player: WorldPoint, delta: number) {
-    const next = tickEnemy(this.state, this.definition, player, delta);
+  render(next: EnemyState, windingUp: boolean) {
     this.body.setPosition(next.position.x, next.position.y);
     if (next.mode !== this.state.mode) {
-      this.circle.setFillStyle(next.mode === 'chase' ? 0xe47780 : 0xa46168);
+
       this.caption.setText(this.definition.name + ' Lv.' + this.definition.level + (next.mode === 'chase' ? ' !' : ''));
     }
+    this.circle.setFillStyle(windingUp ? 0xffbf75 : next.mode === 'chase' ? 0xe47780 : 0xa46168);
     this.bar.setScale(next.health.current / next.health.max, 1);
     this.body.setVisible(next.mode !== 'defeated');
     this.state = next;

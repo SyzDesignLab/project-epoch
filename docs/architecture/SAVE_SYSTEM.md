@@ -23,3 +23,7 @@ Optional gatheredResourceIds (unique resource.* strings) stored by schema 2 code
 ## Batch 010
 
 mutateState accepts optional onCommitted callback, invoked only after successful CAS save. Targeted merge and renewal use existing atomic mutation path. Renewal removes only current primitive depletion IDs when all nine gathered; preserves inventory. No schema changes.
+
+## Batch 012
+
+Optional Character.mastery with three integer 0–100 fields; schema2 codec preserves, missing means zero. Explicit mastery save uses componentwise max and existing CAS; repeated save idempotent. Combat HP not persisted, unsaved mastery lost when leaving/retrying. Gathering retains immediate writes. Settlement pending Batch 013; do not downgrade older client.

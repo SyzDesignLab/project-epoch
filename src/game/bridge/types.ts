@@ -3,7 +3,13 @@ import type { Direction } from '../systems/movement';
 
 import type { EnemyMode } from '../systems/enemyAI';
 
+import type { Character } from '../../core/model/character';
+import type { CombatAction, CombatState } from '../systems/combat';
+
 export interface SceneBridge {
+  readonly readCharacter: () => Character;
+  readonly readActions: () => ReadonlySet<CombatAction>;
+  readonly onCombat: (state: CombatState) => void;
   readonly playerName: string;
   readonly onEnemyMode: (mode: EnemyMode) => void;
   readonly onReady: () => void;

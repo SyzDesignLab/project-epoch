@@ -28,3 +28,7 @@ Optional GameState.gatheredResourceIds records unique resource.* IDs. Prefix/dup
 ## Batch 010
 
 Three additional primitive material definitions (flint, clay, berries) and corresponding stable resource IDs; old IDs retained. No shape/schema change. Renewal removes current resource IDs from gatheredResourceIds only, after full depletion.
+
+## Batch 012
+
+Character.mastery?: {running, attackSpeed, attackPower} each integer0–100. Caps and derived stats in core/progression/mastery.ts; no permanent base stat mutation. Optional field maintains schema2 compatibility.

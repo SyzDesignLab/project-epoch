@@ -23,3 +23,7 @@ Resource HUD and loot notices are React overlays; scene bridge unchanged. Future
 ## Batch 011
 
 EnemyEntity and pure enemyAI/health systems add one juvenile raptor with patrol, chase, return and defeated mode, shared static terrain collisions and temporary health display. React receives mode transitions, shows stored player HP; no damage or enemy save writes. See ENEMY_AI.md. Future loot HUD anchored inside game viewport above right-side action buttons, not page bottom; current toast location stays provisional until HUD layout review.
+
+## Batch 012
+
+Scene owns pure combat step and entities render snapshots. J/K or buttons enqueue one-shot actions; HUD updates on health, mastery and event changes. Movement base135, mastery capped. Temporary combat HP and explicit mastery checkpoint; see COMBAT_MASTERY.md.

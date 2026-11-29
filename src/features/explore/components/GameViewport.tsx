@@ -6,6 +6,10 @@ import { primitiveResources } from '../../../data/resourceNodes';
 import { gameCatalog } from '../../../data/catalog';
 import type { useLocalSave } from '../../save/useLocalSave';
 import type { EnemyMode } from '../../../game/systems/enemyAI';
+import { startCombat, type CombatAction, type CombatState } from '../../../game/systems/combat';
+import { emptyMastery, mergeMastery } from '../../../core/progression/mastery';
+import type { Character } from '../../../core/model/character';
+import { CombatControls } from './CombatControls';
 import { ExplorationStatus } from './ExplorationStatus';
 import { ResourcePopup } from './ResourcePopup';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
@@ -13,6 +17,9 @@ import { VirtualJoystick } from './DirectionControls';
 
 export function GameViewport({ playerName, save }: { playerName: string; save: ReturnType<typeof useLocalSave> }) {
   const { notices, notify } = useLootNotifications();
+  const actionQueue = useRef(new Set<CombatAction>());
+  const characterRef = useRef<Character | undefined>(undefined);
+  const [combat, setCombat] = useState<CombatState | null>(null);
   const held = useRef(new Map<string, Direction>());
   const stick = useRef<readonly Direction[]>([]);
   const position = useRef<WorldPoint>(SPAWN_POINT);
@@ -25,15 +32,18 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
   const [nearbyId, setNearbyId] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const state = save.slot?.kind === 'valid' ? save.slot.envelope.state : undefined;
+  const currentCharacter = state?.character;
+  useEffect(() => { characterRef.current = currentCharacter; }, [currentCharacter]);
+  const alive = !combat || combat.health.current > 0;
   const gatheredIds = state?.gatheredResourceIds;
   const nearby = primitiveResources.find((node) => node.id === nearbyId && !gatheredIds?.includes(node.id));
   const allDepleted = primitiveResources.every((node) => gatheredIds?.includes(node.id));
-  const canGather = status === 'ready' && !save.busy && state?.civilization.currentEra === 'primitive' && Boolean(nearby);
+  const canGather = alive && status === 'ready' && !save.busy && state?.civilization.currentEra === 'primitive' && Boolean(nearby);
   const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = directions; }, []);
 
   useEffect(() => { gathered.current = gatheredIds ?? []; }, [gatheredIds]);
   useEffect(() => {
-    const clear = () => { held.current.clear(); stick.current = []; };
+    const clear = () => { held.current.clear(); stick.current = []; actionQueue.current.clear(); };
     window.addEventListener('blur', clear);
     document.addEventListener('visibilitychange', clear);
     return () => { window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', clear); clear(); };
@@ -56,6 +66,9 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       }, 15000);
       game = createGame(host, {
         playerName,
+        readCharacter: () => { if (!characterRef.current) throw new Error('角色尚未載入'); return characterRef.current; },
+        readActions: () => { const next = new Set(actionQueue.current); actionQueue.current.clear(); return next; },
+        onCombat: (next) => { if (active) setCombat(next); },
         onEnemyMode: (mode) => { if (active) setEnemyMode(mode); },
         readDirections: () => new Set([...held.current.values(), ...stick.current]),
         readGathered: () => gathered.current,
@@ -70,15 +83,21 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     });
     return () => {
       active = false;
-      held.current.clear(); stick.current = [];
+      held.current.clear(); stick.current = []; actionQueue.current.clear();
       clearTimeout(timer);
       game?.destroy(true);
       host.remove();
     };
   }, [attempt, playerName]);
 
+  function act(action: CombatAction) { if (status === 'ready' && alive) actionQueue.current.add(action); }
+  function checkpoint() {
+    if (!combat || !state || save.busy) return;
+    const earned = combat.mastery;
+    void save.mutateState(current => ({ ...current, character: { ...current.character, mastery: mergeMastery(current.character.mastery ?? emptyMastery, earned) } }), '熟練度已保存。');
+  }
   function gather() {
-    if (status !== 'ready' || save.busy || !state || state.civilization.currentEra !== 'primitive') return;
+    if (!alive || status !== 'ready' || save.busy || !state || state.civilization.currentEra !== 'primitive') return;
     const location = position.current;
     const node = nearestResource(location, state.gatheredResourceIds ?? []);
     if (!node) return;
@@ -88,9 +107,10 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
 
   return (
     <div className="explore-viewport" onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) { held.current.clear(); stick.current = []; }
+      if (!event.currentTarget.contains(event.relatedTarget)) { held.current.clear(); stick.current = []; actionQueue.current.clear(); }
     }} onKeyDown={(event) => {
       if (status !== 'ready' || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (['j','k'].includes(event.key.toLowerCase())) { event.preventDefault(); if (!event.repeat) act(event.key.toLowerCase()==='j'?'attack':'dodge'); return; }
       if (event.key.toLowerCase() === 'e') { event.preventDefault(); if (!event.repeat) gather(); return; }
       const direction = directionFromKey(event.key);
       if (!direction) return;
@@ -99,7 +119,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     }} onKeyUp={(event) => {
       if (directionFromKey(event.key)) { event.preventDefault(); held.current.delete('key:' + event.code); }
     }}>
-      {state && <ExplorationStatus character={state.character} mode={enemyMode} />}
+      {state && <ExplorationStatus character={state.character} mode={enemyMode} health={combat?.health ?? startCombat(state.character).health} />}
       <div className="explore-map-wrap">
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => event.currentTarget.focus({ preventScroll: true })} aria-label="原始時代探索場景，方向鍵或 WASD 移動，E 採集" />
       {status === 'ready' && nearby && <ResourcePopup node={nearby} />}
@@ -107,19 +127,21 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { setStatus('loading'); setError(''); setPoint(null); setNearbyId(null); setAttempt((value) => value + 1); }}>重新載入場景</button></div>}
       <div className="explore-controls">
-        <VirtualJoystick disabled={status !== 'ready'} onDirections={onDirections} />
+        <VirtualJoystick disabled={!alive || status !== 'ready'} onDirections={onDirections} />
         <div className="gather-controls">
           <p aria-live="polite">{nearby ? '附近：' + nearby.label + ' ×' + nearby.quantity : '靠近資源點即可採集'}</p>
           <button type="button" className="character-primary" disabled={!canGather} onClick={gather}>{save.busy ? '儲存中…' : '採集資源（E）'}</button>
           <small className="muted">已採集 {primitiveResources.filter((node) => gatheredIds?.includes(node.id)).length} / {primitiveResources.length} 處</small>
         </div>
       </div>
-      {allDepleted && <div className="save-actions"><button type="button" disabled={save.busy} onClick={() => void save.mutateState(renewPrimitiveResources, '本區資源已更新，原有物品保留。')}>重新整理本區資源</button></div>}
+      {combat && state && <CombatControls combat={combat} saved={state.character.mastery ?? emptyMastery} baseAttack={state.character.stats.attack} ready={status==='ready'} busy={save.busy} act={act} checkpoint={checkpoint} />}
+      {!alive && <div className="save-actions"><p role="alert">本次戰鬥失敗。可先保存熟練度，再重新進入測試。</p><button type="button" disabled={save.busy} onClick={() => { if (window.confirm('重新開始會捨棄尚未保存的熟練度，確定？')) { setCombat(null); setStatus('loading'); setNearbyId(null); setAttempt(v=>v+1); } }}>重新開始戰鬥</button></div>}
+      {alive && allDepleted && <div className="save-actions"><button type="button" disabled={save.busy} onClick={() => void save.mutateState(renewPrimitiveResources, '本區資源已更新，原有物品保留。')}>重新整理本區資源</button></div>}
       <LootNotifications notices={notices} />
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}
       {point && <small className="muted">檢視座標 X {point.x} / Y {point.y}</small>}
-      <p className="muted">拖曳搖桿移動；電腦點擊畫布後使用 WASD／方向鍵，靠近資源按 E 或採集按鈕。</p>
+      <p className="muted">拖曳搖桿移動；電腦點擊畫布後使用 WASD／方向鍵，靠近資源按 E 或採集按鈕；J 攻擊、K 閃避。離開前請保存熟練度。</p>
     </div>
   );
 }

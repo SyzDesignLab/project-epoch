@@ -30,11 +30,11 @@ export function isWalkable(point: WorldPoint): boolean {
 }
 
 /** Bounded time steps and axis-separated collision allow sliding without crossing obstacles. */
-export function movePlayer(position: WorldPoint, directions: ReadonlySet<Direction>, deltaMs: number): WorldPoint {
+export function movePlayer(position: WorldPoint, directions: ReadonlySet<Direction>, deltaMs: number, speed = PLAYER_SPEED): WorldPoint {
   if (!Number.isFinite(deltaMs) || deltaMs <= 0) return position;
   const vector = directionVector(directions);
   if (!vector.x && !vector.y) return position;
-  const distance = PLAYER_SPEED * Math.min(deltaMs, 100) / 1000;
+  const distance = speed * Math.min(deltaMs, 100) / 1000;
   return moveWithCollision(position, vector, distance);
 }
 
