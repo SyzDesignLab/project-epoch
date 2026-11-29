@@ -35,7 +35,7 @@ npm run build
 
 - [GitHub Pages 開發預覽](docs/architecture/PAGES_PREVIEW.md)
 
-開發預覽網址：https://syzdesignlab.github.io/project-epoch/ 。Batch 005 部署工作已成功，每批合併後自動部署。Batch 006 部署成功；Batch 007 部署成功；Batch 008 部署成功；Batch 009 需合併後更新。
+開發預覽網址：https://syzdesignlab.github.io/project-epoch/ 。Batch 005 部署工作已成功，每批合併後自動部署。Batch 006 部署成功；Batch 007 部署成功；Batch 008 部署成功；Batch 009 部署成功；Batch 010 需合併後更新。
 
 - [背包架構](docs/architecture/INVENTORY.md)
 
@@ -49,4 +49,6 @@ npm run build
 
 - [資源採集架構](docs/architecture/GATHERING.md)
 
-靠近資源點按 E 或採集按鈕，獲得物品並保存耗盡標記；本批每個資源點僅可採一次。綠色大圓仍為障礙；返回據點位於探索頁上下方。
+靠近資源點按 E 或採集按鈕，獲得物品並保存耗盡標記；每區九處資源全部採完後可手動更新。綠色大圓仍為障礙；返回據點位於探索頁上下方。
+
+背包可直接將指定堆疊拖曳至相容目標，或使用選擇兩堆模式。探索靠近資源會顯示詳情浮窗，採集成功後右下角短暫通知。
