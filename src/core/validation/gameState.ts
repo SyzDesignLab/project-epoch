@@ -1,0 +1,82 @@
+import type { Catalog } from '../model/catalog';
+import { isEraId } from '../model/civilization';
+import { hasIdPrefix } from '../model/ids';
+import { rarities } from '../model/item';
+import { validEffects } from './catalog';
+import { hasDuplicates, isInteger, isName, isRecord } from './primitives';
+
+export interface ValidationIssue {
+  readonly path: string;
+  readonly message: string;
+}
+
+/** Checks untrusted runtime data; returns issues rather than mutating input. */
+export function validateGameState(value: unknown, catalog: Catalog): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const add = (path: string, message: string) => issues.push({ path, message });
+  if (!isRecord(value)) return [{ path: '$', message: 'Expected game state object' }];
+
+  const character = value.character;
+  if (!isRecord(character)) add('character', 'Expected character object');
+  else {
+    if (!hasIdPrefix(character.id, 'player')) add('character.id', 'Invalid player ID');
+    if (!isName(character.name)) add('character.name', 'Invalid name');
+    if (!isInteger(character.level, 1)) add('character.level', 'Invalid level');
+    if (!isInteger(character.experience)) add('character.experience', 'Invalid experience');
+    const stats = character.stats;
+    if (!isRecord(stats)) add('character.stats', 'Expected stats object');
+    else {
+      if (!isInteger(stats.maxHealth, 1)) add('character.stats.maxHealth', 'Invalid maximum health');
+      if (!isInteger(stats.health) || !isInteger(stats.maxHealth, 1) || stats.health > stats.maxHealth) {
+        add('character.stats.health', 'Health outside valid range');
+      }
+      if (!isInteger(stats.attack)) add('character.stats.attack', 'Invalid attack');
+      if (!isInteger(stats.defense)) add('character.stats.defense', 'Invalid defense');
+    }
+  }
+
+  const civilization = value.civilization;
+  if (!isRecord(civilization)) add('civilization', 'Expected civilization object');
+  else {
+    const unlocked = civilization.unlockedEraIds;
+    const current = civilization.currentEra;
+    if (!isEraId(current) || !catalog.eras.has(current)) add('civilization.currentEra', 'Unknown era');
+    if (!Array.isArray(unlocked) || !unlocked.includes('primitive') || hasDuplicates(unlocked) ||
+        unlocked.some((id) => !isEraId(id) || !catalog.eras.has(id))) {
+      add('civilization.unlockedEraIds', 'Invalid unlocked eras');
+    }
+    if (!Array.isArray(unlocked) || !unlocked.includes(current)) {
+      add('civilization.currentEra', 'Current era must be unlocked');
+    }
+  }
+
+  if (!isInteger(value.currency)) add('currency', 'Invalid currency');
+
+  const known = value.knownRecipeIds;
+  if (!Array.isArray(known) || hasDuplicates(known) ||
+      known.some((id) => typeof id !== 'string' || !catalog.recipes.has(id))) {
+    add('knownRecipeIds', 'Invalid known recipes');
+  }
+
+  if (!Array.isArray(value.inventory)) add('inventory', 'Expected item array');
+  else {
+    const seen = new Set<string>();
+    value.inventory.forEach((item: unknown, index: number) => {
+      const path = 'inventory[' + index + ']';
+      if (!isRecord(item)) { add(path, 'Expected item object'); return; }
+      if (typeof item.id !== 'string' || !hasIdPrefix(item.id, 'instance') || seen.has(item.id)) {
+        add(path + '.id', 'Invalid or duplicate instance ID');
+      } else seen.add(item.id);
+      const definition = typeof item.definitionId === 'string' ? catalog.items.get(item.definitionId) : undefined;
+      if (!definition) add(path + '.definitionId', 'Unknown item definition');
+      if (!isInteger(item.quantity, 1) || (definition && item.quantity > definition.maxStack)) {
+        add(path + '.quantity', 'Invalid stack quantity');
+      }
+      if (!rarities.some((rarity) => rarity === item.rarity)) add(path + '.rarity', 'Unknown rarity');
+      if (item.customName !== undefined && !isName(item.customName)) add(path + '.customName', 'Invalid custom name');
+      if (item.craftedBy !== undefined && !hasIdPrefix(item.craftedBy, 'player')) add(path + '.craftedBy', 'Invalid creator ID');
+      if (!validEffects(item.effects)) add(path + '.effects', 'Invalid effects');
+    });
+  }
+  return issues;
+}

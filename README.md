@@ -1,6 +1,6 @@
 # Project Epoch
 
-跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前為介面導航預覽，尚無可玩系統。
+跨時代沙盒冒險 RPG；React 網頁遊戲，支援手機與桌面為目標。目前為介面導航預覽及核心資料模型，尚無可玩系統。
 
 ## 開發方式
 
@@ -26,3 +26,5 @@ npm run build
 - [路線圖](ROADMAP.md)
 - [遊戲企劃](docs/design/GDD.md)
 - [技術架構](docs/architecture/ARCHITECTURE.md)
+
+- [核心資料模型](docs/architecture/DATA_MODEL.md)

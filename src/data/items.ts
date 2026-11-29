@@ -1,0 +1,18 @@
+import type { ItemDefinition } from '../core/model/item';
+
+const primitive = { originEra: 'primitive', requiredUseEra: 'primitive', tradeable: true } as const;
+
+/** Small provisional catalog for model validation, not final balance or artwork. */
+export const itemDefinitions: readonly ItemDefinition[] = [
+  { ...primitive, id: 'item.stone', name: '石頭', category: 'material', maxStack: 99 },
+  { ...primitive, id: 'item.wood', name: '木材', category: 'material', maxStack: 99 },
+  { ...primitive, id: 'item.bone', name: '恐龍骨', category: 'material', maxStack: 99 },
+  { ...primitive, id: 'item.fiber', name: '植物纖維', category: 'material', maxStack: 99 },
+  { ...primitive, id: 'item.dinosaur_meat', name: '恐龍肉', category: 'material', maxStack: 99 },
+  { ...primitive, id: 'item.stone_blade', name: '石刀', category: 'weapon', maxStack: 1, baseEffects: [{ kind: 'attack', value: 5 }] },
+  { ...primitive, id: 'item.stone_axe', name: '石斧', category: 'tool', maxStack: 1, baseEffects: [{ kind: 'durability', value: 20 }] },
+  { ...primitive, id: 'item.roasted_meat', name: '烤恐龍肉', category: 'consumable', maxStack: 20 },
+  { ...primitive, id: 'item.blueprint_blade', name: '石刀圖紙', category: 'blueprint', maxStack: 1, recipeId: 'recipe.stone_blade', tradeable: false },
+  { ...primitive, id: 'item.blueprint_axe', name: '石斧圖紙', category: 'blueprint', maxStack: 1, recipeId: 'recipe.stone_axe', tradeable: false },
+  { ...primitive, id: 'item.blueprint_roast', name: '烤肉配方', category: 'blueprint', maxStack: 1, recipeId: 'recipe.roasted_meat', tradeable: false },
+];
