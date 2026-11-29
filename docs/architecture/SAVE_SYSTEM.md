@@ -1,0 +1,9 @@
+# Save System
+
+單一槽位：IndexedDB project-epoch-local（資料庫版本 1）、saves store、primary key，值是 JSON 字串。資料庫版本與存檔 schemaVersion 分離。schemaVersion 2 envelope: format = project-epoch, savedAt = ISO UTC, state = GameState。v1 是合成測試格式，gameState 欄位改為 state；不代表已發行舊版。未知版本拒絕讀入；讀取遷移僅在記憶體，手動存檔或匯入時才寫新格式。
+
+decodeSave 先檢查 UTF-8 1 MiB 上限、JSON、envelope、版本、時間及 GameState 參照，再投影到宣告欄位；不作安全簽章或防作弊。encodeSave 驗證資料及序列化結果。SaveSlot 分 empty / valid / invalid；損毀字串保留，正常提交拒絕覆寫，UI 明確確認後才允許匯入有效檔。若 IndexedDB record 非字串，回報儲存錯誤，無自動刪除。
+
+SaveRepository.replace(expected, next) 在單一 readwrite transaction 比對原字串後寫入，transaction complete 才回報成功；競爭分頁需重新讀取。SaveService 不依賴瀏覽器；IndexedDbSaveRepository 實作儲存邊界。useLocalSave 於 App 啟動載入，所有已提交的狀態變更走 commitState（立即自動保存，不做定時或離頁存檔），成功後才更新畫面；manualSave 使用同一入口。未來系統需將操作後完整 GameState 交給此入口，而非繞過儲存層。測試角色使用暫定固定 ID；正式建立角色留待 Batch 005。
+
+匯入以 JSON 檔案、檔案大小檢查、驗證與明確覆寫確認；匯出下載當前原始字串（含舊版或損毀備份）。瀏覽器儲存可能被清除，無跨裝置同步、無保證永久留存。單槽不代表線上玩家身分；禁止信任匯入資料為線上可交易資產。

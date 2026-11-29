@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './shell.css';
+@import './save.css';
 
 :root {
   font-family: system-ui, 'Noto Sans TC', sans-serif;

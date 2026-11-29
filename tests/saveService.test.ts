@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import { createInitialGameState } from '../src/core/model/gameState';
+import { encodeSave, SAVE_FORMAT } from '../src/core/save/codec';
+import type { SaveRepository } from '../src/core/save/repository';
+import { SaveConflictError, SaveService } from '../src/core/save/service';
+import { gameCatalog } from '../src/data/catalog';
+
+class MemoryRepository implements SaveRepository {
+  raw: string | null = null;
+  failWrites = false;
+  async read() { return this.raw; }
+  async replace(expected: string | null, next: string) {
+    if (this.failWrites) throw new Error('quota exceeded');
+    if (this.raw !== expected) return false;
+    this.raw = next;
+    return true;
+  }
+}
+const time = '2026-01-01T00:00:00.000Z';
+const state = createInitialGameState('player.test', '旅人');
+function setup() {
+  const repository = new MemoryRepository();
+  return { repository, service: new SaveService(repository, gameCatalog, () => time) };
+}
+
+describe('save service', () => {
+  it('loads an empty slot without creating a save', async () => {
+    const { service, repository } = setup();
+    expect(await service.load()).toEqual({ kind: 'empty', raw: null });
+    expect(repository.raw).toBeNull();
+  });
+  it('commits changes and loads the same state in a new service', async () => {
+    const { repository, service } = setup();
+    const first = await service.commitState(state, await service.load());
+    const updated = await service.commitState({ ...state, currency: 12 }, first);
+    expect(await new SaveService(repository, gameCatalog).load()).toEqual(updated);
+    expect(updated.envelope.state.currency).toBe(12);
+  });
+  it('prevents stale overwrites across sessions', async () => {
+    const { service, repository } = setup();
+    const second = new SaveService(repository, gameCatalog);
+    const stale = await second.load();
+    const saved = await service.commitState(state, await service.load());
+    await expect(second.commitState({ ...state, currency: 99 }, stale)).rejects.toBeInstanceOf(SaveConflictError);
+    expect(await service.load()).toEqual(saved);
+  });
+  it('keeps corrupt raw data on load and rejects normal overwrite', async () => {
+    const { repository, service } = setup();
+    repository.raw = 'broken';
+    const slot = await service.load();
+    expect(slot).toMatchObject({ kind: 'invalid', raw: 'broken' });
+    await expect(service.commitState(state, slot)).rejects.toThrow();
+    expect(repository.raw).toBe('broken');
+  });
+  it('validates import before overwriting', async () => {
+    const { service, repository } = setup();
+    const slot = await service.commitState(state, await service.load());
+    await expect(service.importSave('bad', slot)).rejects.toThrow();
+    expect(repository.raw).toBe(slot.raw);
+  });
+  it('can explicitly restore a valid backup over corrupt data', async () => {
+    const { service, repository } = setup();
+    repository.raw = 'broken';
+    const backup = encodeSave(state, gameCatalog, time);
+    const restored = await service.importSave(backup, await service.load());
+    expect(await service.load()).toEqual(restored);
+  });
+  it('reads a legacy envelope without rewriting and saves the current version on commit', async () => {
+    const { repository, service } = setup();
+    const old = JSON.stringify({ format: SAVE_FORMAT, schemaVersion: 1, savedAt: time, gameState: state });
+    repository.raw = old;
+    const loaded = await service.load();
+    expect(loaded).toMatchObject({ kind: 'valid', migrated: true });
+    expect(repository.raw).toBe(old);
+    const saved = await service.commitState(state, loaded);
+    expect(saved.envelope.schemaVersion).toBe(2);
+    expect(saved.raw).not.toBe(old);
+  });
+  it('does not claim success when writes fail', async () => {
+    const { service, repository } = setup();
+    const slot = await service.commitState(state, await service.load());
+    repository.failWrites = true;
+    await expect(service.commitState({ ...state, currency: 2 }, slot)).rejects.toThrow('quota exceeded');
+    expect(repository.raw).toBe(slot.raw);
+  });
+});
