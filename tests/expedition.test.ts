@@ -9,7 +9,7 @@ import type { ItemInstanceId } from '../src/core/model/ids';
 const base=createInitialGameState('player.test','旅人');
 const node=primitiveResources[0]!;
 const fresh=()=>startExpedition(base.character.id);
-const ids=()=>{let n=0;return ():ItemInstanceId=>'instance.test_'+(++n);};
+const ids=()=>{let n=0;return ():ItemInstanceId=>`instance.test_${++n}`;};
 describe('expedition settlement',()=>{
   it('collects only nearby nodes once, without writing inventory',()=>{
     const s=collectNode(fresh(),node.id,node);
