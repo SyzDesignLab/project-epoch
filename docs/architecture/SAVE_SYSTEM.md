@@ -35,3 +35,7 @@ Schema2 mastery accepts previous three keys or all four validated keys; decode n
 ## Batch 014
 
 Settlement commits retained loot, mastery and restored HP together in one CAS, no schema changes. Pending expedition only in memory; refresh/history/crash may lose it. Failed CAS retains pending state while mounted. No durable settlement ID. Old inventory and depletion fields preserved. See EXPEDITION.md.
+
+## Batch 017
+
+Learning consumes one blueprint and adds knownRecipeIds in same CAS. Existing schema2/codec unchanged. Failed write preserves original; stale writes rejected.

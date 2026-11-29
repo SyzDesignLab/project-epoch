@@ -36,3 +36,7 @@ Character.mastery?: {running, attackSpeed, attackPower} each integer0–100. Cap
 ## Batch 013
 
 Mastery adds dodge integer0–100; codec upgrades legacy three-key values without discarding existing points. No save schema version bump.
+
+## Batch 017
+
+Existing RecipeDefinition, blueprint item and knownRecipeIds activated without schema changes. Knowledge is distinct from owned blueprint instance; materials advisory. See BLUEPRINTS_RECIPES.md.

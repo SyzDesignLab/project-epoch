@@ -57,3 +57,7 @@ Pure expedition rules derive loot and settlement; React owns session and confirm
 ## Batch 015
 
 game/maps/primitiveMap owns deterministic layout; shared snapshot passed across bridge and pure rules. Legacy fixed map defaults for old tests. See PROCEDURAL_MAP.md.
+
+## Batch 017
+
+core/recipes/operations owns pure acquisition, learning and material inspection; data/previewBlueprints temporary whitelist, WorkshopPage/RecipeCard UI and existing save CAS. See BLUEPRINTS_RECIPES.md.

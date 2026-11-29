@@ -25,3 +25,7 @@ mergeStacks transfers only the selected source into the selected compatible targ
 ## Batch 016
 
 Reusable ItemIcon maps stone definition to a decorative image with fallback; slots, detail, drag ghost, exploration popup, notification and report use it. Item names and interaction stay unchanged. PNG uploaded and checksum verified; browser acceptance pending.
+
+## Batch 017
+
+Blueprint item detail directs to workshop; learning consumes exact instance, not unrelated stacks or materials. Material inspection aggregates by definition. No manufacturing yet.

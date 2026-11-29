@@ -3,6 +3,8 @@ import { createInitialGameState } from '../src/core/model/gameState';
 import { encodeSave, SAVE_FORMAT } from '../src/core/save/codec';
 import type { SaveRepository } from '../src/core/save/repository';
 import { SaveConflictError, SaveService } from '../src/core/save/service';
+import { claimPreviewBlueprint, learnRecipe } from '../src/core/recipes/operations';
+import { previewBlueprintIds } from '../src/data/previewBlueprints';
 import { emptyMastery } from '../src/core/progression/mastery';
 import { startExpedition, recordVictory, settleExpedition } from '../src/game/systems/expedition';
 import { gameCatalog } from '../src/data/catalog';
@@ -126,5 +128,23 @@ describe('expedition atomic persistence',()=>{
     expect(await service.load()).toEqual(saved);
     expect(saved.envelope.state.inventory.reduce((sum,item)=>sum+item.quantity,0)).toBe(6);
     expect(saved.envelope.state.character.mastery?.dodge).toBe(5);
+  });
+});
+
+describe('blueprint atomic persistence',()=>{
+  it('keeps blueprint on failed write and prevents stale duplicate learning',async()=>{
+    const {service,repository}=setup();
+    const id='recipe.stone_axe' as const;
+    const first=await service.commitState(claimPreviewBlueprint(state,gameCatalog,id,previewBlueprintIds,()=> 'instance.blueprint'),await service.load());
+    const learned=learnRecipe(first.envelope.state,gameCatalog,id,'instance.blueprint');
+    repository.failWrites=true;
+    await expect(service.commitState(learned,first)).rejects.toThrow();
+    expect(await service.load()).toEqual(first);
+    repository.failWrites=false;
+    const saved=await service.commitState(learned,first);
+    await expect(service.commitState(learned,first)).rejects.toBeInstanceOf(SaveConflictError);
+    expect(saved.envelope.state.inventory).toEqual([]);
+    expect(saved.envelope.state.knownRecipeIds).toEqual([id]);
+    expect(await service.load()).toEqual(saved);
   });
 });
