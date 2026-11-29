@@ -1,0 +1,15 @@
+# Inventory system — Batch 006
+
+## Contracts
+
+Core operations accept GameState, Catalog and typed identifiers. Each validates input and resulting state and returns a new state; no direct storage or React dependency. addItems fills compatible stacks and creates bounded stacks up to maxStack, with a 10000-unit per-call safety limit; splitStack uses a fresh ID and retains metadata; removeItems rejects overdraw; consolidateInventory fills earlier compatible stacks in order. Definition, rarity, exact customName, craftedBy and effect kind/value set must match. Effect order is ignored. Gear cannot stack. UUID-based instance IDs are local, checked against existing IDs, not global server identities.
+
+## UI and persistence
+
+InventoryPanel is rendered only for a valid local character. 24 slots per page, responsive columns, name/ID search, category/rarity filters, selected details, amount input, split, consolidate and confirmed discard. No fixed capacity yet; existing 1 MiB save limit remains. GameState updates use useLocalSave.mutateState with the latest captured valid slot, synchronous in-flight guard and SaveService CAS. No optimistic overwrite on failure; reload to resolve multi-tab conflict.
+
+## Preview supplies
+
+Explicit one-time local claim before gathering is implemented. Data in src/data/previewSupplies.ts, orchestration in features/inventory/logic/claimSupplies.ts. Eight definitions / 37 total units. Existing inventory preserved; same saved state commits both items and optional previewSuppliesClaimed: true. Old saves with absent marker remain valid, but importing a pre-claim backup may permit claim again. Not authenticated rewards. Earlier app versions may drop optional fields when rewriting; do not downgrade. Final game supply rules and retirement remain undecided.
+
+No equipment, consumption, crafting, trading or item-use effects yet. Formal art supplied later; present category glyphs only.

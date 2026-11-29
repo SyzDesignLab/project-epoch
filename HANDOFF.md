@@ -6,22 +6,24 @@ Project Epoch：React 網頁遊戲；學習開發，日式賽博龐克、多時�
 
 ## 批次狀態
 
-Batch 001–004 已合併；PR #4 最新 CI 46264861688 成功，main 基準 d533d0d191194fe12ffc27c3ff4086e85bbad6c2。Batch 005 分支 batch/005-character-and-preview。不得代替使用者 Merge；合併與 CI 以 GitHub 實況為準。
+Batch 001–005 已合併；PR #5 CI 46265783357、main CI 46265988739、Pages 46265988706 均成功。main 基準 c9ddf9782cc2d357d62e57924cbe89d286ea42ce。Batch 006 分支 batch/006-inventory；不得替使用者 Merge。CI、合併、部署以 GitHub 實況為準。
+
+Pages 開發預覽：https://syzdesignlab.github.io/project-epoch/ 。已確認 Batch 005 部署工作成功及輸出 URL；未執行真實瀏覽器操作。每批 main 合併後由 Pages workflow 建置。
 
 ## 本次內容
 
-新增角色頁、首次建立名稱驗證、crypto.randomUUID 本機角色 ID、初始生命與攻防、經驗、時代及貨幣顯示。首頁空槽引導建立；建立走既有 commitState 並只允許空槽。原 Batch 004 測試角色保持原 ID/資料，不自動覆寫。Character.appearance 為可選 outfitId 預留欄位，codec 保留且驗證；舊 schema 2 無此欄位仍可讀，沒有 schema 變更。外觀僅符號，尚無換裝或成長操作。
+src/core/inventory/operations.ts 提供不可變新增、拆分、移除、整理及堆疊相容性。相同定義、稀有度、名稱、製作者與效果（順序無關）才可堆疊；裝備 maxStack=1；新 ID 驗證前綴與單背包唯一。src/features/inventory 分 UI 與邏輯；InventoryPage 接入 App 的單一 save hook。24 格分頁（不是容量上限）、搜尋、分類/稀有度、詳情、拆分、合併、明確確認丟棄。mutateState 在已載入有效槽位與同步操作鎖內計算及 CAS 保存，成功才顯示新資料。
 
-應使用者希望提前預覽，Batch 005 加入 .github/workflows/pages.yml；僅 main push 或 main 手動觸發，建置檢查通過後以官方 Pages Actions 部署 dist。Vite 相對 base 與 hash 路由已適用子路徑。Repo Settings > Pages > Build and deployment > Source 必須由使用者設成 GitHub Actions；連接工具無法確認或改此設定。預計網址 https://syzdesignlab.github.io/project-epoch/，尚未部署或驗證。正式上架與 PWA 留 Batch 035。
+採集前提供一次性、玩家主動領取的開發預覽補給（8 類樣本）。GameState 新增可選 previewSuppliesClaimed: true，schema 2 舊檔可讀，codec 保留；同一交易同時寫入物品與標記。匯入較舊備份或修改離線資料可能重置標記，不是防作弊。無自動改寫舊角色、無裝備/消耗/製造/實際交易。無新增依賴。
 
 ## 測試與限制
 
-前批 43 項測試通過；本批新增角色驗證、UUID、初始狀態、外觀 codec、舊存檔相容測試及路由更新，無新增套件。尚未執行真實瀏覽器或 Pages 部署；程式 commit 517b6ef3 的 CI run 46265666592 全通過（npm ci、typecheck、lint、test、build），7 個測試檔共 56 項通過，本批新增 13 項。後續文件提交以最新 PR Checks 為準。既有格式檢查非 CI 閘門。存檔是瀏覽器同 origin 本機資料，localhost 與 Pages 不共享；可匯出匯入。UUID 非線上帳號授權，離線資料不可作可信交易資產。
+前批 56 項測試通過。本批新增背包規則、領取標記、過濾及 codec 測試；PR CI 待驗證。未執行真實瀏覽器或觸控測試；格式檢查非 CI 閘門。單次新增最多 10000 件，24 格是顯示分頁而非容量；保留既有 1 MiB 存檔上限。正式經濟、容量與補給退場規則尚未定案；離線 ID/物資不可作可信交易資產。
 
 ## 下一批
 
-確認 Batch 005 合併後才開始 Batch 006：背包與物品管理、堆疊規則、使用物品的後續契約及資料驗證，走 commitState 保存。Pages 若部署失敗須先檢查 Settings 與 workflow。
+確認 Batch 006 已合併後才開始 Batch 007：Phaser 2D 引擎整合與 React 場景生命週期、畫布及縮放、預留鍵盤/觸控、無正式美術。Batch 008 才做角色移動和碰撞。應先檢查 Batch 006 Pages 部署及 CI。
 
 ## 文件索引
 
-AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md（架構目錄）、docs/batches/batch-005.md 及既有批次紀錄。
+AGENTS.md、README.md、ROADMAP.md、CHANGELOG.md、docs/design/GDD.md、docs/architecture/ARCHITECTURE.md、DATA_MODEL.md、SAVE_SYSTEM.md、PAGES_PREVIEW.md、INVENTORY.md（架構目錄）、docs/batches/batch-006.md 及既有批次紀錄。
