@@ -7,6 +7,7 @@ import { PlayerEntity } from '../entities/PlayerEntity';
 
 import { primitiveResources } from '../../data/resourceNodes';
 import { nearestResource } from '../systems/gathering';
+import { startCombat, stepCombat, type CombatState } from '../systems/combat';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import { primitiveEnemy } from '../../data/enemies';
 import type { EnemyMode } from '../systems/enemyAI';
@@ -14,6 +15,7 @@ import { ResourceEntity } from '../entities/ResourceEntity';
 
 /** Scene emits position and proximity only; React owns the persistent grant. */
 export class PrimitivePreviewScene extends Phaser.Scene {
+  private combat?: CombatState;
   private player?: PlayerEntity;
   private enemy?: EnemyEntity;
   private enemyMode: EnemyMode = 'patrol';
@@ -50,6 +52,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
     this.enemy = new EnemyEntity(this, primitiveEnemy);
+    this.combat = startCombat(this.bridge.readCharacter());
+    this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
     this.add.text(24, 24, 'ERA 01 / PRIMITIVE PREVIEW', { fontSize: '18px', color: '#8de9df' });
@@ -63,11 +67,14 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number) {
-    if (!this.player) return;
-    this.player.update(this.bridge.readDirections(), delta);
-    const position = this.player.position;
+    if (!this.player || !this.combat) return;
+    const before = this.combat;
+    this.combat = stepCombat(before, this.bridge.readCharacter(), this.bridge.readDirections(), this.bridge.readActions(), delta);
+    this.player.render(this.combat);
+    const position = this.combat.position;
     this.bridge.onPosition(position);
-    const mode = this.enemy?.update(position, delta);
+    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft > 0);
+    if (before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) this.bridge.onCombat(this.combat);
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
     const near = nearestResource(position, gathered)?.id ?? null;

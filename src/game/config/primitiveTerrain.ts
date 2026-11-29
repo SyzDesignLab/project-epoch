@@ -1,5 +1,5 @@
 export const PLAYER_RADIUS = 17;
-export const PLAYER_SPEED = 180;
+export { BASE_RUN_SPEED as PLAYER_SPEED } from '../../core/progression/mastery';
 export const WORLD_INSET = 8;
 
 export const primitiveObstacles = [

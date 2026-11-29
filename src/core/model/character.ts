@@ -1,3 +1,4 @@
+import type { Mastery } from '../progression/mastery';
 import type { PlayerId } from './ids';
 
 export interface CharacterStats {
@@ -17,5 +18,6 @@ export interface Character {
   readonly level: number;
   readonly experience: number;
   readonly stats: CharacterStats;
+  readonly mastery?: Mastery;
   readonly appearance?: CharacterAppearance;
 }

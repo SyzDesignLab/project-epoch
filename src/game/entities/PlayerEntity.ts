@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
-import { SPAWN_POINT } from '../config/dimensions';
+import { SPAWN_POINT, type WorldPoint } from '../config/dimensions';
 import { PLAYER_RADIUS } from '../config/primitiveTerrain';
-import { directionVector, movePlayer, type Direction } from '../systems/movement';
+import type { CombatState } from '../systems/combat';
 
 export class PlayerEntity {
   private readonly body: Phaser.GameObjects.Container;
@@ -20,11 +20,10 @@ export class PlayerEntity {
 
   get position() { return { x: this.body.x, y: this.body.y }; }
 
-  update(directions: ReadonlySet<Direction>, delta: number) {
-    const vector = directionVector(directions);
-    const next = movePlayer({ x: this.body.x, y: this.body.y }, directions, delta);
-    if (vector.x || vector.y) this.facing.setRotation(Math.atan2(vector.y, vector.x) + Math.PI / 2);
-    this.body.setPosition(next.x, next.y);
-    this.label.setPosition(next.x, next.y > 485 ? next.y - 43 : next.y + 27);
+  render(state: CombatState) {
+    const next: WorldPoint = state.position;
+    this.facing.setRotation(Math.atan2(state.facing.y,state.facing.x)+Math.PI/2);
+    this.body.setPosition(next.x,next.y).setAlpha(state.health.current===0?0.35:state.dodgeLeft>0?0.55:1);
+    this.label.setPosition(next.x,next.y>485?next.y-43:next.y+27);
   }
 }

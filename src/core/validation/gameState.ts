@@ -1,3 +1,4 @@
+import { validMastery } from '../progression/mastery';
 import type { Catalog } from '../model/catalog';
 import { isEraId } from '../model/civilization';
 import { hasIdPrefix } from '../model/ids';
@@ -26,6 +27,7 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
     if (character.appearance !== undefined && (!isRecord(character.appearance) || !hasIdPrefix(character.appearance.outfitId, 'outfit'))) {
       add('character.appearance', 'Invalid outfit reference');
     }
+    if (character.mastery !== undefined && !validMastery(character.mastery)) add('character.mastery', 'Invalid mastery');
     const stats = character.stats;
     if (!isRecord(stats)) add('character.stats', 'Expected stats object');
     else {

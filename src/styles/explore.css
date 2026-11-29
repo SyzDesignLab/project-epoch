@@ -30,3 +30,8 @@
 .exploration-hp label { display: grid; gap: 0.2rem; }
 .exploration-hp progress { width: 100%; height: 0.65rem; accent-color: var(--accent); }
 .enemy-alert { color: #ffafb0; font-weight: 600; }
+
+.combat-controls { display:grid; gap:0.6rem; padding:0.75rem; border:1px solid var(--line); border-radius:var(--radius); }
+.combat-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.5rem; }
+.mastery-row { display:grid; gap:0.25rem; margin:0.5rem 0; font-size:0.85rem; }
+.mastery-row progress { width:100%; accent-color:var(--accent); }

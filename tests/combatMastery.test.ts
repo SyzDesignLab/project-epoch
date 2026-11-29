@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest';
+import { createInitialGameState } from '../src/core/model/gameState';
+import { emptyMastery, trainMastery, effectiveStats, mergeMastery, validMastery } from '../src/core/progression/mastery';
+import { startCombat, stepCombat, canHit, type CombatAction } from '../src/game/systems/combat';
+import type { Direction } from '../src/game/systems/movement';
+import { encodeSave, decodeSave } from '../src/core/save/codec';
+import { gameCatalog } from '../src/data/catalog';
+
+const initial = createInitialGameState('player.test','旅人');
+const character = initial.character;
+const none = new Set<Direction>();
+const actions = (...a: CombatAction[]) => new Set(a);
+const start = () => { const s = startCombat(character); return { ...s, position: { x:575,y:120 }, enemy: { ...s.enemy, mode:'chase' as const } }; };
+describe('bounded mastery',()=>{
+  it('limits each skill and computes the designed caps',()=>{
+    const m = { running:100, attackSpeed:100, attackPower:100 };
+    expect(trainMastery(m,'running',50)).toEqual(m);
+    expect(effectiveStats(5,m)).toEqual({ speed:168.75, attackInterval:520, attack:7 });
+    expect(effectiveStats(5,emptyMastery)).toEqual({ speed:135, attackInterval:650, attack:5 });
+  });
+  it('rejects invalid values and preserves other skills',()=>{
+    expect(validMastery({ ...emptyMastery,running:101 })).toBe(false);
+    expect(validMastery({ ...emptyMastery,running:1.5 })).toBe(false);
+    expect(trainMastery(emptyMastery,'running',3)).toEqual({ ...emptyMastery,running:3 });
+    expect(()=>trainMastery(emptyMastery,'running',-1)).toThrow();
+  });
+  it('checkpoints absolute progress without duplicate gains',()=>{
+    const earned={ ...emptyMastery,running:10 };
+    expect(mergeMastery(earned,earned)).toEqual(earned);
+    expect(mergeMastery(earned,{...emptyMastery,attackPower:3})).toEqual({...earned,attackPower:3});
+  });
+  it('round trips optional mastery and rejects excessive points',()=>{
+    const state={...initial,character:{...character,mastery:{...emptyMastery,running:12}}};
+    expect(decodeSave(encodeSave(state,gameCatalog,'2026-01-01T00:00:00.000Z'),gameCatalog)).toMatchObject({ok:true,envelope:{state}});
+    expect(()=>encodeSave({...state,character:{...character,mastery:{...emptyMastery,running:101}}},gameCatalog,'2026-01-01T00:00:00.000Z')).toThrow();
+  });
+});
+describe('combat preview',()=>{
+  it('hits in range, trains skills and respects cooldown',()=>{
+    const s=stepCombat(start(),character,none,actions('attack'),16);
+    expect(s.enemy.health.current).toBe(26);
+    expect(s.mastery.attackSpeed).toBe(1);
+    expect(s.mastery.attackPower).toBe(1);
+    expect(stepCombat(s,character,none,actions('attack'),16).enemy.health.current).toBe(26);
+  });
+  it('misses out of range and grants no skill points',()=>{
+    const s=stepCombat(startCombat(character),character,none,actions('attack'),16);
+    expect(s.enemy.health.current).toBe(30);
+    expect(s.mastery).toEqual(emptyMastery);
+  });
+  it('does not hit through terrain',()=>expect(canHit({x:60,y:110},{x:190,y:110},150)).toBe(false));
+  it('telegraphs before damaging and clamps HP',()=>{
+    let s=stepCombat(start(),character,none,actions(),16);
+    expect(s.windupLeft).toBe(400);
+    for(let i=0;i<4;i++)s=stepCombat(s,character,none,actions(),100);
+    expect(s.health.current).toBe(96);
+    const dying={...start(),health:{current:1,max:100},windupLeft:1};
+    const dead=stepCombat(dying,character,none,actions(),16);
+    expect(dead.health.current).toBe(0);
+    expect(stepCombat(dead,character,new Set(['right']),actions('attack'),100)).toBe(dead);
+  });
+  it('dodges with invulnerability and cooldown',()=>{
+    const s=stepCombat({...start(),windupLeft:1},character,none,actions('dodge'),16);
+    expect(s.health.current).toBe(100);
+    expect(s.dodgeWait).toBe(1500);
+    expect(s.position.y).toBeGreaterThan(120);
+    expect(stepCombat(s,character,none,actions('dodge'),100).dodgeWait).toBe(1400);
+  });
+  it('trains only actual normal movement, not idle or wall pushing',()=>{
+    let s=startCombat(character);
+    for(let i=0;i<8;i++)s=stepCombat(s,character,new Set(['right']),actions(),100);
+    expect(s.mastery.running).toBe(1);
+    const wall={...s,position:{x:935,y:270},runRemainder:0};
+    expect(stepCombat(wall,character,new Set(['right']),actions(),100).mastery.running).toBe(1);
+  });
+  it('defeats an enemy and stops its attacks',()=>{
+    const s=start();
+    const next=stepCombat({...s,enemy:{...s.enemy,health:{current:1,max:30}},windupLeft:1},character,none,actions('attack'),16);
+    expect(next.enemy.mode).toBe('defeated');
+    expect(next.health.current).toBe(100);
+    expect(next.mastery.attackPower).toBe(4);
+  });
+});
