@@ -11,6 +11,7 @@ export function ExpeditionPanel({ expedition, outcome, committed, busy, mastery,
   const lines=outcome?settlementLines(expedition,outcome):expeditionLoot(expedition).map(line=>({...line,kept:line.quantity,lost:0}));
   return <section className="expedition-panel">
     <h2>{outcome?(outcome==='withdrawn'?'成功撤離':'探索戰敗'):'當次探索背包'}</h2>
+    <small className="muted">地圖種子：{expedition.map.seed.toString(16).padStart(8,'0')}</small>
     <p className="muted">{outcome?(committed?'結算成功，保留物資與熟練度已保存。':'待結算：確認後一次保存物資及熟練度。'):'本次物資尚未進入永久背包，請先結算再離開。'}</p>
     {lines.length===0?<p>尚無探索物資。</p>:<ul>{lines.map(line=><li key={line.id}>{gameCatalog.items.get(line.id)?.name??line.id} ×{line.quantity}{outcome?' · 保留 '+line.kept+' / 損失 '+line.lost:''}</li>)}</ul>}
     {outcome&&<><h3>熟練度成長（全部保留）</h3><ul>{masteryKeys.map(key=><li key={key}>{labels[key]} +{Math.max(0,mastery[key]-initial[key])}</li>)}</ul>
