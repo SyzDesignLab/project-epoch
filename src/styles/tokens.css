@@ -1,0 +1,15 @@
+:root {
+  --bg: #100e1a;
+  --surface: #191626;
+  --surface-raised: #231d34;
+  --line: #443957;
+  --text: #f5efff;
+  --muted: #c2b7d4;
+  --accent: #8de9df;
+  --pink: #f2a4d8;
+  --focus: #fff3a9;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --radius: 0.75rem;
+}

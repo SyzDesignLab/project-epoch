@@ -2,7 +2,9 @@
 
 現有：React、TypeScript strict、Vite、Vitest、ESLint、Prettier。暫定後續：Phaser 3、Zustand、React Router、CSS Modules、IndexedDB、Playwright；依功能需求與相容性再加入。
 
-src/app 負責初始化；src/core 為純 TypeScript 規則；src/styles 為全域樣式。未來按需求建立 src/pages、components、features/{character,inventory,crafting,shop,market,civilization,npc,quests,housing}、game/{scenes,entities,systems,maps,effects}、data、stores、services、hooks、types、utils。各 feature 可細分 components、logic、hooks、services、types、tests。禁止為目錄而建立空檔案。
+src/app 負責初始化、導航清單與 useRoute hash 訂閱；src/components/layout 與 ui 為共用布局與元件；src/pages 為頁面；src/core 為純 TypeScript 規則；src/styles/tokens.css 為設計 tokens，shell.css 為布局，global.css 為基礎樣式。當前用原生 hash 導航以支援靜態主機，暫不引入路由套件。八頁均為預留入口，尚無遊戲資料。
+
+未來按需求建立 src/features/{character,inventory,crafting,shop,market,civilization,npc,quests,housing}、game/{scenes,entities,systems,maps,effects}、data、stores、services、hooks、types、utils。各 feature 可細分 components、logic、hooks、services、types、tests。禁止為目錄而建立空檔案。
 
 React 管理 UI，Phaser 管理逐幀遊戲與碰撞；透過明確事件介面傳遞狀態，避免每幀觸發 React 渲染。遊戲內容採資料驅動，物品定義與實例分離，存檔需版本遷移。未來市場以伺服器權威資產、原子交易及驗證為原則；本機存檔不可直接成為可交易資產。
 

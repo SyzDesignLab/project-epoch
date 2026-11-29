@@ -1,22 +1,23 @@
+@import './tokens.css';
+@import './shell.css';
+
 :root {
-  font-family: system-ui, sans-serif;
-  color: #f1e9ff;
-  background: #171322;
+  font-family: system-ui, 'Noto Sans TC', sans-serif;
+  color: var(--text);
+  background: var(--bg);
   font-synthesis: none;
   color-scheme: dark;
+  line-height: 1.6;
 }
-
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+a { color: var(--accent); }
+button { font: inherit; }
+a:focus-visible, button:focus-visible, main:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
-
-body {
-  margin: 0;
-  min-width: 280px;
-}
-
-main {
-  max-width: 60rem;
-  margin: auto;
-  padding: 3rem 1.25rem;
-}
+h1, h2, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2; }
+h2 { font-size: 1.2rem; }
+.muted { color: var(--muted); }
