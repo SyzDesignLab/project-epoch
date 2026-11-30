@@ -4,3 +4,6 @@
 
 ## 驗收
 古文明鎖定/解鎖但未切換、兩普通路線任務條件、隱藏路線領獎前不可見；確認取消不存檔、選擇後刷新/切回原始仍保留，不能重選；原有玩法可繼續、失敗及多分頁CAS。新增5規則及1 CAS測試，未執行本機npm；PR Checks為準。未操作實際瀏覽器、手機或玩家存檔。另記錄競品、HUD與素材量產提案，未實作提案內其他功能。使用者自行Merge。
+
+## 實際 CI 結果
+CI 46414013081（commit 569b98a）全部成功：npm ci、typecheck、lint（0 errors、2既有 warnings）、36檔277測試、build、七張石頭PNG SHA256。另有建置chunk大小及Actions Node版本警告；最後文件提交以PR Checks為準。
