@@ -43,3 +43,7 @@ Learning consumes one blueprint and adds knownRecipeIds in same CAS. Existing sc
 ## Batch 018
 
 Optional discoveredItems list of unique definitionId/rarity pairs, validated and codec merges currently held inventory. Old missing field accepted, no schema bump. History kept on removal, CAS persists with inventory changes. Import/reset replaces whole history. See CODEX.md.
+
+## Batch 019
+
+Crafting computes all deductions/output/discovery before one existing CAS write; failed/stale write leaves committed state unchanged. No schema bump.

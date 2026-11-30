@@ -39,3 +39,7 @@ SceneBridge passes one PrimitiveMap snapshot to scene, combat, AI and resource r
 ## Batch 016
 
 SceneArt preloads registered scene textures and draws aspect-fit bottom-centered images when available. ResourceEntity and terrain use deterministic seed variants. Collision unchanged, missing images use existing geometry. See ASSET_PIPELINE.md; all seven binaries uploaded and verified by CI; actual browser rendering pending.
+
+## Batch 019 HD render
+
+World stays 960×540, render buffer 1920×1080; main camera zoom2 centered on world center, text resolution2, antialias and smooth filtering. FIT CSS scale unchanged. Fixed 4x pixel count; no dynamic DPR, 4K, camera following, or GPU benchmark. Browser input/visual verification pending. See batch-019.md.

@@ -65,3 +65,7 @@ core/recipes/operations owns pure acquisition, learning and material inspection;
 ## Batch 018
 
 core/codex owns discovery and display projection, core/recipes/quality owns source policy, CodexPage reuses inventory presentation. No real source event integration yet.
+
+## Batch 019
+
+core/crafting owns deterministic plan and grant, CraftControls owns quantity input/preview/confirmation; game/config/renderResolution separates buffer from world units.

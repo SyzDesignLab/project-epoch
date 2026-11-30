@@ -6,3 +6,7 @@ WorkshopPage and RecipeCard display existing definitions, status/filters/require
 ## Batch 018
 
 RecipeDefinition.blueprintRarity governs new grants; source policy in core/recipes/quality.ts, grantBlueprint checks allowed source and era but real event/payment integration pending. Preview low-tier only; legacy instance rarity unchanged. Codex learned via knownRecipeIds, hidden high-tier projection. See CODEX.md.
+
+## Batch 019
+
+Learned recipes now support deterministic ordinary crafting with count, stock and era validation. See CRAFTING.md. Optional materials and probabilistic quality deferred.
