@@ -30,11 +30,15 @@ export type ItemDefinition = BaseItemDefinition & (
   | { readonly category: 'blueprint'; readonly recipeId: RecipeId }
 );
 
+export const workmanshipGrades=['rough','imperfect','flawless','masterwork'] as const;
+export interface Workmanship { readonly grade:typeof workmanshipGrades[number]; readonly defect?:EffectKind }
+
 export interface ItemInstance {
   readonly id: ItemInstanceId;
   readonly definitionId: ItemDefinitionId;
   readonly quantity: number;
   readonly rarity: Rarity;
+  readonly workmanship?: Workmanship;
   readonly customName?: string;
   readonly craftedBy?: PlayerId;
   readonly effects: readonly ItemEffect[];

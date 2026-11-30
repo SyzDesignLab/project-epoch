@@ -1,3 +1,4 @@
+import { smithStatus,addSmithXp,makeWorkmanship } from './smithing';
 import type { Catalog } from '../model/catalog';
 import type { GameState } from '../model/gameState';
 import type { RecipeId, ItemInstanceId, ItemDefinitionId } from '../model/ids';
@@ -22,7 +23,8 @@ export function inspectCraft(state:GameState,catalog:Catalog,id:RecipeId){
   const status=inspectRecipe(state,catalog,recipe);
   const eraReady=status.eraReady&&state.civilization.unlockedEraIds.includes(output.requiredUseEra);
   const maximum=status.learned&&eraReady?Math.max(0,Math.min(MAX_CRAFT_BATCH,Math.floor(10000/recipe.output.quantity),...status.materials.map(x=>Math.floor(x.held/x.quantity)))):0;
-  return {learned:status.learned,eraReady,maximum,outputQuantity:recipe.output.quantity};
+  const smith=smithStatus(state,recipe,output);
+  return {learned:status.learned,eraReady,maximum,basicMaximum:smith.basicReady?maximum:0,smith,outputQuantity:recipe.output.quantity};
 }
 /** Default allocation uses lower rarity first, then existing inventory order. No implicit random quality bonus. */
 export function planCraft(state:GameState,catalog:Catalog,id:RecipeId,count:number):Consumption[]{
@@ -48,11 +50,14 @@ export function planCraft(state:GameState,catalog:Catalog,id:RecipeId,count:numb
 /** Pure, atomic transition; save once using the existing CAS after all validation and grants succeed. */
 export function craftItems(state:GameState,catalog:Catalog,id:RecipeId,count:number,generate:ItemIdFactory=createItemId):GameState{
   if(validateGameState(state,catalog).length)throw new Error('角色資料無效。');
-  const {recipe}=recipeFor(catalog,id);
+  const {recipe,output}=recipeFor(catalog,id);
+  const smith=smithStatus(state,recipe,output);
+  if(!smith.basicReady)throw new Error('鍛造境界不足，請使用進階試作或練習初始圖紙。');
+  const workmanship=makeWorkmanship(smith.grade,output);
   const plan=planCraft(state,catalog,id,count);
   const spent=plan.reduce((current,line)=>removeItems(current,catalog,line.instanceId,line.quantity),state);
   const oldIds=new Set(state.inventory.map(x=>x.id));
-  return addItems(spent,catalog,{definitionId:recipe.output.definitionId,quantity:recipe.output.quantity*count,rarity:'common',craftedBy:state.character.id,effects:[]},()=>{
+  return addItems(addSmithXp(spent,smith.required,count,true),catalog,{definitionId:recipe.output.definitionId,quantity:recipe.output.quantity*count,rarity:'common',craftedBy:state.character.id,effects:[],...(workmanship?{workmanship}:{})},()=>{
     const next=generate();
     if(oldIds.has(next))throw new Error('製成品識別碼重複。');
     return next;

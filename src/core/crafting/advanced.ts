@@ -1,7 +1,8 @@
+import {smithStatus,addSmithXp,makeWorkmanship} from './smithing';
 import type { Catalog } from '../model/catalog';
 import type { GameState } from '../model/gameState';
 import type { RecipeId, ItemInstanceId } from '../model/ids';
-import { rarities, type ItemEffect, type Rarity } from '../model/item';
+import { rarities, type ItemEffect, type Rarity, type Workmanship } from '../model/item';
 import { isName } from '../validation/primitives';
 import { validateGameState } from '../validation/gameState';
 import { addItems,removeItems,createItemId,type ItemIdFactory } from '../inventory/operations';
@@ -27,6 +28,13 @@ export function craftChances(score:number,extra:boolean):Chance[]{
  {outcome:'rare',percent:12+3*score+(extra?3:0)},
  {outcome:'epic',percent:3+2*score},
  ];
+}
+/** Reweight rarity distribution among successful outcomes to the skill-limited success rate. */
+export function limitChances(chances:readonly Chance[],success:number):Chance[]{
+ const total=100-chances[0]!.percent;
+ const result=chances.map((line,index)=>({...line,percent:index===0?100-success:Math.floor(line.percent*success/total)}));
+ result[1]={outcome:'common',percent:result[1]!.percent+100-result.reduce((sum,x)=>sum+x.percent,0)};
+ return result;
 }
 export function rollOutcome(chances:readonly Chance[],random:()=>number):CraftOutcome{
  const roll=random();
@@ -65,21 +73,26 @@ export function inspectAdvanced(state:GameState,catalog:Catalog,request:Advanced
  }
  const units=plan.reduce((sum,x)=>sum+x.quantity,0);
  const score=Math.min(MAX_MATERIAL_SCORE,Math.floor(plan.reduce((sum,x)=>sum+rarities.indexOf(x.rarity)*x.quantity,0)/units));
- return {recipe,plan,score,effects,chances:craftChances(score,request.extraId!==undefined),customName};
+ const output=catalog.items.get(recipe.output.definitionId)!;
+ const smith=smithStatus(state,recipe,output);
+ const base=craftChances(score,request.extraId!==undefined);
+ const chances=smith.required!==undefined&&smith.required>0?limitChances(base,smith.success):base;
+ return {recipe,plan,score,effects,chances,customName,smith,output};
 }
-export interface AdvancedResult { readonly state:GameState; readonly outcome:CraftOutcome; readonly quantity:number; readonly customName?:string; readonly effects:readonly ItemEffect[] }
+export interface AdvancedResult { readonly state:GameState; readonly outcome:CraftOutcome; readonly quantity:number; readonly customName?:string; readonly effects:readonly ItemEffect[]; readonly workmanship?:Workmanship }
 /** All validation precedes the roll. Failed experiment consumes materials but grants nothing.
  * Caller commits exactly once; do not publish outcome before successful CAS. */
 export function executeAdvanced(state:GameState,catalog:Catalog,request:AdvancedRequest,random:()=>number=Math.random,generate:ItemIdFactory=createItemId):AdvancedResult{
  if(validateGameState(state,catalog).length)throw new Error('角色資料無效。');
  const preview=inspectAdvanced(state,catalog,request);
  const outcome=rollOutcome(preview.chances,random);
- const spent=preview.plan.reduce((s,line)=>removeItems(s,catalog,line.instanceId,line.quantity),state);
+ const spent=addSmithXp(preview.plan.reduce((s,line)=>removeItems(s,catalog,line.instanceId,line.quantity),state),preview.smith.required,1,outcome!=='failure');
  if(outcome==='failure')return {state:spent,outcome,quantity:0,effects:[]};
+ const workmanship=makeWorkmanship(preview.smith.grade,preview.output,random);
  const oldIds=new Set(state.inventory.map(x=>x.id));
  const next=addItems(spent,catalog,{definitionId:preview.recipe.output.definitionId,quantity:preview.recipe.output.quantity,rarity:outcome as Rarity,
-   craftedBy:state.character.id,effects:preview.effects,...(preview.customName?{customName:preview.customName}:{})},()=>{
+   craftedBy:state.character.id,effects:preview.effects,...(workmanship?{workmanship}:{}),...(preview.customName?{customName:preview.customName}:{})},()=>{
    const id=generate();if(oldIds.has(id))throw new Error('製成品識別碼重複。');return id;
  });
- return {state:next,outcome,quantity:preview.recipe.output.quantity,effects:preview.effects,...(preview.customName?{customName:preview.customName}:{})};
+ return {state:next,outcome,quantity:preview.recipe.output.quantity,effects:preview.effects,...(workmanship?{workmanship}:{}),...(preview.customName?{customName:preview.customName}:{})};
 }

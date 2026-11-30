@@ -14,6 +14,8 @@ export interface RecipeDefinition {
   readonly blueprintId: ItemDefinitionId;
   readonly requiredEra: EraId;
   readonly ingredients: readonly MaterialRequirement[];
+  /** Gear only: level for flawless work; level+1 caps workmanship. */
+  readonly smithingLevel?: number;
   readonly optionalMaterialSlots: number;
   readonly output: MaterialRequirement;
   readonly allowCustomName: boolean;

@@ -40,6 +40,7 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (id !== recipe.id || !hasIdPrefix(id, 'recipe') || !isName(recipe.name) ||
         !rarities.includes(recipe.blueprintRarity) || !catalog.eras.has(recipe.requiredEra) || !isInteger(recipe.optionalMaterialSlots) ||
         typeof recipe.allowCustomName !== 'boolean' ||
+        (recipe.smithingLevel!==undefined&&(!isInteger(recipe.smithingLevel)||recipe.smithingLevel>4||!output||!('baseEffects' in output))) ||
         blueprint?.category !== 'blueprint' || blueprint.recipeId !== id ||
         !output || output.category === 'blueprint' ||
         !isInteger(recipe.output.quantity, 1) || recipe.output.quantity > output.maxStack) {

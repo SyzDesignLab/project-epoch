@@ -6,7 +6,7 @@ import { SaveConflictError, SaveService } from '../src/core/save/service';
 import { claimPreviewBlueprint, learnRecipe } from '../src/core/recipes/operations';
 import { previewBlueprintIds } from '../src/data/previewBlueprints';
 import { executeAdvanced } from '../src/core/crafting/advanced';
-import { craftItems } from '../src/core/crafting/operations';
+import { planCraft, craftItems } from '../src/core/crafting/operations';
 import { addItems } from '../src/core/inventory/operations';
 import { emptyMastery } from '../src/core/progression/mastery';
 import { startExpedition, recordVictory, settleExpedition } from '../src/game/systems/expedition';
@@ -181,6 +181,24 @@ describe('advanced crafting persistence',()=>{
   repository.failWrites=false;
   const saved=await service.commitState(result.state,first);
   expect(saved.envelope.state.inventory).toEqual([]);
+  await expect(service.commitState(result.state,first)).rejects.toBeInstanceOf(SaveConflictError);
+ });
+});
+
+describe('smithing atomic persistence',()=>{
+ it('does not persist failed trial XP or loss when save fails; stale replay rejected',async()=>{
+  const {service,repository}=setup();
+  let n=0;const gen=():`instance.${string}`=>`instance.smithsave_${++n}`;
+  let s=addItems({...state,knownRecipeIds:['recipe.stone_axe']},gameCatalog,{definitionId:'item.stone',quantity:2,rarity:'common',effects:[]},gen);
+  s=addItems(s,gameCatalog,{definitionId:'item.wood',quantity:1,rarity:'common',effects:[]},gen);
+  const first=await service.commitState(s,await service.load());
+  const result=executeAdvanced(first.envelope.state,gameCatalog,{recipeId:'recipe.stone_axe',materials:planCraft(first.envelope.state,gameCatalog,'recipe.stone_axe',1)},()=>.99,gen);
+  repository.failWrites=true;
+  await expect(service.commitState(result.state,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const next=await service.commitState(result.state,first);
+  expect(next.envelope.state.smithingXp).toBe(3);expect(next.envelope.state.inventory).toEqual([]);
   await expect(service.commitState(result.state,first)).rejects.toBeInstanceOf(SaveConflictError);
  });
 });

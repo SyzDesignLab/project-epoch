@@ -1,3 +1,5 @@
+import { SmithingStatus } from '../features/crafting/components/SmithingStatus';
+import { workmanshipLabels } from '../core/crafting/smithing';
 import { executeAdvanced,type AdvancedRequest,type AdvancedResult } from '../core/crafting/advanced';
 import { rarityLabels,effectLabels } from '../features/inventory/logic/presentation';
 import { craftItems } from '../core/crafting/operations';
@@ -24,11 +26,12 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
   function advanced(request:AdvancedRequest){
     setResult('');
     let outcome:AdvancedResult|undefined;
-    void save.mutateState(current=>{outcome=executeAdvanced(current,gameCatalog,request);return outcome.state;},'進階製造結果已保存。',()=>{if(outcome)setResult(outcome.outcome==='failure'?'製造失敗：選定材料已消耗，沒有成品。':'製造成功：'+(outcome.customName??gameCatalog.recipes.get(request.recipeId)?.name)+' ×'+outcome.quantity+' · '+rarityLabels[outcome.outcome]+(outcome.effects.length?' · '+outcome.effects.map(e=>effectLabels[e.kind]+' +'+e.value).join('、'):''));});
+    void save.mutateState(current=>{outcome=executeAdvanced(current,gameCatalog,request);return outcome.state;},'進階製造結果已保存。',()=>{if(outcome)setResult(outcome.outcome==='failure'?'製造失敗：選定材料已消耗，沒有成品。':'製造成功：'+(outcome.customName??gameCatalog.recipes.get(request.recipeId)?.name)+' ×'+outcome.quantity+' · '+rarityLabels[outcome.outcome]+(outcome.workmanship?' · '+workmanshipLabels[outcome.workmanship.grade]:'')+(outcome.effects.length?' · '+outcome.effects.map(e=>effectLabels[e.kind]+' +'+e.value).join('、'):''));});
   }
   return <>
     {result&&<Panel><p role="status">{result}</p></Panel>}
     <Panel>
+      <SmithingStatus state={state}/>
       <h2>配方圖鑑 {state.knownRecipeIds.length} / {recipes.length}</h2>
       <p>開發預覽：免費模擬取得尚未學習且未持有的三種原始圖紙（不代表正式掉落）；若丟棄未學習圖紙可重新領取。正式取得途徑待後續開發。學習只消耗圖紙，不需要製造材料。</p>
       <div className="recipe-filters" role="group" aria-label="配方篩選">

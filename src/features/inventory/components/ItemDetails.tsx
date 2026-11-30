@@ -1,3 +1,4 @@
+import {workmanshipLabels,workmanshipStats} from '../../../core/crafting/smithing';
 import { ItemIcon } from '../../../components/ui/ItemIcon';
 import type { ItemDefinition, ItemInstance } from '../../../core/model/item';
 import { gameCatalog } from '../../../data/catalog';
@@ -16,6 +17,7 @@ export function ItemDetails({ item, definition }: { item: ItemInstance; definiti
         <dt>使用需求</dt><dd>{gameCatalog.eras.get(definition.requiredUseEra)?.name}</dd>
         <dt>交易資格（預留）</dt><dd>{definition.tradeable ? '可交易類型' : '不可交易類型'}</dd>
         {item.craftedBy && <><dt>製作者 ID</dt><dd>{item.craftedBy}</dd></>}
+        {item.workmanship&&<><dt>工藝品相</dt><dd>{workmanshipLabels[item.workmanship.grade]}{item.workmanship.defect?' · '+effectLabels[item.workmanship.defect]+'瑕疵':''}</dd><dt>工藝調整後性能</dt><dd>{workmanshipStats(definition,item).map(e=>effectLabels[e.kind]+' '+e.value).join('、')}</dd></>}
         <dt>基礎效果</dt><dd>{'baseEffects' in definition && definition.baseEffects.length ? definition.baseEffects.map((effect) => effectLabels[effect.kind] + ' +' + effect.value).join('、') : '無'}</dd>
         <dt>附加效果</dt><dd>{item.effects.length ? item.effects.map((effect) => effectLabels[effect.kind] + ' +' + effect.value).join('、') : '無'}</dd>
       </dl>
