@@ -8,14 +8,14 @@ import type {GameState} from '../core/model/gameState';
 import type {useLocalSave} from '../features/save/useLocalSave';
 import {categoryIcons,rarityLabels,effectLabels} from '../features/inventory/logic/presentation';
 import {workmanshipLabels} from '../core/crafting/smithing';
-import {parseQuantity} from '../features/inventory/logic/quantity';
+import {parseQuantity,adjustQuantity} from '../features/inventory/logic/quantity';
 
 function TradeRow({name,detail,price,max,busy,action,submit,icon}:{name:string;detail:string;price:number;max:number;busy:boolean;action:string;submit:(n:number)=>void;icon:React.ReactNode}){
  const [quantity,setQuantity]=useState('1');
  const count=parseQuantity(quantity,max);
  return <div className="shop-row"><div className="item-art-row">{icon}<div><strong>{name}</strong><p className="muted">{detail}</p></div></div>
  <p>單價 {price} 錢幣 · {action}上限 {max}</p>
- <div className="quantity-stepper"><button type="button" disabled={busy||!max} onClick={()=>setQuantity(String(Math.max(1,Math.min(max,(Number(quantity)||1)-10))))}>−10</button><input aria-label={name+'交易數量'} inputMode="numeric" value={quantity} disabled={busy} onChange={e=>setQuantity(e.target.value)}/><button type="button" disabled={busy||!max} onClick={()=>setQuantity(String(Math.max(1,Math.min(max,(Number(quantity)||1)+10))))}>+10</button><button type="button" disabled={busy||!max} onClick={()=>setQuantity(String(max))}>最大</button></div>
+ <div className="quantity-stepper"><button type="button" disabled={busy||!max} onClick={()=>setQuantity(adjustQuantity(quantity,-10,max))}>−10</button><input aria-label={name+'交易數量'} inputMode="numeric" value={quantity} disabled={busy} onChange={e=>setQuantity(e.target.value)}/><button type="button" disabled={busy||!max} onClick={()=>setQuantity(adjustQuantity(quantity,10,max))}>+10</button><button type="button" disabled={busy||!max} onClick={()=>setQuantity(String(max))}>最大</button></div>
  <button type="button" className="character-primary" disabled={busy||count===null} onClick={()=>{if(count!==null&&window.confirm(action+' '+name+' ×'+count+'，共 '+price*count+' 錢幣？'))submit(count);}}>{action}{count===null?'':' · '+price*count+' 錢幣'}</button></div>;
 }
 function Shop({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave>}){
