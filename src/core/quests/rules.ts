@@ -15,11 +15,13 @@ export function questView(state:GameState,q:QuestDefinition){
  const ready=lines.every(r=>r.held>=r.quantity);
  return {quest:q,lines,ready,status:progress?.status??(questUnlocked(state,q)?'available':'locked')};
 }
-export function validQuests(value:unknown):boolean{
+export function validQuests(value:unknown,dialogue:unknown):boolean{
  if(!Array.isArray(value)||value.length>questDefinitions.length)return false;
  const ids=new Set<string>();
  for(const p of value){
   if(!isRecord(p)||typeof p.id!=='string'||!findQuest(p.id)||ids.has(p.id)||(p.status!=='accepted'&&p.status!=='claimed'))return false;
+  const q=findQuest(p.id)!;
+  if(!Array.isArray(dialogue)||!dialogue.some(d=>isRecord(d)&&d.npcId===q.npcId&&Array.isArray(d.seenChoices)&&d.seenChoices.includes(q.afterChoice)&&(!q.hidden||d.hiddenUnlocked===true)))return false;
   ids.add(p.id);
  }
  return true;

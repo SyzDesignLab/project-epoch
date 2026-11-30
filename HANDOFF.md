@@ -4,9 +4,13 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–024已合併；main 2cea5e5fbb12f40e99a93bd5f7c1771b36f93add，CI46353116015、Pages46353115999成功。Batch025 分支 batch/025-affinity-furniture-pickup，PR #25（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–025已合併；main 9ecac57a029923a249608e86491ee500c2724c3d，CI46360597254、Pages46360597185成功。Batch026 分支 batch/026-quests-auto-drop，PR #26（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 025 本次內容
+## Batch 026 本次內容
+家具依使用者要求：原長按450ms與抓取偏移保留，pointerup以事件最終座標計算錨點、先清除gesture，再傳入家具ID與座標，合法且移動才直接CAS保存；非法／出界／入口／重疊或取消回原處，不寫存檔；同位置不寫；點擊/鍵盤/旋轉仍用確認，存檔失敗保留原配置。非像素自由擺放。真實手機/滑鼠未驗收。
+任務：data/quests.ts 定義，NPC面板及任務route；朔完成交易話題解鎖旅人的第一筆訂單（交付石5，展示親手石刀1不消耗，20錢幣、優良樹脂2）；澪完成秘密話題解鎖森林深處的迴響（交付骨2，30錢幣、史詩圖紙）。隱藏未解鎖不顯示。接受、即時背包持有/製作者ID判定、確認交付、一次領取；低品質優先扣料，未結算探索物不計，非累計採集/擊殺計數。GameState.quests可選accepted/claimed記錄，合法ID、唯一及對話前提驗證、codec，舊檔從歷史對話解鎖。扣料、錢幣、物品、圖鑑與完成同CAS。史詩骨鳴刃圖紙透過grantBlueprint quest來源，已持有/已學不重發，圖鑑/工坊未學匿名，背包取得後可見實際名稱。骨鳴刃配方骨3石2纖維2、鍛造門檻1、Lv2工藝上限，攻8耐久24、無追加槽、NPC基礎收購16；物品稀有度獨立，裝備能力仍未啟用。暫定內容、獎勵及平衡；無重複任務、放棄、累計計數、獎勵丟棄後補發或世界任務標記。無新依賴/schema變更，不修改使用者存檔。
+
+## Batch 025 既有系統（保留；家具放下方式以026為準）
 家具：商店→我的店鋪，已擺家具任一格長按450ms拿起（滑鼠/觸控Pointer Events），長按前移動>10px取消，pointer capture及相對抓取格偏移，拖動預覽或放開後點目標格，原位置淡化、預覽青/紅框，確認放下才原CAS寫入，取消不寫；指標離格無效、pointercancel/lost capture中止，原點擊/列表/鍵盤/旋轉/收回保留。占地、入口、邊界及物品唯一性不變；已擺格touch-action none，其他地方可捲動。實際手機/桌面手勢未驗收。評分說明修正：吸引力可解鎖NPC對話但不影響實際來訪/營收。NPC入口據點→NPC互動，建立角色後顯示。
 好感：獨立NPC隱藏數值由unique seenChoices的正向話題結尾權重計算（朔交易10/鍛造15/古文明20；澪森林10/店鋪15），上限100，不顯示數值/稱號，不重複刷。暫定稱號萍水相逢、漸識其心、相知相惜、心照不宣、深信不疑、命運之絆預留；現有話題不足滿級。達10好感，每個不同正向話題完成一次25%機率，第2個有效機會保底；舊檔已有話題記錄計好感，重談可補一次未評估機會。DialogueProgress optional hiddenAttempts/hiddenUnlocked，驗證已知正向選擇、歷史、唯一性、保底及秘密狀態；抽取/對話記錄同CAS，刷新/反覆開關/重複話題不重抽，技術寫入失敗重試可重抽。下一輪根節點顯示一次特殊選項，選後保留歷史且續談，兩NPC分別一個故事秘密，暫不發物品/貨幣/圖紙或任務。未做送禮、隨機來訪、伺服器防作弊；內容及機率暫定，公開前端非保密邊界。schema2可選欄，無新依賴。
 
@@ -26,10 +30,10 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批進階自訂名/手動選料/追加白名單/品質/效果仍保留；傳說異常未開放製造。圖鑑取得歷史及圖紙學習、樹脂測試、圖紙品質來源限制保留；正式寶箱/怪物圖紙/NPC/購買未接。1920×1080渲染、960×540邏輯世界、2x相機/文字，實際畫質/點擊/手機效能未驗收；探索4障礙9資源1迅猛龍，撤離100%、戰敗各物資50%向下取整、熟練度全保留、HP回滿；未結算刷新可遺失。七張石頭PNG校驗保留。
 
 ## 驗證與限制
-前批238項；新增6好感、3家具手勢幾何、1 CAS測試。程式 commit b431b2d CI 46354333870 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、32檔248項（新增10）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：長按滑鼠/手機、拖移/放開後點格/取消/旋轉/非法位置/鍵盤/重讀、不同話題/重複話題/隱藏解鎖/續談/舊檔、CAS及多分頁。未實際瀏覽器/手機或使用者存檔操作。既有工程警告、正式美術等限制保留。
+前批248項；新增6任務、2放置合法性及1 CAS測試；既有配方數量測試更新為4。CI待確認。人工驗收：長按、拖移鬆手合法/非法/取消、旋轉與鍵盤、重讀；一般及隱藏任務、材料/親手製造條件、交付扣料、一次獎勵、圖紙學習、CAS與多分頁。未實際瀏覽器/手機或使用者存檔操作；既有工程警告及正式美術限制保留。
 
 ## 下一批
-使用者合併PR #25且main CI/Pages成功後，Batch026 任務系統（條件、進度、一次性獎勵、NPC對話串接），不提前開始。總39批。
+使用者合併PR #26且main CI/Pages成功後，Batch027 科技樹，不提前開始。總39批。
 
 ## 文件索引
-AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
+AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
