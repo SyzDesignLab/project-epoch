@@ -1,3 +1,4 @@
+import {validLayout} from '../decoration/layout';
 import { npcStock } from '../../data/npcShop';
 import { validMastery } from '../progression/mastery';
 import type { Catalog } from '../model/catalog';
@@ -75,11 +76,16 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
     add('knownRecipeIds', 'Invalid known recipes');
   }
 
+  if(value.shopStarterClaimed!==undefined&&value.shopStarterClaimed!==true)add('shopStarterClaimed','Invalid starter furniture claim');
+  const layout=value.shopLayout;
+  const layoutValid=layout===undefined||validLayout(layout,catalog);
+  if(!layoutValid)add('shopLayout','Invalid decoration layout');
   if (!Array.isArray(value.inventory)) add('inventory', 'Expected item array');
   else {
     const seen = new Set<string>();
-    value.inventory.forEach((item: unknown, index: number) => {
-      const path = 'inventory[' + index + ']';
+    const entries=value.inventory.map((item:unknown,index:number)=>({item,path:'inventory['+index+']'}));
+    if(layoutValid&&Array.isArray(layout))layout.forEach((entry,index)=>entries.push({item:entry.item,path:'shopLayout['+index+'].item'}));
+    entries.forEach(({item,path}) => {
       if (!isRecord(item)) { add(path, 'Expected item object'); return; }
       if (typeof item.id !== 'string' || !hasIdPrefix(item.id, 'instance') || seen.has(item.id)) {
         add(path + '.id', 'Invalid or duplicate instance ID');

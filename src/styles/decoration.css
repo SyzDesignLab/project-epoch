@@ -1,0 +1,10 @@
+.decoration-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; padding:5px; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); }
+.decoration-cell { min-width:0; aspect-ratio:1; padding:0; background:#172925; color:var(--muted); border:1px solid #31524a; border-radius:3px; font-size:clamp(.7rem,3vw,1.4rem); }
+.decoration-cell.occupied { background:#524537; border-color:#b69b70; color:#ffdfaa; }
+.decoration-cell.entrance { background:#30384b; color:var(--accent); border-style:dashed; }
+.decoration-cell.ghost-ok { box-shadow:inset 0 0 0 2px #8de9df; }
+.decoration-cell.ghost-bad { box-shadow:inset 0 0 0 2px #ff929e; }
+.decoration-pick { display:block; width:100%; min-height:44px; margin:.3rem 0; padding:.45rem; text-align:left; background:var(--surface-raised); color:var(--text); border:1px solid var(--line); border-radius:var(--radius); overflow-wrap:anywhere; }
+.decoration-pick[aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
+.shop-metrics { display:flex; flex-wrap:wrap; gap:1rem; margin:.6rem 0; }
+.decoration-controls { display:grid; gap:.5rem; margin-top:.6rem; }

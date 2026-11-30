@@ -48,3 +48,7 @@ RecipeDefinition.blueprintRarity, accessory item category, optional GameState.di
 ## Batch 021
 
 Optional recipe smithingLevel, GameState.smithingXp, ItemInstance.workmanship grade/defect; see SMITHING.md.
+
+## Batch 023
+
+PlacedDecoration stores exact item plus integer anchor x/y and rotation; optional shopLayout/shopStarterClaimed, see SHOP_DECORATION.md.

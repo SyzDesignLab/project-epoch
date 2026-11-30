@@ -76,3 +76,5 @@ Batch 020：單組進階製造、自訂名稱、手動材料、追加效果與�
 Batch 021：鍛造境界、初始圖紙練習、瑕疵、工藝上限、XP原子保存。見 [鍛造規格](docs/architecture/SMITHING.md)。
 
 Batch 022：NPC買賣、有限庫存與工藝定價、製造成功品相彩色浮窗。見 [NPC交易](docs/architecture/NPC_TRADE.md)。
+
+Batch 023：我的店鋪8×6格、家具擺放/移動/旋轉/收回、評分預覽。見 [店鋪裝飾](docs/architecture/SHOP_DECORATION.md)。

@@ -17,7 +17,7 @@ export function sellUnitPrice(item:ItemInstance,catalog:Catalog):number{
 export function buyOffers(state:GameState,catalog:Catalog){
  return npcStock.filter(offer=>{
  const d=catalog.items.get(offer.id);
- return d?.tradeable&&d.category==='material'&&state.civilization.unlockedEraIds.includes(d.requiredUseEra);
+ return d?.tradeable&&(d.category==='material'||d.category==='decoration')&&state.civilization.unlockedEraIds.includes(d.requiredUseEra);
  }).map(offer=>({...offer,remaining:offer.stock-(state.npcPurchased?.[offer.id]??0),maximum:Math.min(MAX_TRADE_QUANTITY,offer.stock-(state.npcPurchased?.[offer.id]??0),Math.floor(state.currency/offer.price))}));
 }
 function check(state:GameState,catalog:Catalog,count:number){

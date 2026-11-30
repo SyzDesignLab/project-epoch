@@ -1,3 +1,4 @@
+import type { PlacedDecoration } from './decoration';
 import type { Discovery } from '../codex/discovery';
 import type { Character } from './character';
 import type { CivilizationProgress } from './civilization';
@@ -12,6 +13,8 @@ export interface GameState {
   readonly discoveredItems?: readonly Discovery[];
   readonly smithingXp?: number;
   readonly npcPurchased?: Readonly<Record<string,number>>;
+  readonly shopLayout?: readonly PlacedDecoration[];
+  readonly shopStarterClaimed?: true;
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];
