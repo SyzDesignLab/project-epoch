@@ -79,3 +79,5 @@ Optional quests progress accepted/claimed validated with dialogue prerequisites;
 ## Batch 027
 
 Optional researchedTechIds projected and validated against permanent prerequisites and unlocked eras; atomic material/currency deduction and research/era unlock via CAS. Legacy eras preserved.
+
+Batch 029: optional chapterOneEndingId records a single chapter-one choice. Codec projects the ID; validates known ending and permanent unlocked-era/quest gates, not current era on reload. CAS write, no schema bump.

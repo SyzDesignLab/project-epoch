@@ -88,3 +88,5 @@ Batch 026：NPC任務與一次性獎勵、史詩圖紙、家具鬆手自動放�
 Batch 027：文明科技樹、七研究節點、古文明解鎖資格。見 [科技樹](docs/architecture/TECHNOLOGY_TREE.md)。
 
 Batch 028：文明頁紀元通道、原始與古文明自由往返、古文明遺跡測試探索。見 [跨時代](docs/architecture/ERA_TRAVEL.md)。
+
+Batch 029：文明頁第一章階段性結局、任務條件與存檔；繼續遊玩。見 [章節結局](docs/architecture/CHAPTER_ENDINGS.md) 與 [競品及產品方向提案](docs/design/PRODUCT_DIRECTION.md)。
