@@ -28,6 +28,6 @@ export function TechnologyCard({state,tech,save}:{state:GameState;tech:Technolog
  {view.materials.map(m=><li key={m.definitionId} className={m.held>=m.quantity?'recipe-enough':'recipe-missing'}>{m.held>=m.quantity?'✓':'○'} {gameCatalog.items.get(m.definitionId)?.name} {m.held} / {m.quantity}（消耗）</li>)}
  </ul>
  <button className="character-primary" type="button" disabled={save.busy||!view.ready} onClick={()=>{if(window.confirm('確認消耗標示的研究材料與錢幣？'))void save.mutateState(s=>researchTechnology(s,gameCatalog,tech.id),'研究完成，科技進度已保存。');}}>研究科技</button></>}
- {tech.unlockEra&&<p>研究成果：解鎖{gameCatalog.eras.get(tech.unlockEra)?.name}資格（跨時代切換待後續）。</p>}
+ {tech.unlockEra&&<p>研究成果：解鎖{gameCatalog.eras.get(tech.unlockEra)?.name}資格（解鎖後可於紀元通道切換）。</p>}
  </div></Panel>;
 }

@@ -73,7 +73,7 @@ export function stepCombat(previous: CombatState, character: Character, directio
       const damage = damageAmount(stats.attack,map.enemy.defense);
       s.enemy = { ...s.enemy, health: applyDamage(s.enemy.health,damage) };
       s.mastery = trainMastery(trainMastery(s.mastery,'attackSpeed',1),'attackPower',isDefeated(s.enemy.health)?4:1);
-      say(isDefeated(s.enemy.health)?'擊敗幼年迅猛龍':'命中敵人 −'+damage);
+      say(isDefeated(s.enemy.health)?'擊敗'+map.enemy.name:'命中敵人 −'+damage);
     } else say('攻擊未命中');
   }
   s.enemy = tickEnemy(s.enemy,map.enemy,s.position,dt,map.obstacles);

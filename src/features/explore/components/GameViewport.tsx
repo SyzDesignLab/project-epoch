@@ -3,7 +3,9 @@ import { routeHref } from '../../../app/navigation';
 import { SPAWN_POINT, type WorldPoint } from '../../../game/config/dimensions';
 import { directionFromKey, type Direction } from '../../../game/systems/movement';
 import { nearestResource } from '../../../game/systems/gathering';
-import { generatePrimitiveMap, newMapSeed } from '../../../game/maps/primitiveMap';
+import { newMapSeed } from '../../../game/maps/primitiveMap';
+import { generateEraMap, mapEra } from '../../../game/maps/eraMap';
+import type { PlayableEra } from '../../../core/civilization/operations';
 import { gameCatalog } from '../../../data/catalog';
 import type { useLocalSave } from '../../save/useLocalSave';
 import type { EnemyMode } from '../../../game/systems/enemyAI';
@@ -15,13 +17,13 @@ import { ExplorationStatus } from './ExplorationStatus';
 import { ResourcePopup } from './ResourcePopup';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { ExpeditionPanel } from './ExpeditionPanel';
-import { startExpedition, collectNode, recordVictory, settleExpedition, RAPTOR_LOOT, type Outcome } from '../../../game/systems/expedition';
+import { startExpedition, collectNode, recordVictory, settleExpedition, enemyLoot, type Outcome } from '../../../game/systems/expedition';
 import { VirtualJoystick } from './DirectionControls';
 
-export function GameViewport({ playerName, save }: { playerName: string; save: ReturnType<typeof useLocalSave> }) {
+export function GameViewport({ playerName, save, era }: { playerName: string; era: PlayableEra; save: ReturnType<typeof useLocalSave> }) {
   const { notices, notify } = useLootNotifications();
   const initialCharacter = save.slot?.kind === 'valid' ? save.slot.envelope.state.character : undefined;
-  const [expedition, setExpedition] = useState(() => startExpedition(initialCharacter!.id, generatePrimitiveMap(newMapSeed())));
+  const [expedition, setExpedition] = useState(() => startExpedition(initialCharacter!.id, generateEraMap(era,newMapSeed())));
   const expeditionRef = useRef(expedition);
   const [initialMastery] = useState(() => normalizeMastery(initialCharacter?.mastery));
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -51,7 +53,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
   const map = expedition.map;
   const gatheredIds = expedition.gathered;
   const nearby = map.resources.find((node) => node.id === nearbyId && !gatheredIds?.includes(node.id));
-  const canGather = alive && status === 'ready' && !save.busy && state?.civilization.currentEra === 'primitive' && Boolean(nearby);
+  const canGather = alive && status === 'ready' && !save.busy && state?.civilization.currentEra === mapEra(map) && Boolean(nearby);
   const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = directions; }, []);
 
   useEffect(() => {
@@ -93,7 +95,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
           if (next.enemy.health.current===0 && !expeditionRef.current.enemyDefeated) {
             const updated=recordVictory(expeditionRef.current);
             expeditionRef.current=updated; setExpedition(updated);
-            for(const line of RAPTOR_LOOT) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity,line.id);
+            for(const line of enemyLoot(map)) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity,line.id);
           }
           if(next.health.current===0) { outcomeRef.current='defeated'; setOutcome('defeated'); }
         },
@@ -135,7 +137,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
     } finally { committing.current=false; }
   }
   function gather() {
-    if (!alive || outcomeRef.current || status!=='ready' || save.busy || !state || state.civilization.currentEra!=='primitive') return;
+    if (!alive || outcomeRef.current || status!=='ready' || save.busy || !state || state.civilization.currentEra!==mapEra(map)) return;
     const location=position.current;
     const node=nearestResource(location,expeditionRef.current.gathered,map.resources,map.obstacles);
     if(!node)return;
@@ -167,7 +169,7 @@ export function GameViewport({ playerName, save }: { playerName: string; save: R
       {!outcome && <button type="button" className="explore-return" disabled={status!=='ready'} onClick={withdraw}>撤離並結算 → 返回據點</button>}
       {state && <ExplorationStatus character={state.character} mode={enemyMode} health={combat?.health ?? startCombat(state.character,map).health} />}
       <div className="explore-map-wrap">
-      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label="原始時代探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集" />
+      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集'} />
       {!outcome && status === 'ready' && nearby && <ResourcePopup node={nearby} />}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}

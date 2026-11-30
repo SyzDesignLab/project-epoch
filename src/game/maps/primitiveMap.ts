@@ -5,6 +5,7 @@ import { primitiveObstacles, PLAYER_RADIUS, type Obstacle } from '../config/prim
 import { isWalkable } from '../systems/movement';
 
 export interface PrimitiveMap {
+  readonly era?: 'primitive' | 'ancient';
   readonly seed: number;
   readonly spawn: WorldPoint;
   readonly obstacles: readonly Obstacle[];

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { mapEra } from '../maps/eraMap';
 import { RENDER_SCALE, TEXT_RESOLUTION } from '../config/renderResolution';
 import type { SceneBridge } from '../bridge/types';
 import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint } from '../config/dimensions';
@@ -32,10 +33,11 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   create() {
     // Center the 2x camera on the original logical world; Phaser handles pointer-to-world conversion.
     this.cameras.main.setZoom(RENDER_SCALE).centerOn(WORLD_WIDTH/2,WORLD_HEIGHT/2);
+    const ancient=mapEra(this.bridge.map)==='ancient';
     const grid = this.add.graphics();
-    grid.fillStyle(0x142522, 1);
+    grid.fillStyle(ancient?0x29232e:0x142522, 1);
     grid.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-    grid.lineStyle(1, 0x35564b, 0.55);
+    grid.lineStyle(1, ancient?0x65516c:0x35564b, 0.55);
     for (let x = 0; x <= WORLD_WIDTH; x += GRID_SIZE) {
       grid.lineBetween(x, 0, x, WORLD_HEIGHT);
     }
@@ -45,12 +47,12 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     grid.lineStyle(3, 0x8de9df, 0.55);
     grid.strokeRect(8, 8, WORLD_WIDTH - 16, WORLD_HEIGHT - 16);
     const terrain = this.add.graphics();
-    terrain.fillStyle(0x294238, 1);
+    terrain.fillStyle(ancient?0x66535a:0x294238, 1);
     for (const [index, { x, y, radius }] of this.bridge.map.obstacles.entries()) {
-      const art=sceneImage(this,assetVariant(rockSprites,this.bridge.map.seed,'rock.'+index),x,y+radius*0.75,radius*2,radius*2);
+      const art=ancient?undefined:sceneImage(this,assetVariant(rockSprites,this.bridge.map.seed,'rock.'+index),x,y+radius*0.75,radius*2,radius*2);
       if (art) { art.setDepth(1); continue; }
       terrain.fillCircle(x, y, radius);
-      terrain.lineStyle(2, 0x5b8670, 1);
+      terrain.lineStyle(2, ancient?0xc5a28b:0x5b8670, 1);
       terrain.strokeCircle(x, y, radius);
     }
     this.resources = this.bridge.map.resources.map((node) => new ResourceEntity(this, node,this.bridge.map.seed));
@@ -62,7 +64,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
-    this.add.text(24, 24, 'ERA 01 / SEED '+this.bridge.map.seed.toString(16).padStart(8,'0'), { fontSize: '18px', color: '#8de9df', resolution: TEXT_RESOLUTION });
+    this.add.text(24, 24, (ancient?'ERA 02 / SEED ':'ERA 01 / SEED ')+this.bridge.map.seed.toString(16).padStart(8,'0'), { fontSize: '18px', color: '#8de9df', resolution: TEXT_RESOLUTION });
     const marker = this.add.circle(0, 0, 12).setStrokeStyle(2, 0xf2a4d8).setVisible(false);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       const point = toWorldPoint(pointer.worldX, pointer.worldY);
