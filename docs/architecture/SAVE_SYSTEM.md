@@ -67,3 +67,7 @@ Optional shopLayout and shopStarterClaimed in schema2; exclusive ownership and l
 ## Batch 024
 
 Optional npcDialogue progress array, validated known NPC/node/choice IDs and bounded completion counters, explicit codec projection; each choice/restart existing CAS. Old saves start at root.
+
+## Batch 025
+
+Optional dialogue hiddenAttempts/hiddenUnlocked projected and validated; roll and choice committed together via CAS. Furniture pickup preview is UI-only until confirmed move. Schema2 unchanged.
