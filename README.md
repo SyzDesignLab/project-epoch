@@ -74,3 +74,5 @@ Batch 019：基礎製造、數量與扣料預覽、製作者及圖鑑、探索19
 Batch 020：單組進階製造、自訂名稱、手動材料、追加效果與機率；基礎製造保留。見 [進階製造](docs/architecture/ADVANCED_CRAFTING.md)。
 
 Batch 021：鍛造境界、初始圖紙練習、瑕疵、工藝上限、XP原子保存。見 [鍛造規格](docs/architecture/SMITHING.md)。
+
+Batch 022：NPC買賣、有限庫存與工藝定價、製造成功品相彩色浮窗。見 [NPC交易](docs/architecture/NPC_TRADE.md)。

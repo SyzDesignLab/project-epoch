@@ -9,3 +9,7 @@ Advanced path separate from deterministic basic mode; exact material selection, 
 ## Batch 021
 
 Basic crafting now requires gear recipe threshold; skill snapshot determines workmanship and awards XP atomically. See SMITHING.md.
+
+## Batch 022
+
+Basic and advanced committed success use existing LootNotifications; label actual name/count and grade (rarity fallback), starting grade for basic batch. Failed trial or save produces no success notice.

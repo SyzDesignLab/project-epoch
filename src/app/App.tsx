@@ -4,6 +4,7 @@ import { CharacterPage } from '../pages/CharacterPage';
 import { ExplorePage } from '../pages/ExplorePage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CodexPage } from '../pages/CodexPage';
+import { ShopPage } from '../pages/ShopPage';
 import { WorkshopPage } from '../pages/WorkshopPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { SystemPreviewPage } from '../pages/SystemPreviewPage';
@@ -21,6 +22,7 @@ export function App() {
         route === 'inventory' ? <InventoryPage save={save} /> :
         route === 'codex' ? <CodexPage save={save} /> :
         route === 'crafting' ? <WorkshopPage save={save} /> :
+        route === 'shop' ? <ShopPage save={save} /> :
         route === 'settings' ? <SettingsPage save={save} /> :
         <SystemPreviewPage route={route} />}
     </GameShell>

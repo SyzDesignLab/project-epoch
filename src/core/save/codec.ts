@@ -87,6 +87,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
     })),
     knownRecipeIds: [...valid.knownRecipeIds],
     currency: valid.currency,
+    ...(valid.npcPurchased===undefined?{}:{npcPurchased:{...valid.npcPurchased}}),
     ...(valid.smithingXp===undefined?{}:{smithingXp:valid.smithingXp}),
     ...(history.length || valid.discoveredItems !== undefined ? { discoveredItems: history } : {}),
     ...(valid.gatheredResourceIds === undefined ? {} : { gatheredResourceIds: [...valid.gatheredResourceIds] }),

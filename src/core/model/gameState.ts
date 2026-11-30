@@ -11,6 +11,7 @@ export interface GameState {
   readonly knownRecipeIds: readonly RecipeId[];
   readonly discoveredItems?: readonly Discovery[];
   readonly smithingXp?: number;
+  readonly npcPurchased?: Readonly<Record<string,number>>;
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];

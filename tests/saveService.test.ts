@@ -7,6 +7,7 @@ import { claimPreviewBlueprint, learnRecipe } from '../src/core/recipes/operatio
 import { previewBlueprintIds } from '../src/data/previewBlueprints';
 import { executeAdvanced } from '../src/core/crafting/advanced';
 import { planCraft, craftItems } from '../src/core/crafting/operations';
+import { buyNpc,sellNpc } from '../src/core/trade/operations';
 import { addItems } from '../src/core/inventory/operations';
 import { emptyMastery } from '../src/core/progression/mastery';
 import { startExpedition, recordVictory, settleExpedition } from '../src/game/systems/expedition';
@@ -200,5 +201,24 @@ describe('smithing atomic persistence',()=>{
   const next=await service.commitState(result.state,first);
   expect(next.envelope.state.smithingXp).toBe(3);expect(next.envelope.state.inventory).toEqual([]);
   await expect(service.commitState(result.state,first)).rejects.toBeInstanceOf(SaveConflictError);
+ });
+});
+
+describe('NPC trade CAS',()=>{
+ it('preserves coins and stock on failed purchase; stale purchase and sale rejected',async()=>{
+  const {service,repository}=setup();
+  const first=await service.commitState({...state,currency:100},await service.load());
+  const bought=buyNpc(first.envelope.state,gameCatalog,'item.stone',2,()=> 'instance.trade');
+  repository.failWrites=true;
+  await expect(service.commitState(bought,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(bought,first);
+  await expect(service.commitState(bought,first)).rejects.toBeInstanceOf(SaveConflictError);
+  const sale=sellNpc(saved.envelope.state,gameCatalog,'instance.trade',1);
+  const final=await service.commitState(sale,saved);
+  await expect(service.commitState(sale,saved)).rejects.toBeInstanceOf(SaveConflictError);
+  expect(final.envelope.state.currency).toBe(92);
+  expect(final.envelope.state.npcPurchased).toEqual({'item.stone':2});
  });
 });
