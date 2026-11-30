@@ -1,3 +1,5 @@
+import { AdvancedCraftControls } from './AdvancedCraftControls';
+import type { AdvancedRequest } from '../../../core/crafting/advanced';
 import { CraftControls } from './CraftControls';
 import { ItemIcon } from '../../../components/ui/ItemIcon';
 import { Panel } from '../../../components/ui/Panel';
@@ -10,7 +12,7 @@ import { gameCatalog } from '../../../data/catalog';
 import { previewBlueprintIds } from '../../../data/previewBlueprints';
 import { categoryIcons, rarityLabels } from '../../inventory/logic/presentation';
 
-export function RecipeCard({state,recipe,busy,claim,learn,craft}:{state:GameState;recipe:RecipeDefinition;busy:boolean;claim:(id:RecipeId)=>void;learn:(id:RecipeId,instance:ItemInstanceId)=>void;craft:(id:RecipeId,count:number)=>void}) {
+export function RecipeCard({state,recipe,busy,claim,learn,craft,advanced}:{state:GameState;recipe:RecipeDefinition;busy:boolean;claim:(id:RecipeId)=>void;learn:(id:RecipeId,instance:ItemInstanceId)=>void;craft:(id:RecipeId,count:number)=>void;advanced:(request:AdvancedRequest)=>void}) {
   const status=inspectRecipe(state,gameCatalog,recipe);
   const output=gameCatalog.items.get(recipe.output.definitionId);
   const blueprint=gameCatalog.items.get(recipe.blueprintId);
@@ -38,7 +40,7 @@ export function RecipeCard({state,recipe,busy,claim,learn,craft}:{state:GameStat
       </li>;
     })}</ul>
     <p>{status.materialsReady?'材料充足':'材料不足'} · {status.learned&&status.eraReady&&status.materialsReady?'已符合基礎製造條件':'尚未符合全部製造條件'}</p>
-    <p className="muted">預留追加材料欄：{recipe.optionalMaterialSlots} · {recipe.allowCustomName?'未來可自訂名稱':'固定名稱'}。進階品質與追加材料尚未開放。</p>
-    {status.learned&&<CraftControls state={state} id={recipe.id} busy={busy} craft={craft}/>}
+    <p className="muted">追加材料欄：{recipe.optionalMaterialSlots} · {recipe.allowCustomName?'可自訂名稱':'固定名稱'}。基礎與進階製造可自由選擇。</p>
+    {status.learned&&<><CraftControls state={state} id={recipe.id} busy={busy} craft={craft}/><AdvancedCraftControls state={state} id={recipe.id} busy={busy} craft={advanced}/></>}
   </Panel>;
 }

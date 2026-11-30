@@ -12,3 +12,10 @@
 .craft-controls { display:grid; gap:var(--space-1); border-top:1px solid var(--line); padding-top:var(--space-2); min-width:0; }
 .craft-controls ul { margin:0; padding-inline-start:1.25rem; }
 .craft-controls > button { min-height:44px; }
+
+.advanced-stack { display:grid; grid-template-columns:minmax(0,1fr) 4rem; gap:.5rem; align-items:center; margin:.4rem 0; }
+.craft-controls fieldset { min-width:0; border:1px solid var(--line); border-radius:var(--radius); }
+.craft-controls input:not([type=checkbox]),.craft-controls select { min-width:0; max-width:100%; min-height:44px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:.4rem; }
+.craft-chances { list-style:none; padding:0!important; }
+.craft-chances li { display:grid; grid-template-columns:3rem minmax(0,1fr) 3rem; align-items:center; gap:.5rem; }
+.craft-chances progress { width:100%; accent-color:var(--accent); }
