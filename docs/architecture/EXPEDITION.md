@@ -6,3 +6,5 @@ Scene pauses via readPaused, avoids combat after outcome. Normal nav hidden in e
 ## Batch 015
 
 Expedition stores generated PrimitiveMap in memory; loot derived from its own resource nodes. One seed per entry, error reload same seed resets pending expedition after confirmation. No durable seed/resume.
+
+Batch 028: settlement checks the expedition map era against active and unlocked era; victory loot depends on map era. See ERA_TRAVEL.md.

@@ -86,3 +86,5 @@ Batch 025：家具長按拿起及拖移預覽、NPC隱藏好感與一次性話�
 Batch 026：NPC任務與一次性獎勵、史詩圖紙、家具鬆手自動放置。見 [任務](docs/architecture/QUESTS.md)。
 
 Batch 027：文明科技樹、七研究節點、古文明解鎖資格。見 [科技樹](docs/architecture/TECHNOLOGY_TREE.md)。
+
+Batch 028：文明頁紀元通道、原始與古文明自由往返、古文明遺跡測試探索。見 [跨時代](docs/architecture/ERA_TRAVEL.md)。

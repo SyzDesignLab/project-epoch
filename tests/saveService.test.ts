@@ -1,3 +1,4 @@
+import { travelToEra } from '../src/core/civilization/operations';
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
 import { encodeSave, SAVE_FORMAT } from '../src/core/save/codec';
@@ -318,5 +319,21 @@ describe('technology CAS',()=>{
   expect(saved.envelope.state.researchedTechIds).toEqual(['tech.stonecraft']);
   expect(saved.envelope.state.inventory).toEqual([]);
   await expect(service.commitState(next,first)).rejects.toBeInstanceOf(SaveConflictError);
+ });
+});
+
+describe('era travel CAS',()=>{
+ it('retains old era on failed write and rejects a stale switch',async()=>{
+  const {service,repository}=setup();
+  const first=await service.commitState({...state,civilization:{currentEra:'primitive',unlockedEraIds:['primitive','ancient']}},await service.load());
+  const next=travelToEra(first.envelope.state,gameCatalog,'ancient');
+  repository.failWrites=true;
+  await expect(service.commitState(next,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(next,first);
+  expect(saved.envelope.state.civilization.currentEra).toBe('ancient');
+  await expect(service.commitState(next,first)).rejects.toBeInstanceOf(SaveConflictError);
+  expect(await service.load()).toEqual(saved);
  });
 });

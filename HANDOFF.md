@@ -4,9 +4,13 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–026已合併；main 470a494cd1321c0fd631ddb7ee50576b8c32fff6，CI46376640239、Pages46376640313成功。Batch027 分支 batch/027-technology-tree，PR #27（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–027已合併；main 46a970b0afffcd3718062dbfeebeb34a79cefc98，CI46386941005、Pages46386941096成功。Batch028 分支 batch/028-era-travel（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 027 本次內容
+## Batch 028 本次內容
+紀元通道：研究文明曙光後古文明資格保留；原始與古文明免費雙向切換，僅改currentEra，角色/物資/配方/研究/任務/店鋪共用。既有解鎖存檔相容，未開放時代不可前往但可返回原始。CAS保存，無新增schema或依賴。古文明遺跡使用獨立seed域及原有碰撞生成器、四障礙九資源、紫褐色工程預覽、遺跡守衛Lv2 HP40攻5防1、掉石4燧石2；資源沿用舊物品ID（石9黏土9燧石5木3纖維3莓果2）。原始地圖及掉落維持不變。探索結算依角色與地圖時代驗證，保留撤離100%/戰敗50%向下取整/熟練度全保留。未結算直接離開仍可能失去成果，正常探索隱藏導航。無正式新美術、古文明獨占物品、後續四時代或新科技。名稱、數值、視覺暫定。
+驗證：新增5規則及1 CAS測試，尚未執行；以PR Checks實際結果為準。未操作真實瀏覽器或玩家存檔。
+
+## Batch 027 既有系統（切換以028為準）
 文明頁正式研究介面，6時代狀態、7研究節點、3可獨立選擇分支（工藝/生存/聚落）會合文明曙光。石器工藝：已學石刀、石3木2；火種利用：已學烤肉、木2纖維2；聚落發展：店鋪吸引力3、木3；冶煉先驅：石器工藝、鍛造XP100、燧石2骨2；農耕雛形：火種利用、黏土3莓果2；商業交流：聚落發展、一般商人任務已領獎、10錢幣；文明曙光：三條末端、石5木5。解鎖古文明資格（unlockedEraIds）不改currentEra，不開新圖或切換，下一批028處理。低稀有度先扣，研究/資源/貨幣/解鎖同CAS，不重複研究，無時間計時或退款，不強制隱藏任務。GameState.researchedTechIds optional，schema2精確投影、驗證已知唯一ID、永久前提與依賴、解鎖時代；消耗資源及當時店鋪吸引力不於重讀重驗。舊檔無研究、既有解鎖文明保留。未有科技直接生產/戰鬥加成，數值及名稱暫定。無新依賴。
 美術：使用者詢問免費素材及Flow批量；記錄CC0優先、授權證據/原始來源/再散布審查、4×4或5×5獨立圖示集及透明PNG裁切流程，見ASSET_PIPELINE.md；未下載、導入第三方素材或更改七張石頭圖。
 
@@ -37,7 +41,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-使用者合併PR #27且main CI/Pages成功後，Batch028 跨時代進展與切換，不提前開始。總39批。
+使用者合併Batch028且main CI/Pages成功後，Batch029 結局系統，不提前開始。總39批。
 
 ## 文件索引
-AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
+ docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。

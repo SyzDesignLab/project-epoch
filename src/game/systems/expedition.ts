@@ -4,6 +4,7 @@ import type { ItemDefinitionId, PlayerId } from '../../core/model/ids';
 import { addItems, createItemId, type ItemIdFactory } from '../../core/inventory/operations';
 import { mergeMastery, normalizeMastery, type Mastery } from '../../core/progression/mastery';
 import { fixedPrimitiveMap, type PrimitiveMap } from '../maps/primitiveMap';
+import { mapEra } from '../maps/eraMap';
 import { GATHER_RANGE } from '../../data/resourceNodes';
 import type { WorldPoint } from '../config/dimensions';
 import { isWalkable } from './movement';
@@ -22,6 +23,12 @@ export const RAPTOR_LOOT: readonly LootLine[] = [
   { id: 'item.dinosaur_meat', quantity: 4 },
   { id: 'item.bone', quantity: 2 },
 ];
+export const GUARDIAN_LOOT: readonly LootLine[] = [
+  { id:'item.stone',quantity:4 }, { id:'item.flint',quantity:2 },
+];
+export function enemyLoot(map: PrimitiveMap): readonly LootLine[] {
+  return mapEra(map)==='ancient'?GUARDIAN_LOOT:RAPTOR_LOOT;
+}
 export function startExpedition(playerId: PlayerId, map: PrimitiveMap = fixedPrimitiveMap): Expedition {
   return { playerId, map, gathered: [], enemyDefeated: false };
 }
@@ -37,7 +44,7 @@ export function recordVictory(expedition: Expedition): Expedition {
 export function expeditionLoot(expedition: Expedition): LootLine[] {
   const totals = new Map<ItemDefinitionId,number>();
   for (const node of expedition.map.resources) if (expedition.gathered.includes(node.id)) totals.set(node.itemId,(totals.get(node.itemId)??0)+node.quantity);
-  if (expedition.enemyDefeated) for (const line of RAPTOR_LOOT) totals.set(line.id,(totals.get(line.id)??0)+line.quantity);
+  if (expedition.enemyDefeated) for (const line of enemyLoot(expedition.map)) totals.set(line.id,(totals.get(line.id)??0)+line.quantity);
   return Array.from(totals,([id,quantity])=>({id,quantity}));
 }
 export function settlementLines(expedition: Expedition, outcome: Outcome): SettlementLine[] {
@@ -48,7 +55,7 @@ export function settlementLines(expedition: Expedition, outcome: Outcome): Settl
 }
 /** Apply once using the save hook's compare-and-swap. Does not mutate the input. */
 export function settleExpedition(state: GameState, catalog: Catalog, expedition: Expedition, outcome: Outcome, mastery: Mastery, generate: ItemIdFactory=createItemId): GameState {
-  if(state.character.id!==expedition.playerId || state.civilization.currentEra!=='primitive') throw new Error('探索角色或時代已變更。');
+  if(state.character.id!==expedition.playerId || state.civilization.currentEra!==mapEra(expedition.map) || !state.civilization.unlockedEraIds.includes(mapEra(expedition.map))) throw new Error('探索角色或時代已變更。');
   let result: GameState={...state,character:{...state.character,mastery:mergeMastery(normalizeMastery(state.character.mastery),mastery),stats:{...state.character.stats,health:state.character.stats.maxHealth}}};
   for(const line of settlementLines(expedition,outcome)) if(line.kept>0) result=addItems(result,catalog,{definitionId:line.id,quantity:line.kept,rarity:'common',effects:[]},generate);
   return result;
