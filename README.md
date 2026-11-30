@@ -72,3 +72,5 @@ Batch 018：圖鑑四頁、物品取得歷史、圖紙學習與品質來源規�
 Batch 019：基礎製造、數量與扣料預覽、製作者及圖鑑、探索1920×1080畫布（世界仍960×540）。見 [製造架構](docs/architecture/CRAFTING.md)。
 
 Batch 020：單組進階製造、自訂名稱、手動材料、追加效果與機率；基礎製造保留。見 [進階製造](docs/architecture/ADVANCED_CRAFTING.md)。
+
+Batch 021：鍛造境界、初始圖紙練習、瑕疵、工藝上限、XP原子保存。見 [鍛造規格](docs/architecture/SMITHING.md)。

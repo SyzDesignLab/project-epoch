@@ -44,3 +44,7 @@ Existing RecipeDefinition, blueprint item and knownRecipeIds activated without s
 ## Batch 018
 
 RecipeDefinition.blueprintRarity, accessory item category, optional GameState.discoveredItems (unique definitionId/rarity pairs). No schema bump; old instance rarity unchanged. See CODEX.md.
+
+## Batch 021
+
+Optional recipe smithingLevel, GameState.smithingXp, ItemInstance.workmanship grade/defect; see SMITHING.md.

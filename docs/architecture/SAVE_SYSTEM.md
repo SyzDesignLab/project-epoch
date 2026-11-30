@@ -51,3 +51,7 @@ Crafting computes all deductions/output/discovery before one existing CAS write;
 ## Batch 020
 
 Advanced result (including experiment failure) committed atomically via existing CAS; result published only on success. No schema bump.
+
+## Batch 021
+
+Optional smithingXp and item workmanship persisted through validated schema2 projection and existing CAS. Old saves begin with zero XP, old items unchanged.

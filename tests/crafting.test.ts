@@ -11,7 +11,7 @@ const initial=createInitialGameState('player.test','旅人');
 const ids=()=>{let i=0;return ():ItemInstanceId=>`instance.craft_${++i}`;};
 function stocked(){
   const gen=ids();
-  let state=addItems({...initial,knownRecipeIds:[id]},gameCatalog,{definitionId:'item.stone',quantity:3,rarity:'rare',effects:[]},gen);
+  let state=addItems({...initial,smithingXp:100,knownRecipeIds:[id]},gameCatalog,{definitionId:'item.stone',quantity:3,rarity:'rare',effects:[]},gen);
   state=addItems(state,gameCatalog,{definitionId:'item.stone',quantity:3,rarity:'common',effects:[]},gen);
   state=addItems(state,gameCatalog,{definitionId:'item.wood',quantity:3,rarity:'common',effects:[]},gen);
   return {state,gen};

@@ -5,3 +5,7 @@ Render improvement separate from gameplay: fixed backing buffer 2x, world dims u
 ## Batch 020
 
 Advanced path separate from deterministic basic mode; exact material selection, optional modifier, chance preview, single atomic outcome. See ADVANCED_CRAFTING.md.
+
+## Batch 021
+
+Basic crafting now requires gear recipe threshold; skill snapshot determines workmanship and awards XP atomically. See SMITHING.md.

@@ -14,7 +14,7 @@ export function smithStatus(state:GameState,recipe:RecipeDefinition,output:ItemD
  if(required===undefined)return {required,level,success:100,grade:undefined,basicReady:true};
  const xp=state.smithingXp??0;
  const gap=required*SMITH_XP_PER_LEVEL-xp;
- const success=gap<=0?100:gap>75?0:gap>50?40:gap>100?0:70;
+ const success=gap<=0?100:gap>75?0:gap>50?40:70;
  const grade:Workmanship['grade']=level>=required+1?'masterwork':level>=required?'flawless':gap>50?'rough':'imperfect';
  return {required,level,success,grade,basicReady:level>=required};
 }
@@ -37,6 +37,6 @@ export function workmanshipStats(definition:ItemDefinition,item:ItemInstance):It
  return definition.baseEffects.map(e=>{
   const w=item.workmanship;
   const multiplier=w?.grade==='masterwork'?1.1:w?.defect===e.kind?(w.grade==='rough'?.7:.85):1;
-  return {...e,value:Math.max(1,Math.round(e.value*multiplier))};
+  return {...e,value:Math.max(1,Math.round(e.value*multiplier*100)/100)};
  });
 }
