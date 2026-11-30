@@ -63,3 +63,7 @@ Optional npcPurchased stock history validated and preserved in schema2. Trade cu
 ## Batch 023
 
 Optional shopLayout and shopStarterClaimed in schema2; exclusive ownership and layout atomic CAS, validate IDs across bag and placed items, metadata projection shared. Old saves empty shop.
+
+## Batch 024
+
+Optional npcDialogue progress array, validated known NPC/node/choice IDs and bounded completion counters, explicit codec projection; each choice/restart existing CAS. Old saves start at root.

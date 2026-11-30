@@ -4,9 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–022已合併；main 8193c2c4b442860a6828fdfa1dca9f9125d7ca62，CI46343901697、Pages46343901715成功。Batch023 分支 batch/023-shop-decoration，PR #23（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–023已合併；main 2916551710b61b188a92d2b5ea0f8475333b61e8，CI46348965291、Pages46348965264成功。Batch024 分支 batch/024-npc-dialogue-codex，PR #24（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 023 本次內容
+## Batch 024 本次內容
+使用者要求家具圖鑑，新增第五頁家具（decoration由物資移出），共用搜尋/分類/稀有度與暗亮、歷史取得及已擺家具紀錄，出售丟棄仍亮；未來家具圖紙學習後按成品分類，史詩以上未學仍匿名物資頁。據點新增NPC互動面板，暫定商人朔、無名旅人澪，字樣頭像非實體角色，data/npcs.ts 資料驅動角色/節點/選項ID及目的地；商人鍛造XP100、古文明已解鎖才出現對應分支，旅人店鋪吸引力3才出現店鋪分支（兩NPC本身固定可見，不是真實來訪）。每次選擇重新驗當前節點及條件，CAS保存各NPC nodeId/seenChoices唯一歷史/completed完成次數0–10000；關閉不重置、終點可再次交談保留紀錄，無逐句時間線；商人連結原商店。GameState.npcDialogue optional、schema2 codec/驗證合法NPC/節點/選項及不重複，舊檔從起始節點，無新依賴。未有好感、任務、獎勵、隨機隱藏對話、角色實體、NPC尋路、真實店鋪來訪、圖紙發放；故事/名字/門檻暫定，公開前端不保密。正式美術由使用者提供。
+
+## Batch 023 既有系統（保留）
 商店新增我的店鋪，單角色8×6格，入口(3,5),(4,5)零起算。選背包家具/已擺家具→點左上錨點→90度旋轉→青/紅框預覽→確認保存；取消不寫檔；收回回背包。支援滑鼠/觸控/鍵盤按鈕，不是拖曳或像素自由放置，沒有正式美術。原木長桌2×1、石製矮凳1×1、蕨類盆栽1×2，普通初始測試各1一次性免費（shopStarterClaimed），NPC另售20/12/16錢幣、庫存4/6/4、基礎收購8/5/6；可交易單件不可堆疊、已擺放須收回才能賣。購買新增材料/裝飾分類。家具持有同一個instance（shopLayout: item,x,y,rotation），擺放從背包移出，移動旋轉不換ID，收回原物品，跨背包與擺放驗證全域ID唯一、原子CAS、不允許出界/重疊/入口/非法角度或類型；codec精確保留metadata，圖鑑仍記錄。舒適/吸引力/風格由擺放家具資料加總/集合，暫不影響營收或NPC；未做完整尋路、正式角色來訪、店鋪擴建、牆面裝飾與多人。舊檔無配置即空店，schema2 optional fields，無新依賴。價格與尺寸及數值暫定。尚未操作真實瀏覽器或玩家存檔。
 
 ## Batch 022 既有系統（保留）
@@ -19,10 +22,10 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批進階自訂名/手動選料/追加白名單/品質/效果仍保留；傳說異常未開放製造。圖鑑取得歷史及圖紙學習、樹脂測試、圖紙品質來源限制保留；正式寶箱/怪物圖紙/NPC/購買未接。1920×1080渲染、960×540邏輯世界、2x相機/文字，實際畫質/點擊/手機效能未驗收；探索4障礙9資源1迅猛龍，撤離100%、戰敗各物資50%向下取整、熟練度全保留、HP回滿；未結算刷新可遺失。七張石頭PNG校驗保留。
 
 ## 驗證與限制
-前批220項；新增7裝飾及1 CAS測試。程式 commit edb66aa CI 46347904163 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、29檔228項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：免費家具、選擇/擺放/旋轉/移動/收回、邊界入口重疊拒絕、取消、重讀、買賣與圖鑑、評分、手機/桌面、多分頁及存檔失敗。未實際瀏覽器/手機或使用者存檔操作。既有工程警告、正式美術及效果啟用等限制保留。
+前批228項；新增7對話、2家具圖鑑及1 CAS測試。程式 commit 140b294 CI 46351461241 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、30檔238項（新增10）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：五圖鑑頁與篩選、家具領取/擺放/出售後仍亮、NPC分支選項條件、關閉重開/刷新續談、終點再談、兩NPC獨立、存檔失敗/多分頁、桌面手機。未實際瀏覽器/手機或使用者存檔操作。既有工程警告與正式美術限制保留。
 
 ## 下一批
-使用者合併PR #23且main CI/Pages成功後，Batch024 NPC對話（商人及來訪者、資料驅動對話、好感與任務後續）；不提前開始。總39批。
+使用者合併PR #24且main CI/Pages成功後，Batch025 NPC好感度及隱藏對話（防重複刷、條件及機率），不提前開始；任務及獎勵留後續。總39批。
 
 ## 文件索引
-AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
+AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。

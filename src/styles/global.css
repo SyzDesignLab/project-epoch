@@ -8,6 +8,7 @@
 @import './codex.css';
 @import './shop.css';
 @import './decoration.css';
+@import './dialogue.css';
 
 :root {
   font-family: system-ui, 'Noto Sans TC', sans-serif;

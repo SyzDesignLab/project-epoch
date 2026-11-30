@@ -1,3 +1,4 @@
+import {validDialogue} from '../dialogue/rules';
 import {validLayout} from '../decoration/layout';
 import { npcStock } from '../../data/npcShop';
 import { validMastery } from '../progression/mastery';
@@ -59,6 +60,7 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
 
   if(value.smithingXp!==undefined&&(!isInteger(value.smithingXp)||value.smithingXp>500))add('smithingXp','Invalid smithing experience');
   if(value.npcPurchased!==undefined&&(!isRecord(value.npcPurchased)||Object.entries(value.npcPurchased).some(([id,count])=>{const offer=npcStock.find(x=>x.id===id);return !offer||!isInteger(count)||count>offer.stock;})))add('npcPurchased','Invalid NPC stock history');
+  if(value.npcDialogue!==undefined&&!validDialogue(value.npcDialogue))add('npcDialogue','Invalid NPC dialogue progress');
   if (!isInteger(value.currency)) add('currency', 'Invalid currency');
   if (value.previewSuppliesClaimed !== undefined && value.previewSuppliesClaimed !== true) add('previewSuppliesClaimed', 'Invalid preview supply claim flag');
 

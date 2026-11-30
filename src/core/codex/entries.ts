@@ -6,7 +6,7 @@ import { rarities } from '../model/item';
 import { discoveries } from './discovery';
 import { blueprintQuality, hideBlueprint } from '../recipes/quality';
 
-export const codexTabs=['materials','weapons','equipment','accessories'] as const;
+export const codexTabs=['materials','weapons','equipment','accessories','furniture'] as const;
 export type CodexTab=typeof codexTabs[number];
 export interface CodexEntry {
   readonly key:string; readonly name:string; readonly tab:CodexTab;
@@ -16,6 +16,7 @@ export interface CodexEntry {
 function tabFor(category:ItemDefinition['category']):CodexTab {
   if(category==='weapon')return 'weapons';
   if(category==='armor'||category==='tool')return 'equipment';
+  if(category==='decoration')return 'furniture';
   if(category==='accessory')return 'accessories';
   return 'materials';
 }
