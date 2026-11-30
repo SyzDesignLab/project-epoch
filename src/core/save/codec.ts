@@ -1,3 +1,4 @@
+import type {ItemInstance} from '../model/item';
 import { discoveries } from '../codex/discovery';
 import { normalizeMastery } from '../progression/mastery';
 import type { Catalog } from '../model/catalog';
@@ -29,6 +30,19 @@ function validTimestamp(value: unknown): value is string {
   if (typeof value !== 'string') return false;
   const date = new Date(value);
   return Number.isFinite(date.getTime()) && date.toISOString() === value;
+}
+
+function projectItem(item:ItemInstance):ItemInstance {
+  return {
+      id: item.id,
+      definitionId: item.definitionId,
+      quantity: item.quantity,
+      rarity: item.rarity,
+      ...(item.workmanship===undefined?{}:{workmanship:{grade:item.workmanship.grade,...(item.workmanship.defect===undefined?{}:{defect:item.workmanship.defect})}}),
+      ...(item.customName === undefined ? {} : { customName: item.customName }),
+      ...(item.craftedBy === undefined ? {} : { craftedBy: item.craftedBy }),
+      effects: item.effects.map((effect) => ({ kind: effect.kind, value: effect.value })),
+  };
 }
 
 /** Accept only declared versioned envelopes; v1 is a synthetic migration fixture. */
@@ -75,16 +89,9 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
       currentEra: valid.civilization.currentEra,
       unlockedEraIds: [...valid.civilization.unlockedEraIds],
     },
-    inventory: valid.inventory.map((item) => ({
-      id: item.id,
-      definitionId: item.definitionId,
-      quantity: item.quantity,
-      rarity: item.rarity,
-      ...(item.workmanship===undefined?{}:{workmanship:{grade:item.workmanship.grade,...(item.workmanship.defect===undefined?{}:{defect:item.workmanship.defect})}}),
-      ...(item.customName === undefined ? {} : { customName: item.customName }),
-      ...(item.craftedBy === undefined ? {} : { craftedBy: item.craftedBy }),
-      effects: item.effects.map((effect) => ({ kind: effect.kind, value: effect.value })),
-    })),
+    inventory: valid.inventory.map(projectItem),
+    ...(valid.shopLayout===undefined?{}:{shopLayout:valid.shopLayout.map(p=>({item:projectItem(p.item),x:p.x,y:p.y,rotation:p.rotation}))}),
+    ...(valid.shopStarterClaimed===true?{shopStarterClaimed:true as const}:{}),
     knownRecipeIds: [...valid.knownRecipeIds],
     currency: valid.currency,
     ...(valid.npcPurchased===undefined?{}:{npcPurchased:{...valid.npcPurchased}}),

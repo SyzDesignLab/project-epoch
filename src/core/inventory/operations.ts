@@ -46,7 +46,7 @@ export function addItems(state: GameState, catalog: Catalog, grant: ItemGrant, g
   const definition = catalog.items.get(grant.definitionId);
   if (!definition) throw new Error('未知物品。');
   // Validate metadata even if every unit fits in existing stacks.
-  const probeId = newId(state.inventory, generate);
+  const probeId = newId([...state.inventory,...(state.shopLayout??[]).map(p=>p.item)], generate);
   const probe: ItemInstance = { ...grant, id: probeId, quantity: 1 };
   checked({ ...state, inventory: [...state.inventory, probe] }, catalog);
   let remaining = grant.quantity;
@@ -59,7 +59,7 @@ export function addItems(state: GameState, catalog: Catalog, grant: ItemGrant, g
   let first = true;
   while (remaining) {
     const quantity = Math.min(remaining, definition.maxStack);
-    const id = first ? probeId : newId(inventory, generate);
+    const id = first ? probeId : newId([...inventory,...(state.shopLayout??[]).map(p=>p.item)], generate);
     first = false;
     inventory.push({ ...grant, id, quantity, effects: grant.effects.map((effect) => ({ ...effect })) });
     remaining -= quantity;
@@ -72,7 +72,7 @@ export function splitStack(state: GameState, catalog: Catalog, id: ItemInstanceI
   requireQuantity(quantity);
   const source = state.inventory.find((item) => item.id === id);
   if (!source || quantity >= source.quantity) throw new Error('拆分數量必須小於原堆疊。');
-  const splitId = newId(state.inventory, generate);
+  const splitId = newId([...state.inventory,...(state.shopLayout??[]).map(p=>p.item)], generate);
   const inventory = state.inventory.flatMap((item) => item.id === id
     ? [{ ...item, quantity: item.quantity - quantity }, { ...item, id: splitId, quantity }]
     : [item]);
