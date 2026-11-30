@@ -47,3 +47,7 @@ Optional discoveredItems list of unique definitionId/rarity pairs, validated and
 ## Batch 019
 
 Crafting computes all deductions/output/discovery before one existing CAS write; failed/stale write leaves committed state unchanged. No schema bump.
+
+## Batch 020
+
+Advanced result (including experiment failure) committed atomically via existing CAS; result published only on success. No schema bump.

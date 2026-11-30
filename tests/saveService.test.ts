@@ -5,6 +5,7 @@ import type { SaveRepository } from '../src/core/save/repository';
 import { SaveConflictError, SaveService } from '../src/core/save/service';
 import { claimPreviewBlueprint, learnRecipe } from '../src/core/recipes/operations';
 import { previewBlueprintIds } from '../src/data/previewBlueprints';
+import { executeAdvanced } from '../src/core/crafting/advanced';
 import { craftItems } from '../src/core/crafting/operations';
 import { addItems } from '../src/core/inventory/operations';
 import { emptyMastery } from '../src/core/progression/mastery';
@@ -166,4 +167,20 @@ describe('crafting atomic persistence',()=>{
     expect(await service.load()).toEqual(saved);
     expect(saved.envelope.state.inventory).toMatchObject([{definitionId:'item.roasted_meat',quantity:1,craftedBy:state.character.id}]);
   });
+});
+
+describe('advanced crafting persistence',()=>{
+ it('does not commit failed experiment material loss on technical failure, rejects stale replay',async()=>{
+  const {service,repository}=setup();
+  const stocked=addItems({...state,knownRecipeIds:['recipe.roasted_meat']},gameCatalog,{definitionId:'item.dinosaur_meat',quantity:1,rarity:'common',effects:[]},()=> 'instance.meat');
+  const first=await service.commitState(stocked,await service.load());
+  const result=executeAdvanced(first.envelope.state,gameCatalog,{recipeId:'recipe.roasted_meat',materials:[{instanceId:'instance.meat',quantity:1}]},()=>0);
+  repository.failWrites=true;
+  await expect(service.commitState(result.state,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(result.state,first);
+  expect(saved.envelope.state.inventory).toEqual([]);
+  await expect(service.commitState(result.state,first)).rejects.toBeInstanceOf(SaveConflictError);
+ });
 });

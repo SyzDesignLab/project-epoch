@@ -1,3 +1,5 @@
+import { executeAdvanced,type AdvancedRequest,type AdvancedResult } from '../core/crafting/advanced';
+import { rarityLabels,effectLabels } from '../features/inventory/logic/presentation';
 import { craftItems } from '../core/crafting/operations';
 import { useState } from 'react';
 import { Panel } from '../components/ui/Panel';
@@ -11,6 +13,7 @@ import { RecipeCard } from '../features/crafting/components/RecipeCard';
 
 function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
   const [filter,setFilter]=useState<'all'|'learned'|'unlearned'>('all');
+  const [result,setResult]=useState('');
   if(save.slot?.kind!=='valid')return null;
   const state=save.slot.envelope.state;
   const recipes=[...gameCatalog.recipes.values()];
@@ -18,7 +21,13 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
   function claim(id:RecipeId){void save.mutateState(current=>claimPreviewBlueprint(current,gameCatalog,id,previewBlueprintIds),'圖紙已加入永久背包並保存。');}
   function learn(id:RecipeId,instance:ItemInstanceId){void save.mutateState(current=>learnRecipe(current,gameCatalog,id,instance),'配方已學習並保存。');}
   function craft(id:RecipeId,count:number){void save.mutateState(current=>craftItems(current,gameCatalog,id,count),'製造完成，成品已入背包並保存。');}
+  function advanced(request:AdvancedRequest){
+    setResult('');
+    let outcome:AdvancedResult|undefined;
+    void save.mutateState(current=>{outcome=executeAdvanced(current,gameCatalog,request);return outcome.state;},'進階製造結果已保存。',()=>{if(outcome)setResult(outcome.outcome==='failure'?'製造失敗：選定材料已消耗，沒有成品。':'製造成功：'+(outcome.customName??gameCatalog.recipes.get(request.recipeId)?.name)+' ×'+outcome.quantity+' · '+rarityLabels[outcome.outcome]+(outcome.effects.length?' · '+outcome.effects.map(e=>effectLabels[e.kind]+' +'+e.value).join('、'):''));});
+  }
   return <>
+    {result&&<Panel><p role="status">{result}</p></Panel>}
     <Panel>
       <h2>配方圖鑑 {state.knownRecipeIds.length} / {recipes.length}</h2>
       <p>開發預覽：免費模擬取得尚未學習且未持有的三種原始圖紙（不代表正式掉落）；若丟棄未學習圖紙可重新領取。正式取得途徑待後續開發。學習只消耗圖紙，不需要製造材料。</p>
@@ -27,12 +36,12 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
       </div>
     </Panel>
     {visible.length===0&&<Panel><p>此分類目前沒有配方。</p></Panel>}
-    <div className="recipe-grid">{visible.map(recipe=><RecipeCard key={recipe.id} state={state} recipe={recipe} busy={save.busy} claim={claim} learn={learn} craft={craft}/>)}</div>
+    <div className="recipe-grid">{visible.map(recipe=><RecipeCard key={recipe.id} state={state} recipe={recipe} busy={save.busy} claim={claim} learn={learn} craft={craft} advanced={advanced}/>)}</div>
   </>;
 }
 export function WorkshopPage({save}:{save:ReturnType<typeof useLocalSave>}) {
   return <div className="page-stack">
-    <div className="page-heading"><span className="eyebrow">SYSTEM / WORKSHOP</span><h1>工坊 · 圖紙與配方</h1><p className="muted">取得圖紙、研究配方，查看永久背包材料。已學配方可進行基礎製造。</p></div>
+    <div className="page-heading"><span className="eyebrow">SYSTEM / WORKSHOP</span><h1>工坊 · 圖紙與配方</h1><p className="muted">取得圖紙、研究配方，查看永久背包材料。已學配方可進行基礎或進階製造。</p></div>
     {save.busy&&<p role="status">讀取或儲存中…</p>}
     {save.error&&<p role="alert" className="save-error">{save.error}</p>}
     {save.message&&<p role="status">{save.message}</p>}
