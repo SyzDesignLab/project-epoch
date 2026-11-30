@@ -8,7 +8,7 @@ import { previewBlueprintIds } from '../src/data/previewBlueprints';
 import { executeAdvanced } from '../src/core/crafting/advanced';
 import { planCraft, craftItems } from '../src/core/crafting/operations';
 import {claimShopStarter,placeDecoration,retrieveDecoration} from '../src/core/decoration/operations';
-import {chooseDialogue} from '../src/core/dialogue/operations';
+import {chooseDialogue,restartDialogue} from '../src/core/dialogue/operations';
 import { buyNpc,sellNpc } from '../src/core/trade/operations';
 import { addItems } from '../src/core/inventory/operations';
 import { emptyMastery } from '../src/core/progression/mastery';
@@ -257,5 +257,23 @@ describe('NPC dialogue CAS',()=>{
   const saved=await service.commitState(next,first);
   await expect(service.commitState(chooseDialogue(first.envelope.state,gameCatalog,'npc.merchant','welcome','leave'),first)).rejects.toBeInstanceOf(SaveConflictError);
   expect(await service.load()).toEqual(saved);
+ });
+});
+
+describe('affinity CAS',()=>{
+ it('commits hidden roll and choice together; failed and stale writes leave prior state',async()=>{
+  const {service,repository}=setup();
+  const s=chooseDialogue(state,gameCatalog,'npc.merchant','welcome','trade');
+  const first=await service.commitState(s,await service.load());
+  const next=chooseDialogue(first.envelope.state,gameCatalog,'npc.merchant','trade','trade_end',()=>0);
+  repository.failWrites=true;
+  await expect(service.commitState(next,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(next,first);
+  expect(saved.envelope.state.npcDialogue?.[0]).toMatchObject({hiddenUnlocked:true,hiddenAttempts:['trade_end']});
+  await expect(service.commitState(next,first)).rejects.toBeInstanceOf(SaveConflictError);
+  const restarted=restartDialogue(saved.envelope.state,gameCatalog,'npc.merchant','end');
+  expect(restarted.npcDialogue?.[0]?.hiddenUnlocked).toBe(true);
  });
 });

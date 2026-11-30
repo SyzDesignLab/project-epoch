@@ -80,3 +80,5 @@ Batch 022：NPC買賣、有限庫存與工藝定價、製造成功品相彩色�
 Batch 023：我的店鋪8×6格、家具擺放/移動/旋轉/收回、評分預覽。見 [店鋪裝飾](docs/architecture/SHOP_DECORATION.md)。
 
 Batch 024：家具圖鑑第五頁、據點NPC對話、條件分支與進度保存。見 [NPC對話](docs/architecture/NPC_DIALOGUE.md)。
+
+Batch 025：家具長按拿起及拖移預覽、NPC隱藏好感與一次性話題機會。見 [好感](docs/architecture/NPC_AFFINITY.md)。

@@ -56,3 +56,7 @@ PlacedDecoration stores exact item plus integer anchor x/y and rotation; optiona
 ## Batch 024
 
 DialogueProgress stores npcId/nodeId/seenChoices/completed. Optional GameState.npcDialogue. See NPC_DIALOGUE.md.
+
+## Batch 025
+
+DialogueChoice optional affinity/hidden; DialogueProgress optional hiddenAttempts/hiddenUnlocked. No stored numeric affinity, derived from seenChoices.
