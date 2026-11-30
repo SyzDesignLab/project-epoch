@@ -45,3 +45,7 @@ Advanced product metadata uses existing customName/rarity/craftedBy/effects stac
 ## Batch 022
 
 Trade exact stack with existing removeItems and common material grants through addItems; discovery retained. No blueprint sale. See NPC_TRADE.md.
+
+## Batch 023
+
+Placed furniture moves exact single instance out of bag; retrieval preserves metadata and ID. IDs globally unique including layout, discovery retained; must retrieve before sale.

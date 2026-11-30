@@ -7,6 +7,7 @@ import { claimPreviewBlueprint, learnRecipe } from '../src/core/recipes/operatio
 import { previewBlueprintIds } from '../src/data/previewBlueprints';
 import { executeAdvanced } from '../src/core/crafting/advanced';
 import { planCraft, craftItems } from '../src/core/crafting/operations';
+import {claimShopStarter,placeDecoration,retrieveDecoration} from '../src/core/decoration/operations';
 import { buyNpc,sellNpc } from '../src/core/trade/operations';
 import { addItems } from '../src/core/inventory/operations';
 import { emptyMastery } from '../src/core/progression/mastery';
@@ -220,5 +221,25 @@ describe('NPC trade CAS',()=>{
   await expect(service.commitState(sale,saved)).rejects.toBeInstanceOf(SaveConflictError);
   expect(final.envelope.state.currency).toBe(92);
   expect(final.envelope.state.npcPurchased).toEqual({'item.stone':2});
+ });
+});
+
+describe('shop decoration CAS',()=>{
+ it('commits exclusive ownership and layout atomically; failed or stale edit cannot duplicate items',async()=>{
+  const {service,repository}=setup();let n=0;
+  const first=await service.commitState(claimShopStarter(state,gameCatalog,()=>`instance.decorcas_${++n}`),await service.load());
+  const id=first.envelope.state.inventory[0]!.id;
+  const placed=placeDecoration(first.envelope.state,gameCatalog,id,{x:0,y:0,rotation:0});
+  repository.failWrites=true;
+  await expect(service.commitState(placed,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(placed,first);
+  await expect(service.commitState(placed,first)).rejects.toBeInstanceOf(SaveConflictError);
+  const back=retrieveDecoration(saved.envelope.state,gameCatalog,id);
+  const final=await service.commitState(back,saved);
+  expect(final.envelope.state.inventory.filter(i=>i.id===id)).toHaveLength(1);
+  expect(final.envelope.state.shopLayout).toEqual([]);
+  await expect(service.commitState(back,saved)).rejects.toBeInstanceOf(SaveConflictError);
  });
 });

@@ -59,3 +59,7 @@ Optional smithingXp and item workmanship persisted through validated schema2 pro
 ## Batch 022
 
 Optional npcPurchased stock history validated and preserved in schema2. Trade currency/inventory/stock/discovery one CAS. Craft notice published only on commit success.
+
+## Batch 023
+
+Optional shopLayout and shopStarterClaimed in schema2; exclusive ownership and layout atomic CAS, validate IDs across bag and placed items, metadata projection shared. Old saves empty shop.
