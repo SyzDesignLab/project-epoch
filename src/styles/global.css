@@ -6,6 +6,7 @@
 @import './explore.css';
 @import './crafting.css';
 @import './codex.css';
+@import './shop.css';
 
 :root {
   font-family: system-ui, 'Noto Sans TC', sans-serif;

@@ -1,0 +1,10 @@
+.shop-row { display:grid; gap:.5rem; border-bottom:1px solid var(--line); padding:.8rem 0; min-width:0; }
+.shop-row:last-child { border-bottom:0; }
+.shop-row .quantity-stepper { display:flex; flex-wrap:wrap; gap:.3rem; }
+.shop-row .quantity-stepper input { width:5rem; min-height:44px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:var(--radius); }
+.shop-row button { min-height:44px; }
+.loot-notice.craft-notice { color:var(--workmanship,var(--rarity,var(--accent))); border-color:currentColor; }
+.workmanship-rough { --workmanship:#df8585; }
+.workmanship-imperfect { --workmanship:#c5a17d; }
+.workmanship-flawless { --workmanship:#7fb9aa; }
+.workmanship-masterwork { --workmanship:#b48ee6; }

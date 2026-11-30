@@ -1,3 +1,5 @@
+import { useLootNotifications,LootNotifications } from '../features/explore/components/LootNotifications';
+import { basicCraftNotice,advancedCraftNotice } from '../features/crafting/logic/craftNotice';
 import { SmithingStatus } from '../features/crafting/components/SmithingStatus';
 import { workmanshipLabels } from '../core/crafting/smithing';
 import { executeAdvanced,type AdvancedRequest,type AdvancedResult } from '../core/crafting/advanced';
@@ -16,19 +18,25 @@ import { RecipeCard } from '../features/crafting/components/RecipeCard';
 function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
   const [filter,setFilter]=useState<'all'|'learned'|'unlearned'>('all');
   const [result,setResult]=useState('');
+  const {notices,notify}=useLootNotifications();
   if(save.slot?.kind!=='valid')return null;
   const state=save.slot.envelope.state;
   const recipes=[...gameCatalog.recipes.values()];
   const visible=recipes.filter(recipe=>filter==='all'||(filter==='learned')===state.knownRecipeIds.includes(recipe.id));
   function claim(id:RecipeId){void save.mutateState(current=>claimPreviewBlueprint(current,gameCatalog,id,previewBlueprintIds),'圖紙已加入永久背包並保存。');}
   function learn(id:RecipeId,instance:ItemInstanceId){void save.mutateState(current=>learnRecipe(current,gameCatalog,id,instance),'配方已學習並保存。');}
-  function craft(id:RecipeId,count:number){void save.mutateState(current=>craftItems(current,gameCatalog,id,count),'製造完成，成品已入背包並保存。');}
+  function craft(id:RecipeId,count:number){
+    let notice:ReturnType<typeof basicCraftNotice>|undefined;
+    setResult('');
+    void save.mutateState(current=>{const next=craftItems(current,gameCatalog,id,count);notice=basicCraftNotice(current,gameCatalog,id,count);return next;},'製造完成，成品已入背包並保存。',()=>{if(notice)notify(notice.label,notice.quantity,notice.itemId,notice.options);});
+  }
   function advanced(request:AdvancedRequest){
     setResult('');
     let outcome:AdvancedResult|undefined;
-    void save.mutateState(current=>{outcome=executeAdvanced(current,gameCatalog,request);return outcome.state;},'進階製造結果已保存。',()=>{if(outcome)setResult(outcome.outcome==='failure'?'製造失敗：選定材料已消耗，沒有成品。':'製造成功：'+(outcome.customName??gameCatalog.recipes.get(request.recipeId)?.name)+' ×'+outcome.quantity+' · '+rarityLabels[outcome.outcome]+(outcome.workmanship?' · '+workmanshipLabels[outcome.workmanship.grade]:'')+(outcome.effects.length?' · '+outcome.effects.map(e=>effectLabels[e.kind]+' +'+e.value).join('、'):''));});
+    void save.mutateState(current=>{outcome=executeAdvanced(current,gameCatalog,request);return outcome.state;},'進階製造結果已保存。',()=>{if(outcome){const notice=advancedCraftNotice(outcome,gameCatalog,request.recipeId);if(notice)notify(notice.label,notice.quantity,notice.itemId,notice.options);setResult(outcome.outcome==='failure'?'製造失敗：選定材料已消耗，沒有成品。':'製造成功：'+(outcome.customName??gameCatalog.recipes.get(request.recipeId)?.name)+' ×'+outcome.quantity+' · '+rarityLabels[outcome.outcome]+(outcome.workmanship?' · '+workmanshipLabels[outcome.workmanship.grade]:'')+(outcome.effects.length?' · '+outcome.effects.map(e=>effectLabels[e.kind]+' +'+e.value).join('、'):''));}});
   }
   return <>
+    <LootNotifications notices={notices}/>
     {result&&<Panel><p role="status">{result}</p></Panel>}
     <Panel>
       <SmithingStatus state={state}/>
