@@ -11,7 +11,7 @@ export function NpcDialoguePanel({state,save}:{state:GameState;save:ReturnType<t
  const [selected,setSelected]=useState<string|null>(null);
  const npc=npcDefinitions.find(n=>n.id===selected);
  const view=npc&&dialogueView(state,npc);
- return <Panel><h2>據點 · NPC 互動</h2><p className="muted">角色與對話為開發預覽，選擇分支後自動保存。部分選項依文明、鍛造及店鋪狀態出現。</p>
+ return <Panel><h2>據點 · NPC 互動</h2><p className="muted">角色與對話為開發預覽，選擇分支後自動保存。部分選項依文明、鍛造、店鋪與彼此的關係出現。不同話題可能開啟新的故事。</p>
  <div className="npc-list">{npcDefinitions.map(n=><button type="button" key={n.id} disabled={save.busy} aria-pressed={selected===n.id} onClick={()=>setSelected(n.id)}><span className="npc-avatar" aria-hidden="true">{n.symbol}</span><span><strong>{n.name}</strong><small>{n.role}</small></span></button>)}</div>
  {npc&&view&&<section className="npc-dialogue" aria-label={npc.name+'的對話'}>
  <div className="npc-speaker"><strong>{npc.name}</strong><span className="muted">{npc.role}</span></div><p aria-live="polite">{view.node.text}</p>

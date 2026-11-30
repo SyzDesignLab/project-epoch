@@ -94,7 +94,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
     ...(valid.shopStarterClaimed===true?{shopStarterClaimed:true as const}:{}),
     knownRecipeIds: [...valid.knownRecipeIds],
     currency: valid.currency,
-    ...(valid.npcDialogue===undefined?{}:{npcDialogue:valid.npcDialogue.map(p=>({npcId:p.npcId,nodeId:p.nodeId,seenChoices:[...p.seenChoices],completed:p.completed}))}),
+    ...(valid.npcDialogue===undefined?{}:{npcDialogue:valid.npcDialogue.map(p=>({npcId:p.npcId,nodeId:p.nodeId,seenChoices:[...p.seenChoices],completed:p.completed,...(p.hiddenAttempts===undefined?{}:{hiddenAttempts:[...p.hiddenAttempts]}),...(p.hiddenUnlocked===true?{hiddenUnlocked:true as const}:{})}))}),
     ...(valid.npcPurchased===undefined?{}:{npcPurchased:{...valid.npcPurchased}}),
     ...(valid.smithingXp===undefined?{}:{smithingXp:valid.smithingXp}),
     ...(history.length || valid.discoveredItems !== undefined ? { discoveredItems: history } : {}),

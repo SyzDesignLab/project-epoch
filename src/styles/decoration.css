@@ -8,3 +8,7 @@
 .decoration-pick[aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
 .shop-metrics { display:flex; flex-wrap:wrap; gap:1rem; margin:.6rem 0; }
 .decoration-controls { display:grid; gap:.5rem; margin-top:.6rem; }
+
+.decoration-cell.occupied { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
+.decoration-cell.picked { background:#243a34; border-style:dashed; color:#8de9df; cursor:grabbing; }
+.decoration-cell.ghost-ok,.decoration-cell.ghost-bad { color:#f5efff; }
