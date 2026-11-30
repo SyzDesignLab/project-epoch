@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { TEXT_RESOLUTION } from '../config/renderResolution';
 import { assetVariant, stoneSprites } from '../../data/assets';
 import { sceneImage } from './SceneArt';
 import type { ResourceNode } from '../../data/resourceNodes';
@@ -32,7 +33,7 @@ export class ResourceEntity {
     }
     const art = node.kind === 'stone' ? sceneImage(scene,assetVariant(stoneSprites,seed,node.id),0,12,42,52) : undefined;
     if (art) { symbol.setVisible(false); this.ring.setFillStyle(0x182a26,0.18); }
-    this.label = scene.add.text(0, 26, node.label, { fontSize: '15px', color: '#f5efff' }).setOrigin(0.5, 0);
+    this.label = scene.add.text(0, 26, node.label, { resolution: TEXT_RESOLUTION, fontSize: '15px', color: '#f5efff' }).setOrigin(0.5, 0);
     this.marker = scene.add.container(node.x, node.y, [this.ring, symbol, ...(art ? [art] : []), this.label]).setDepth(2);
   }
 

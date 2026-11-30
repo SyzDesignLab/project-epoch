@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { RENDER_SCALE, TEXT_RESOLUTION } from '../config/renderResolution';
 import type { SceneBridge } from '../bridge/types';
 import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint } from '../config/dimensions';
 
@@ -29,6 +30,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   preload() { preloadSceneArt(this); }
 
   create() {
+    // Center the 2x camera on the original logical world; Phaser handles pointer-to-world conversion.
+    this.cameras.main.setZoom(RENDER_SCALE).centerOn(WORLD_WIDTH/2,WORLD_HEIGHT/2);
     const grid = this.add.graphics();
     grid.fillStyle(0x142522, 1);
     grid.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
@@ -59,7 +62,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
-    this.add.text(24, 24, 'ERA 01 / SEED '+this.bridge.map.seed.toString(16).padStart(8,'0'), { fontSize: '18px', color: '#8de9df' });
+    this.add.text(24, 24, 'ERA 01 / SEED '+this.bridge.map.seed.toString(16).padStart(8,'0'), { fontSize: '18px', color: '#8de9df', resolution: TEXT_RESOLUTION });
     const marker = this.add.circle(0, 0, 12).setStrokeStyle(2, 0xf2a4d8).setVisible(false);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       const point = toWorldPoint(pointer.worldX, pointer.worldY);

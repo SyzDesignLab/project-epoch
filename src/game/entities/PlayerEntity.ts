@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { TEXT_RESOLUTION } from '../config/renderResolution';
 import { SPAWN_POINT, type WorldPoint } from '../config/dimensions';
 import { PLAYER_RADIUS } from '../config/primitiveTerrain';
 import type { CombatState } from '../systems/combat';
@@ -14,7 +15,7 @@ export class PlayerEntity {
     this.body = scene.add.container(SPAWN_POINT.x, SPAWN_POINT.y, [circle, this.facing]);
     this.body.setDepth(5);
     this.label = scene.add.text(SPAWN_POINT.x, SPAWN_POINT.y + 27, name, {
-      fontSize: '16px', color: '#f5efff', backgroundColor: '#142522', padding: { x: 4, y: 2 },
+      resolution: TEXT_RESOLUTION, fontSize: '16px', color: '#f5efff', backgroundColor: '#142522', padding: { x: 4, y: 2 },
     }).setOrigin(0.5, 0).setDepth(5);
   }
 
