@@ -8,7 +8,7 @@ import { QuestsPage } from '../pages/QuestsPage';
 import { ShopPage } from '../pages/ShopPage';
 import { WorkshopPage } from '../pages/WorkshopPage';
 import { SettingsPage } from '../pages/SettingsPage';
-import { SystemPreviewPage } from '../pages/SystemPreviewPage';
+import { CivilizationPage } from '../pages/CivilizationPage';
 import { useLocalSave } from '../features/save/useLocalSave';
 import { useRoute } from './useRoute';
 
@@ -26,7 +26,7 @@ export function App() {
         route === 'shop' ? <ShopPage save={save} /> :
         route === 'quests' ? <QuestsPage save={save} /> :
         route === 'settings' ? <SettingsPage save={save} /> :
-        <SystemPreviewPage route={route} />}
+        <CivilizationPage save={save} />}
     </GameShell>
   );
 }

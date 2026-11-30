@@ -81,3 +81,7 @@ core/trade/operations owns trade rules; data/npcShop static offers and prices; S
 ## Batch 024
 
 Data-driven NPC graph in data/npcs, conditions/projection in core/dialogue/rules, CAS-ready transitions in operations; home panel owns UI. Codex adds furniture tab.
+
+## Batch 027
+
+Data-driven technology graph in data/technologies, rules and operations in core/technology; CivilizationPage presents grouped cards and era eligibility. No switch yet.

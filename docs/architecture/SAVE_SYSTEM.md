@@ -75,3 +75,7 @@ Optional dialogue hiddenAttempts/hiddenUnlocked projected and validated; roll an
 ## Batch 026
 
 Optional quests progress accepted/claimed validated with dialogue prerequisites; atomic delivery and grant via existing CAS. Furniture drag release commits valid move only.
+
+## Batch 027
+
+Optional researchedTechIds projected and validated against permanent prerequisites and unlocked eras; atomic material/currency deduction and research/era unlock via CAS. Legacy eras preserved.
