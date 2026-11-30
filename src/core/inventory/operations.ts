@@ -31,7 +31,7 @@ function newId(inventory: readonly ItemInstance[], generate: ItemIdFactory): Ite
 /** Exact metadata match; effect order does not affect stack compatibility. */
 function stackKey(item: ItemGrant): string {
   const effects = item.effects.map(({ kind, value }) => [kind, value]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
-  return JSON.stringify([item.definitionId, item.rarity, item.customName ?? null, item.craftedBy ?? null, effects]);
+  return JSON.stringify([item.definitionId, item.rarity, item.customName ?? null, item.craftedBy ?? null, item.workmanship?.grade??null,item.workmanship?.defect??null, effects]);
 }
 
 export function canStack(a: ItemGrant, b: ItemGrant, catalog: Catalog): boolean {

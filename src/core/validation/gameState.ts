@@ -2,7 +2,7 @@ import { validMastery } from '../progression/mastery';
 import type { Catalog } from '../model/catalog';
 import { isEraId } from '../model/civilization';
 import { hasIdPrefix } from '../model/ids';
-import { rarities } from '../model/item';
+import { rarities, workmanshipGrades } from '../model/item';
 import { validEffects } from './catalog';
 import { hasDuplicates, isInteger, isName, isRecord } from './primitives';
 
@@ -55,6 +55,7 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
     }
   }
 
+  if(value.smithingXp!==undefined&&(!isInteger(value.smithingXp)||value.smithingXp>500))add('smithingXp','Invalid smithing experience');
   if (!isInteger(value.currency)) add('currency', 'Invalid currency');
   if (value.previewSuppliesClaimed !== undefined && value.previewSuppliesClaimed !== true) add('previewSuppliesClaimed', 'Invalid preview supply claim flag');
 
@@ -89,6 +90,12 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
       if (!rarities.some((rarity) => rarity === item.rarity)) add(path + '.rarity', 'Unknown rarity');
       if (item.customName !== undefined && !isName(item.customName)) add(path + '.customName', 'Invalid custom name');
       if (item.craftedBy !== undefined && !hasIdPrefix(item.craftedBy, 'player')) add(path + '.craftedBy', 'Invalid creator ID');
+      if(item.workmanship!==undefined){
+        const w=item.workmanship;
+        if(!isRecord(w)||!workmanshipGrades.some(g=>g===w.grade)||!definition||!('baseEffects' in definition)||
+          ((w.grade==='rough'||w.grade==='imperfect')?(!['attack','durability','defense'].some(k=>k===w.defect)||!definition.baseEffects.some(e=>e.kind===w.defect)):w.defect!==undefined))
+          add(path+'.workmanship','Invalid workmanship');
+      }
       if (!validEffects(item.effects)) add(path + '.effects', 'Invalid effects');
     });
   }
