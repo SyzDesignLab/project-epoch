@@ -1,3 +1,4 @@
+import {validResearch} from '../technology/rules';
 import {validQuests} from '../quests/rules';
 import {validDialogue} from '../dialogue/rules';
 import {validLayout} from '../decoration/layout';
@@ -63,6 +64,7 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
   if(value.npcPurchased!==undefined&&(!isRecord(value.npcPurchased)||Object.entries(value.npcPurchased).some(([id,count])=>{const offer=npcStock.find(x=>x.id===id);return !offer||!isInteger(count)||count>offer.stock;})))add('npcPurchased','Invalid NPC stock history');
   if(value.npcDialogue!==undefined&&!validDialogue(value.npcDialogue))add('npcDialogue','Invalid NPC dialogue progress');
   if(value.quests!==undefined&&!validQuests(value.quests,value.npcDialogue))add('quests','Invalid quest progress');
+  if(value.researchedTechIds!==undefined&&!validResearch(value.researchedTechIds,value.civilization,value.knownRecipeIds,value.smithingXp,value.quests))add('researchedTechIds','Invalid technology progress');
   if (!isInteger(value.currency)) add('currency', 'Invalid currency');
   if (value.previewSuppliesClaimed !== undefined && value.previewSuppliesClaimed !== true) add('previewSuppliesClaimed', 'Invalid preview supply claim flag');
 

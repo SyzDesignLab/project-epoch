@@ -1,0 +1,12 @@
+.research-track { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:.8rem; }
+.research-card { display:grid; gap:.5rem; border-left:3px solid var(--line); padding-left:.8rem; }
+.research-card h3 { margin:0; }
+.research-card.research-ready { border-color:#8de9df; }
+.research-card.researched { border-color:#b48ee6; }
+.research-ready .research-status { color:#8de9df; }
+.researched .research-status { color:#c8a4f2; }
+.research-requirements { list-style:none; margin:0; padding:0; display:grid; gap:.25rem; }
+.research-eras { display:flex; flex-wrap:wrap; gap:.5rem; margin:.7rem 0; }
+.research-eras span { border:1px solid var(--line); border-radius:var(--radius); padding:.3rem .55rem; }
+.research-eras .era-unlocked { color:var(--accent); border-color:var(--accent); }
+.research-eras .era-locked { color:var(--muted); }

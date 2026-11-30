@@ -19,6 +19,7 @@ export interface GameState {
   readonly shopStarterClaimed?: true;
   readonly npcDialogue?: readonly DialogueProgress[];
   readonly quests?:readonly QuestProgress[];
+  readonly researchedTechIds?:readonly string[];
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];
