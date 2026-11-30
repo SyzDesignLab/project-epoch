@@ -84,3 +84,5 @@ Batch 024：家具圖鑑第五頁、據點NPC對話、條件分支與進度保�
 Batch 025：家具長按拿起及拖移預覽、NPC隱藏好感與一次性話題機會。見 [好感](docs/architecture/NPC_AFFINITY.md)。
 
 Batch 026：NPC任務與一次性獎勵、史詩圖紙、家具鬆手自動放置。見 [任務](docs/architecture/QUESTS.md)。
+
+Batch 027：文明科技樹、七研究節點、古文明解鎖資格。見 [科技樹](docs/architecture/TECHNOLOGY_TREE.md)。

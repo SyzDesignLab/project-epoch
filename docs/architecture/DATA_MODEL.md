@@ -64,3 +64,7 @@ DialogueChoice optional affinity/hidden; DialogueProgress optional hiddenAttempt
 ## Batch 026
 
 QuestDefinition/QuestProgress and optional GameState.quests; live requirement projection, see QUESTS.md.
+
+## Batch 027
+
+TechnologyDefinition and optional GameState.researchedTechIds; authored prerequisite graph, live requirement projection and unlocked era grant. See TECHNOLOGY_TREE.md.
