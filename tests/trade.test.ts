@@ -52,7 +52,8 @@ describe('NPC trade',()=>{
  it('rejects nontradeable blueprint and malformed stock history',()=>{
   const s=addItems(initial,gameCatalog,{definitionId:'item.blueprint_axe',quantity:1,rarity:'rare',effects:[]},ids());
   expect(()=>sellNpc(s,gameCatalog,s.inventory[0]!.id,1)).toThrow();
-  for(const npcPurchased of [{'item.stone':31},{'item.stone':-1},{'item.unknown':1}])
+  const invalidHistory:Record<string,number>[]=[{'item.stone':31},{'item.stone':-1},{'item.unknown':1}];
+  for(const npcPurchased of invalidHistory)
    expect(()=>encodeSave({...s,npcPurchased},gameCatalog,'2026-01-01T00:00:00.000Z')).toThrow();
  });
 });
