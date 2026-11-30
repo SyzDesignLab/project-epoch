@@ -69,3 +69,7 @@ core/codex owns discovery and display projection, core/recipes/quality owns sour
 ## Batch 019
 
 core/crafting owns deterministic plan and grant, CraftControls owns quantity input/preview/confirmation; game/config/renderResolution separates buffer from world units.
+
+## Batch 020
+
+core/crafting/advanced owns selection/validation/probabilities/result; data/craftingModifiers owns recipe-specific extras; AdvancedCraftControls preview and confirmation, Workshop save callback.

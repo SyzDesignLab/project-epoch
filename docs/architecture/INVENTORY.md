@@ -37,3 +37,7 @@ Grants and removals preserve discovery history; codec backfills held items. Acce
 ## Batch 019
 
 Crafting auto allocates low rarity first then inventory order; removes exact quantities and grants output with craftedBy, ordinary rarity, normal stack rules, history retained. See CRAFTING.md.
+
+## Batch 020
+
+Advanced product metadata uses existing customName/rarity/craftedBy/effects stack contract and discovery; failed experiment grants no item. Effects stored, not activated.

@@ -70,3 +70,5 @@ Batch 017: 工坊領取開發預覽圖紙、消耗一份學習、查看已學配
 Batch 018：圖鑑四頁、物品取得歷史、圖紙學習與品質來源規則、匿名高階預留格、樹脂一次性測試。正式寶箱/怪物圖紙/NPC/購買待串接。見 [圖鑑](docs/architecture/CODEX.md)。
 
 Batch 019：基礎製造、數量與扣料預覽、製作者及圖鑑、探索1920×1080畫布（世界仍960×540）。見 [製造架構](docs/architecture/CRAFTING.md)。
+
+Batch 020：單組進階製造、自訂名稱、手動材料、追加效果與機率；基礎製造保留。見 [進階製造](docs/architecture/ADVANCED_CRAFTING.md)。
