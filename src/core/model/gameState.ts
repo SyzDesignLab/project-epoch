@@ -1,3 +1,4 @@
+import type { QuestProgress } from './quest';
 import type { DialogueProgress } from './dialogue';
 import type { PlacedDecoration } from './decoration';
 import type { Discovery } from '../codex/discovery';
@@ -17,6 +18,7 @@ export interface GameState {
   readonly shopLayout?: readonly PlacedDecoration[];
   readonly shopStarterClaimed?: true;
   readonly npcDialogue?: readonly DialogueProgress[];
+  readonly quests?:readonly QuestProgress[];
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];

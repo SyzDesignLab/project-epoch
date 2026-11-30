@@ -25,4 +25,5 @@ export const recipeDefinitions: readonly RecipeDefinition[] = [
     optionalMaterialSlots: 1, output: { definitionId: 'item.roasted_meat', quantity: 1 },
     allowCustomName: true,
   },
+  {id:'recipe.bone_blade',name:'骨鳴刃',smithingLevel:1,blueprintRarity:'epic',blueprintId:'item.blueprint_bone_blade',requiredEra:'primitive',ingredients:[{definitionId:'item.bone',quantity:3},{definitionId:'item.stone',quantity:2},{definitionId:'item.fiber',quantity:2}],optionalMaterialSlots:0,output:{definitionId:'item.bone_blade',quantity:1},allowCustomName:true},
 ];
