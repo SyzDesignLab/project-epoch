@@ -41,3 +41,7 @@ Crafting auto allocates low rarity first then inventory order; removes exact qua
 ## Batch 020
 
 Advanced product metadata uses existing customName/rarity/craftedBy/effects stack contract and discovery; failed experiment grants no item. Effects stored, not activated.
+
+## Batch 022
+
+Trade exact stack with existing removeItems and common material grants through addItems; discovery retained. No blueprint sale. See NPC_TRADE.md.

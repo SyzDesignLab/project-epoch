@@ -55,3 +55,7 @@ Advanced result (including experiment failure) committed atomically via existing
 ## Batch 021
 
 Optional smithingXp and item workmanship persisted through validated schema2 projection and existing CAS. Old saves begin with zero XP, old items unchanged.
+
+## Batch 022
+
+Optional npcPurchased stock history validated and preserved in schema2. Trade currency/inventory/stock/discovery one CAS. Craft notice published only on commit success.

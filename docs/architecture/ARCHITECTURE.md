@@ -73,3 +73,7 @@ core/crafting owns deterministic plan and grant, CraftControls owns quantity inp
 ## Batch 020
 
 core/crafting/advanced owns selection/validation/probabilities/result; data/craftingModifiers owns recipe-specific extras; AdvancedCraftControls preview and confirmation, Workshop save callback.
+
+## Batch 022
+
+core/trade/operations owns trade rules; data/npcShop static offers and prices; ShopPage UI. Workshop reuses exploration notice component. See NPC_TRADE.md.
