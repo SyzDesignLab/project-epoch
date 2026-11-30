@@ -78,3 +78,5 @@ Batch 021：鍛造境界、初始圖紙練習、瑕疵、工藝上限、XP原子
 Batch 022：NPC買賣、有限庫存與工藝定價、製造成功品相彩色浮窗。見 [NPC交易](docs/architecture/NPC_TRADE.md)。
 
 Batch 023：我的店鋪8×6格、家具擺放/移動/旋轉/收回、評分預覽。見 [店鋪裝飾](docs/architecture/SHOP_DECORATION.md)。
+
+Batch 024：家具圖鑑第五頁、據點NPC對話、條件分支與進度保存。見 [NPC對話](docs/architecture/NPC_DIALOGUE.md)。

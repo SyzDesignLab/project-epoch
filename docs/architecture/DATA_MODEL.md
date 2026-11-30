@@ -52,3 +52,7 @@ Optional recipe smithingLevel, GameState.smithingXp, ItemInstance.workmanship gr
 ## Batch 023
 
 PlacedDecoration stores exact item plus integer anchor x/y and rotation; optional shopLayout/shopStarterClaimed, see SHOP_DECORATION.md.
+
+## Batch 024
+
+DialogueProgress stores npcId/nodeId/seenChoices/completed. Optional GameState.npcDialogue. See NPC_DIALOGUE.md.

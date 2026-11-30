@@ -77,3 +77,7 @@ core/crafting/advanced owns selection/validation/probabilities/result; data/craf
 ## Batch 022
 
 core/trade/operations owns trade rules; data/npcShop static offers and prices; ShopPage UI. Workshop reuses exploration notice component. See NPC_TRADE.md.
+
+## Batch 024
+
+Data-driven NPC graph in data/npcs, conditions/projection in core/dialogue/rules, CAS-ready transitions in operations; home panel owns UI. Codex adds furniture tab.

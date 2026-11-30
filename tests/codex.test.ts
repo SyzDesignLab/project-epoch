@@ -1,6 +1,8 @@
 import { describe,it,expect } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
 import { gameCatalog } from '../src/data/catalog';
+import {claimShopStarter,placeDecoration,retrieveDecoration} from '../src/core/decoration/operations';
+import {sellNpc} from '../src/core/trade/operations';
 import { claimResinPreview } from '../src/core/codex/preview';
 import { codexEntries,filterCodex } from '../src/core/codex/entries';
 import { addItems,removeItems } from '../src/core/inventory/operations';
@@ -80,4 +82,23 @@ describe('codex discovery and blueprint tiers',()=>{
     for(const discoveredItems of [[{definitionId:'item.unknown',rarity:'common'}],[{definitionId:'item.stone',rarity:'bad'}],[{definitionId:'item.stone',rarity:'common'},{definitionId:'item.stone',rarity:'common'}]])
       expect(decodeSave(JSON.stringify({format:'project-epoch',schemaVersion:2,savedAt:time,state:{...initial,discoveredItems}}),gameCatalog)).toMatchObject({ok:false,code:'invalid_state'});
   });
+});
+
+describe('furniture codex',()=>{
+ it('moves all decoration definitions to dedicated tab, initially locked and filterable',()=>{
+  const entries=codexEntries(initial,gameCatalog);
+  expect(filterCodex(entries,'furniture','','all','all').map(e=>e.itemId)).toEqual(['item.wood_table','item.stone_stool','item.fern_planter']);
+  expect(filterCodex(entries,'furniture','','decoration','common').every(e=>!e.unlocked)).toBe(true);
+  expect(filterCodex(entries,'materials','','decoration','all')).toEqual([]);
+  expect(filterCodex(entries,'furniture','蕨','all','all')).toHaveLength(1);
+ });
+ it('retains furniture unlock after placement, retrieval, sale and reload',()=>{
+  const got=claimShopStarter(initial,gameCatalog,ids());const item=got.inventory[0]!;
+  const placed=placeDecoration(got,gameCatalog,item.id,{x:0,y:0,rotation:0});
+  expect(entry(placed,item.definitionId)).toMatchObject({unlocked:true,tab:'furniture'});
+  const sold=sellNpc(retrieveDecoration(placed,gameCatalog,item.id),gameCatalog,item.id,1);
+  expect(entry(sold,item.definitionId)?.unlocked).toBe(true);
+  const decoded=decodeSave(encodeSave(sold,gameCatalog,time),gameCatalog);
+  expect(decoded.ok&&entry(decoded.envelope.state,item.definitionId)?.unlocked).toBe(true);
+ });
 });

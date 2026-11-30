@@ -8,6 +8,7 @@ import { previewBlueprintIds } from '../src/data/previewBlueprints';
 import { executeAdvanced } from '../src/core/crafting/advanced';
 import { planCraft, craftItems } from '../src/core/crafting/operations';
 import {claimShopStarter,placeDecoration,retrieveDecoration} from '../src/core/decoration/operations';
+import {chooseDialogue} from '../src/core/dialogue/operations';
 import { buyNpc,sellNpc } from '../src/core/trade/operations';
 import { addItems } from '../src/core/inventory/operations';
 import { emptyMastery } from '../src/core/progression/mastery';
@@ -241,5 +242,20 @@ describe('shop decoration CAS',()=>{
   expect(final.envelope.state.inventory.filter(i=>i.id===id)).toHaveLength(1);
   expect(final.envelope.state.shopLayout).toEqual([]);
   await expect(service.commitState(back,saved)).rejects.toBeInstanceOf(SaveConflictError);
+ });
+});
+
+describe('NPC dialogue CAS',()=>{
+ it('failed save retains prior node and stale choice cannot overwrite committed branch',async()=>{
+  const {service,repository}=setup();
+  const first=await service.commitState(state,await service.load());
+  const next=chooseDialogue(first.envelope.state,gameCatalog,'npc.merchant','welcome','trade');
+  repository.failWrites=true;
+  await expect(service.commitState(next,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(next,first);
+  await expect(service.commitState(chooseDialogue(first.envelope.state,gameCatalog,'npc.merchant','welcome','leave'),first)).rejects.toBeInstanceOf(SaveConflictError);
+  expect(await service.load()).toEqual(saved);
  });
 });

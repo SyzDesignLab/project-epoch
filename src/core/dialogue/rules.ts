@@ -1,6 +1,6 @@
 import type {GameState} from '../model/gameState';
 import type {DialogueCondition,DialogueProgress,NpcDefinition} from '../model/dialogue';
-import {findNpc,findNode} from '../../data/npcs';
+import {findNpc,findNode,npcDefinitions} from '../../data/npcs';
 import {shopMetrics} from '../decoration/layout';
 import {isInteger,isRecord,hasDuplicates} from '../validation/primitives';
 export const MAX_DIALOGUE_COMPLETIONS=10000;
@@ -22,7 +22,7 @@ export function dialogueView(state:GameState,npc:NpcDefinition){
  return {progress,node,choices:node.choices.filter(c=>conditionMet(state,c.condition))};
 }
 export function validDialogue(value:unknown):boolean{
- if(!Array.isArray(value)||value.length>2)return false;
+ if(!Array.isArray(value)||value.length>npcDefinitions.length)return false;
  const seen=new Set<string>();
  for(const p of value){
   if(!isRecord(p)||typeof p.npcId!=='string'||seen.has(p.npcId)||typeof p.nodeId!=='string'||!isInteger(p.completed)||p.completed>MAX_DIALOGUE_COMPLETIONS||!Array.isArray(p.seenChoices)||hasDuplicates(p.seenChoices))return false;
