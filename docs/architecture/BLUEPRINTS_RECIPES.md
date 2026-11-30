@@ -10,3 +10,7 @@ RecipeDefinition.blueprintRarity governs new grants; source policy in core/recip
 ## Batch 019
 
 Learned recipes now support deterministic ordinary crafting with count, stock and era validation. See CRAFTING.md. Optional materials and probabilistic quality deferred.
+
+## Batch 026
+
+First real epic blueprint via quest reward, grantBlueprint enforces source. Bone blade recipe available after learning, anonymous until learned in codex/workshop. Existing preview supplies unchanged.

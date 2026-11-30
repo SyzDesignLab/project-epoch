@@ -5,3 +5,7 @@ GameState.shopLayout optional array {item:ItemInstance,x,y,rotation}; ownership 
 ## Batch 025
 
 Long press 450ms on placed cell using pointer capture, pre-hold movement tolerance10px, preserve grab offset; drag preview or release then tap new anchor, confirm drop to commit. Original position retained until save. Pointer cancellation, invalid positions, keyboard/list selection. No real browser test.
+
+## Batch 026
+
+Pointer release after long press automatically commits valid new anchor, invalid/cancel returns original; no separate confirmation for drag, click/rotation/keyboard confirmation preserved. Final position from release event, not stale state. Real pointer tests pending.

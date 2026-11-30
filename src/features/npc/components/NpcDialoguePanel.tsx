@@ -1,3 +1,4 @@
+import {QuestList} from '../../quests/components/QuestList';
 import {useState} from 'react';
 import {Panel} from '../../../components/ui/Panel';
 import {routeHref} from '../../../app/navigation';
@@ -20,6 +21,7 @@ export function NpcDialoguePanel({state,save}:{state:GameState;save:ReturnType<t
  {npc.id==='npc.merchant'&&<a href={routeHref('shop')}>前往交易所</a>}
  <button type="button" disabled={save.busy} onClick={()=>setSelected(null)}>關閉對話</button></div>
  </section>}
+ {npc&&<><h3>委託</h3><QuestList state={state} save={save} npcId={npc.id}/><a href={routeHref('quests')}>查看任務紀錄</a></>}
  {save.busy&&<p role="status">儲存中…</p>}{save.error&&<><p role="alert">{save.error}</p><button type="button" disabled={save.busy} onClick={()=>void save.reload()}>重新讀取存檔</button></>}{save.message&&<p role="status">{save.message}</p>}
  </Panel>;
 }

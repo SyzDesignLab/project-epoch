@@ -60,3 +60,7 @@ DialogueProgress stores npcId/nodeId/seenChoices/completed. Optional GameState.n
 ## Batch 025
 
 DialogueChoice optional affinity/hidden; DialogueProgress optional hiddenAttempts/hiddenUnlocked. No stored numeric affinity, derived from seenChoices.
+
+## Batch 026
+
+QuestDefinition/QuestProgress and optional GameState.quests; live requirement projection, see QUESTS.md.

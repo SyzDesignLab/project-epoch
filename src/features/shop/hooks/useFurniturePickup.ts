@@ -4,7 +4,7 @@ import type {PlacedDecoration,Position} from '../../../core/model/decoration';
 import type {ItemInstanceId} from '../../../core/model/ids';
 import {FURNITURE_HOLD_MS,exceedsHoldTolerance,pickupAnchor} from '../logic/pickup';
 type Gesture={pointerId:number;startX:number;startY:number;offset:{x:number;y:number};entry:PlacedDecoration;active:boolean;timer:ReturnType<typeof setTimeout>};
-export function useFurniturePickup({choose,preview,cancel,busy}:{choose:(id:ItemInstanceId)=>void;preview:(position:Position)=>void;cancel:()=>void;busy:boolean}){
+export function useFurniturePickup({choose,preview,drop,cancel,busy}:{drop:(id:ItemInstanceId,position:Position)=>void;choose:(id:ItemInstanceId)=>void;preview:(position:Position)=>void;cancel:()=>void;busy:boolean}){
  const gridRef=useRef<HTMLDivElement>(null);
  const gesture=useRef<Gesture|null>(null);
  const suppressClick=useRef(false);
@@ -26,11 +26,14 @@ export function useFurniturePickup({choose,preview,cancel,busy}:{choose:(id:Item
  function move(e:PointerEvent<HTMLButtonElement>){
   const g=gesture.current;if(!g||g.pointerId!==e.pointerId)return;
   if(!g.active){if(exceedsHoldTolerance(e.clientX,e.clientY,g.startX,g.startY)){suppressClick.current=true;clear();}return;}
+  preview(targetPosition(e,g));
+ }
+ function targetPosition(e:PointerEvent<HTMLButtonElement>,g:Gesture){
   const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>('[data-furniture-cell]');
   const target=cell&&gridRef.current?.contains(cell)?{x:Number(cell.dataset.x),y:Number(cell.dataset.y)}:null;
-  preview(pickupAnchor(target,g.offset,g.entry.rotation));
+  return pickupAnchor(target,g.offset,g.entry.rotation);
  }
- function up(e:PointerEvent<HTMLButtonElement>){if(gesture.current?.pointerId!==e.pointerId)return; if(gesture.current.active)move(e);clear();}
+ function up(e:PointerEvent<HTMLButtonElement>){if(gesture.current?.pointerId!==e.pointerId)return; const g=clear();if(g?.active){suppressClick.current=true;drop(g.entry.item.id,targetPosition(e,g));}}
  function abort(e:PointerEvent<HTMLButtonElement>){if(gesture.current?.pointerId!==e.pointerId)return;const g=clear();if(g?.active){suppressClick.current=true;cancel();}}
  function click(e:MouseEvent<HTMLButtonElement>,action:()=>void){if(e.detail!==0&&suppressClick.current){suppressClick.current=false;return;}action();}
  return {gridRef,down,move,up,abort,click};

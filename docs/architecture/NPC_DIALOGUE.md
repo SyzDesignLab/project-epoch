@@ -4,3 +4,7 @@ data/npcs.ts defines stable NPC, node and choice IDs, branch destinations, text,
 ## Batch 025
 
 Optional hiddenAttempts/hiddenUnlocked and hidden choice visibility; affinity derived from unique authored choice weights. See NPC_AFFINITY.md.
+
+## Batch 026
+
+Completed dialogue choice history unlocks quests; NPC panel shows visible quests. See QUESTS.md.

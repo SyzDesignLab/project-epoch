@@ -72,7 +72,7 @@ describe('codex discovery and blueprint tiers',()=>{
     expect(filterCodex(entries,'materials','石斧','blueprint','epic')).toEqual([]);
     expect(codexEntries({...initial,knownRecipeIds:[recipe.id]},catalog).find(e=>e.itemId===recipe.blueprintId)).toMatchObject({name:'石斧圖紙',hidden:false,unlocked:true});
   });
-  it('reserves three anonymous high-tier slots without granting real items',()=>{
+  it('shows real epic blueprint and reserved higher tiers anonymously without granting items',()=>{
     const hidden=codexEntries(initial,gameCatalog).filter(e=>e.hidden);
     expect(hidden.map(e=>e.rarity)).toEqual(['epic','legendary','anomaly']);
     expect(hidden.every(e=>!e.itemId&&e.name==='未知'&&!e.unlocked)).toBe(true);

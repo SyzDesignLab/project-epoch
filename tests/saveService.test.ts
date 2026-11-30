@@ -8,6 +8,7 @@ import { previewBlueprintIds } from '../src/data/previewBlueprints';
 import { executeAdvanced } from '../src/core/crafting/advanced';
 import { planCraft, craftItems } from '../src/core/crafting/operations';
 import {claimShopStarter,placeDecoration,retrieveDecoration} from '../src/core/decoration/operations';
+import {acceptQuest,claimQuest} from '../src/core/quests/operations';
 import {chooseDialogue,restartDialogue} from '../src/core/dialogue/operations';
 import { buyNpc,sellNpc } from '../src/core/trade/operations';
 import { addItems } from '../src/core/inventory/operations';
@@ -275,5 +276,26 @@ describe('affinity CAS',()=>{
   await expect(service.commitState(next,first)).rejects.toBeInstanceOf(SaveConflictError);
   const restarted=restartDialogue(saved.envelope.state,gameCatalog,'npc.merchant','end');
   expect(restarted.npcDialogue?.[0]?.hiddenUnlocked).toBe(true);
+ });
+});
+
+describe('quest reward CAS',()=>{
+ it('failed claim does not consume delivery or mark complete; stale replay rejected',async()=>{
+  const {service,repository}=setup();
+  let n=0;const gen=():`instance.${string}`=>`instance.questcas_${++n}`;
+  let s=chooseDialogue(chooseDialogue(state,gameCatalog,'npc.merchant','welcome','trade'),gameCatalog,'npc.merchant','trade','trade_end',()=>.99);
+  s=acceptQuest(s,gameCatalog,'quest.merchant_supplies');
+  s=addItems(s,gameCatalog,{definitionId:'item.stone',quantity:5,rarity:'common',effects:[]},gen);
+  s=addItems(s,gameCatalog,{definitionId:'item.stone_blade',quantity:1,rarity:'common',craftedBy:state.character.id,effects:[]},gen);
+  const first=await service.commitState(s,await service.load());
+  const next=claimQuest(first.envelope.state,gameCatalog,'quest.merchant_supplies',gen);
+  repository.failWrites=true;
+  await expect(service.commitState(next,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(next,first);
+  expect(saved.envelope.state.quests).toEqual([{id:'quest.merchant_supplies',status:'claimed'}]);
+  await expect(service.commitState(next,first)).rejects.toBeInstanceOf(SaveConflictError);
+  expect(await service.load()).toEqual(saved);
  });
 });

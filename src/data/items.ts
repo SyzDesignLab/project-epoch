@@ -19,6 +19,8 @@ export const itemDefinitions: readonly ItemDefinition[] = [
   { ...primitive, id: 'item.stone_blade', name: '石刀', category: 'weapon', maxStack: 1, baseEffects: [{ kind: 'attack', value: 5 }, { kind: 'durability', value: 20 }] },
   { ...primitive, id: 'item.stone_axe', name: '石斧', category: 'tool', maxStack: 1, baseEffects: [{ kind: 'attack', value: 3 }, { kind: 'durability', value: 20 }] },
   { ...primitive, id: 'item.roasted_meat', name: '烤恐龍肉', category: 'consumable', maxStack: 20 },
+  { ...primitive, id:'item.bone_blade',name:'骨鳴刃',category:'weapon',maxStack:1,baseEffects:[{kind:'attack',value:8},{kind:'durability',value:24}] },
+  { ...primitive, id:'item.blueprint_bone_blade',name:'骨鳴刃圖紙',category:'blueprint',maxStack:1,recipeId:'recipe.bone_blade',tradeable:false },
   { ...primitive, id: 'item.blueprint_blade', name: '石刀圖紙', category: 'blueprint', maxStack: 1, recipeId: 'recipe.stone_blade', tradeable: false },
   { ...primitive, id: 'item.blueprint_axe', name: '石斧圖紙', category: 'blueprint', maxStack: 1, recipeId: 'recipe.stone_axe', tradeable: false },
   { ...primitive, id: 'item.blueprint_roast', name: '烤肉配方', category: 'blueprint', maxStack: 1, recipeId: 'recipe.roasted_meat', tradeable: false },

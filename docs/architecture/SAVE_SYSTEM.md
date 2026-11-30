@@ -71,3 +71,7 @@ Optional npcDialogue progress array, validated known NPC/node/choice IDs and bou
 ## Batch 025
 
 Optional dialogue hiddenAttempts/hiddenUnlocked projected and validated; roll and choice committed together via CAS. Furniture pickup preview is UI-only until confirmed move. Schema2 unchanged.
+
+## Batch 026
+
+Optional quests progress accepted/claimed validated with dialogue prerequisites; atomic delivery and grant via existing CAS. Furniture drag release commits valid move only.
