@@ -1,3 +1,4 @@
+import {NpcDialoguePanel} from '../features/npc/components/NpcDialoguePanel';
 import { navigation, routeHref } from '../app/navigation';
 import type { useLocalSave } from '../features/save/useLocalSave';
 import { Panel } from '../components/ui/Panel';
@@ -18,6 +19,7 @@ export function HomePage({ save }: { save: ReturnType<typeof useLocalSave> }) {
           <><h2>開啟你的旅程</h2><p>建立你的第一個角色。</p><a className="action-link" href={routeHref('character')}>前往建立角色 →</a></>
         ) : <><h2>存檔需要處理</h2><p>未能載入進度，請前往設定。</p><a href={routeHref('settings')}>前往設定</a></>}
       </Panel>
+      {save.slot?.kind==='valid'&&<NpcDialoguePanel key={save.slot.envelope.state.character.id} state={save.slot.envelope.state} save={save}/>}
       <Panel>
         <h2>旅程入口</h2>
         <p className="muted">選擇一個系統查看開發方向。目前可建立角色、管理背包與存檔，並預覽 2D 探索場景。</p>

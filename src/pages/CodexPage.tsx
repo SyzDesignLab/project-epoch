@@ -9,7 +9,7 @@ import { claimResinPreview } from '../core/codex/preview';
 import { categoryIcons, categoryLabels, rarityLabels } from '../features/inventory/logic/presentation';
 import type { useLocalSave } from '../features/save/useLocalSave';
 
-const tabLabels:Record<CodexTab,string>={materials:'物資',weapons:'武器',equipment:'裝備',accessories:'飾品'};
+const tabLabels:Record<CodexTab,string>={materials:'物資',weapons:'武器',equipment:'裝備',accessories:'飾品',furniture:'家具'};
 function Codex({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave>}){
   const [tab,setTab]=useState<CodexTab>('materials');
   const [category,setCategory]=useState('all');
@@ -31,7 +31,7 @@ function Codex({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave
         <label>分類<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">全部分類</option>{Object.entries(categoryLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
         <label>稀有度<select value={rarity} onChange={e=>setRarity(e.target.value)}><option value="all">全部稀有度</option>{Object.entries(rarityLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
       </div>
-      <p className="muted">圖紙需學習後才亮起。高階未知圖紙暫列物資頁；史詩、傳說、異常預留格不是可領取的物品。未取得物資先以普通預覽標示。</p>
+      <p className="muted">圖紙需學習後才亮起。高階未知圖紙暫列物資頁；史詩、傳說、異常預留格不是可領取的物品。未取得物品先以普通預覽標示；家具取得後即使擺放或出售仍保留解鎖。</p>
       {visible.length===0&&<p>此頁目前沒有符合條件的圖鑑項目。</p>}
       <div className="inventory-grid" aria-label="圖鑑物品">{visible.map(e=><div key={e.key} className={'inventory-slot codex-slot rarity-'+e.rarity+(e.unlocked?' codex-unlocked':' codex-locked')}>
         {e.hidden?<span className="codex-unknown" aria-hidden="true">?</span>:e.itemId&&<ItemIcon id={e.itemId} fallback={categoryIcons[e.category]} size={42}/>}

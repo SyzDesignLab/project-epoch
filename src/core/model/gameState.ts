@@ -1,3 +1,4 @@
+import type { DialogueProgress } from './dialogue';
 import type { PlacedDecoration } from './decoration';
 import type { Discovery } from '../codex/discovery';
 import type { Character } from './character';
@@ -15,6 +16,7 @@ export interface GameState {
   readonly npcPurchased?: Readonly<Record<string,number>>;
   readonly shopLayout?: readonly PlacedDecoration[];
   readonly shopStarterClaimed?: true;
+  readonly npcDialogue?: readonly DialogueProgress[];
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];
