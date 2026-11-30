@@ -33,3 +33,7 @@ Blueprint item detail directs to workshop; learning consumes exact instance, not
 ## Batch 018
 
 Grants and removals preserve discovery history; codec backfills held items. Accessory category and shared codex filters. Resin test grant is separate, one per discovery history. See CODEX.md.
+
+## Batch 019
+
+Crafting auto allocates low rarity first then inventory order; removes exact quantities and grants output with craftedBy, ordinary rarity, normal stack rules, history retained. See CRAFTING.md.

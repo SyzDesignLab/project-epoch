@@ -1,3 +1,4 @@
+import { craftItems } from '../core/crafting/operations';
 import { useState } from 'react';
 import { Panel } from '../components/ui/Panel';
 import { routeHref } from '../app/navigation';
@@ -16,6 +17,7 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
   const visible=recipes.filter(recipe=>filter==='all'||(filter==='learned')===state.knownRecipeIds.includes(recipe.id));
   function claim(id:RecipeId){void save.mutateState(current=>claimPreviewBlueprint(current,gameCatalog,id,previewBlueprintIds),'圖紙已加入永久背包並保存。');}
   function learn(id:RecipeId,instance:ItemInstanceId){void save.mutateState(current=>learnRecipe(current,gameCatalog,id,instance),'配方已學習並保存。');}
+  function craft(id:RecipeId,count:number){void save.mutateState(current=>craftItems(current,gameCatalog,id,count),'製造完成，成品已入背包並保存。');}
   return <>
     <Panel>
       <h2>配方圖鑑 {state.knownRecipeIds.length} / {recipes.length}</h2>
@@ -25,12 +27,12 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
       </div>
     </Panel>
     {visible.length===0&&<Panel><p>此分類目前沒有配方。</p></Panel>}
-    <div className="recipe-grid">{visible.map(recipe=><RecipeCard key={recipe.id} state={state} recipe={recipe} busy={save.busy} claim={claim} learn={learn}/>)}</div>
+    <div className="recipe-grid">{visible.map(recipe=><RecipeCard key={recipe.id} state={state} recipe={recipe} busy={save.busy} claim={claim} learn={learn} craft={craft}/>)}</div>
   </>;
 }
 export function WorkshopPage({save}:{save:ReturnType<typeof useLocalSave>}) {
   return <div className="page-stack">
-    <div className="page-heading"><span className="eyebrow">SYSTEM / WORKSHOP</span><h1>工坊 · 圖紙與配方</h1><p className="muted">取得圖紙、研究配方，查看永久背包材料。製造將於下一批開放。</p></div>
+    <div className="page-heading"><span className="eyebrow">SYSTEM / WORKSHOP</span><h1>工坊 · 圖紙與配方</h1><p className="muted">取得圖紙、研究配方，查看永久背包材料。已學配方可進行基礎製造。</p></div>
     {save.busy&&<p role="status">讀取或儲存中…</p>}
     {save.error&&<p role="alert" className="save-error">{save.error}</p>}
     {save.message&&<p role="status">{save.message}</p>}
