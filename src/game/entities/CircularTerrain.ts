@@ -12,7 +12,7 @@ export function createCircularTerrain(scene:Phaser.Scene,seed:number,bounds:Worl
  const active=new Map<string,Phaser.GameObjects.Image>();
  const scratch=document.createElement('canvas');scratch.width=(480+48)*RENDER_SCALE;scratch.height=scratch.width;
  const layer=scratch.getContext('2d');
- let pending=0;
+ let pending=0,lastSignature='';
  const available=terrainAssets.every(a=>scene.textures.exists(a.key));
  const border=scene.add.graphics().setDepth(3);
  border.lineStyle(12,0x48d8e9,.17).strokeCircle(circle.center.x,circle.center.y,circle.radius);
@@ -21,6 +21,9 @@ export function createCircularTerrain(scene:Phaser.Scene,seed:number,bounds:Worl
  scene.events.once('shutdown',()=>{for(const key of [...active.keys()])release(key);});
  function update(origin:WorldPoint){
   const chunks=visibleTerrainChunks(origin,bounds);
+  const signature=chunks.map(c=>c.key).join('|');
+  if(signature===lastSignature&&pending===0)return;
+  lastSignature=signature;
   const wanted=new Set(chunks.map(c=>c.key));
   for(const [key,image] of active)image.setVisible(wanted.has(key));
   const missing=chunks.filter(c=>!active.has(c.key)).sort((a,b)=>Math.hypot(a.x+240-origin.x-400,a.y+240-origin.y-225)-Math.hypot(b.x+240-origin.x-400,b.y+240-origin.y-225));

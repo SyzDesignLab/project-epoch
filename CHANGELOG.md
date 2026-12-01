@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.40 — Batch 040 Circular expedition and centered HUD (proposed)
+## 0.0.41 — Batch 041 Ecology, performance and mobile exploration (proposed)
+
+- 按持有量出售、多敵領地及重生、分幀地形與快取、岩石遮擋透明、手機橫向限制。
+- CI、實機效能與手機驗收待確認。
+
+## 0.0.40 — Batch 040 Circular expedition and centered HUD (merged)
 
 - 白堊紀3600直徑圓形副本、共用碰撞及採集邊界、相機分區地表載入、場景資訊置中。
 - CI、實際畫面及效能待驗證；古文明保留。

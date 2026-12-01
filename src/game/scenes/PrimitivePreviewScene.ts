@@ -84,6 +84,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));
     else this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
+    this.game.canvas.dataset.enemyPopulation=String(this.combat.population?.length??1);
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
     this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));

@@ -69,3 +69,11 @@ it('charges 150 percent of the matching common sell price, rounding only fractio
  expect(offers.find(x=>x.id==='item.stone')?.price).toBe(3);
  expect(offers.find(x=>x.id==='item.fiber')?.price).toBe(2);
 });
+
+it('allows selling the entire held stack beyond the old 99 limit and rejects overselling',()=>{
+ const state={...initial,inventory:[{id:'instance.large' as const,definitionId:'item.stone' as const,quantity:99_990_000,rarity:'common' as const,effects:[]}]};
+ expect(()=>sellNpc(state,gameCatalog,'instance.large',99_990_001)).toThrow();
+ const sold=sellNpc(state,gameCatalog,'instance.large',99_990_000);
+ expect(sold.inventory).toEqual([]);expect(sold.currency).toBe(state.currency+199_980_000);
+ expect(state.inventory[0]!.quantity).toBe(99_990_000);
+});

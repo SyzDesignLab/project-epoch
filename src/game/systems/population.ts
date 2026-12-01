@@ -21,6 +21,7 @@ export function spawnCandidate(map:PrimitiveMap,seed:number,occupied:readonly Wo
 function patrolAt(p:WorldPoint):WorldPoint[]{return [{x:p.x+50,y:p.y},{x:p.x+50,y:p.y+45},{x:p.x,y:p.y+45},p];}
 export function populationDefinitions(map:PrimitiveMap):EnemyDefinition[]{
  const result=[map.enemy],random=rng(map.seed^0x13579bdf);
+ random();random();
  const count=POPULATION.minimum+Math.floor(random()*(POPULATION.maximum-POPULATION.minimum+1));
  for(let i=1;i<count;i++){
   const p=spawnCandidate(map,Math.floor(random()*2**32),result.map(e=>e.spawn));

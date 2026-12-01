@@ -34,6 +34,8 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-world-shape", "circle")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-world-width", "3600")
     assert 1 <= int(page.locator(".phaser-host canvas").get_attribute("data-terrain-chunks")) <= 12
+    assert 12 <= int(page.locator(".phaser-host canvas").get_attribute("data-enemy-population")) <= 16
+    assert int(page.locator(".phaser-host canvas").get_attribute("data-terrain-cached")) <= 12
     geometry = page.locator(".hud-era").evaluate("""el => {const a=el.getBoundingClientRect(),b=el.querySelector('.hud-era-copy').getBoundingClientRect();return [(b.x+b.width/2-a.x)/a.width,(b.y+b.height/2-a.y)/a.height]}""")
     assert abs(geometry[0]-.5)<.015 and abs(geometry[1]-.35)<.025, geometry
 
@@ -202,6 +204,11 @@ try:
         check_action(mobile, ".hud-dodge", lambda: mobile.locator(".hud-dodge").tap())
         check_action(mobile, ".hud-interact", lambda: mobile.locator(".hud-interact").tap())
         mobile.screenshot(path="hud-browser-results/mobile-landscape.png")
+        mobile.set_viewport_size({"width":430,"height":932})
+        expect(mobile.get_by_role("dialog",name="請旋轉手機")).to_be_visible()
+        mobile.set_viewport_size({"width":932,"height":430})
+        expect(mobile.get_by_role("dialog",name="請旋轉手機")).to_have_count(0)
+        expect(mobile.locator(".hud-attack")).to_be_enabled()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
 finally:
