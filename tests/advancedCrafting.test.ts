@@ -10,9 +10,9 @@ const recipeId='recipe.stone_blade' as const;
 function setup(){
  let n=0;const gen=():ItemInstanceId=>`instance.adv_${++n}`;
  let s={...createInitialGameState('player.test','旅人'),knownRecipeIds:[recipeId]} as ReturnType<typeof createInitialGameState>;
- for(const grant of [{definitionId:'item.stone',quantity:2,rarity:'common'},{definitionId:'item.stone',quantity:2,rarity:'rare'},{definitionId:'item.fiber',quantity:1,rarity:'common'},{definitionId:'item.flint',quantity:1,rarity:'common'},{definitionId:'item.wood',quantity:1,rarity:'common'}] as const)
+ for(const grant of [{definitionId:'item.stone',quantity:2,rarity:'common'},{definitionId:'item.stone',quantity:2,rarity:'epic'},{definitionId:'item.fiber',quantity:1,rarity:'common'},{definitionId:'item.flint',quantity:2,rarity:'common'},{definitionId:'item.wood',quantity:1,rarity:'common'}] as const)
    s=addItems(s,gameCatalog,{...grant,effects:[]},gen);
- const request:AdvancedRequest={recipeId,materials:[{instanceId:s.inventory[0]!.id,quantity:2},{instanceId:s.inventory[2]!.id,quantity:1}]};
+ const request:AdvancedRequest={recipeId,materials:[{instanceId:s.inventory[0]!.id,quantity:2},{instanceId:s.inventory[2]!.id,quantity:1},{instanceId:s.inventory[3]!.id,quantity:1},{instanceId:s.inventory[4]!.id,quantity:1}]};
  return {s,gen,request};
 }
 describe('advanced crafting',()=>{
@@ -32,9 +32,9 @@ describe('advanced crafting',()=>{
  });
  it('manual split selection uses actual stack rarity and improves odds',()=>{
   const {s,request}=setup();
-  const mixed={...request,materials:[{instanceId:s.inventory[0]!.id,quantity:1},{instanceId:s.inventory[1]!.id,quantity:1},request.materials[1]!]};
+  const mixed={...request,materials:[{instanceId:s.inventory[0]!.id,quantity:1},{instanceId:s.inventory[1]!.id,quantity:1},...request.materials.slice(1)]};
   expect(inspectAdvanced(s,gameCatalog,mixed).score).toBe(0);
-  const higher={...request,materials:[{instanceId:s.inventory[1]!.id,quantity:2},request.materials[1]!]};
+  const higher={...request,materials:[{instanceId:s.inventory[1]!.id,quantity:2},...request.materials.slice(1)]};
   expect(inspectAdvanced(s,gameCatalog,higher).score).toBe(1);
   expect(inspectAdvanced(s,gameCatalog,higher).chances.find(x=>x.outcome==='epic')?.percent).toBe(5);
  });
@@ -69,10 +69,10 @@ describe('advanced crafting',()=>{
   const {s,request,gen}=setup();
   const result=executeAdvanced(s,gameCatalog,{...request,extraId:s.inventory[3]!.id},()=>0,gen);
   expect(result).toMatchObject({outcome:'failure',quantity:0,effects:[]});
-  expect(result.state.inventory.map(x=>x.definitionId)).toEqual(['item.stone','item.wood']);
+  expect(result.state.inventory.map(x=>x.definitionId)).toEqual(['item.stone']);
   expect(result.state.knownRecipeIds).toEqual(s.knownRecipeIds);
   expect(result.state.currency).toBe(s.currency);
-  expect(codexEntries(result.state,gameCatalog).find(x=>x.itemId==='item.stone_blade')?.unlocked).toBe(false);
+  expect(codexEntries(result.state,gameCatalog).find(x=>x.itemId==='item.stone_blade')).toBeUndefined();
   expect(s.inventory).toHaveLength(5);
  });
  it('rejects recycled IDs without mutating original',()=>{

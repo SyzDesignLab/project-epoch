@@ -6,7 +6,7 @@ import type {PrimitiveMap} from '../../../game/maps/primitiveMap';
 import type {Expedition} from '../../../game/systems/expedition';
 import {expeditionLoot} from '../../../game/systems/expedition';
 import type {Direction} from '../../../game/systems/movement';
-import {HUD_MARKER_COLORS,HUD_RANGE,nearestHudTarget,radarPoint} from '../../../game/systems/hud';
+import {HUD_MARKER_COLORS,HUD_RANGE,nearestHudTarget,radarPoint,creatureHeadAnchor} from '../../../game/systems/hud';
 import {gameCatalog} from '../../../data/catalog';
 import {findQuest} from '../../../data/quests';
 import {questView} from '../../../core/quests/rules';
@@ -59,8 +59,6 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
  const [touch,setTouch]=useState(true);
  const [selected,setSelected]=useState<ItemDefinitionId|null>(null);
  const loot=expeditionLoot(expedition),slots=quickbarSlots(state);
- const target=nearestHudTarget(combat.position,[{id:map.enemy.id,kind:'hostile' as const,position:combat.enemy.position,visible:combat.enemy.mode!=='defeated'}]);
- const mode=combat.enemy.mode;
  const blocked=!ready||modal!==null;
  const openBag=()=>{setSelected(null);setModal('backpack');};
  const activeId=slots[activeSlot]??null;
@@ -72,7 +70,6 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
   <MiniMap map={map} combat={combat}/>
   <HudButton name="settings-button" symbol="⚙" label="設定（暫停遊戲）" className="hud-settings" onClick={()=>setModal('settings')}/>
   <QuestHud state={state} save={save}/>
-  {target&&<section className={'hud-creature '+(mode==='chase'?'hud-danger':'hud-alert')} aria-label="附近生物資訊"><HudArt key={mode==='chase'?'danger':'alert'} name={mode==='chase'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small>Lv. {map.enemy.level} / {mode==='chase'?'敵對中':mode==='return'?'返回領地':'警戒中'}</small></section>}
   <button type="button" className="hud-tab" aria-expanded={drawerOpen} onClick={()=>setDrawerOpen(!drawerOpen)}>{drawerOpen?'快捷欄 ◀':'快捷欄 ▶'}</button>
   {drawerOpen&&<div className="hud-drawer"><div className="hud-quickbar-summary" aria-label="目前選取物品"><span>{(activeSlot+1)%10} · {activeItem&&activeQuantity>0?'手持 '+activeItem.name+' ×'+activeQuantity:activeItem?activeItem.name+' ×0（未持有）':'空手'}</span></div><HudArt name="hotbar-frame"/><div className="hud-slots" aria-label="十格快捷欄">{slots.map((id,i)=>{
    const qty=loot.find(line=>line.id===id)?.quantity??0;
@@ -85,4 +82,13 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
   {modal==='settings'&&<HudModal title="遊戲已暫停" close={()=>setModal(null)}><p>探索中的移動、戰鬥及敵人活動已暫停。</p><label><input type="checkbox" checked={touch} onChange={e=>setTouch(e.target.checked)}/> 顯示觸控操作按鍵（電腦可關閉）</label><p>電腦操作：WASD / 方向鍵移動、滑鼠左鍵攻擊、單按 Ctrl 閃避、E 採集、1～0 或滑鼠滾輪切換手持物品；手機點選快捷格。背包僅由背包按鍵開啟。</p><button className="character-primary" type="button" onClick={()=>setModal(null)}>繼續遊戲</button></HudModal>}
   {modal==='backpack'&&<HudModal title="探索背包" close={()=>setModal(null)}><ExpeditionBackpack state={state} save={save} loot={loot} selected={selected} onSelect={setSelected} initialIndex={activeSlot}/></HudModal>}
  </div>;
+}
+
+/** World overlay is outside the responsive HUD panel, including on portrait devices. */
+export function CreatureHeadInfo({combat,map}:{combat:CombatState;map:PrimitiveMap}){
+ const target=nearestHudTarget(combat.position,[{id:map.enemy.id,kind:'hostile' as const,position:combat.enemy.position,visible:combat.enemy.mode!=='defeated'}]);
+ const mode=combat.enemy.mode;
+ if(!target)return null;
+ const anchor=creatureHeadAnchor(target.position,map.enemy.radius);
+ return <section className={'hud-creature hud-creature-world '+(mode==='chase'?'hud-danger':'hud-alert')} style={{left:anchor.x+'%',top:anchor.y+'cqw'}} aria-label="附近生物資訊"><HudArt key={mode==='chase'?'danger':'alert'} name={mode==='chase'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small>Lv. {map.enemy.level} / {mode==='chase'?'敵對中':mode==='return'?'返回領地':'警戒中'}</small></section>;
 }

@@ -53,8 +53,8 @@ describe('blueprints and recipe knowledge',()=>{
     const gen=ids();
     let s=addItems(initial,gameCatalog,{definitionId:'item.stone',quantity:1,rarity:'rare',effects:[]},gen);
     s=addItems(s,gameCatalog,{definitionId:'item.stone',quantity:1,rarity:'common',effects:[]},gen);
-    expect(inspectRecipe(s,gameCatalog,recipe)).toMatchObject({learned:false,materialsReady:false,materials:[{held:2,missing:0},{held:0,missing:1}]});
-    s=addItems(s,gameCatalog,{definitionId:'item.wood',quantity:1,rarity:'common',effects:[]},gen);
+    expect(inspectRecipe(s,gameCatalog,recipe)).toMatchObject({learned:false,materialsReady:false,materials:[{held:2,missing:1},{held:0,missing:2},{held:0,missing:2},{held:0,missing:1}]});
+    for(const requirement of [{definitionId:'item.stone',quantity:1},{definitionId:'item.wood',quantity:2},{definitionId:'item.fiber',quantity:2},{definitionId:'item.flint',quantity:1}] as const)s=addItems(s,gameCatalog,{...requirement,rarity:'common',effects:[]},gen);
     expect(inspectRecipe(s,gameCatalog,recipe).materialsReady).toBe(true);
   });
   it('blocks future era acquisition and learning even if a blueprint is held',()=>{
