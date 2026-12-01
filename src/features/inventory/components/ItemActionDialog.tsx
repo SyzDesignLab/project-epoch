@@ -4,11 +4,13 @@ import type { ItemDefinition, ItemInstance } from '../../../core/model/item';
 import { removeItems, splitStack } from '../../../core/inventory/operations';
 import { gameCatalog } from '../../../data/catalog';
 import { adjustQuantity, parseQuantity } from '../logic/quantity';
+import { inspectRecipe, learnRecipe } from '../../../core/recipes/operations';
 import { ItemDetails } from './ItemDetails';
 
 type Mutate = (transform: (state: GameState) => GameState, success: string) => Promise<void>;
 
-export function ItemActionDialog({ item, definition, busy, error, message, mutate, onDismiss }: {
+export function ItemActionDialog({ state, item, definition, busy, error, message, mutate, onDismiss }: {
+  state: GameState;
   item: ItemInstance;
   definition: ItemDefinition;
   busy: boolean;
@@ -23,6 +25,8 @@ export function ItemActionDialog({ item, definition, busy, error, message, mutat
   const [amount, setAmount] = useState('1');
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const quantity = parseQuantity(amount, item.quantity);
+  const recipe=definition.category==='blueprint'?gameCatalog.recipes.get(definition.recipeId):undefined;
+  const learning=recipe?inspectRecipe(state,gameCatalog,recipe):undefined;
 
   useEffect(() => {
     const element = dialog.current;
@@ -50,6 +54,7 @@ export function ItemActionDialog({ item, definition, busy, error, message, mutat
           <button type="button" className="dialog-close" aria-label="關閉物品視窗" disabled={busy} onClick={onDismiss}>×</button>
         </header>
         <ItemDetails item={item} definition={definition} />
+        {recipe&&learning&&<div className="save-actions"><button type="button" className="character-primary" disabled={busy||learning.learned||!learning.eraReady} onClick={()=>void mutate(current=>learnRecipe(current,gameCatalog,recipe.id,item.id),'配方已學習並永久保存。')}>{learning.learned?'已學習此配方':!learning.eraReady?'文明尚未解鎖':'學習圖紙（消耗 ×1）'}</button></div>}
         <div className="inventory-quantity">
           <label htmlFor={amountId}>操作數量（最多 {item.quantity} 件）</label>
           <div className="quantity-stepper">

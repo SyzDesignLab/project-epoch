@@ -3,8 +3,7 @@ import type { GameState } from '../model/gameState';
 import type { ItemDefinition, Rarity } from '../model/item';
 import type { ItemDefinitionId } from '../model/ids';
 import { rarities } from '../model/item';
-import { discoveries } from './discovery';
-import { blueprintQuality, hideBlueprint } from '../recipes/quality';
+import { discoveries, craftedDiscoveries } from './discovery';
 
 export const codexTabs=['materials','weapons','equipment','accessories','furniture'] as const;
 export type CodexTab=typeof codexTabs[number];
@@ -21,24 +20,15 @@ function tabFor(category:ItemDefinition['category']):CodexTab {
   return 'materials';
 }
 export function codexEntries(state:GameState,catalog:Catalog):CodexEntry[] {
-  const seen=discoveries(state);
+  const seen=discoveries(state),crafted=craftedDiscoveries(state);
+  const outputs=new Set([...catalog.recipes.values()].map(r=>r.output.definitionId));
   const items:CodexEntry[]=[];
   for(const definition of catalog.items.values()){
-    const observed=rarities.filter(q=>seen.some(d=>d.definitionId===definition.id&&d.rarity===q));
-    if(definition.category==='blueprint'){
-      const recipe=catalog.recipes.get(definition.recipeId);
-      if(!recipe)continue;
-      const unlocked=state.knownRecipeIds.includes(recipe.id);
-      const rarity=blueprintQuality(recipe);
-      const hidden=hideBlueprint(rarity,unlocked);
-      const output=catalog.items.get(recipe.output.definitionId);
-      items.push({key:'blueprint-'+items.length,name:hidden?'未知':definition.name,tab:hidden?'materials':tabFor(output?.category??'material'),category:'blueprint',rarity,qualities:[rarity],unlocked,hidden,...(hidden?{}:{itemId:definition.id})});
-    }else{
-      items.push({key:definition.id,name:definition.name,tab:tabFor(definition.category),category:definition.category,rarity:observed.at(-1)??'common',qualities:observed.length?observed:['common'],unlocked:observed.length>0,hidden:false,itemId:definition.id});
-    }
-  }
-  for(const rarity of ['epic','legendary','anomaly'] as const){
-    if(!items.some(e=>e.category==='blueprint'&&e.rarity===rarity))items.push({key:'reserved-'+rarity,name:'未知',tab:'materials',category:'blueprint',rarity,qualities:[rarity],unlocked:false,hidden:true});
+    if(definition.category==='blueprint')continue;
+    const history=outputs.has(definition.id)?crafted:seen;
+    const observed=rarities.filter(q=>history.some(d=>d.definitionId===definition.id&&d.rarity===q));
+    if(!observed.length)continue;
+    items.push({key:definition.id,name:definition.name,tab:tabFor(definition.category),category:definition.category,rarity:observed.at(-1)!,qualities:observed,unlocked:true,hidden:false,itemId:definition.id});
   }
   return items;
 }

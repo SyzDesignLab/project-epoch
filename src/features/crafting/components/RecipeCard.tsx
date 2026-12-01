@@ -18,7 +18,7 @@ export function RecipeCard({state,recipe,busy,claim,learn,craft,advanced}:{state
   const blueprint=gameCatalog.items.get(recipe.blueprintId);
   const copy=status.copies[0];
   const rarity=blueprintQuality(recipe);
-  if(hideBlueprint(rarity,status.learned))return <Panel><h2>未知</h2><p className={'item-rarity rarity-'+rarity}>{rarityLabels[rarity]}</p>{copy&&status.eraReady&&<button type="button" disabled={busy} onClick={()=>learn(recipe.id,copy.id)}>學習圖紙</button>}</Panel>;
+  if(hideBlueprint(rarity,status.learned||Boolean(copy)))return <Panel><h2>未知</h2><p className={'item-rarity rarity-'+rarity}>{rarityLabels[rarity]}</p>{copy&&status.eraReady&&<button type="button" disabled={busy} onClick={()=>learn(recipe.id,copy.id)}>學習圖紙</button>}</Panel>;
   const sourceLabels={chest:'探索寶箱',monster:'怪物掉落',npc:'NPC互動',quest:'任務',purchase:'購買'};
   return <Panel>
     <div className="recipe-heading">
@@ -27,7 +27,7 @@ export function RecipeCard({state,recipe,busy,claim,learn,craft,advanced}:{state
     </div>
     <p className={'item-rarity rarity-'+rarity}>{rarityLabels[rarity]} · 正式來源：{blueprintSources[rarity].map(source=>sourceLabels[source]).join('／')}</p>
     <p className="recipe-status">{status.learned?'已學習':!status.eraReady?'文明未解鎖':copy?'已持有圖紙':'尚未取得圖紙'}</p>
-    <p>{blueprint?.name} · 背包持有 {status.copies.reduce((sum,item)=>sum+item.quantity,0)}</p>
+    <p>{blueprint?.name} · 倉庫持有 {status.copies.reduce((sum,item)=>sum+item.quantity,0)}</p>
     {!status.learned&&status.eraReady&&(copy?
       <button className="character-primary" type="button" disabled={busy} onClick={()=>learn(recipe.id,copy.id)}>學習配方（消耗圖紙 ×1）</button>:
       previewBlueprintIds.includes(recipe.id)&&<button className="character-primary" type="button" disabled={busy} onClick={()=>claim(recipe.id)}>領取測試圖紙（模擬來源）</button>)}

@@ -1,5 +1,5 @@
 import type {ItemInstance} from '../model/item';
-import { discoveries } from '../codex/discovery';
+import { discoveries, craftedDiscoveries } from '../codex/discovery';
 import { normalizeMastery } from '../progression/mastery';
 import type { Catalog } from '../model/catalog';
 import type { GameState } from '../model/gameState';
@@ -69,7 +69,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
   // Validation above checks every declared field after JSON parsing.
   // Project to the known contract so unknown extension fields are not persisted.
   const valid = state as GameState;
-  const history=discoveries(valid);
+  const history=discoveries(valid),crafted=craftedDiscoveries(valid);
   const normalized: GameState = {
     character: {
       id: valid.character.id,
@@ -103,6 +103,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
     ...(valid.npcPurchased===undefined?{}:{npcPurchased:{...valid.npcPurchased}}),
     ...(valid.smithingXp===undefined?{}:{smithingXp:valid.smithingXp}),
     ...(history.length || valid.discoveredItems !== undefined ? { discoveredItems: history } : {}),
+    ...(crafted.length || valid.craftedItems !== undefined ? { craftedItems: crafted } : {}),
     ...(valid.gatheredResourceIds === undefined ? {} : { gatheredResourceIds: [...valid.gatheredResourceIds] }),
     ...(valid.previewSuppliesClaimed === true ? { previewSuppliesClaimed: true as const } : {}),
   };

@@ -94,7 +94,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
         </div>
       </Panel>
       {selected && definition && (
-        <ItemActionDialog key={selected.id} item={selected} definition={definition} busy={busy}
+        <ItemActionDialog key={selected.id} state={state} item={selected} definition={definition} busy={busy}
           error={error} message={message} mutate={mutate} onDismiss={() => setSelectedId(null)} />
       )}
     </div>
