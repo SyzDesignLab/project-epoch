@@ -224,7 +224,9 @@ describe('NPC trade CAS',()=>{
   const sale=sellNpc(saved.envelope.state,gameCatalog,'instance.trade',1);
   const final=await service.commitState(sale,saved);
   await expect(service.commitState(sale,saved)).rejects.toBeInstanceOf(SaveConflictError);
-  expect(final.envelope.state.currency).toBe(92);
+  // Two stones at 3 coins each, then one sold back at 2.
+  expect(saved.envelope.state.currency).toBe(94);
+  expect(final.envelope.state.currency).toBe(96);
   expect(final.envelope.state.npcPurchased).toEqual({'item.stone':2});
  });
 });

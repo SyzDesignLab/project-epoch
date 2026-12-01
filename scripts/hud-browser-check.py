@@ -21,6 +21,13 @@ def enter(page):
     expect(page.locator(".hud-attack")).to_be_enabled(timeout=20000)
     expect(page.get_by_role("heading",name="白堊紀 · 探索場景")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_be_visible()
+    expect(page.locator(".hud-era-title")).to_have_text("白堊紀・探索場景")
+    assert page.locator(".hud-era-terrain").inner_text() in ("地形：蕨林草地","地形：苔蘚地","地形：林下腐植土","地形：天然裸土")
+    title = page.locator(".hud-era-title")
+    subtitle = page.locator(".hud-era-terrain")
+    assert title.evaluate("el => parseFloat(getComputedStyle(el).fontSize)") > subtitle.evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+    for label in (title,subtitle):
+        assert label.evaluate("el => el.scrollWidth <= el.clientWidth+1"), label.inner_text()
     page.locator(".hud-avatar img").evaluate("(img) => img.decode()")
     assert {"fern-ground.png", "moss-ground.png", "dirt-ground.png", "needle-litter.png"} <= terrain_loaded, terrain_loaded
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-terrain", "cretaceous-natural")

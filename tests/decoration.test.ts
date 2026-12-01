@@ -65,7 +65,8 @@ describe('player shop decoration',()=>{
  });
  it('purchases repeat furniture as single instances; rejects non-furniture placement',()=>{
   const gen=ids();const s=buyNpc({...initial,currency:50},gameCatalog,'item.wood_table',2,gen);
-  expect(s.currency).toBe(10);expect(s.inventory).toHaveLength(2);
+  // Two tables at 12 coins each (base sell value 8 × 1.5).
+  expect(s.currency).toBe(26);expect(s.inventory).toHaveLength(2);
   const material=addItems(s,gameCatalog,{definitionId:'item.stone',quantity:1,rarity:'common',effects:[]},gen);
   expect(()=>placeDecoration(material,gameCatalog,material.inventory[2]!.id,{x:0,y:0,rotation:0})).toThrow();
  });

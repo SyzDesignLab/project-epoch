@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {terrainLayout,patchOutline} from '../src/game/maps/terrainLayout';
+import {terrainLayout,patchOutline,terrainKindAt,terrainLabelAt,type TerrainPatch} from '../src/game/maps/terrainLayout';
 import {WORLD_WIDTH,WORLD_HEIGHT} from '../src/game/config/dimensions';
 describe('Natural Cretaceous ground layout',()=>{
  it('is reproducible but changes with the expedition seed',()=>{
@@ -28,5 +28,16 @@ describe('Natural Cretaceous ground layout',()=>{
   const outline=patchOutline(p);
   const radii=outline.map(v=>Math.hypot((v.x-p.x)/p.radiusX,(v.y-p.y)/p.radiusY));
   expect(Math.max(...radii)-Math.min(...radii)).toBeGreaterThan(.1);
+ });
+});
+
+describe('local terrain label',()=>{
+ const patch:TerrainPatch={x:200,y:200,radiusX:50,radiusY:35,kind:'moss',phase:0,phase2:0};
+ it('reports underlying fern ground and the same topmost region as the renderer',()=>{
+  expect(terrainLabelAt({x:0,y:0},[patch])).toBe('蕨林草地');
+  expect(terrainLabelAt({x:200,y:200},[patch])).toBe('苔蘚地');
+  expect(terrainLabelAt({x:200,y:200},[patch,{...patch,kind:'litter'}])).toBe('林下腐植土');
+  expect(terrainLabelAt({x:200,y:200},[patch,{...patch,kind:'dirt'}])).toBe('天然裸土');
+  expect(terrainKindAt({x:251,y:239},[patch])).toBe('fern');
  });
 });

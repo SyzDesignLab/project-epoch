@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useMemo,useState} from 'react';
+import {terrainLayout,terrainLabelAt} from '../../../game/maps/terrainLayout';
 import type {GameState} from '../../../core/model/gameState';
 import type {ItemDefinitionId} from '../../../core/model/ids';
 import type {CombatAction,CombatState} from '../../../game/systems/combat';
@@ -22,9 +23,13 @@ const bars=[['health','生命值','♥'],['energy','體力','ϟ'],['hunger','飽
 function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:PrimitiveMap}){
  const [open,setOpen]=useState(true);
  const {character}=state;
+ const ancient=map.era==='ancient';
+ const patches=useMemo(()=>ancient?[]:terrainLayout(map.seed).patches,[ancient,map.seed]);
+ const eraName=gameCatalog.eras.get(map.era??'primitive')?.name??(ancient?'古文明':'白堊紀');
+ const terrain=ancient?'古文明遺跡':terrainLabelAt(combat.position,patches);
  return <section className={'hud-player'+(open?'':' hud-player-collapsed')} aria-label="玩家資訊">
   <HudArt name="screen-player-backdrop-v2" className="hud-player-backdrop"/>
-  <div className="hud-era"><HudArt name="era-terrain-frame"/><span>{gameCatalog.eras.get(state.civilization.currentEra)?.name} · {map.era==='ancient'?'古文明遺跡':'白堊紀森林'}</span></div>
+  <div className="hud-era" aria-label="場景資訊"><HudArt name="era-terrain-frame"/><div className="hud-era-copy"><strong className="hud-era-title">{eraName}・探索場景</strong><span className="hud-era-terrain">地形：{terrain}</span></div></div>
   <button className="hud-player-heading" type="button" aria-label="玩家資訊／數值收放" aria-expanded={open} onClick={()=>setOpen(!open)}>
    <HudArt name="player-panel"/><span className="hud-avatar" aria-hidden="true"><HudArt name="player-avatar-frame"/><span className="hud-avatar-placeholder">◈</span></span><HudArt name="player-text-lines" className="hud-text-lines"/><span className="hud-player-text"><strong>{character.name}</strong><span className="hud-player-meta"><small>ID: {character.id}</small><small>職業：未開放</small></span><b>Lv. {character.level}</b></span>
   </button>
