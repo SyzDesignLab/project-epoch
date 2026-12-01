@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.30 — Batch 030 independent feedback fix (proposed)
+## 0.0.30 — Batch 030 updated HUD artwork and independent feedback (proposed)
+
+- 新版上下底板、五組數值條與參考圖比例定位；需上傳12張補充ZIP，原52張保留。
+- 瀏覽器幾何測試及獨立發光、粉圈移除，最新CI待驗證。
+
+## Batch 030 independent feedback fix (included in this PR)
 
 - 攻擊、閃避、採集獨立發光；移除滑鼠粉色測試圈，保留座標回報與戰鬥。
 - 更新瀏覽器測試驗證各自回饋；原素材不變，待新底板與驗收。

@@ -29,8 +29,26 @@ def check_avatar(page):
     panel = page.locator(".hud-player-heading").bounding_box()
     avatar = page.locator(".hud-avatar").bounding_box()
     assert panel and avatar
-    assert 0.23 < avatar["width"]/panel["width"] < 0.26, (panel, avatar)
-    assert abs((avatar["y"]+avatar["height"]/2)-(panel["y"]+panel["height"]/2)) < 1.5, (panel, avatar)
+    # Latest Illustrator reference: panel 586 x 243, avatar 174 x 157.
+    assert abs(avatar["width"]/panel["width"]-174/586) < 0.01, (panel, avatar)
+    assert abs((avatar["y"]+avatar["height"]/2)-(panel["y"]+panel["height"]*.48765)) < 1.5, (panel, avatar)
+    group = page.locator(".hud-player").bounding_box()
+    assert group
+    assert abs(panel["width"]/group["width"]-586/1051) < .005
+    expected_y = (242, 299, 363, 428, 488)
+    tracks = page.locator(".hud-stat-track")
+    assert tracks.count() == 5
+    for i, top in enumerate(expected_y):
+        rect = tracks.nth(i).bounding_box()
+        assert rect
+        assert abs((rect["x"]-group["x"])/group["width"]-67/1051) < .005
+        assert abs((rect["y"]-group["y"])/group["height"]-top/540) < .005
+        assert abs(rect["width"]/group["width"]-290/1051) < .005
+        assert abs(rect["width"]/rect["height"]-978/63) < .7
+    for selector in (".hud-player-backdrop", ".hud-decor-bottom img"):
+        page.locator(selector).evaluate("(img) => img.decode()")
+    assert page.locator(".hud-player-backdrop").evaluate("(img) => img.naturalWidth") == 3516
+    assert page.locator(".hud-decor-bottom img").evaluate("(img) => img.naturalWidth") == 8037
     assert abs(avatar["width"]/avatar["height"]-499/452) < 0.04
     print("avatar geometry:", panel, avatar, flush=True)
 

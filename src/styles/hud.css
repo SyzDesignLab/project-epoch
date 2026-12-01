@@ -29,7 +29,7 @@
 .hud-stat-icon{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;color:#d5e9f0;font-size:1em}
 .hud-stat-icon:has(.hud-image-loaded) .hud-stat-fallback{visibility:hidden}
 .hud-stat-label{display:flex;justify-content:space-between;gap:.2em;font-size:.68em;white-space:nowrap;margin-bottom:1px}.hud-stat-label b{font-weight:500}
-.hud-stat-track{position:relative;width:100%;aspect-ratio:841/37;background-image:var(--stat-art);background-repeat:no-repeat;background-size:contain}
+.hud-stat-track{position:relative;width:100%;aspect-ratio:978/63;background-image:var(--stat-art);background-repeat:no-repeat;background-size:contain}
 .hud-stat-fill{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat}
 .hud-radar{position:absolute;right:1.15%;top:2.6%;width:14.2%;aspect-ratio:639/640;border-radius:50%;overflow:hidden}
 .hud-radar svg{position:absolute;inset:0;width:100%;height:100%}.hud-radar>.hud-art{z-index:1}
@@ -110,3 +110,32 @@
 @keyframes hud-interact-pulse{0%,35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.hud-interaction-flash{animation-name:hud-interact-fade}}
 @keyframes hud-interact-fade{from{opacity:1}to{opacity:0}}
+
+/* User reference 20261201-085726: visible upper backdrop starts at (3,32),
+ * design width 1051, height 540. Convert reference pixels to percentages.
+ * New split source width 3516 / original Illustrator export width 8280.
+ * No arbitrary independent stretching or offsets. */
+.hud-decor-bottom{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:8037/537;z-index:0;pointer-events:none}
+@media (min-width:601px), (orientation:landscape){
+ .hud-player{width:42.463768%;aspect-ratio:3516/1807}
+ .hud-player-backdrop{aspect-ratio:3516/1807}
+ .hud-player-collapsed .hud-player-backdrop{clip-path:inset(0 0 64.5% 0)}
+ .hud-player-heading{left:-.951475%;top:-4.074074%;width:55.756423%;aspect-ratio:1280/531}
+ .hud-avatar{left:6.825939%;top:48.765432%;width:29.692833%;height:auto;max-width:none;aspect-ratio:499/452;transform:translateY(-50%)}
+ .hud-text-lines{left:40.443686%;top:34.979424%;width:48.976109%;aspect-ratio:512/120}
+ .hud-player-text{left:40.443686%;top:14%;width:49%;height:68%;font-size:.95em}
+ .hud-era{left:44.91%;top:-5.925926%;width:56.14%;aspect-ratio:1280/429;padding:5% 3% 0 15%}
+ .hud-stats{inset:0;width:100%;height:100%;display:block}
+ .hud-stat{position:absolute;left:0;top:var(--bar-top);width:100%;height:3.52%;display:block}
+ .hud-stat:nth-child(1){--bar-top:44.814815%;--icon-left:2.28354%;--icon-top:-52.63%;--icon-width:3.235%;--icon-ratio:103/87}
+ .hud-stat:nth-child(2){--bar-top:55.370370%;--icon-left:2.28354%;--icon-top:-94.74%;--icon-width:2.474%;--icon-ratio:82/109}
+ .hud-stat:nth-child(3){--bar-top:67.222222%;--icon-left:1.617507%;--icon-top:-100%;--icon-width:3.806%;--icon-ratio:114/108}
+ .hud-stat:nth-child(4){--bar-top:79.259259%;--icon-left:2.093244%;--icon-top:-105.26%;--icon-width:2.759%;--icon-ratio:84/113}
+ .hud-stat:nth-child(5){--bar-top:90.370370%;--icon-left:2.28354%;--icon-top:-131.58%;--icon-width:2.474%;--icon-ratio:73/128}
+ .hud-stat-icon{position:absolute;left:var(--icon-left);top:var(--icon-top);width:var(--icon-width);height:auto;aspect-ratio:var(--icon-ratio)}
+ .hud-stat>div{position:absolute;left:6.374881%;top:0;width:27.592769%}
+ .hud-stat-label{position:absolute;bottom:100%;left:0;width:100%;margin:0 0 1px;font-size:.74em}
+ .hud-stat-track{width:100%;aspect-ratio:978/63}
+ .hud-tab{top:max(37%,22.4cqw)}
+}
+@media (max-width:600px) and (orientation:portrait){.hud-decor-bottom{display:none}}
