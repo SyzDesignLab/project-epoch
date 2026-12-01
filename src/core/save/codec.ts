@@ -94,6 +94,8 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
     ...(valid.shopStarterClaimed===true?{shopStarterClaimed:true as const}:{}),
     knownRecipeIds: [...valid.knownRecipeIds],
     currency: valid.currency,
+    ...(valid.quickbarIds===undefined?{}:{quickbarIds:[...valid.quickbarIds]}),
+    ...(valid.pinnedQuestIds===undefined?{}:{pinnedQuestIds:[...valid.pinnedQuestIds]}),
     ...(valid.chapterOneEndingId===undefined?{}:{chapterOneEndingId:valid.chapterOneEndingId}),
     ...(valid.researchedTechIds===undefined?{}:{researchedTechIds:[...valid.researchedTechIds]}),
     ...(valid.quests===undefined?{}:{quests:valid.quests.map(p=>({id:p.id,status:p.status}))}),

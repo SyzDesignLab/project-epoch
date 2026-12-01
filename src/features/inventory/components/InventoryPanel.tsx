@@ -62,13 +62,13 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
           <label>稀有度<select value={rarity} onChange={(e) => { setRarity(e.target.value); setPage(0); setSelectedId(null); }}><option value="all">全部稀有度</option>{Object.entries(rarityLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
         </div>
         <div className="save-actions">
-          <button disabled={busy || !state.inventory.length} onClick={() => void mutate((current) => consolidateInventory(current, gameCatalog), '相容堆疊已整理並自動存檔。')}>整理背包（合併堆疊）</button>
+          <button disabled={busy || !state.inventory.length} onClick={() => void mutate((current) => consolidateInventory(current, gameCatalog), '相容堆疊已整理並自動存檔。')}>整理倉庫（合併堆疊）</button>
         </div>
         <p className="muted">點擊查看詳情；拖曳一個堆疊至另一個相容堆疊即可合併。可使用下方選擇模式替代拖曳。</p>
         <div className="save-actions"><button disabled={busy} aria-pressed={mergeMode} onClick={() => { setMergeMode(!mergeMode); setMergeSource(null); }}>{mergeMode ? '取消選擇合併' : '選擇兩個堆疊合併'}</button></div>
         {mergeMode && <p role="status">{mergeSource ? '請選擇目標堆疊' : '請選擇來源堆疊'}</p>}
-        {!visible.length && <p>{state.inventory.length ? '沒有符合條件的物品。' : '背包空空如也。'}</p>}
-        <div className="inventory-grid" aria-label="背包物品">
+        {!visible.length && <p>{state.inventory.length ? '沒有符合條件的物品。' : '倉庫空空如也。'}</p>}
+        <div className="inventory-grid" aria-label="倉庫物品">
           {visible.map((item) => {
             const entry = gameCatalog.items.get(item.definitionId);
             if (!entry) return null;
