@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.30 — Batch 030 HUD input regression fix (proposed)
+## 0.0.30 — Batch 030 independent feedback fix (proposed)
+
+- 攻擊、閃避、採集獨立發光；移除滑鼠粉色測試圈，保留座標回報與戰鬥。
+- 更新瀏覽器測試驗證各自回饋；原素材不變，待新底板與驗收。
+
+## 0.0.30 — Batch 030 HUD input regression fix (merged)
 
 - 滾輪捕獲、三種操作發光、頭像比例與位置；新增Chromium瀏覽器回歸檢查。
 - 原素材及遊戲資料不變，驗證以CI為準。

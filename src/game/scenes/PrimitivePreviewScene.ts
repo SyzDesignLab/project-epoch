@@ -64,10 +64,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
-    const marker = this.add.circle(0, 0, 12).setStrokeStyle(2, 0xf2a4d8).setVisible(false);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       const point = toWorldPoint(pointer.worldX, pointer.worldY);
-      marker.setPosition(point.x, point.y).setVisible(true);
       this.bridge.onInspect(point);
     });
     this.bridge.onReady();

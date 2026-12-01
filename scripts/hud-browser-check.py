@@ -38,13 +38,14 @@ def pulse(page, selector):
     return int(page.locator(selector).get_attribute("data-pulse") or "0")
 
 def check_action(page, selector, action):
-    before = pulse(page, selector)
-    green = pulse(page, ".hud-interact")
+    selectors = (".hud-attack", ".hud-dodge", ".hud-interact")
+    before = {s: pulse(page, s) for s in selectors}
     action()
-    expect(page.locator(selector)).to_have_attribute("data-pulse", str(before+1))
-    expect(page.locator(".hud-interact")).to_have_attribute("data-pulse", str(green+1))
+    expect(page.locator(selector)).to_have_attribute("data-pulse", str(before[selector]+1))
+    for other in selectors:
+        if other != selector:
+            assert pulse(page, other) == before[other], f"{selector} incorrectly triggered {other}"
     expect(page.locator(selector+" .hud-interaction-flash")).to_have_count(1)
-    expect(page.locator(".hud-interact .hud-interaction-flash")).to_have_count(1)
     assert page.locator(selector+" .hud-interaction-flash").evaluate("(el)=>getComputedStyle(el).animationDuration") == "0.42s"
 
 try:
@@ -80,9 +81,8 @@ try:
         check_action(page, ".hud-dodge", lambda: page.locator(".hud-dodge").click())
         check_action(page, ".hud-attack", lambda: page.mouse.click(x,y))
         check_action(page, ".hud-dodge", lambda: page.keyboard.press("Control"))
-        before = pulse(page, ".hud-interact")
-        page.locator(".hud-interact").click()
-        expect(page.locator(".hud-interact")).to_have_attribute("data-pulse", str(before+1))
+        check_action(page, ".hud-interact", lambda: page.locator(".hud-interact").click())
+        check_action(page, ".hud-interact", lambda: page.keyboard.press("e"))
         page.locator(".hud-backpack").click()
         expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
         page.locator(".hud-modal .dialog-close").click()
@@ -95,6 +95,7 @@ try:
         check_slot(mobile, 4)
         check_action(mobile, ".hud-attack", lambda: mobile.locator(".hud-attack").tap())
         check_action(mobile, ".hud-dodge", lambda: mobile.locator(".hud-dodge").tap())
+        check_action(mobile, ".hud-interact", lambda: mobile.locator(".hud-interact").tap())
         mobile.screenshot(path="hud-browser-results/mobile-landscape.png")
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
