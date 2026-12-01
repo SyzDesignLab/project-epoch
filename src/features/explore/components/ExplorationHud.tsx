@@ -22,14 +22,15 @@ const bars=[['health','生命值','♥'],['energy','體力','ϟ'],['hunger','飽
 function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:PrimitiveMap}){
  const [open,setOpen]=useState(true);
  const {character}=state;
- return <section className="hud-player" aria-label="玩家資訊">
-  <button className="hud-player-heading" type="button" aria-expanded={open} onClick={()=>setOpen(!open)}>
-   <HudArt name="player-panel"/><span className="hud-avatar"><HudArt name="player-avatar-frame"/>◈</span><span className="hud-player-text"><strong>{character.name}</strong><small>ID: {character.id}</small><small>職業：未開放</small><b>Lv. {character.level} {open?'▴':'▾'}</b></span>
-  </button>
+ return <section className={'hud-player'+(open?'':' hud-player-collapsed')} aria-label="玩家資訊">
+  <HudArt name="screen-player-backdrop" className="hud-player-backdrop"/>
   <div className="hud-era"><HudArt name="era-terrain-frame"/><span>{gameCatalog.eras.get(state.civilization.currentEra)?.name} · {map.era==='ancient'?'古文明遺跡':'原始森林'}</span></div>
-  {open&&<div className="hud-stats"><HudArt name="screen-player-backdrop"/>{bars.map(([id,label,symbol])=>{
+  <button className="hud-player-heading" type="button" aria-label="玩家資訊／數值收放" aria-expanded={open} onClick={()=>setOpen(!open)}>
+   <HudArt name="player-panel"/><span className="hud-avatar"><HudArt name="player-avatar-frame"/><span className="hud-avatar-placeholder">◈</span></span><HudArt name="player-text-lines" className="hud-text-lines"/><span className="hud-player-text"><strong>{character.name}</strong><span className="hud-player-meta"><small>ID: {character.id}</small><small>職業：未開放</small></span><b>Lv. {character.level}</b></span>
+  </button>
+  {open&&<div className="hud-stats">{bars.map(([id,label,symbol])=>{
    const live=id==='health';const percent=live?Math.max(0,Math.min(100,combat.health.current/combat.health.max*100)):0;
-   return <div className={'hud-stat '+(!live?'hud-stat-inactive':'')} key={id}><span className="hud-stat-icon"><HudArt name={'stat-'+id+'-icon'}/>{symbol}</span><div><span className="hud-stat-label">{label} <b>{live?combat.health.current+' / '+combat.health.max:'未開放'}</b></span><div className="hud-stat-track" role={live?'progressbar':undefined} aria-label={label} aria-valuemin={live?0:undefined} aria-valuemax={live?combat.health.max:undefined} aria-valuenow={live?combat.health.current:undefined} style={{backgroundImage:'url("'+hudUrl('stat-'+id+'-empty')+'")'}}>{live&&<span className="hud-stat-fill" style={{clipPath:'inset(0 '+(100-percent)+'% 0 0)',backgroundImage:'url("'+hudUrl('stat-'+id+'-full')+'")'}}/>}</div></div></div>;
+   return <div className={'hud-stat '+(!live?'hud-stat-inactive':'')} key={id}><span className="hud-stat-icon"><HudArt name={'stat-'+id+'-icon'}/><span className="hud-stat-fallback" aria-hidden="true">{symbol}</span></span><div><span className="hud-stat-label">{label} <b>{live?combat.health.current+' / '+combat.health.max:'未開放'}</b></span><div className="hud-stat-track" role={live?'progressbar':undefined} aria-label={label} aria-valuemin={live?0:undefined} aria-valuemax={live?combat.health.max:undefined} aria-valuenow={live?combat.health.current:undefined} style={{backgroundImage:'url("'+hudUrl('stat-'+id+'-empty')+'")'}}>{live&&<span className="hud-stat-fill" style={{clipPath:'inset(0 '+(100-percent)+'% 0 0)',backgroundImage:'url("'+hudUrl('stat-'+id+'-full')+'")'}}/>}</div></div></div>;
   })}</div>}
  </section>;
 }
@@ -39,7 +40,7 @@ function MiniMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
  const heading=Math.atan2(combat.facing.x,-combat.facing.y)*180/Math.PI;
  const enemy=combat.enemy.mode==='defeated'?undefined:radarPoint(combat.position,combat.enemy.position);
  return <div className="hud-radar" aria-label="近距離小地圖，北方朝上"><HudArt name="minimap-frame" onLoad={()=>setFrameLoaded(true)}/><svg viewBox="0 0 100 100" role="img" aria-label="玩家與附近敵對生物">
- <defs><clipPath id="hud-map-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><g clipPath="url(#hud-map-clip)"><circle cx="50" cy="50" r="44" fill="#10292e" fillOpacity=".72"/>{[15,30,44].map(n=><circle key={n} cx="50" cy="50" r={n} fill="none" stroke="#3595a1" strokeWidth=".35"/>)}<path d="M6 50H94M50 6V94" stroke="#3595a1" strokeWidth=".35"/>
+ <defs><clipPath id="hud-map-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><g clipPath="url(#hud-map-clip)"><circle cx="50" cy="50" r="44" fill="#10292e" fillOpacity=".36"/>{!frameLoaded&&<>{[15,30,44].map(n=><circle key={n} cx="50" cy="50" r={n} fill="none" stroke="#3595a1" strokeWidth=".35"/>)}<path d="M6 50H94M50 6V94" stroke="#3595a1" strokeWidth=".35"/></>}
  {map.obstacles.map((o,i)=>{const x=50+(o.x-combat.position.x)/HUD_RANGE.minimap*44,y=50+(o.y-combat.position.y)/HUD_RANGE.minimap*44;return <circle key={i} cx={x} cy={y} r={o.radius/HUD_RANGE.minimap*44} fill="#718b83" opacity=".65"/>;})}
  {enemy&&<circle cx={enemy.x} cy={enemy.y} r="2.8" fill={HUD_MARKER_COLORS.hostile}/>}
  {!playerLoaded&&<path d="M50 45L46.8 54L50 52L53.2 54Z" fill="#73ffff" transform={'rotate('+heading+' 50 50)'}/>}</g>
@@ -48,14 +49,14 @@ function MiniMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
 function QuestHud({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave>}){
  const [open,setOpen]=useState(true);
  const pins=state.pinnedQuestIds??[];
- return <section className="hud-quests" aria-label="任務追蹤"><button type="button" className="hud-quest-header" aria-expanded={open} onClick={()=>setOpen(!open)}><HudArt key={String(open)} name={open?'quest-top':'quest-collapsed'}/><span>▤ 任務 {pins.length}/{QUEST_PIN_LIMIT} {open?'▴':'▾'}</span></button>
- {open&&<div className="hud-quest-body" style={{backgroundImage:'url("'+hudUrl('quest-middle')+'")'}}>
+ return <section className={'hud-quests'+(open?'':' hud-quests-collapsed')} aria-label="任務追蹤"><button type="button" className="hud-quest-header" aria-label={open?'收起任務欄':'展開任務欄'} aria-expanded={open} onClick={()=>setOpen(!open)}><HudArt key={String(open)} name={open?'quest-top':'quest-collapsed'}/><span className="hud-quest-fallback">任務</span>{!open&&<HudArt name="quest-expand-arrow" className="hud-quest-arrow"/>}</button>
+ {open&&<><div className="hud-quest-body" style={{backgroundImage:'url("'+hudUrl('quest-middle')+'")'}}><div className="hud-quest-content">
  {pins.length===0?<p>尚未釘選任務</p>:pins.map(id=>{const q=findQuest(id);if(!q)return null;const v=questView(state,q);return <div className="hud-quest-row" key={id}><strong>{v.status==='claimed'?'✓':'□'} {q.title}</strong><small>{v.status==='claimed'?'已完成':v.ready?'可交付':v.lines.map(line=>(gameCatalog.items.get(line.itemId)?.name??line.itemId)+' '+Math.min(line.held,line.quantity)+'/'+line.quantity).join(' · ')}</small></div>;})}
  <details><summary>管理釘選</summary>{(state.quests??[]).map(q=><button type="button" key={q.id} aria-pressed={pins.includes(q.id)} disabled={save.busy||(!pins.includes(q.id)&&pins.length>=QUEST_PIN_LIMIT)} onClick={()=>void save.mutateState(s=>toggleQuestPin(s,q.id),'任務釘選已保存。')}>{pins.includes(q.id)?'取消':'釘選'} {findQuest(q.id)?.title}</button>)}{!state.quests?.length&&<small>請先與據點 NPC 交談並接受任務。</small>}</details>
- <div className="hud-quest-bottom"><HudArt name="quest-bottom"/></div></div>}</section>;
+ </div></div><div className="hud-quest-bottom"><HudArt name="quest-bottom"/></div></>}</section>;
 }
 export function ExplorationHud({state,save,combat,map,expedition,ready,canGather,modal,setModal,onDirections,act,gather,withdraw}:{state:GameState;save:ReturnType<typeof useLocalSave>;combat:CombatState;map:PrimitiveMap;expedition:Expedition;ready:boolean;canGather:boolean;modal:HudWindow;setModal:(v:HudWindow)=>void;onDirections:(d:readonly Direction[])=>void;act:(a:CombatAction)=>void;gather:()=>void;withdraw:()=>void}){
- const [drawer,setDrawer]=useState(false);
+ const [drawer,setDrawer]=useState(true);
  const [touch,setTouch]=useState(true);
  const [selected,setSelected]=useState<ItemDefinitionId|null>(null);
  const loot=expeditionLoot(expedition),slots=quickbarSlots(state);
@@ -69,10 +70,11 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
   <HudButton name="settings-button" symbol="⚙" label="設定（暫停遊戲）" className="hud-settings" onClick={()=>setModal('settings')}/>
   <QuestHud state={state} save={save}/>
   {target&&<section className={'hud-creature '+(mode==='chase'?'hud-danger':'hud-alert')} aria-label="附近生物資訊"><HudArt key={mode==='chase'?'danger':'alert'} name={mode==='chase'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small>Lv. {map.enemy.level} / {mode==='chase'?'敵對中':mode==='return'?'返回領地':'警戒中'}</small></section>}
-  <div className="hud-drawer"><button type="button" className="hud-tab" aria-expanded={drawer} onClick={()=>setDrawer(!drawer)}>{drawer?'快捷欄 ◀':'快捷欄 ▶'}</button>{drawer&&<div className="hud-slots" aria-label="十格快捷欄">{slots.map((id,i)=>{
+  <button type="button" className="hud-tab" aria-expanded={drawer} onClick={()=>setDrawer(!drawer)}>{drawer?'快捷欄 ◀':'快捷欄 ▶'}</button>
+  {drawer&&<div className="hud-drawer"><HudArt name="hotbar-frame"/><div className="hud-slots" aria-label="十格快捷欄">{slots.map((id,i)=>{
    const qty=loot.find(line=>line.id===id)?.quantity??0;
    return <button key={i} type="button" className="hud-slot" aria-label={'快捷欄 '+(i+1)+' '+(id?gameCatalog.items.get(id)?.name:'空白')} onClick={()=>openBag(id)}><HudArt name={id&&qty>0?'slot-selected':'slot-idle'}/><small>{(i+1)%10}</small>{id&&<><ItemIcon id={id} size={22}/><span>{qty}</span></>}</button>;
-  })}</div>}</div>
+  })}</div></div>}
   <HudButton name="backpack-button" symbol="▣" label="探索背包" className="hud-backpack" onClick={()=>openBag(null)}/>
   <HudButton name="withdraw-button" symbol="撤離" label="撤離並結算" className="hud-withdraw" disabled={blocked} onClick={withdraw}/>
   {touch&&<div className="hud-touch"><HudButton name="attack-button" symbol="⚔" label="攻擊" className="hud-attack" disabled={blocked} onClick={()=>act('attack')}/><HudButton name="dodge-button" symbol="≪" label="閃避" className="hud-dodge" disabled={blocked} onClick={()=>act('dodge')}/><HudButton name="interact-button" symbol="✋" label="採集／情境互動" className="hud-interact" disabled={blocked||!canGather} onClick={gather}/><div className="hud-joystick"><VirtualJoystick disabled={blocked} onDirections={onDirections}/></div></div>}
