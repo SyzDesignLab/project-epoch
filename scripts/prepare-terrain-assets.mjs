@@ -8,7 +8,7 @@ import {join} from 'node:path';
 
 const prefix='public/assets/terrain/cretaceous/';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const archives=[{path:'docs/assets/Project_Epoch_Cretaceous_Terrain.zip',hash:'93d5f722deadd238a83a3dde0250d96b23e05c766d7bf0facdd3b0d4743c88c9',count:4,version:1}];
+const archives=[{path:'docs/assets/Project_Epoch_Cretaceous_Terrain.zip',hash:'266202be561bb2e3b428842944f80b7fda29d173acaca4773626672f43b82dae',count:4,version:1}];
 function readArchive(spec){
  if(!existsSync(spec.path)){
   if(process.argv.includes('--require'))throw new Error('Terrain artwork archive missing: '+spec.path);

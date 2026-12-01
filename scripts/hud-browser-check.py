@@ -22,7 +22,7 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_be_visible()
     page.locator(".hud-avatar img").evaluate("(img) => img.decode()")
     assert {"fern-ground.png", "moss-ground.png", "dirt-ground.png", "needle-litter.png"} <= terrain_loaded, terrain_loaded
-    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-terrain", "cretaceous")
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-terrain", "cretaceous-natural")
 
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")

@@ -2,7 +2,7 @@ import type Phaser from 'phaser';
 import { terrainAssets } from '../../data/assets';
 import { WORLD_WIDTH, WORLD_HEIGHT } from '../config/dimensions';
 import { RENDER_SCALE } from '../config/renderResolution';
-import { terrainLayout } from '../maps/terrainLayout';
+import { terrainLayout, patchOutline } from '../maps/terrainLayout';
 
 /** Compose the ground once per expedition; no per-frame canvas work. */
 export function renderCretaceousTerrain(scene:Phaser.Scene,seed:number):boolean{
@@ -26,31 +26,21 @@ export function renderCretaceousTerrain(scene:Phaser.Scene,seed:number):boolean{
  }
  try{
   fillPattern(ctx,'fern-ground');
-  const {patches,road}=terrainLayout(seed);
+  const {patches}=terrainLayout(seed);
   for(const patch of patches){
    layer.clearRect(0,0,width,height);
-   fillPattern(layer,patch.kind==='moss'?'moss-ground':'needle-litter');
+   fillPattern(layer,patch.kind==='moss'?'moss-ground':patch.kind==='litter'?'needle-litter':'dirt-ground');
    layer.save();layer.globalCompositeOperation='destination-in';
    layer.scale(RENDER_SCALE,RENDER_SCALE);
-   layer.translate(patch.x,patch.y);layer.scale(patch.radiusX,patch.radiusY);
-   const gradient=layer.createRadialGradient(0,0,.35,0,0,1);
-   gradient.addColorStop(0,'rgba(0,0,0,0.96)');gradient.addColorStop(1,'rgba(0,0,0,0)');
-   layer.fillStyle=gradient;
-   // Cover the entire scratch canvas so the mask clears pixels outside the patch.
-   layer.fillRect(-2*WORLD_WIDTH/patch.radiusX,-2*WORLD_HEIGHT/patch.radiusY,4*WORLD_WIDTH/patch.radiusX,4*WORLD_HEIGHT/patch.radiusY);
-   layer.restore();ctx.drawImage(scratch,0,0);
+   layer.beginPath();
+   patchOutline(patch).forEach((point,i)=>{if(i===0)layer.moveTo(point.x,point.y);else layer.lineTo(point.x,point.y);});
+   layer.closePath();
+   layer.fillStyle='#000';
+   // Keep an irregular illustrated edge, with a narrow feather instead of wide blur.
+   layer.filter=patch.kind==='dirt'?'blur(7px)':'blur(15px)';
+   layer.fill();layer.restore();
+   ctx.drawImage(scratch,0,0);
   }
-  layer.clearRect(0,0,width,height);fillPattern(layer,'dirt-ground');
-  layer.save();layer.globalCompositeOperation='destination-in';
-  layer.scale(RENDER_SCALE,RENDER_SCALE);
-  layer.beginPath();
-  road.forEach((p,i)=>{if(i===0)layer.moveTo(p.x,p.y-p.halfWidth);else layer.lineTo(p.x,p.y-p.halfWidth);});
-  [...road].reverse().forEach(p=>layer.lineTo(p.x,p.y+p.halfWidth));
-  layer.closePath();
-  layer.fillStyle='#000';
-  layer.filter='blur(5px)';
-  layer.fill();
-  layer.restore();ctx.drawImage(scratch,0,0);
   texture.refresh();
   scene.add.image(0,0,key).setOrigin(0,0).setDisplaySize(WORLD_WIDTH,WORLD_HEIGHT).setDepth(-10);
   scene.events.once('shutdown',()=>{if(scene.textures.exists(key))scene.textures.remove(key);});
