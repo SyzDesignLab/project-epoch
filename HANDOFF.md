@@ -4,9 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–039及PR #45已合併；main e5f29ff8d06e3732e1bfc64caaea5bc11e40364d，CI/Pages 46735282766、46735282848成功。Batch040分支 batch/040-circular-expedition（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–040及PR #46已合併；main 8a7d7785c6e7b9442f29854d08c5db15261d7e7c，CI/Pages 46740370910、46740371046成功。Batch041分支 batch/041-ecology-performance-mobile（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 040 圓形副本與場景資訊置中（最新）
+## Batch 041 生態重生、效能、遮擋與橫向（最新）
+Batch041：前PR46已合併，main 8a7d7785c6e7b9442f29854d08c5db15261d7e7c，CI/Pages 46740370910、46740371046成功。出售上限改為該堆疊實際持有量，移除舊99件限制，仍檢查數量、貨幣安全整數、庫存、CAS；購買維持原庫存、貨幣、1.5倍規則。白堊紀圓形副本目標12–16隻幼年迅猛龍（種子決定，找不到合法點寧可較少），領地中心距至少440、出生點安全半徑300、各自AI/HP/攻擊/重生，死亡120–180秒有效遊戲時間後，離玩家至少480及其他領地至少440的有效點隨機再生，無合法位置5秒再試；不改原速度、領地、單次攻擊最近/面向優先。小地圖顯示附近全部敵人，頭頂框跟最近存活敵人，戰利品以單次探索累計擊殺數去重並按原規則結算。古文明單敵不變。地形由同幀批量製作改為每影格最多1塊、預載96、重用scratch、最多12張快取、初始區塊就緒才開始遊戲，保留畫風、解析度及接縫羽化；不是worker，仍須實測卡頓。岩石遮住玩家時依前景圖像邊界判定，平滑淡至28%不透明度，離開恢復；物理碰撞不變，未有樹木素材，未實作所有未來植被。手機嘗試原生橫向鎖定；直式時遮罩並暫停，提供使用者觸發全螢幕再鎖定；不支援（如部分iOS）須手動轉橫向，離開探索解除鎖定；不強制旋轉整個DOM、不影響桌面與其他頁。新增單元及瀏覽器回歸，最新CI、實際幀率及真機方向鎖尚未驗證。無新素材/依賴，不需上傳。有限背包順延042、掃描小地圖043、植被044、帳號045。
+
+## Batch 040 已合併圓形副本與場景資訊置中
 Batch040：前PR45已合併，main e5f29ff8d06e3732e1bfc64caaea5bc11e40364d，main CI/Pages 46735282766、46735282848成功。依使用者紅框調整hud-era-copy左右等距18%、垂直中心35%（參照框美術可見區、非透明PNG全高），主副標題整組置中；原素材/頭像/數值尺寸不變，直式原版獨立布局。白堊紀實際探索切換至直徑3600圓形副本，玩家出生中心、52岩石障礙、60資源點、1隻幼年迅猛龍及巡邏區，種子決定位置；初始數值與數量為測試平衡提案。所有移動/閃避/敵AI/攻擊/採集/結算驗證採用同一圓界，中心與邊界保留碰撞半徑，不可跨界；舊960×540固定及古文明矩形地圖保留。地表使用既有4PNG，480世界單位分塊、2倍貼圖、相機視野外64單位預載，動態釋放離開分塊；全世界共享貼圖原點與種子地形輪廓，分塊留24單位羽化區避免直線接縫，不生成道路。相機沿用800×450視窗、1920×1080 backing buffer；圓邊可見青藍線，小地圖顯示邊界、原深底及點位保留，完整掃描線條排042。場景物件仍整批建立（Phaser視野裁切），未實作多敵、路徑搜尋、植被動畫或有限背包。新增64種子生成、邊界移動/戰鬥、採集、相機、分區及瀏覽器尺寸/標題中心測試；最新CI與實機效能及接縫未驗證。無新素材/依賴、不需上傳；下一批041有限背包。
 
 ## Batch 039 已合併跟隨鏡頭、交易與追擊平衡
@@ -112,7 +115,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-Batch040合併且main CI/Pages成功後優先Batch041有限背包，042掃描小地圖、043植被，帳號順延044。總53批暫定。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+Batch041合併且main CI/Pages成功後優先Batch042有限背包，043掃描小地圖、044植被，帳號順延045。總54批暫定。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。

@@ -4,7 +4,7 @@ import {Panel} from '../components/ui/Panel';
 import {ItemIcon} from '../components/ui/ItemIcon';
 import {routeHref} from '../app/navigation';
 import {gameCatalog} from '../data/catalog';
-import {buyOffers,buyNpc,sellNpc,sellUnitPrice,MAX_TRADE_QUANTITY} from '../core/trade/operations';
+import {buyOffers,buyNpc,sellNpc,sellUnitPrice} from '../core/trade/operations';
 import type {GameState} from '../core/model/gameState';
 import type {useLocalSave} from '../features/save/useLocalSave';
 import {categoryIcons,rarityLabels,effectLabels} from '../features/inventory/logic/presentation';
@@ -31,7 +31,7 @@ function Shop({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave>
  {tab==='buy'&&<div className="inventory-filters"><label>商品分類<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">全部分類</option><option value="material">材料</option><option value="decoration">裝飾</option></select></label></div>}
  {tab==='buy'?offers.map(o=><TradeRow key={o.id} name={gameCatalog.items.get(o.id)!.name} detail={'普通 · 剩餘 '+o.remaining+' / '+o.stock} price={o.price} max={o.maximum} busy={save.busy} action="購買" icon={<ItemIcon id={o.id} fallback={categoryIcons[gameCatalog.items.get(o.id)!.category]} size={42}/>} submit={n=>void save.mutateState(s=>buyNpc(s,gameCatalog,o.id,n),'購買完成，物品及錢幣已保存。')}/>):items.length?items.map(i=>{
  const d=gameCatalog.items.get(i.definitionId)!;
- return <TradeRow key={i.id} name={i.customName??d.name} detail={rarityLabels[i.rarity]+(i.workmanship?' · '+workmanshipLabels[i.workmanship.grade]:'')+' · 持有 '+i.quantity+(i.effects.length?' · '+i.effects.map(e=>effectLabels[e.kind]+' +'+e.value).join('、'):'')} price={sellUnitPrice(i,gameCatalog)} max={Math.min(i.quantity,MAX_TRADE_QUANTITY)} busy={save.busy} action="出售" icon={<ItemIcon id={i.definitionId} fallback={categoryIcons[d.category]} size={42}/>} submit={n=>void save.mutateState(s=>sellNpc(s,gameCatalog,i.id,n),'出售完成，錢幣及背包已保存。')}/>;
+ return <TradeRow key={i.id} name={i.customName??d.name} detail={rarityLabels[i.rarity]+(i.workmanship?' · '+workmanshipLabels[i.workmanship.grade]:'')+' · 持有 '+i.quantity+(i.effects.length?' · '+i.effects.map(e=>effectLabels[e.kind]+' +'+e.value).join('、'):'')} price={sellUnitPrice(i,gameCatalog)} max={i.quantity} busy={save.busy} action="出售" icon={<ItemIcon id={i.definitionId} fallback={categoryIcons[d.category]} size={42}/>} submit={n=>void save.mutateState(s=>sellNpc(s,gameCatalog,i.id,n),'出售完成，錢幣及背包已保存。')}/>;
  }):<p>尚無可出售物品，先前往探索或工坊。</p>}
  </Panel>}</>;
 }

@@ -15,6 +15,7 @@ export interface Expedition {
   readonly playerId: PlayerId;
   readonly gathered: readonly string[];
   readonly enemyDefeated: boolean;
+  readonly enemyKillCount?:number;
 }
 export interface LootLine { readonly id: ItemDefinitionId; readonly quantity: number }
 export interface SettlementLine extends LootLine { readonly kept: number; readonly lost: number }
@@ -41,10 +42,14 @@ export function collectNode(expedition: Expedition, id: string, position: WorldP
 export function recordVictory(expedition: Expedition): Expedition {
   return expedition.enemyDefeated ? expedition : { ...expedition, enemyDefeated: true };
 }
+export function recordPopulationVictories(expedition:Expedition,count:number):Expedition{
+ if(!Number.isSafeInteger(count)||count<=(expedition.enemyKillCount??0))return expedition;
+ return {...expedition,enemyDefeated:true,enemyKillCount:count};
+}
 export function expeditionLoot(expedition: Expedition): LootLine[] {
   const totals = new Map<ItemDefinitionId,number>();
   for (const node of expedition.map.resources) if (expedition.gathered.includes(node.id)) totals.set(node.itemId,(totals.get(node.itemId)??0)+node.quantity);
-  if (expedition.enemyDefeated) for (const line of enemyLoot(expedition.map)) totals.set(line.id,(totals.get(line.id)??0)+line.quantity);
+  if (expedition.enemyDefeated) for (const line of enemyLoot(expedition.map)) totals.set(line.id,(totals.get(line.id)??0)+line.quantity*(expedition.enemyKillCount??1));
   return Array.from(totals,([id,quantity])=>({id,quantity}));
 }
 export function settlementLines(expedition: Expedition, outcome: Outcome): SettlementLine[] {
