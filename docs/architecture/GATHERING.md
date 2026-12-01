@@ -17,3 +17,7 @@ Active exploration now uses expedition-local node depletion and temporary loot. 
 ## Batch 015
 
 Runtime proximity and collect use generated map resource positions and obstacles, same IDs/quantities. Legacy gatherResource remains fixed-map helper for regression tests.
+
+
+## Batch 032 最新修正
+Batch032：依使用者指定野生莓果更名「遠骨漿果」（非遠古漿果），保留 item.berries、原節點ID、交易、堆疊、追加配方與存檔；原始／古文明節點同步顯示新名。新增 item.fern_shoot 蕨類嫩芽，material、普通採集、堆疊99、原始時代可徒手採集×3、NPC售出基價2（暫定），新固定節點resource.primitive_fern_1 (350,430)，隨機原始地圖10資源點（原9不移除），古文明仍9點且不新增蕨芽。沿用採集、探索背包、撤離／戰敗、倉庫、取得圖鑑與存檔規則。暫用綠色蕨芽場景符號及物資預設圖示，無新PNG、無新依賴。料理、藥物、種植、食用效果未實作。動畫只提供美術及工程規格，不聲稱已導入角色或生物動畫：優先透明PNG精靈表，固定格512×512、固定腳底錨點、先測單方向再擴四／八向；可用Spine骨架輸出PNG幀，實時換裝視需求再評估授權與runtime；環境微動、HUD回饋由Phaser tween/CSS處理。詳細見docs/design/ANIMATION_SPEC.md。原帳號順延033、其餘路線順延；尚未採用大規模路線重排。CI待確認，使用者自行Merge。無素材上傳要求；日後上傳必列分支、目錄、檔名、連結與覆蓋/刪除規則。

@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.31 — Batch 031 crafting and codex polish (proposed)
+## 0.0.32 — Batch 032 primitive forage (proposed)
+
+- 遠骨漿果更名，新增可採集蕨類嫩芽與圖鑑紀錄；動畫規格提案。
+- 不變更既有物品ID，無新素材，CI待確認。
+
+## 0.0.31 — Batch 031 crafting and codex polish (merged)
 
 - 生物頭頂資訊框、四類石製配方、石鏟石鎬、倉庫學圖紙、親製成品圖鑑與名稱修正。
 - 舊存檔相容；原素材保留，CI待驗證。

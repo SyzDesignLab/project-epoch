@@ -4,7 +4,7 @@ import { assetVariant, stoneSprites } from '../../data/assets';
 import { sceneImage } from './SceneArt';
 import type { ResourceNode } from '../../data/resourceNodes';
 
-const colors = { wood: 0xc49a61, stone: 0xa7b8d1, fiber: 0x9bd584, flint: 0xbb9ae6, clay: 0xcf967c, berries: 0xe78cbe };
+const colors = { wood: 0xc49a61, stone: 0xa7b8d1, fiber: 0x9bd584, flint: 0xbb9ae6, clay: 0xcf967c, berries: 0xe78cbe, fern: 0x83cf70 };
 
 export class ResourceEntity {
   private readonly marker: Phaser.GameObjects.Container;
@@ -26,6 +26,12 @@ export class ResourceEntity {
       symbol.fillEllipse(0, -4, 17, 13);
     } else if (node.kind === 'berries') {
       symbol.fillCircle(-6, -3, 6); symbol.fillCircle(6, -3, 6); symbol.fillCircle(0, 7, 6);
+    } else if (node.kind === 'fern') {
+      symbol.lineStyle(3,color,1);
+      symbol.beginPath();
+      symbol.moveTo(-7,11);symbol.lineTo(-7,-4);symbol.arc(-2,-4,5,Math.PI,Math.PI*2,false);symbol.strokePath();
+      symbol.beginPath();symbol.moveTo(5,11);symbol.lineTo(5,0);symbol.arc(9,0,4,Math.PI,Math.PI*2,false);symbol.strokePath();
+      symbol.fillCircle(-2,-4,2);
     } else {
       symbol.fillEllipse(-6, -3, 9, 18);
       symbol.fillEllipse(6, -5, 9, 20);
