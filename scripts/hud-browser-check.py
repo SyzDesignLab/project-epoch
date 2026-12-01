@@ -1,0 +1,102 @@
+"""Exercise the built game in Chromium with an isolated temporary browser save."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from functools import partial
+from threading import Thread
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory="dist"))
+Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/"
+Path("hud-browser-results").mkdir(exist_ok=True)
+
+def enter(page):
+    page.goto(url + "#/character")
+    page.locator("#character-name").fill("HUD Test")
+    page.get_by_role("button", name="建立角色，開始旅程").click()
+    page.get_by_role("heading", name="角色檔案").wait_for()
+    page.goto(url + "#/explore")
+    expect(page.locator(".hud-attack")).to_be_enabled(timeout=20000)
+    expect(page.locator(".phaser-host canvas")).to_be_visible()
+    page.locator(".hud-avatar img").evaluate("(img) => img.decode()")
+
+def check_slot(page, i):
+    expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".hud-slot[aria-pressed=true]")).to_have_count(1)
+    expect(page.locator("dialog[open]")).to_have_count(0)
+
+def check_avatar(page):
+    panel = page.locator(".hud-player-heading").bounding_box()
+    avatar = page.locator(".hud-avatar").bounding_box()
+    assert panel and avatar
+    assert 0.23 < avatar["width"]/panel["width"] < 0.26, (panel, avatar)
+    assert abs((avatar["y"]+avatar["height"]/2)-(panel["y"]+panel["height"]/2)) < 1.5, (panel, avatar)
+    assert abs(avatar["width"]/avatar["height"]-499/452) < 0.04
+    print("avatar geometry:", panel, avatar, flush=True)
+
+def pulse(page, selector):
+    return int(page.locator(selector).get_attribute("data-pulse") or "0")
+
+def check_action(page, selector, action):
+    before = pulse(page, selector)
+    green = pulse(page, ".hud-interact")
+    action()
+    expect(page.locator(selector)).to_have_attribute("data-pulse", str(before+1))
+    expect(page.locator(".hud-interact")).to_have_attribute("data-pulse", str(green+1))
+    expect(page.locator(selector+" .hud-interaction-flash")).to_have_count(1)
+    expect(page.locator(".hud-interact .hud-interaction-flash")).to_have_count(1)
+    assert page.locator(selector+" .hud-interaction-flash").evaluate("(el)=>getComputedStyle(el).animationDuration") == "0.42s"
+
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+        page = browser.new_page(viewport={"width": 1366, "height": 900})
+        enter(page)
+        check_avatar(page)
+        canvas = page.locator(".phaser-host canvas")
+        canvas.scroll_into_view_if_needed()
+        bounds = canvas.bounding_box()
+        assert bounds
+        x, y = bounds["x"]+bounds["width"]*.48, bounds["y"]+bounds["height"]*.4
+        page.mouse.move(x, y)
+        check_slot(page, 0)
+        page.mouse.wheel(0, 120)
+        check_slot(page, 1)
+        page.wait_for_timeout(100)
+        page.mouse.wheel(0, -120)
+        check_slot(page, 0)
+        page.wait_for_timeout(100)
+        page.mouse.wheel(0, -120)
+        check_slot(page, 9)
+        page.keyboard.press("3")
+        check_slot(page, 2)
+        page.locator(".hud-slot").nth(5).click()
+        check_slot(page, 5)
+        # A noncancelable wheel continuation must also update selection.
+        page.wait_for_timeout(100)
+        canvas.dispatch_event("wheel", {"deltaY": 120, "bubbles": True, "cancelable": False})
+        check_slot(page, 6)
+        check_action(page, ".hud-attack", lambda: page.locator(".hud-attack").click())
+        check_action(page, ".hud-dodge", lambda: page.locator(".hud-dodge").click())
+        check_action(page, ".hud-attack", lambda: page.mouse.click(x,y))
+        check_action(page, ".hud-dodge", lambda: page.keyboard.press("Control"))
+        before = pulse(page, ".hud-interact")
+        page.locator(".hud-interact").click()
+        expect(page.locator(".hud-interact")).to_have_attribute("data-pulse", str(before+1))
+        page.locator(".hud-backpack").click()
+        expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
+        page.locator(".hud-modal .dialog-close").click()
+        page.screenshot(path="hud-browser-results/desktop.png")
+        page.close()
+        mobile = browser.new_page(viewport={"width": 932, "height": 430}, is_mobile=True, has_touch=True, device_scale_factor=1)
+        enter(mobile)
+        check_avatar(mobile)
+        mobile.locator(".hud-slot").nth(4).tap()
+        check_slot(mobile, 4)
+        check_action(mobile, ".hud-attack", lambda: mobile.locator(".hud-attack").tap())
+        check_action(mobile, ".hud-dodge", lambda: mobile.locator(".hud-dodge").tap())
+        mobile.screenshot(path="hud-browser-results/mobile-landscape.png")
+        browser.close()
+        print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
+finally:
+    server.shutdown()
