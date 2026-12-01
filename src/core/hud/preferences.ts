@@ -39,3 +39,15 @@ export function quickbarIndexFromKey(key:string):number|undefined {
   if(!/^[0-9]$/.test(key))return undefined;
   return (Number(key)+9)%QUICKBAR_SIZE;
 }
+
+/** One scroll step, cyclic over all ten slots, including intentionally empty slots. */
+export function stepQuickbar(index:number,delta:number):number {
+  const current=Number.isInteger(index)&&index>=0&&index<QUICKBAR_SIZE?index:0;
+  if(!Number.isFinite(delta)||delta===0)return current;
+  return (current+Math.sign(delta)+QUICKBAR_SIZE)%QUICKBAR_SIZE;
+}
+/** A selected shortcut is held only if the expedition actually owns that item. */
+export function heldQuickbarItem(state:GameState,index:number,loot:readonly {id:ItemDefinitionId;quantity:number}[]):ItemDefinitionId|null {
+  const id=quickbarSlots(state)[index];
+  return id&&loot.some(line=>line.id===id&&line.quantity>0)?id:null;
+}
