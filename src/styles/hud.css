@@ -106,7 +106,7 @@
 .hud-attack .hud-interaction-flash{--pulse-color:#ff557a}
 .hud-dodge .hud-interaction-flash{--pulse-color:#bc80ff}
 .hud-interact .hud-interaction-flash{--pulse-color:#8dffc3}
-.hud-button:has(.hud-interaction-flash:active){filter:brightness(1.25)}
+.hud-button:active:not(:disabled){filter:brightness(1.25)}
 @keyframes hud-interact-pulse{0%,35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.hud-interaction-flash{animation-name:hud-interact-fade}}
 @keyframes hud-interact-fade{from{opacity:1}to{opacity:0}}
