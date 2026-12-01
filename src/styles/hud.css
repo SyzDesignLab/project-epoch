@@ -139,7 +139,7 @@
 @media (max-width:600px) and (orientation:portrait){.hud-decor-bottom{display:none}}
 
 /* World coordinates anchored to the current full-width fixed camera, not the HUD grid. */
-.explore-map-wrap>.hud-creature-world{position:absolute;inset:auto;width:min(20cqw,220px);aspect-ratio:768/398;max-width:none;transform:translate(-50%,-100%);z-index:1;pointer-events:none;font-size:clamp(9px,1.15cqw,15px);margin:0;box-sizing:border-box}
+.world-viewport-overlays>.hud-creature-world{position:absolute;inset:auto;width:min(20cqw,220px);aspect-ratio:768/398;max-width:none;transform:translate(-50%,-100%);z-index:1;pointer-events:none;font-size:clamp(9px,1.15cqw,15px);margin:0;box-sizing:border-box}
 
 
 
@@ -157,7 +157,7 @@
 @keyframes lock-sweep{0%{transform:translateY(0);opacity:.65}85%{transform:translateY(64%);opacity:.5}100%{transform:translateY(64%);opacity:0}}
 
 /* Phaser supplies both positions in the same frame; no delayed CSS interpolation. */
-.explore-map-wrap>.hud-creature-world{
+.world-viewport-overlays>.hud-creature-world{
  transform:translate(var(--enemy-frame-x,0cqw),var(--enemy-frame-y,0cqw)) translate(-50%,-100%);
  transition:none;
 }
@@ -167,10 +167,15 @@
  transform:translateY(-50%);display:grid;align-content:center;gap:.3em;padding:1em;
  font-size:clamp(8px,1.12cqw,15px);line-height:1.15;color:#e8f5fa;pointer-events:none;
 }
-.resource-info-world[data-side=left]{transform:translate(-100%,-50%)}
+.resource-info-world[data-side=left]{--card-shift:min(22cqw,220px)}
 .resource-info-world>.resource-info-art{filter:hue-rotate(160deg) saturate(1.25)}
 .resource-info-world:not(:has(.hud-image-loaded)){background:#142731eb;border:1px solid #48bfff;clip-path:polygon(7% 0,92% 0,100% 13%,100% 87%,93% 100%,0 100%,0 14%)}
 .resource-info-world strong,.resource-info-world small{position:relative;z-index:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .resource-info-world strong{font-size:1.05em}
 .resource-info-world small{font-size:.76em}
 .resource-info-action{color:#8bdcff}
+
+/* The radar has an opaque backing independent of the user's transparent PNG frame. */
+.hud-radar{background:#081e29}
+.world-viewport-overlays{position:absolute;top:0;left:0;width:100%;aspect-ratio:16/9;overflow:hidden;pointer-events:none;z-index:1}
+.hud-held-item{left:var(--player-frame-x,0cqw);top:var(--player-frame-y,0cqw);transition:none}

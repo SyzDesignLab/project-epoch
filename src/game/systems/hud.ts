@@ -1,7 +1,9 @@
 import type {EnemyMode} from './enemyAI';
 import type {ResourceNode} from '../../data/resourceNodes';
 import type {CombatState} from './combat';
-import {WORLD_WIDTH,WORLD_HEIGHT,type WorldPoint} from '../config/dimensions';
+import type {WorldPoint} from '../config/dimensions';
+import {VIEW_WIDTH} from '../config/renderResolution';
+import {projectWorld} from './camera';
 export const HUD_RANGE={creature:160,npc:90,minimap:240} as const;
 export type HudTargetKind='hostile'|'neutral'|'npc';
 export interface HudTarget {readonly id:string;readonly kind:HudTargetKind;readonly position:WorldPoint;readonly visible?:boolean}
@@ -22,9 +24,9 @@ export function radarPoint(player:WorldPoint,target:WorldPoint,radius=HUD_RANGE.
   return {x:50+dx/radius*44,y:50+dy/radius*44};
 }
 
-/** Fixed full-world camera preview. Leave room above the existing health/windup bars. */
+/** Head offset uses the logical camera viewport, not the full world. */
 export function creatureHeadAnchor(point:WorldPoint,radius:number){
- return {x:point.x/WORLD_WIDTH*100,y:(point.y-Math.max(radius+12,50))/WORLD_WIDTH*100};
+ return {x:point.x/VIEW_WIDTH*100,y:(point.y-Math.max(radius+12,50))/VIEW_WIDTH*100};
 }
 
 export type LockStyle='idle'|'neutral'|'alert'|'attack'|'npc'|'gather'|'pickup'|'interact'|'unavailable';
@@ -37,7 +39,7 @@ export function hostileLockStyle(mode:EnemyMode):'alert'|'attack'|undefined{
  return mode==='chase'?'attack':'alert';
 }
 export function worldLockAnchor(point:WorldPoint,size:number){
- return {x:point.x/WORLD_WIDTH*100,y:point.y/WORLD_WIDTH*100,size:size/WORLD_WIDTH*100};
+ return {x:point.x/VIEW_WIDTH*100,y:point.y/VIEW_WIDTH*100,size:size/VIEW_WIDTH*100};
 }
 /** Prefer the actual gather target; gray is only a proximity hint, never permission to gather. */
 export function resourceLockTarget(position:WorldPoint,nodes:readonly ResourceNode[],gathered:readonly string[],nearby:ResourceNode|undefined,canGather:boolean){
@@ -55,13 +57,13 @@ export function enemyOverlayVisible(state:CombatState):boolean{
  return state.enemy.mode!=='defeated'&&state.enemy.health.current>0&&
    Math.hypot(state.position.x-state.enemy.position.x,state.position.y-state.enemy.position.y)<=HUD_RANGE.creature;
 }
-/** Same world-to-width projection as the current fixed 16:9 canvas. */
-export function enemyFramePosition(point:WorldPoint){
- return {x:point.x/WORLD_WIDTH*100+'cqw',y:point.y/WORLD_WIDTH*100+'cqw'};
+/** Frame-synchronous projection, shared by all moving world overlays. */
+export function enemyFramePosition(point:WorldPoint,origin:WorldPoint={x:0,y:0}){
+ const projected=projectWorld(point,origin);
+ return {x:projected.x/VIEW_WIDTH*100+'cqw',y:projected.y/VIEW_WIDTH*100+'cqw'};
 }
 /** Keep the material card beside its own lock, away from the closest horizontal edge. */
-export function resourceInfoAnchor(node:WorldPoint){
- const right=node.x<=WORLD_WIDTH/2;
- return {side:right?'right' as const:'left' as const,x:(node.x+(right?44:-44))/WORLD_WIDTH*100,
-  y:Math.max(64,Math.min(WORLD_HEIGHT-64,node.y))/WORLD_WIDTH*100};
+export function resourceInfoAnchor(node:WorldPoint,origin:WorldPoint={x:0,y:0}){
+ const right=node.x-origin.x<=VIEW_WIDTH/2;
+ return {side:right?'right' as const:'left' as const,x:(node.x+(right?44:-44))/VIEW_WIDTH*100,y:node.y/VIEW_WIDTH*100};
 }
