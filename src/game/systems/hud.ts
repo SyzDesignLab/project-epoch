@@ -1,6 +1,7 @@
 import type {EnemyMode} from './enemyAI';
 import type {ResourceNode} from '../../data/resourceNodes';
-import {WORLD_WIDTH,type WorldPoint} from '../config/dimensions';
+import type {CombatState} from './combat';
+import {WORLD_WIDTH,WORLD_HEIGHT,type WorldPoint} from '../config/dimensions';
 export const HUD_RANGE={creature:160,npc:90,minimap:240} as const;
 export type HudTargetKind='hostile'|'neutral'|'npc';
 export interface HudTarget {readonly id:string;readonly kind:HudTargetKind;readonly position:WorldPoint;readonly visible?:boolean}
@@ -47,4 +48,20 @@ export function resourceLockTarget(position:WorldPoint,nodes:readonly ResourceNo
   if(!gathered.includes(candidate.id)&&d<distance){node=candidate;distance=d;}
  }
  return node?{node,style:'unavailable' as const}:undefined;
+}
+
+/** Visibility changes also flush the low-frequency semantic HUD snapshot immediately. */
+export function enemyOverlayVisible(state:CombatState):boolean{
+ return state.enemy.mode!=='defeated'&&state.enemy.health.current>0&&
+   Math.hypot(state.position.x-state.enemy.position.x,state.position.y-state.enemy.position.y)<=HUD_RANGE.creature;
+}
+/** Same world-to-width projection as the current fixed 16:9 canvas. */
+export function enemyFramePosition(point:WorldPoint){
+ return {x:point.x/WORLD_WIDTH*100+'cqw',y:point.y/WORLD_WIDTH*100+'cqw'};
+}
+/** Keep the material card beside its own lock, away from the closest horizontal edge. */
+export function resourceInfoAnchor(node:WorldPoint){
+ const right=node.x<=WORLD_WIDTH/2;
+ return {side:right?'right' as const:'left' as const,x:(node.x+(right?44:-44))/WORLD_WIDTH*100,
+  y:Math.max(64,Math.min(WORLD_HEIGHT-64,node.y))/WORLD_WIDTH*100};
 }

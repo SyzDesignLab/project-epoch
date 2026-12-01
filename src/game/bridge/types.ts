@@ -13,6 +13,8 @@ export interface SceneBridge {
   readonly readCharacter: () => Character;
   readonly readActions: () => ReadonlySet<CombatAction>;
   readonly onCombat: (state: CombatState) => void;
+  /** Render-only position channel; must not trigger a React tree update. */
+  readonly onFrame?: (state: CombatState) => void;
   readonly playerName: string;
   readonly onEnemyMode: (mode: EnemyMode) => void;
   readonly onReady: () => void;

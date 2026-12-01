@@ -24,6 +24,21 @@ def enter(page):
     assert {"fern-ground.png", "moss-ground.png", "dirt-ground.png", "needle-litter.png"} <= terrain_loaded, terrain_loaded
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-terrain", "cretaceous-natural")
 
+def check_frame_follow(page):
+    wrap = page.locator(".explore-map-wrap")
+    # The frame channel runs even when the creature is outside the visible lock radius.
+    # Check continuous movement without assuming a particular random map seed.
+    samples = wrap.evaluate("""el => new Promise(resolve => {
+        const values = new Set(); const start = performance.now();
+        function sample(t) {
+          values.add(el.style.getPropertyValue('--enemy-frame-x') + '/' + el.style.getPropertyValue('--enemy-frame-y'));
+          if(t-start < 600) requestAnimationFrame(sample); else resolve([...values]);
+        }
+        requestAnimationFrame(sample);
+    })""")
+    assert len(samples) >= 3 and all("cqw" in value for value in samples), samples
+    print("frame-follow coordinate samples:", len(samples), flush=True)
+
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")
     expect(page.locator(".hud-slot[aria-pressed=true]")).to_have_count(1)
@@ -76,6 +91,7 @@ try:
         page = browser.new_page(viewport={"width": 1366, "height": 900})
         enter(page)
         check_avatar(page)
+        check_frame_follow(page)
         canvas = page.locator(".phaser-host canvas")
         canvas.scroll_into_view_if_needed()
         bounds = canvas.bounding_box()
