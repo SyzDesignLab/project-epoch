@@ -1,4 +1,4 @@
-import type { Direction } from './movement';
+import { directionVector, type Direction } from './movement';
 
 export const JOYSTICK_DEAD_ZONE = 0.22;
 export interface StickSample {
@@ -19,4 +19,14 @@ export function sampleJoystick(x: number, y: number): StickSample {
     ['left'], ['left', 'up'], ['up'], ['up', 'right'],
   ];
   return { x: x / scale, y: y / scale, directions: sectors[sector] ?? [] };
+}
+
+/** One effective direction set drives both the simulation and the visible knob. */
+export function combinedDirections(keyboard: Iterable<Direction>, touch: readonly Direction[]): Direction[] {
+  const active=new Set([...keyboard,...touch]);
+  return (['up','down','left','right'] as const).filter(direction=>active.has(direction));
+}
+export function joystickOffset(directions: readonly Direction[]) {
+  const vector=directionVector(new Set(directions));
+  return {x:vector.x*30,y:vector.y*30};
 }

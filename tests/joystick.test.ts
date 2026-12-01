@@ -1,3 +1,4 @@
+import {combinedDirections,joystickOffset} from '../src/game/systems/joystick';
 import { describe, expect, it } from 'vitest';
 import { sampleJoystick } from '../src/game/systems/joystick';
 
@@ -16,4 +17,22 @@ describe('virtual joystick', () => {
     const sample = sampleJoystick(10, 10);
     expect(Math.hypot(sample.x, sample.y)).toBeCloseTo(1);
   });
+});
+
+describe('shared joystick movement input',()=>{
+ it('uses the same normalized vector for keyboard and touch and recenters when released',()=>{
+  expect(joystickOffset(combinedDirections(['up'],[]))).toEqual({x:0,y:-30});
+  expect(joystickOffset(combinedDirections(['left'],[]))).toEqual({x:-30,y:0});
+  expect(joystickOffset(combinedDirections(['right'],[]))).toEqual({x:30,y:0});
+  expect(joystickOffset(combinedDirections(['down'],[]))).toEqual({x:0,y:30});
+  expect(joystickOffset(combinedDirections([],[]))).toEqual({x:0,y:0});
+  expect(joystickOffset(combinedDirections(['up'],['down']))).toEqual({x:0,y:0});
+ });
+ it('deduplicates inputs and normalizes diagonal movement',()=>{
+  const directions=combinedDirections(['up','up'],['right','up']);
+  expect(directions).toEqual(['up','right']);
+  const offset=joystickOffset(directions);
+  expect(offset.x).toBeCloseTo(30/Math.sqrt(2));expect(offset.y).toBeCloseTo(-30/Math.sqrt(2));
+  expect(Math.hypot(offset.x,offset.y)).toBeCloseTo(30);
+ });
 });

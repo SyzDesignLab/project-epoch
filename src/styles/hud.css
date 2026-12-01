@@ -63,7 +63,7 @@
 .hud-attack{left:8%;bottom:15.2%;width:9.2%;border-color:#ff386e;color:#ff7698}
 .hud-dodge{left:14.3%;bottom:33.3%;width:5.05%;border-color:#b37cf6;color:#c998ff}
 .hud-interact{left:17.9%;bottom:22.7%;width:4.6%;border-color:#55e7a0;color:#85ffbe}
-.hud-joystick{position:absolute;right:.55%;bottom:1.6%;width:15.5%;aspect-ratio:1;display:grid;place-items:center;pointer-events:auto;z-index:3}
+.hud-joystick{position:absolute;right:3.15%;bottom:2.35%;width:15.5%;aspect-ratio:1;display:grid;place-items:center;pointer-events:auto;z-index:3}
 .hud-joystick .virtual-joystick{width:100%;height:100%;min-width:44px;min-height:44px;flex-basis:auto;border:0;background:transparent}
 .hud-joystick .virtual-joystick:not(:has(.joystick-outer-art.hud-image-loaded)){background:#12242ec9}
 .hud-joystick .virtual-joystick:has(.joystick-outer-art.hud-image-loaded) .joystick-ring,.hud-joystick .virtual-joystick:has(.joystick-outer-art.hud-image-loaded) .joystick-tick{visibility:hidden}
@@ -82,9 +82,15 @@
  .hud-radar{grid-column:2;grid-row:1;width:94px;justify-self:end}.hud-settings{position:absolute;top:6px;right:106px;left:auto;transform:none;width:44px}.hud-quests{grid-column:2;grid-row:2;max-height:150px;width:100%}.hud-quest-body{min-height:32px;max-height:100px}.hud-quests-collapsed{width:80px;justify-self:end}
  .hud-creature{grid-column:1/-1;aspect-ratio:768/398;width:150px;justify-self:center}
  .hud-tab{grid-column:1;justify-self:start}.hud-drawer{grid-column:1/-1;width:100%;aspect-ratio:auto;min-height:52px}.hud-drawer>.hud-art{display:none}.hud-slots{position:relative;inset:auto;display:flex;gap:3px;overflow-x:auto;max-width:100%;padding:3px;border:1px solid #3ddce9}.hud-slot{flex:0 0 44px;height:44px}
- .hud-touch{grid-column:1/-1;height:134px}.hud-touch .hud-button,.hud-joystick{position:absolute}.hud-attack{left:5%;bottom:5%;width:62px}.hud-dodge{left:26%;bottom:55%;width:48px}.hud-interact{left:28%;bottom:4%;width:48px}.hud-joystick{right:2%;bottom:0;width:120px}
+ .hud-touch{grid-column:1/-1;height:134px}.hud-touch .hud-button,.hud-joystick{position:absolute}.hud-attack{left:5%;bottom:5%;width:62px}.hud-dodge{left:26%;bottom:55%;width:48px}.hud-interact{left:28%;bottom:4%;width:48px}.hud-joystick{right:5%;bottom:4px;width:120px}
  .hud-backpack,.hud-withdraw{width:48px;height:44px;justify-self:start}.hud-withdraw{width:82px;justify-self:end}.hud-decor-left,.hud-decor-right{display:none}
  .explore-map-wrap .resource-popup{top:4px;right:4px}
 }
 @media (max-width:700px) and (orientation:landscape){.epoch-hud{font-size:9px}.hud-button{min-width:44px;min-height:44px}.hud-player-meta small{font-size:6px}.hud-quest-header{min-height:24px}.hud-quest-body{max-height:14cqw}.hud-tab{min-height:32px}.hud-slot{min-height:0}}
 @media (prefers-reduced-motion:reduce){.hud-drawer{animation:none}}
+
+/* Active shortcut is independent of ownership; empty and unavailable slots stay honest. */
+.hud-quickbar-summary{position:absolute;bottom:100%;left:0;max-width:100%;display:flex;align-items:center;gap:.5em;padding:.2em .45em;background:#132832e8;color:#d9f7ff;border:1px solid #46a8b6;border-radius:4px;font-size:.85em;z-index:4;white-space:nowrap}
+.hud-quickbar-summary span{overflow:hidden;text-overflow:ellipsis}.hud-quickbar-summary button{flex:none;background:#233b46;color:#e0f9ff;border:1px solid #5d9ca8;border-radius:3px;padding:.2em .4em;cursor:pointer;font:inherit}
+.hud-slot-active{outline:1px solid #ff42bb;outline-offset:1px;box-shadow:0 0 6px #ed53b780}.hud-slot-unavailable>.game-item-icon,.hud-slot-unavailable>.item-symbol{opacity:.45}
+@media(max-width:600px) and (orientation:portrait){.hud-quickbar-summary{position:relative;bottom:auto;left:auto;width:max-content;max-width:100%;margin-bottom:3px}}

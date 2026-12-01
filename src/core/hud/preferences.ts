@@ -33,3 +33,9 @@ export function toggleQuestPin(state:GameState,id:string):GameState {
   if(!validQuestPins(next,state.quests))throw new Error('請先接受任務。');
   return {...state,pinnedQuestIds:next};
 }
+
+/** Top-row and numpad digits share the ten persistent slots; 0 means slot ten. */
+export function quickbarIndexFromKey(key:string):number|undefined {
+  if(!/^[0-9]$/.test(key))return undefined;
+  return (Number(key)+9)%QUICKBAR_SIZE;
+}
