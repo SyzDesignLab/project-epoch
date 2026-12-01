@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.37 — Batch 037 Cretaceous inventory and controls (proposed)
+## 0.0.38 — Batch 038 Movement tuning and expedition V2 plan (proposed)
+
+- 玩家及迅猛龍移速下降；古文明守衛、攻擊及閃避保留。
+- 大型圓形副本、鏡頭、有限背包及掃描小地圖排入後續規格；尚未實作，CI待確認。
+
+## 0.0.37 — Batch 037 Cretaceous inventory and controls (merged)
 
 - 白堊紀名稱、倉庫9999萬上限、探索堆疊、B鍵、物資自動填入快捷格、右側操作區重定位。
 - 既有存檔與素材相容，CI待確認。

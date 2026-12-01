@@ -19,7 +19,7 @@ describe('player movement', () => {
     expect(Math.hypot(diagonal.x, diagonal.y)).toBeCloseTo(1);
   });
   it('moves based on elapsed time', () => {
-    expect(movePlayer(SPAWN_POINT, keys('right'), 100).x).toBeCloseTo(SPAWN_POINT.x + 13.5);
+    expect(movePlayer(SPAWN_POINT, keys('right'), 100).x).toBeCloseTo(SPAWN_POINT.x + 9);
   });
   it('does not move without input', () => {
     expect(movePlayer(SPAWN_POINT, keys(), 100)).toEqual(SPAWN_POINT);
