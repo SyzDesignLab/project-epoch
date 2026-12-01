@@ -1,3 +1,4 @@
+import {chooseChapterEnding} from '../src/core/endings/operations';
 import { travelToEra } from '../src/core/civilization/operations';
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
@@ -333,6 +334,22 @@ describe('era travel CAS',()=>{
   repository.failWrites=false;
   const saved=await service.commitState(next,first);
   expect(saved.envelope.state.civilization.currentEra).toBe('ancient');
+  await expect(service.commitState(next,first)).rejects.toBeInstanceOf(SaveConflictError);
+  expect(await service.load()).toEqual(saved);
+ });
+});
+
+describe('chapter ending CAS',()=>{
+ it('preserves old progress on failure and rejects a stale second ending',async()=>{
+  const {service,repository}=setup();
+  const first=await service.commitState({...state,civilization:{currentEra:'ancient',unlockedEraIds:['primitive','ancient']}},await service.load());
+  const next=chooseChapterEnding(first.envelope.state,gameCatalog,'pioneer');
+  repository.failWrites=true;
+  await expect(service.commitState(next,first)).rejects.toThrow();
+  expect(await service.load()).toEqual(first);
+  repository.failWrites=false;
+  const saved=await service.commitState(next,first);
+  expect(saved.envelope.state.chapterOneEndingId).toBe('pioneer');
   await expect(service.commitState(next,first)).rejects.toBeInstanceOf(SaveConflictError);
   expect(await service.load()).toEqual(saved);
  });

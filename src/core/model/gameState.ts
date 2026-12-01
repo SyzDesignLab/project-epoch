@@ -1,3 +1,4 @@
+import type { EndingId } from './ending';
 import type { QuestProgress } from './quest';
 import type { DialogueProgress } from './dialogue';
 import type { PlacedDecoration } from './decoration';
@@ -20,6 +21,7 @@ export interface GameState {
   readonly npcDialogue?: readonly DialogueProgress[];
   readonly quests?:readonly QuestProgress[];
   readonly researchedTechIds?:readonly string[];
+  readonly chapterOneEndingId?: EndingId;
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];

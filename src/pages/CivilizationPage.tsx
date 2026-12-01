@@ -1,3 +1,4 @@
+import {ChapterEndingPanel} from '../features/endings/components/ChapterEndingPanel';
 import {EraTravelPanel} from '../features/technology/components/EraTravelPanel';
 import {Panel} from '../components/ui/Panel';
 import {routeHref} from '../app/navigation';
@@ -14,6 +15,7 @@ export function CivilizationPage({save}:{save:ReturnType<typeof useLocalSave>}){
  <div className="research-eras">{[...gameCatalog.eras.values()].map(e=><span key={e.id} className={state.civilization.unlockedEraIds.includes(e.id)?'era-unlocked':'era-locked'}>{e.name} · {state.civilization.currentEra===e.id?'目前':state.civilization.unlockedEraIds.includes(e.id)?'已解鎖':'未解鎖'}</span>)}</div>
  <p className="muted">完成文明曙光後可從紀元通道前往古文明；後續時代與研究效果尚未開放。</p></Panel>
  <EraTravelPanel state={state} save={save}/>
+ <ChapterEndingPanel state={state} save={save}/>
  {researchTracks.map(track=><section key={track.id} className="page-stack"><h2>{track.name}</h2><div className="research-track">{technologies.filter(t=>t.track===track.id).map(t=><TechnologyCard key={t.id} tech={t} state={state} save={save}/>)}</div></section>)}
  </>:!save.busy&&<Panel><p>請先建立角色或修復存檔。</p><a href={routeHref('character')}>角色</a> · <a href={routeHref('settings')}>設定</a></Panel>}
  {save.error&&<button type="button" disabled={save.busy} onClick={()=>void save.reload()}>重新讀取存檔</button>}
