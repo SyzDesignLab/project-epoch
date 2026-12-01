@@ -1,1 +1,1 @@
-export const projectInfo = { name: 'Project Epoch', version: '0.0.34' } as const;
+export const projectInfo = { name: 'Project Epoch', version: '0.0.35' } as const;

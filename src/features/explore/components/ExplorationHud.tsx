@@ -6,7 +6,7 @@ import type {PrimitiveMap} from '../../../game/maps/primitiveMap';
 import type {Expedition} from '../../../game/systems/expedition';
 import {expeditionLoot} from '../../../game/systems/expedition';
 import type {Direction} from '../../../game/systems/movement';
-import {HUD_MARKER_COLORS,HUD_RANGE,nearestHudTarget,radarPoint,creatureHeadAnchor} from '../../../game/systems/hud';
+import {HUD_MARKER_COLORS,HUD_RANGE,nearestHudTarget,radarPoint,creatureHeadAnchor,hostileLockStyle} from '../../../game/systems/hud';
 import {gameCatalog} from '../../../data/catalog';
 import {findQuest} from '../../../data/quests';
 import {questView} from '../../../core/quests/rules';
@@ -87,8 +87,8 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
 /** World overlay is outside the responsive HUD panel, including on portrait devices. */
 export function CreatureHeadInfo({combat,map}:{combat:CombatState;map:PrimitiveMap}){
  const target=nearestHudTarget(combat.position,[{id:map.enemy.id,kind:'hostile' as const,position:combat.enemy.position,visible:combat.enemy.mode!=='defeated'}]);
- const mode=combat.enemy.mode;
- if(!target)return null;
+ const mode=combat.enemy.mode,style=hostileLockStyle(mode);
+ if(!target||!style||combat.enemy.health.current<=0)return null;
  const anchor=creatureHeadAnchor(target.position,map.enemy.radius);
- return <section className={'hud-creature hud-creature-world '+(mode==='chase'?'hud-danger':'hud-alert')} style={{left:anchor.x+'%',top:anchor.y+'cqw'}} aria-label="附近生物資訊"><HudArt key={mode==='chase'?'danger':'alert'} name={mode==='chase'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small>Lv. {map.enemy.level} / {mode==='chase'?'敵對中':mode==='return'?'返回領地':'警戒中'}</small></section>;
+ return <section className={'hud-creature hud-creature-world '+(style==='attack'?'hud-danger':'hud-alert')} style={{left:anchor.x+'%',top:anchor.y+'cqw'}} aria-label="附近生物資訊"><HudArt key={style==='attack'?'danger':'alert'} name={style==='attack'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small>Lv. {map.enemy.level} / {style==='attack'?'攻擊中':mode==='return'?'返回領地':'警戒中'}</small></section>;
 }

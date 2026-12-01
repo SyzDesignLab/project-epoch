@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.34 — Batch 034 Natural forest terrain (proposed)
+## 0.0.35 — Batch 035 Target locks and warehouse grouping (proposed)
+
+- 四角霓虹鎖定框、中心十字、警戒/攻擊同步與互動提示；倉庫同類相鄰顯示。
+- 不改存檔、戰鬥及資產；CI待確認。
+
+## 0.0.34 — Batch 034 Natural forest terrain (merged)
 
 - 參考Flow畫風重製地表，同名覆蓋舊ZIP；移除道路生成，改分散天然裸土與不規則過渡。
 - CI待素材上傳與驗證；玩法不變。

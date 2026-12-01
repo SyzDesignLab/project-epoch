@@ -24,3 +24,13 @@ export function filterInventory(items: readonly ItemInstance[], catalog: Catalog
       (!term || [definition.name, item.customName ?? '', item.definitionId].some((value) => value.normalize('NFC').toLowerCase().includes(term)));
   });
 }
+
+/** Display groups preserve first-seen definition order, without mutating saved stacks. */
+export function groupInventory(items:readonly ItemInstance[]):ItemInstance[]{
+ const groups=new Map<ItemInstance['definitionId'],ItemInstance[]>();
+ for(const item of items){
+  const group=groups.get(item.definitionId);
+  if(group)group.push(item);else groups.set(item.definitionId,[item]);
+ }
+ return [...groups.values()].flatMap(group=>group.sort((a,b)=>b.quantity-a.quantity));
+}

@@ -5,7 +5,7 @@ import type { ItemInstanceId } from '../src/core/model/ids';
 import { decodeSave, encodeSave } from '../src/core/save/codec';
 import { gameCatalog } from '../src/data/catalog';
 import { claimPreviewSupplies } from '../src/features/inventory/logic/claimSupplies';
-import { filterInventory } from '../src/features/inventory/logic/presentation';
+import { filterInventory, groupInventory } from '../src/features/inventory/logic/presentation';
 
 const initial = () => createInitialGameState('player.test', '旅人');
 const ids = () => { let i = 0; return (): ItemInstanceId => `instance.test_${++i}`; };
@@ -119,4 +119,18 @@ describe('preview supplies and presentation', () => {
     const raw = JSON.stringify({ format: 'project-epoch', schemaVersion: 2, savedAt: '2026-01-01T00:00:00.000Z', state: { ...initial(), previewSuppliesClaimed: 'yes' } });
     expect(decodeSave(raw, gameCatalog)).toMatchObject({ ok: false, code: 'invalid_state' });
   });
+});
+
+it('groups existing and overflow stacks by definition without merging metadata or changing the saved order',()=>{
+ const gen=ids();
+ let s=addItems(initial(),gameCatalog,{...stone,quantity:99},gen);
+ s=addItems(s,gameCatalog,{...stone,definitionId:'item.wood',quantity:99},gen);
+ s=addItems(s,gameCatalog,{...stone,quantity:7},gen);
+ s=addItems(s,gameCatalog,{...stone,rarity:'rare',quantity:2},gen);
+ s=addItems(s,gameCatalog,{...stone,definitionId:'item.wood',quantity:40},gen);
+ const original=s.inventory.map(x=>x.id);
+ const sorted=groupInventory(s.inventory);
+ expect(sorted.map(x=>[x.definitionId,x.quantity,x.rarity])).toEqual([['item.stone',99,'common'],['item.stone',7,'common'],['item.stone',2,'rare'],['item.wood',99,'common'],['item.wood',40,'common']]);
+ expect(s.inventory.map(x=>x.id)).toEqual(original);
+ expect(new Set(sorted.map(x=>x.id))).toEqual(new Set(original));
 });
