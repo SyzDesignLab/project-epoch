@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.30 — Batch 030 HUD layout fix (proposed)
+## 0.0.30 — Batch 030 HUD controls fix (proposed)
+
+- 移除綠色場景內框、搖桿向內、WASD/方向鍵同步、十格快捷欄選取與指定格設定。
+- 新增3規則測試；原素材及遊戲資料不變，待CI與實機驗收。
+
+## 0.0.30 — Batch 030 HUD layout fix (merged)
 
 - 依使用者參考圖校正定位與素材比例；任務標題去重，三段拼接；底部十格框與左標籤收放。
 - 原52 PNG與玩法不變，待最新CI與實機驗收。
