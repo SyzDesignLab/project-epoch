@@ -15,8 +15,8 @@ describe('bounded mastery',()=>{
   it('limits each skill and computes the designed caps',()=>{
     const m = { running:100, attackSpeed:100, attackPower:100, dodge:100 };
     expect(trainMastery(m,'running',50)).toEqual(m);
-    expect(effectiveStats(5,m)).toEqual({ speed:168.75, attackInterval:520, attack:7 });
-    expect(effectiveStats(5,emptyMastery)).toEqual({ speed:135, attackInterval:650, attack:5 });
+    expect(effectiveStats(5,m)).toEqual({ speed:112.5, attackInterval:520, attack:7 });
+    expect(effectiveStats(5,emptyMastery)).toEqual({ speed:90, attackInterval:650, attack:5 });
   });
   it('bounds dodge cooldown and distance',()=>{
     const max = trainMastery(emptyMastery,'dodge',200);
@@ -92,7 +92,7 @@ describe('combat preview',()=>{
   });
   it('trains only actual normal movement, not idle or wall pushing',()=>{
     let s=startCombat(character);
-    for(let i=0;i<8;i++)s=stepCombat(s,character,new Set(['right']),actions(),100);
+    for(let i=0;i<12;i++)s=stepCombat(s,character,new Set(['right']),actions(),100);
     expect(s.mastery.running).toBe(1);
     const wall={...s,position:{x:935,y:270},runRemainder:0};
     expect(stepCombat(wall,character,new Set(['right']),actions(),100).mastery.running).toBe(1);

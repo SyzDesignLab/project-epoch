@@ -15,7 +15,7 @@ describe('enemy AI', () => {
   });
   it('patrols toward the next waypoint at patrol speed', () => {
     const state = tickEnemy(spawnEnemy(def), def, far, 100);
-    expect(state.position.x).toBeCloseTo(def.spawn.x + 5.5);
+    expect(state.position.x).toBeCloseTo(def.spawn.x + 3.5);
     expect(state.mode).toBe('patrol');
   });
   it('advances waypoint at arrival', () => {
@@ -26,7 +26,7 @@ describe('enemy AI', () => {
     const before = spawnEnemy(def);
     const state = tickEnemy(before, def, { x: 575, y: 180 }, 100);
     expect(state.mode).toBe('chase');
-    expect(state.position.y).toBeCloseTo(90);
+    expect(state.position.y).toBeCloseTo(87);
     expect(before.position).toEqual(def.spawn);
   });
   it('stops within contact range instead of walking into player', () => {

@@ -13,3 +13,7 @@ Dodge mastery 0–100, effective cooldown 1500*(1-0.2*points/100), speed 425*(1+
 ## Batch 014
 
 Mastery now saved on confirmed withdrawal/defeat, not manual checkpoint. Both outcomes preserve earned mastery and restore HP. Orange windup progress bar exposes existing 500ms timing; dodge rule unchanged.
+
+
+## Batch 038 最新規格
+Batch038：依使用者回饋降低玩家基礎移速135→90、滿熟練112.5，迅猛龍巡邏55→35、追擊100→70；古文明守衛原速度明確保留55/100。攻擊、閃避、熟練度比例、地圖、HUD、存檔不改。角色旁菱形為選取持有物品的hud-held-item及缺Icon的◆替代符號，非鎖定或警示；本批保留。新增探索副本V2規格：環境受控的大型圓形隨機副本、有限且可換升級背包、鏡頭跟隨、固定北朝上且真實線條的掃描小地圖；見docs/design/EXPLORATION_V2.md。039優先鏡頭與座標分離，040圓形副本，041背包，042掃描小地圖，043獨立植被；3600直徑、24格均暫定提案，未實作。前PR43已合併，main 44f2e6f7f5e0b0443ca47c452bff35e462cdfd2e，CI46726054326與Pages46726054381成功。當前CI與實際手感待確認。無新素材/依賴，不需手動上傳。
