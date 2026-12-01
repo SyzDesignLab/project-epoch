@@ -12,9 +12,9 @@ const node = primitiveResources[0]!;
 const generate = () => 'instance.gather_test' as const;
 
 describe('resource gathering', () => {
-  it('defines nine unique accessible resources with valid material rewards', () => {
-    expect(primitiveResources).toHaveLength(9);
-    expect(new Set(primitiveResources.map((entry) => entry.id)).size).toBe(9);
+  it('defines ten unique accessible resources with valid material rewards', () => {
+    expect(primitiveResources).toHaveLength(10);
+    expect(new Set(primitiveResources.map((entry) => entry.id)).size).toBe(10);
     for (const entry of primitiveResources) {
       expect(isWalkable(entry)).toBe(true);
       expect(gameCatalog.items.get(entry.itemId)?.category).toBe('material');
@@ -55,5 +55,21 @@ describe('resource gathering', () => {
     for (const ids of [[node.id, node.id], ['bad']]) {
       expect(() => encodeSave({ ...before, gatheredResourceIds: ids }, gameCatalog, '2026-01-01T00:00:00.000Z')).toThrow();
     }
+  });
+});
+
+describe('primitive forage additions',()=>{
+  it('preserves berry identity and collects fern shoots into persistent discovery history',()=>{
+    const before=state();
+    expect(gameCatalog.items.get('item.berries')?.name).toBe('遠骨漿果');
+    const fern=primitiveResources.find(n=>n.itemId==='item.fern_shoot')!;
+    expect(fern).toMatchObject({quantity:3,label:'蕨類嫩芽',kind:'fern'});
+    expect(gameCatalog.items.get(fern.itemId)).toMatchObject({category:'material',maxStack:99});
+    const next=gatherResource(before,gameCatalog,fern.id,fern,generate);
+    expect(next.inventory[0]).toMatchObject({definitionId:fern.itemId,quantity:3,rarity:'common'});
+    expect(next.discoveredItems).toContainEqual({definitionId:fern.itemId,rarity:'common'});
+    expect(()=>gatherResource(next,gameCatalog,fern.id,fern,generate)).toThrow();
+    const decoded=decodeSave(encodeSave(next,gameCatalog,'2026-01-01T00:00:00.000Z'),gameCatalog);
+    expect(decoded).toMatchObject({ok:true,envelope:{state:next}});
   });
 });

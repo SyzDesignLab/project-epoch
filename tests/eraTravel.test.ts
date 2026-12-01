@@ -41,6 +41,8 @@ describe('era travel',()=>{
       expect(mapEra(map)).toBe('ancient');
       expect(map.enemy.id).toBe('enemy.ancient_guardian');
       expect(map.resources).toHaveLength(9);
+      expect(map.resources.some(n=>n.itemId==='item.fern_shoot')).toBe(false);
+      expect(map.resources.find(n=>n.itemId==='item.berries')?.label).toBe('遠骨漿果');
       expect(new Set(map.resources.map(n=>n.id)).size).toBe(9);
       for(const p of [map.spawn,map.enemy.spawn,...map.enemy.patrol,...map.resources])expect(isWalkable(p,map.obstacles)).toBe(true);
       for(const n of map.resources)expect(gameCatalog.items.has(n.itemId)).toBe(true);
