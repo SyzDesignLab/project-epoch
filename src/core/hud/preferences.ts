@@ -51,3 +51,13 @@ export function heldQuickbarItem(state:GameState,index:number,loot:readonly {id:
   const id=quickbarSlots(state)[index];
   return id&&loot.some(line=>line.id===id&&line.quantity>0)?id:null;
 }
+
+/** Session-only shortcuts: fill the first truly unassigned slot, never replace a preference. */
+export function autoFillQuickbar(slots:readonly (ItemDefinitionId|null)[],ids:readonly ItemDefinitionId[]):readonly (ItemDefinitionId|null)[]{
+ const next=[...slots];
+ for(const id of ids){if(next.includes(id))continue;const index=next.indexOf(null);if(index<0)break;next[index]=id;}
+ return next;
+}
+export function setSessionQuickbarSlot(slots:readonly (ItemDefinitionId|null)[],index:number,id:ItemDefinitionId|null):readonly (ItemDefinitionId|null)[]{
+ return slots.map((entry,i)=>i===index?id:id!==null&&entry===id?null:entry);
+}

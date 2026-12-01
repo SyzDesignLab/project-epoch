@@ -60,3 +60,17 @@ export function settleExpedition(state: GameState, catalog: Catalog, expedition:
   for(const line of settlementLines(expedition,outcome)) if(line.kept>0) result=addItems(result,catalog,{definitionId:line.id,quantity:line.kept,rarity:'common',effects:[]},generate);
   return result;
 }
+
+/** The backpack shows real bounded stacks; totals remain the authoritative expedition ledger. */
+export function expeditionStacks(loot:readonly LootLine[],catalog:Catalog):LootLine[]{
+ return loot.flatMap(line=>{
+  const max=catalog.items.get(line.id)?.maxStack;
+  if(!max||line.quantity<=0)return [];
+  const stacks:LootLine[]=[];
+  for(let remaining=line.quantity;remaining>0;remaining-=max)stacks.push({id:line.id,quantity:Math.min(max,remaining)});
+  return stacks;
+ });
+}
+export function shortcutStackQuantity(id:ItemDefinitionId|null,loot:readonly LootLine[],catalog:Catalog):number{
+ return id?Math.min(loot.find(line=>line.id===id)?.quantity??0,catalog.items.get(id)?.maxStack??0):0;
+}

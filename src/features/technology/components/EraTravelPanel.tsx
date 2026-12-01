@@ -16,7 +16,7 @@ export function EraTravelPanel({state,save}:{state:GameState;save:ReturnType<typ
         return <div key={era.id} className="portal">
           <strong>{era.name}</strong>
           <span className="muted">{current===era.id?'目前時代':!unlocked?'尚未解鎖':!isPlayableEra(era.id)?'已解鎖 · 場景尚未開放':'已解鎖 · 可前往'}</span>
-          {era.id==='primitive'&&<small>原始森林</small>}
+          {era.id==='primitive'&&<small>白堊紀森林</small>}
           {era.id==='ancient'&&<small>古文明遺跡 · 測試地圖</small>}
           {current===era.id&&isPlayableEra(era.id)?<a href={routeHref('explore')}>進入探索 →</a>:
             <button type="button" disabled={save.busy||!canTravelTo(state,era.id)} onClick={()=>{

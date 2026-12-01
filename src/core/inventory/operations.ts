@@ -1,3 +1,4 @@
+import {warehouseStackLimit} from './limits';
 import { recordDiscoveries } from '../codex/discovery';
 import type { Catalog } from '../model/catalog';
 import type { GameState } from '../model/gameState';
@@ -52,13 +53,13 @@ export function addItems(state: GameState, catalog: Catalog, grant: ItemGrant, g
   let remaining = grant.quantity;
   const inventory = state.inventory.map((item) => {
     if (!remaining || !canStack(item, grant, catalog)) return item;
-    const added = Math.min(remaining, definition.maxStack - item.quantity);
+    const added = Math.min(remaining, warehouseStackLimit(definition) - item.quantity);
     remaining -= added;
     return added ? { ...item, quantity: item.quantity + added } : item;
   });
   let first = true;
   while (remaining) {
-    const quantity = Math.min(remaining, definition.maxStack);
+    const quantity = Math.min(remaining, warehouseStackLimit(definition));
     const id = first ? probeId : newId([...inventory,...(state.shopLayout??[]).map(p=>p.item)], generate);
     first = false;
     inventory.push({ ...grant, id, quantity, effects: grant.effects.map((effect) => ({ ...effect })) });
@@ -95,7 +96,8 @@ export function consolidateInventory(state: GameState, catalog: Catalog): GameSt
   const inventory: ItemInstance[] = [];
   const available = new Map<string, number[]>();
   for (const item of state.inventory) {
-    const max = catalog.items.get(item.definitionId)?.maxStack ?? 1;
+    const definition=catalog.items.get(item.definitionId);
+    const max=definition?warehouseStackLimit(definition):1;
     if (max === 1) { inventory.push(item); continue; }
     const key = stackKey(item);
     let remaining = item.quantity;
@@ -125,7 +127,8 @@ export function mergeStacks(state: GameState, catalog: Catalog, sourceId: ItemIn
   const target = state.inventory.find((item) => item.id === targetId);
   if (!source || !target || sourceId === targetId) throw new Error('請選擇兩個不同的物品堆疊。');
   if (!canStack(source, target, catalog)) throw new Error('兩個物品堆疊不相容。');
-  const maximum = catalog.items.get(target.definitionId)?.maxStack ?? 1;
+  const definition=catalog.items.get(target.definitionId);
+  const maximum=definition?warehouseStackLimit(definition):1;
   const moved = Math.min(source.quantity, maximum - target.quantity);
   if (moved <= 0) throw new Error('目標堆疊已滿。');
   const inventory = state.inventory.flatMap((item) => {
