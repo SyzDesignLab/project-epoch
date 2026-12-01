@@ -23,7 +23,7 @@ function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:Pr
  const [open,setOpen]=useState(true);
  const {character}=state;
  return <section className={'hud-player'+(open?'':' hud-player-collapsed')} aria-label="玩家資訊">
-  <HudArt name="screen-player-backdrop" className="hud-player-backdrop"/>
+  <HudArt name="screen-player-backdrop-v2" className="hud-player-backdrop"/>
   <div className="hud-era"><HudArt name="era-terrain-frame"/><span>{gameCatalog.eras.get(state.civilization.currentEra)?.name} · {map.era==='ancient'?'古文明遺跡':'原始森林'}</span></div>
   <button className="hud-player-heading" type="button" aria-label="玩家資訊／數值收放" aria-expanded={open} onClick={()=>setOpen(!open)}>
    <HudArt name="player-panel"/><span className="hud-avatar" aria-hidden="true"><HudArt name="player-avatar-frame"/><span className="hud-avatar-placeholder">◈</span></span><HudArt name="player-text-lines" className="hud-text-lines"/><span className="hud-player-text"><strong>{character.name}</strong><span className="hud-player-meta"><small>ID: {character.id}</small><small>職業：未開放</small></span><b>Lv. {character.level}</b></span>
@@ -81,7 +81,7 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
   <HudButton name="backpack-button" symbol="▣" label="探索背包" className="hud-backpack" onClick={openBag}/>
   <HudButton name="withdraw-button" symbol="撤離" label="撤離並結算" className="hud-withdraw" disabled={blocked} onClick={withdraw}/>
   {touch&&<div className="hud-touch"><HudButton name="attack-button" symbol="⚔" label="攻擊" className="hud-attack" disabled={blocked} pulse={attackPulse} onClick={()=>act('attack')}/><HudButton name="dodge-button" symbol="≪" label="閃避" className="hud-dodge" disabled={blocked} pulse={dodgePulse} onClick={()=>act('dodge')}/><HudButton name="interact-button" symbol="✋" label={canGather?'採集／情境互動':'互動（附近無可採集物）'} className={'hud-interact'+(!canGather?' hud-interact-idle':'')} disabled={blocked} pulse={interactionPulse} onClick={gather}/><div className="hud-joystick"><VirtualJoystick disabled={blocked} onDirections={onDirections} directions={inputDirections}/></div></div>}
-  <div className="hud-decor-left"><HudArt name="screen-bottom-left"/></div><div className="hud-decor-right"><HudArt name="screen-bottom-right"/></div>
+  <div className="hud-decor-bottom"><HudArt name="screen-bottom-v2"/></div>
   {modal==='settings'&&<HudModal title="遊戲已暫停" close={()=>setModal(null)}><p>探索中的移動、戰鬥及敵人活動已暫停。</p><label><input type="checkbox" checked={touch} onChange={e=>setTouch(e.target.checked)}/> 顯示觸控操作按鍵（電腦可關閉）</label><p>電腦操作：WASD / 方向鍵移動、滑鼠左鍵攻擊、單按 Ctrl 閃避、E 採集、1～0 或滑鼠滾輪切換手持物品；手機點選快捷格。背包僅由背包按鍵開啟。</p><button className="character-primary" type="button" onClick={()=>setModal(null)}>繼續遊戲</button></HudModal>}
   {modal==='backpack'&&<HudModal title="探索背包" close={()=>setModal(null)}><ExpeditionBackpack state={state} save={save} loot={loot} selected={selected} onSelect={setSelected} initialIndex={activeSlot}/></HudModal>}
  </div>;

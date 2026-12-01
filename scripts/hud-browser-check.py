@@ -29,8 +29,26 @@ def check_avatar(page):
     panel = page.locator(".hud-player-heading").bounding_box()
     avatar = page.locator(".hud-avatar").bounding_box()
     assert panel and avatar
-    assert 0.23 < avatar["width"]/panel["width"] < 0.26, (panel, avatar)
-    assert abs((avatar["y"]+avatar["height"]/2)-(panel["y"]+panel["height"]/2)) < 1.5, (panel, avatar)
+    # Latest Illustrator reference: panel 586 x 243, avatar 174 x 157.
+    assert abs(avatar["width"]/panel["width"]-174/586) < 0.01, (panel, avatar)
+    assert abs((avatar["y"]+avatar["height"]/2)-(panel["y"]+panel["height"]*.48765)) < 1.5, (panel, avatar)
+    group = page.locator(".hud-player").bounding_box()
+    assert group
+    assert abs(panel["width"]/group["width"]-586/1051) < .005
+    expected_y = (242, 299, 363, 428, 488)
+    tracks = page.locator(".hud-stat-track")
+    assert tracks.count() == 5
+    for i, top in enumerate(expected_y):
+        rect = tracks.nth(i).bounding_box()
+        assert rect
+        assert abs((rect["x"]-group["x"])/group["width"]-67/1051) < .005
+        assert abs((rect["y"]-group["y"])/group["height"]-top/540) < .005
+        assert abs(rect["width"]/group["width"]-290/1051) < .005
+        assert abs(rect["width"]/rect["height"]-978/63) < .7
+    for selector in (".hud-player-backdrop", ".hud-decor-bottom img"):
+        page.locator(selector).evaluate("(img) => img.decode()")
+    assert page.locator(".hud-player-backdrop").evaluate("(img) => img.naturalWidth") == 3516
+    assert page.locator(".hud-decor-bottom img").evaluate("(img) => img.naturalWidth") == 8037
     assert abs(avatar["width"]/avatar["height"]-499/452) < 0.04
     print("avatar geometry:", panel, avatar, flush=True)
 
@@ -38,13 +56,14 @@ def pulse(page, selector):
     return int(page.locator(selector).get_attribute("data-pulse") or "0")
 
 def check_action(page, selector, action):
-    before = pulse(page, selector)
-    green = pulse(page, ".hud-interact")
+    selectors = (".hud-attack", ".hud-dodge", ".hud-interact")
+    before = {s: pulse(page, s) for s in selectors}
     action()
-    expect(page.locator(selector)).to_have_attribute("data-pulse", str(before+1))
-    expect(page.locator(".hud-interact")).to_have_attribute("data-pulse", str(green+1))
+    expect(page.locator(selector)).to_have_attribute("data-pulse", str(before[selector]+1))
+    for other in selectors:
+        if other != selector:
+            assert pulse(page, other) == before[other], f"{selector} incorrectly triggered {other}"
     expect(page.locator(selector+" .hud-interaction-flash")).to_have_count(1)
-    expect(page.locator(".hud-interact .hud-interaction-flash")).to_have_count(1)
     assert page.locator(selector+" .hud-interaction-flash").evaluate("(el)=>getComputedStyle(el).animationDuration") == "0.42s"
 
 try:
@@ -80,9 +99,8 @@ try:
         check_action(page, ".hud-dodge", lambda: page.locator(".hud-dodge").click())
         check_action(page, ".hud-attack", lambda: page.mouse.click(x,y))
         check_action(page, ".hud-dodge", lambda: page.keyboard.press("Control"))
-        before = pulse(page, ".hud-interact")
-        page.locator(".hud-interact").click()
-        expect(page.locator(".hud-interact")).to_have_attribute("data-pulse", str(before+1))
+        check_action(page, ".hud-interact", lambda: page.locator(".hud-interact").click())
+        check_action(page, ".hud-interact", lambda: page.keyboard.press("e"))
         page.locator(".hud-backpack").click()
         expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
         page.locator(".hud-modal .dialog-close").click()
@@ -95,6 +113,7 @@ try:
         check_slot(mobile, 4)
         check_action(mobile, ".hud-attack", lambda: mobile.locator(".hud-attack").tap())
         check_action(mobile, ".hud-dodge", lambda: mobile.locator(".hud-dodge").tap())
+        check_action(mobile, ".hud-interact", lambda: mobile.locator(".hud-interact").tap())
         mobile.screenshot(path="hud-browser-results/mobile-landscape.png")
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)

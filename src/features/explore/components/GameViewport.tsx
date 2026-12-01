@@ -160,7 +160,6 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     // Feedback acknowledges input, including attacks/dodges still on cooldown.
     if(action==='attack')setAttackPulse(value=>value+1);
     else setDodgePulse(value=>value+1);
-    setInteractionPulse(value=>value+1);
   }
   function withdraw() {
     if (status!=='ready' || outcomeRef.current || modalRef.current || !combatRef.current) return;
