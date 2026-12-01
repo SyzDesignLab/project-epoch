@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.35 — Batch 035 smooth target follow and blue material card (proposed)
+## 0.0.36 — Batch 036 Control layout and automatic target selection (proposed)
+
+- 操作區左右對調、移除側欄標籤、十格常駐、近距敵人自動選敵及面向優先。
+- 不改既有素材及存檔，CI待確認。
+
+## 0.0.35 — Batch 035 smooth target follow and blue material card (merged)
 
 - 每影格同步生物鎖定框與頭頂資訊；材料資訊改為同一鎖定物件旁的藍色生物同款框。
 - 無新素材、不改玩法，CI待確認。

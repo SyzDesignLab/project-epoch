@@ -40,6 +40,17 @@ export function canHit(a: WorldPoint, b: WorldPoint, range: number, obstacles: r
   for (let i=0;i<=steps;i++) if (!isWalkable({ x: a.x+(b.x-a.x)*i/steps, y:a.y+(b.y-a.y)*i/steps }, obstacles)) return false;
   return true;
 }
+/** Distances within five world units are treated as a crowded tie, then facing wins. */
+export const ATTACK_TARGET_TIE_DISTANCE=5;
+export interface AttackTarget {readonly id:string;readonly position:WorldPoint;readonly hostile:boolean;readonly health:Health}
+export function selectAttackTarget<T extends AttackTarget>(position:WorldPoint,facing:WorldPoint,targets:readonly T[],range:number,obstacles:readonly Obstacle[]=primitiveObstacles):T|undefined{
+ const eligible=targets.filter(t=>t.hostile&&!isDefeated(t.health)&&Number.isFinite(distance(position,t.position))&&canHit(position,t.position,range,obstacles)).map(target=>({target,distance:distance(position,target.position)}));
+ if(!eligible.length)return undefined;
+ const closest=Math.min(...eligible.map(t=>t.distance));
+ const facingLength=Math.hypot(facing.x,facing.y);
+ const alignment=(t:typeof eligible[number])=>t.distance&&facingLength?((t.target.position.x-position.x)*facing.x+(t.target.position.y-position.y)*facing.y)/(t.distance*facingLength):0;
+ return eligible.filter(t=>t.distance<=closest+ATTACK_TARGET_TIE_DISTANCE).sort((a,b)=>alignment(b)-alignment(a)||a.distance-b.distance||a.target.id.localeCompare(b.target.id))[0]?.target;
+}
 export function damageAmount(attack: number, defense: number) { return Math.max(1, attack-defense); }
 export function stepCombat(previous: CombatState, character: Character, directions: ReadonlySet<Direction>, actions: ReadonlySet<CombatAction>, elapsed: number, map: PrimitiveMap = fixedPrimitiveMap): CombatState {
   if (isDefeated(previous.health) || !Number.isFinite(elapsed) || elapsed <= 0) return previous;
@@ -69,7 +80,10 @@ export function stepCombat(previous: CombatState, character: Character, directio
   }
   if (!dodging && actions.has('attack') && s.attackWait === 0) {
     s.attackWait = stats.attackInterval;
-    if (!isDefeated(s.enemy.health) && canHit(s.position,s.enemy.position,COMBAT.attackRange,map.obstacles)) {
+    const target=selectAttackTarget(s.position,s.facing,[{...s.enemy,id:map.enemy.id,hostile:s.enemy.mode!=='defeated'}],COMBAT.attackRange,map.obstacles);
+    if (target) {
+      const dx=target.position.x-s.position.x,dy=target.position.y-s.position.y,length=Math.hypot(dx,dy);
+      if(length>0)s.facing={x:dx/length,y:dy/length};
       const damage = damageAmount(stats.attack,map.enemy.defense);
       s.enemy = { ...s.enemy, health: applyDamage(s.enemy.health,damage) };
       s.mastery = trainMastery(trainMastery(s.mastery,'attackSpeed',1),'attackPower',isDefeated(s.enemy.health)?4:1);

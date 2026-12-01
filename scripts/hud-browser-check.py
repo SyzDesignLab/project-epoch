@@ -39,6 +39,19 @@ def check_frame_follow(page):
     assert len(samples) >= 3 and all("cqw" in value for value in samples), samples
     print("frame-follow coordinate samples:", len(samples), flush=True)
 
+def check_control_layout(page):
+    expect(page.locator(".hud-tab")).to_have_count(0)
+    expect(page.locator(".hud-slot")).to_have_count(10)
+    expect(page.locator(".hud-drawer")).to_be_visible()
+    hud = page.locator(".epoch-hud").bounding_box()
+    assert hud
+    center = hud["x"] + hud["width"]/2
+    for selector in (".hud-joystick", ".hud-attack", ".hud-dodge", ".hud-interact", ".hud-withdraw"):
+        bounds = page.locator(selector).bounding_box()
+        assert bounds, selector
+        x = bounds["x"] + bounds["width"]/2
+        assert (x < center if selector == ".hud-joystick" else x > center), (selector, bounds, hud)
+
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")
     expect(page.locator(".hud-slot[aria-pressed=true]")).to_have_count(1)
@@ -92,6 +105,7 @@ try:
         enter(page)
         check_avatar(page)
         check_frame_follow(page)
+        check_control_layout(page)
         canvas = page.locator(".phaser-host canvas")
         canvas.scroll_into_view_if_needed()
         bounds = canvas.bounding_box()
@@ -129,6 +143,7 @@ try:
         mobile = browser.new_page(viewport={"width": 932, "height": 430}, is_mobile=True, has_touch=True, device_scale_factor=1)
         enter(mobile)
         check_avatar(mobile)
+        check_control_layout(mobile)
         mobile.locator(".hud-slot").nth(4).tap()
         check_slot(mobile, 4)
         check_action(mobile, ".hud-attack", lambda: mobile.locator(".hud-attack").tap())
