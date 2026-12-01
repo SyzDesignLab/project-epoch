@@ -14,7 +14,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "node scripts/prepare-hud-assets.mjs",
+    "prebuild": "node scripts/prepare-hud-assets.mjs",
+    "hud:verify": "node scripts/prepare-hud-assets.mjs --require"
   },
   "dependencies": {
     "react": "19.1.1",

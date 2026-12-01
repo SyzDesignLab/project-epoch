@@ -1,0 +1,61 @@
+import {describe,it,expect} from 'vitest';
+import {createInitialGameState} from '../src/core/model/gameState';
+import {gameCatalog} from '../src/data/catalog';
+import {assignQuickbar,quickbarSlots,toggleQuestPin,validQuickbar,validQuestPins,QUEST_PIN_LIMIT} from '../src/core/hud/preferences';
+import {nearestHudTarget,radarPoint,HUD_MARKER_COLORS} from '../src/game/systems/hud';
+import {encodeSave,decodeSave} from '../src/core/save/codec';
+import {chooseDialogue} from '../src/core/dialogue/operations';
+import {acceptQuest} from '../src/core/quests/operations';
+const base=createInitialGameState('player.test','旅人');
+const now='2026-01-01T00:00:00.000Z';
+describe('HUD preferences',()=>{
+ it('provides ten empty shortcuts on legacy saves without creating ownership',()=>{
+  expect(quickbarSlots(base)).toEqual(Array(10).fill(null));
+  const next=assignQuickbar(base,gameCatalog,9,'item.stone');
+  expect(next.inventory).toBe(base.inventory);
+  expect(quickbarSlots(next)[9]).toBe('item.stone');
+  expect(decodeSave(encodeSave(next,gameCatalog,now),gameCatalog)).toMatchObject({ok:true,envelope:{state:next}});
+ });
+ it('moves an existing shortcut, clears a slot and rejects invalid positions or IDs',()=>{
+  const a=assignQuickbar(base,gameCatalog,0,'item.stone'),b=assignQuickbar(a,gameCatalog,2,'item.stone');
+  expect(quickbarSlots(b)[0]).toBe(null);expect(quickbarSlots(b)[2]).toBe('item.stone');
+  expect(quickbarSlots(assignQuickbar(b,gameCatalog,2,null))).toEqual(Array(10).fill(null));
+  for(const i of [-1,10,1.5])expect(()=>assignQuickbar(base,gameCatalog,i,'item.stone')).toThrow();
+  expect(()=>assignQuickbar(base,gameCatalog,0,'item.unknown')).toThrow();
+ });
+ it('validates persisted shortcut shapes and rejects duplicate definitions',()=>{
+  expect(validQuickbar([],gameCatalog)).toBe(false);
+  expect(validQuickbar(Array(10).fill('item.stone'),gameCatalog)).toBe(false);
+  expect(validQuickbar(Array(10).fill(null),gameCatalog)).toBe(true);
+  expect(()=>encodeSave({...base,quickbarIds:['item.unknown']},gameCatalog,now)).toThrow();
+ });
+ it('pins accepted quests and persists choice; never pins an unavailable quest',()=>{
+  expect(QUEST_PIN_LIMIT).toBe(5);
+  expect(()=>toggleQuestPin(base,'quest.merchant_supplies')).toThrow();
+  let s=chooseDialogue(chooseDialogue(base,gameCatalog,'npc.merchant','welcome','trade'),gameCatalog,'npc.merchant','trade','trade_end',()=>.99);
+  s=acceptQuest(s,gameCatalog,'quest.merchant_supplies');
+  const next=toggleQuestPin(s,'quest.merchant_supplies');
+  expect(next.pinnedQuestIds).toEqual(['quest.merchant_supplies']);
+  expect(decodeSave(encodeSave(next,gameCatalog,now),gameCatalog)).toMatchObject({ok:true,envelope:{state:next}});
+  expect(toggleQuestPin(next,'quest.merchant_supplies').pinnedQuestIds).toEqual([]);
+  expect(validQuestPins(Array(6).fill('quest.merchant_supplies'),s.quests)).toBe(false);
+ });
+});
+describe('HUD proximity and minimap',()=>{
+ it('selects the nearest visible creature and uses a smaller NPC range',()=>{
+  const p={x:0,y:0};const hostile={id:'e',kind:'hostile' as const,position:{x:120,y:0}};
+  const neutral={id:'n',kind:'neutral' as const,position:{x:100,y:0}};
+  const npc={id:'p',kind:'npc' as const,position:{x:95,y:0}};
+  expect(nearestHudTarget(p,[hostile,neutral,npc])?.id).toBe('n');
+  expect(nearestHudTarget(p,[hostile,{...npc,position:{x:89,y:0}}])?.id).toBe('p');
+  expect(nearestHudTarget(p,[{...neutral,visible:false},{...hostile,position:{x:161,y:0}}])).toBeUndefined();
+ });
+ it('projects the local radius with fixed north-up and intended marker colors',()=>{
+  const p={x:100,y:100};
+  expect(radarPoint(p,p)).toEqual({x:50,y:50});
+  expect(radarPoint(p,{x:100,y:-140})).toEqual({x:50,y:6});
+  expect(radarPoint(p,{x:340,y:100})).toEqual({x:94,y:50});
+  expect(radarPoint(p,{x:341,y:100})).toBeUndefined();
+  expect(HUD_MARKER_COLORS).toEqual({hostile:'#ff405d',neutral:'#5ee778',npc:'#b270f3'});
+ });
+});

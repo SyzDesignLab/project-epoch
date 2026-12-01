@@ -5,3 +5,6 @@ coverage/
 .env.*
 !.env.example
 *.local
+
+# Generated from the verified user HUD archive
+/public/assets/ui/hud/*.png
