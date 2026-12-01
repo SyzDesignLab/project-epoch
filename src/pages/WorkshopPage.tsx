@@ -23,12 +23,12 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
   const state=save.slot.envelope.state;
   const recipes=[...gameCatalog.recipes.values()];
   const visible=recipes.filter(recipe=>filter==='all'||(filter==='learned')===state.knownRecipeIds.includes(recipe.id));
-  function claim(id:RecipeId){void save.mutateState(current=>claimPreviewBlueprint(current,gameCatalog,id,previewBlueprintIds),'圖紙已加入永久背包並保存。');}
+  function claim(id:RecipeId){void save.mutateState(current=>claimPreviewBlueprint(current,gameCatalog,id,previewBlueprintIds),'圖紙已加入倉庫並保存。');}
   function learn(id:RecipeId,instance:ItemInstanceId){void save.mutateState(current=>learnRecipe(current,gameCatalog,id,instance),'配方已學習並保存。');}
   function craft(id:RecipeId,count:number){
     let notice:ReturnType<typeof basicCraftNotice>|undefined;
     setResult('');
-    void save.mutateState(current=>{const next=craftItems(current,gameCatalog,id,count);notice=basicCraftNotice(current,gameCatalog,id,count);return next;},'製造完成，成品已入背包並保存。',()=>{if(notice)notify(notice.label,notice.quantity,notice.itemId,notice.options);});
+    void save.mutateState(current=>{const next=craftItems(current,gameCatalog,id,count);notice=basicCraftNotice(current,gameCatalog,id,count);return next;},'製造完成，成品已入倉庫並保存。',()=>{if(notice)notify(notice.label,notice.quantity,notice.itemId,notice.options);});
   }
   function advanced(request:AdvancedRequest){
     setResult('');
@@ -40,8 +40,8 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
     {result&&<Panel><p role="status">{result}</p></Panel>}
     <Panel>
       <SmithingStatus state={state}/>
-      <h2>配方圖鑑 {state.knownRecipeIds.length} / {recipes.length}</h2>
-      <p>開發預覽：免費模擬取得尚未學習且未持有的三種原始圖紙（不代表正式掉落）；若丟棄未學習圖紙可重新領取。史詩圖紙可由指定隱藏任務取得，其他正式來源待後續開發。學習只消耗圖紙，不需要製造材料。</p>
+      <h2>配方清單 {state.knownRecipeIds.length} / {recipes.length}</h2>
+      <p>開發預覽：免費模擬取得尚未學習且未持有的五種原始圖紙（不代表正式掉落）；若丟棄未學習圖紙可重新領取。史詩圖紙可由指定隱藏任務取得，其他正式來源待後續開發。學習只消耗圖紙，不需要製造材料。</p>
       <div className="recipe-filters" role="group" aria-label="配方篩選">
         {(['all','learned','unlearned'] as const).map(value=><button type="button" key={value} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{{all:'全部',learned:'已學習',unlearned:'未學習'}[value]}</button>)}
       </div>
@@ -52,7 +52,7 @@ function Workshop({save}:{save:ReturnType<typeof useLocalSave>}) {
 }
 export function WorkshopPage({save}:{save:ReturnType<typeof useLocalSave>}) {
   return <div className="page-stack">
-    <div className="page-heading"><span className="eyebrow">SYSTEM / WORKSHOP</span><h1>工坊 · 圖紙與配方</h1><p className="muted">取得圖紙、研究配方，查看永久背包材料。已學配方可進行基礎或進階製造。</p></div>
+    <div className="page-heading"><span className="eyebrow">SYSTEM / WORKSHOP</span><h1>工坊 · 圖紙與配方</h1><p className="muted">取得圖紙、研究配方，查看倉庫材料。已學配方可進行基礎或進階製造。</p></div>
     {save.busy&&<p role="status">讀取或儲存中…</p>}
     {save.error&&<p role="alert" className="save-error">{save.error}</p>}
     {save.message&&<p role="status">{save.message}</p>}
@@ -60,6 +60,6 @@ export function WorkshopPage({save}:{save:ReturnType<typeof useLocalSave>}) {
     {save.slot?.kind==='empty'&&!save.busy&&<Panel><h2>尚未建立角色</h2><a href={routeHref('character')}>前往建立角色</a></Panel>}
     {(!save.slot||save.slot.kind==='invalid')&&!save.busy&&<Panel><h2>無法讀取存檔</h2><a href={routeHref('settings')}>前往設定</a></Panel>}
     {save.error&&<button type="button" className="character-primary" disabled={save.busy} onClick={()=>void save.reload()}>重新讀取存檔</button>}
-    <a href={routeHref('inventory')}>查看永久背包</a>
+    <a href={routeHref('inventory')}>查看倉庫</a>
   </div>;
 }

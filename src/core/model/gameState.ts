@@ -14,6 +14,7 @@ export interface GameState {
   readonly inventory: readonly ItemInstance[];
   readonly knownRecipeIds: readonly RecipeId[];
   readonly discoveredItems?: readonly Discovery[];
+  readonly craftedItems?: readonly Discovery[];
   readonly smithingXp?: number;
   readonly npcPurchased?: Readonly<Record<string,number>>;
   readonly shopLayout?: readonly PlacedDecoration[];

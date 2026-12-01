@@ -11,9 +11,11 @@ const initial=createInitialGameState('player.test','旅人');
 const ids=()=>{let i=0;return ():ItemInstanceId=>`instance.craft_${++i}`;};
 function stocked(){
   const gen=ids();
-  let state=addItems({...initial,smithingXp:100,knownRecipeIds:[id]},gameCatalog,{definitionId:'item.stone',quantity:3,rarity:'rare',effects:[]},gen);
+  let state=addItems({...initial,smithingXp:100,knownRecipeIds:[id]},gameCatalog,{definitionId:'item.stone',quantity:6,rarity:'rare',effects:[]},gen);
   state=addItems(state,gameCatalog,{definitionId:'item.stone',quantity:3,rarity:'common',effects:[]},gen);
-  state=addItems(state,gameCatalog,{definitionId:'item.wood',quantity:3,rarity:'common',effects:[]},gen);
+  state=addItems(state,gameCatalog,{definitionId:'item.wood',quantity:6,rarity:'common',effects:[]},gen);
+  state=addItems(state,gameCatalog,{definitionId:'item.fiber',quantity:6,rarity:'common',effects:[]},gen);
+  state=addItems(state,gameCatalog,{definitionId:'item.flint',quantity:3,rarity:'common',effects:[]},gen);
   return {state,gen};
 }
 describe('basic crafting',()=>{
@@ -25,14 +27,14 @@ describe('basic crafting',()=>{
   });
   it('plans across stacks, lower quality first, without mutation',()=>{
     const {state}=stocked();
-    expect(planCraft(state,gameCatalog,id,2).map(x=>[x.rarity,x.quantity])).toEqual([['common',3],['rare',1],['common',2]]);
-    expect(state.inventory.map(x=>x.quantity)).toEqual([3,3,3]);
+    expect(planCraft(state,gameCatalog,id,2).map(x=>[x.rarity,x.quantity])).toEqual([['common',3],['rare',3],['common',4],['common',4],['common',2]]);
+    expect(state.inventory.map(x=>x.quantity)).toEqual([6,3,6,6,3]);
   });
   it('spends exact materials, keeps remaining stacks and records crafted outputs and creator',()=>{
     const {state,gen}=stocked();
     const next=craftItems(state,gameCatalog,id,2,gen);
-    expect(next.inventory.filter(x=>x.definitionId==='item.stone').map(x=>x.quantity)).toEqual([2]);
-    expect(next.inventory.find(x=>x.definitionId==='item.wood')?.quantity).toBe(1);
+    expect(next.inventory.filter(x=>x.definitionId==='item.stone').map(x=>x.quantity)).toEqual([3]);
+    expect(next.inventory.find(x=>x.definitionId==='item.wood')?.quantity).toBe(2);
     const output=next.inventory.filter(x=>x.definitionId==='item.stone_axe');
     expect(output).toHaveLength(2);
     expect(output.every(x=>x.quantity===1&&x.rarity==='common'&&x.craftedBy===state.character.id&&x.effects.length===0)).toBe(true);
@@ -40,14 +42,14 @@ describe('basic crafting',()=>{
     expect(next.knownRecipeIds).toEqual(state.knownRecipeIds);
     expect(next.currency).toBe(state.currency);
     expect(codexEntries(next,gameCatalog).find(x=>x.itemId==='item.stone_axe')?.unlocked).toBe(true);
-    expect(state.inventory).toHaveLength(3);
+    expect(state.inventory).toHaveLength(5);
   });
   it('rejects missing knowledge, invalid quantity, insufficient stock and unknown recipe',()=>{
     const {state,gen}=stocked();
     for(const count of [0,-1,1.5,4,Infinity,100])expect(()=>craftItems(state,gameCatalog,id,count,gen)).toThrow();
     expect(()=>craftItems({...state,knownRecipeIds:[]},gameCatalog,id,1,gen)).toThrow();
     expect(()=>craftItems(state,gameCatalog,'recipe.unknown',1,gen)).toThrow();
-    expect(state.inventory.map(x=>x.quantity)).toEqual([3,3,3]);
+    expect(state.inventory.map(x=>x.quantity)).toEqual([6,3,6,6,3]);
   });
   it('rejects locked eras',()=>{
     const {state,gen}=stocked();

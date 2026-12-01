@@ -17,7 +17,7 @@ const ids=()=>{let n=0;return ():ItemInstanceId=>`instance.codex_${++n}`;};
 const entry=(s:typeof initial,id:string)=>codexEntries(s,gameCatalog).find(e=>e.itemId===id);
 describe('codex discovery and blueprint tiers',()=>{
   it('unlocks resin once and retains discovery after discarding and save reload',()=>{
-    expect(entry(initial,'item.resin')?.unlocked).toBe(false);
+    expect(entry(initial,'item.resin')).toBeUndefined();
     const got=claimResinPreview(initial,gameCatalog,ids());
     expect(entry(got,'item.resin')?.unlocked).toBe(true);
     const removed=removeItems(got,gameCatalog,got.inventory[0]!.id,1);
@@ -44,10 +44,10 @@ describe('codex discovery and blueprint tiers',()=>{
   });
   it('does not unlock a blueprint until it is used, even if held or discarded',()=>{
     const got=claimPreviewBlueprint(initial,gameCatalog,'recipe.stone_axe',previewBlueprintIds,ids());
-    expect(entry(got,'item.blueprint_axe')).toMatchObject({unlocked:false,rarity:'rare',tab:'equipment'});
+    expect(entry(got,'item.blueprint_axe')).toBeUndefined();
     const learned=learnRecipe(got,gameCatalog,'recipe.stone_axe',got.inventory[0]!.id);
-    expect(entry(learned,'item.blueprint_axe')?.unlocked).toBe(true);
-    expect(entry(learned,'item.stone_axe')?.unlocked).toBe(false);
+    expect(entry(learned,'item.blueprint_axe')).toBeUndefined();
+    expect(entry(learned,'item.stone_axe')).toBeUndefined();
   });
   it('assigns allowed sources by all six qualities and rejects wrong source',()=>{
     expect(blueprintSources.common).toEqual(['chest']);
@@ -62,21 +62,19 @@ describe('codex discovery and blueprint tiers',()=>{
     expect(()=>grantBlueprint(initial,gameCatalog,'recipe.stone_axe','chest',ids())).toThrow();
     expect(grantBlueprint(initial,gameCatalog,'recipe.stone_axe','monster',ids()).inventory[0]?.rarity).toBe('rare');
   });
-  it('masks unlearned high-tier definitions and does not search their real names',()=>{
-    const recipe=gameCatalog.recipes.get('recipe.stone_axe')!;
-    const catalog={...gameCatalog,recipes:new Map(gameCatalog.recipes).set(recipe.id,{...recipe,blueprintRarity:'epic' as const})};
-    const entries=codexEntries(initial,catalog);
-    const hidden=entries.find(e=>e.category==='blueprint'&&e.rarity==='epic');
-    expect(hidden).toMatchObject({name:'未知',hidden:true,unlocked:false});
-    expect(hidden?.itemId).toBeUndefined();
-    expect(filterCodex(entries,'materials','石斧','blueprint','epic')).toEqual([]);
-    expect(codexEntries({...initial,knownRecipeIds:[recipe.id]},catalog).find(e=>e.itemId===recipe.blueprintId)).toMatchObject({name:'石斧圖紙',hidden:false,unlocked:true});
+  it('does not expose any blueprint or uncrafted item, including high tiers',()=>{
+    const learned={...initial,knownRecipeIds:['recipe.bone_blade' as const]};
+    expect(codexEntries(learned,gameCatalog)).toEqual([]);
   });
-  it('shows real epic blueprint and reserved higher tiers anonymously without granting items',()=>{
-    const hidden=codexEntries(initial,gameCatalog).filter(e=>e.hidden);
-    expect(hidden.map(e=>e.rarity)).toEqual(['epic','legendary','anomaly']);
-    expect(hidden.every(e=>!e.itemId&&e.name==='未知'&&!e.unlocked)).toBe(true);
-    expect(filterCodex(codexEntries(initial,gameCatalog),'accessories','','all','all')).toEqual([]);
+  it('records only personally crafted outputs and keeps history after sale or loss',()=>{
+    const gen=ids();
+    let s=addItems(initial,gameCatalog,{definitionId:'item.stone_axe',quantity:1,rarity:'rare',effects:[],craftedBy:'player.other'},gen);
+    expect(entry(s,'item.stone_axe')).toBeUndefined();
+    s=addItems(s,gameCatalog,{definitionId:'item.stone_axe',quantity:1,rarity:'common',effects:[],craftedBy:initial.character.id},gen);
+    expect(entry(s,'item.stone_axe')).toMatchObject({unlocked:true,rarity:'common',qualities:['common']});
+    const removed=removeItems(s,gameCatalog,s.inventory[1]!.id,1);
+    expect(entry(removed,'item.stone_axe')?.unlocked).toBe(true);
+    expect(decodeSave(encodeSave(removed,gameCatalog,time),gameCatalog)).toMatchObject({ok:true,envelope:{state:removed}});
   });
   it('rejects unknown or duplicate discovery records in imported saves',()=>{
     for(const discoveredItems of [[{definitionId:'item.unknown',rarity:'common'}],[{definitionId:'item.stone',rarity:'bad'}],[{definitionId:'item.stone',rarity:'common'},{definitionId:'item.stone',rarity:'common'}]])
@@ -87,10 +85,10 @@ describe('codex discovery and blueprint tiers',()=>{
 describe('furniture codex',()=>{
  it('moves all decoration definitions to dedicated tab, initially locked and filterable',()=>{
   const entries=codexEntries(initial,gameCatalog);
-  expect(filterCodex(entries,'furniture','','all','all').map(e=>e.itemId)).toEqual(['item.wood_table','item.stone_stool','item.fern_planter']);
+  expect(filterCodex(entries,'furniture','','all','all')).toEqual([]);
   expect(filterCodex(entries,'furniture','','decoration','common').every(e=>!e.unlocked)).toBe(true);
   expect(filterCodex(entries,'materials','','decoration','all')).toEqual([]);
-  expect(filterCodex(entries,'furniture','蕨','all','all')).toHaveLength(1);
+  expect(filterCodex(entries,'furniture','蕨','all','all')).toHaveLength(0);
  });
  it('retains furniture unlock after placement, retrieval, sale and reload',()=>{
   const got=claimShopStarter(initial,gameCatalog,ids());const item=got.inventory[0]!;

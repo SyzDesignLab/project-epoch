@@ -46,6 +46,7 @@ describe('NPC quests',()=>{
   expect(questView(s,merchant).ready).toBe(false);
   expect(()=>claimQuest(s,gameCatalog,merchant.id,gen)).toThrow();
   s=addItems({...s,knownRecipeIds:['recipe.stone_blade']},gameCatalog,{definitionId:'item.fiber',quantity:1,rarity:'common',effects:[]},gen);
+  for(const definitionId of ['item.wood','item.flint'] as const)s=addItems(s,gameCatalog,{definitionId,quantity:1,rarity:'common',effects:[]},gen);
   s=craftItems(s,gameCatalog,'recipe.stone_blade',1,gen);
   expect(questView(s,merchant).ready).toBe(true);
   expect(questView(removeItems(s,gameCatalog,s.inventory.find(i=>i.definitionId==='item.stone')!.id,1),merchant).ready).toBe(false);
@@ -68,9 +69,10 @@ describe('NPC quests',()=>{
   const blueprint=got.inventory.find(i=>i.definitionId==='item.blueprint_bone_blade')!;
   expect(blueprint.rarity).toBe('epic');
   expect(got.currency).toBe(30);
-  expect(codexEntries(got,gameCatalog).find(e=>e.rarity==='epic'&&e.category==='blueprint')).toMatchObject({name:'未知',hidden:true,unlocked:false});
+  expect(codexEntries(got,gameCatalog).some(e=>e.category==='blueprint')).toBe(false);
   const learned=learnRecipe(got,gameCatalog,'recipe.bone_blade',blueprint.id);
-  expect(codexEntries(learned,gameCatalog).find(e=>e.itemId===blueprint.definitionId)).toMatchObject({hidden:false,unlocked:true});
+  expect(codexEntries(learned,gameCatalog).find(e=>e.itemId===blueprint.definitionId)).toBeUndefined();
+  expect(codexEntries(learned,gameCatalog).find(e=>e.itemId==='item.bone_blade')).toBeUndefined();
   expect(()=>claimPreviewBlueprint(initial,gameCatalog,'recipe.bone_blade',previewBlueprintIds,gen)).toThrow();
   expect(()=>grantBlueprint(initial,gameCatalog,'recipe.bone_blade','monster',gen)).toThrow();
  });

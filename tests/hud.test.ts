@@ -89,3 +89,12 @@ describe('quickbar scrolling and held selection',()=>{
   expect(loot[0]?.quantity).toBe(4);
  });
 });
+
+import {creatureHeadAnchor} from '../src/game/systems/hud';
+describe('world creature card anchor',()=>{
+ it('follows the creature position and accounts for head height',()=>{
+  expect(creatureHeadAnchor({x:480,y:270},18)).toEqual({x:50,y:220/960*100});
+  expect(creatureHeadAnchor({x:600,y:270},18).x).toBe(62.5);
+  expect(creatureHeadAnchor({x:480,y:300},60).y).toBe(228/960*100);
+ });
+});

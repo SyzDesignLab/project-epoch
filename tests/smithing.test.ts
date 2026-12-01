@@ -15,7 +15,7 @@ const now='2026-01-01T00:00:00.000Z';
 function setup(xp:number){
  let n=0;const gen=():ItemInstanceId=>`instance.smith_${++n}`;
  let s={...createInitialGameState('player.test','旅人'),smithingXp:xp,knownRecipeIds:[axe,blade,'recipe.roasted_meat']} as ReturnType<typeof createInitialGameState>;
- for(const definitionId of ['item.stone','item.wood','item.fiber','item.dinosaur_meat'] as const)
+ for(const definitionId of ['item.stone','item.wood','item.fiber','item.dinosaur_meat','item.flint'] as const)
   s=addItems(s,gameCatalog,{definitionId,quantity:10,rarity:'common',effects:[]},gen);
  return {s,gen,request:{recipeId:axe,materials:planCraft(s,gameCatalog,axe,1)}};
 }
@@ -38,7 +38,7 @@ describe('smithing mastery and workmanship',()=>{
   expect(()=>craftItems(s,gameCatalog,axe,1,gen)).toThrow();
   const failed=executeAdvanced(s,gameCatalog,request,()=>.999,gen);
   expect(failed.outcome).toBe('failure');expect(failed.state.smithingXp).toBe(3);
-  expect(failed.state.inventory.find(x=>x.definitionId==='item.stone')?.quantity).toBe(8);
+  expect(failed.state.inventory.find(x=>x.definitionId==='item.stone')?.quantity).toBe(7);
   expect(failed.state.inventory.some(x=>x.definitionId==='item.stone_axe')).toBe(false);
  });
  it('has deterministic thresholds and chance totals',()=>{

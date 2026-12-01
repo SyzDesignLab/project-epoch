@@ -17,7 +17,7 @@ describe('game catalog', () => {
   it('validates seed definitions and all cross references', () => {
     expect(validateCatalog(gameCatalog)).toEqual([]);
     expect(gameCatalog.eras.size).toBe(6);
-    expect(gameCatalog.recipes.size).toBe(4);
+    expect(gameCatalog.recipes.size).toBe(6);
   });
   it('rejects duplicate definition IDs', () => {
     expect(() => createCatalog(eraDefinitions, [...itemDefinitions, ...itemDefinitions], recipeDefinitions)).toThrow('Duplicate definition');

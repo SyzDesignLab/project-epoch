@@ -196,8 +196,8 @@ describe('smithing atomic persistence',()=>{
  it('does not persist failed trial XP or loss when save fails; stale replay rejected',async()=>{
   const {service,repository}=setup();
   let n=0;const gen=():`instance.${string}`=>`instance.smithsave_${++n}`;
-  let s=addItems({...state,knownRecipeIds:['recipe.stone_axe']},gameCatalog,{definitionId:'item.stone',quantity:2,rarity:'common',effects:[]},gen);
-  s=addItems(s,gameCatalog,{definitionId:'item.wood',quantity:1,rarity:'common',effects:[]},gen);
+  let s:typeof state={...state,knownRecipeIds:['recipe.stone_axe']};
+  for(const ingredient of gameCatalog.recipes.get('recipe.stone_axe')!.ingredients)s=addItems(s,gameCatalog,{...ingredient,rarity:'common',effects:[]},gen);
   const first=await service.commitState(s,await service.load());
   const result=executeAdvanced(first.envelope.state,gameCatalog,{recipeId:'recipe.stone_axe',materials:planCraft(first.envelope.state,gameCatalog,'recipe.stone_axe',1)},()=>.99,gen);
   repository.failWrites=true;
