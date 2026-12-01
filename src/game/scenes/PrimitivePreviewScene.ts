@@ -37,7 +37,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.cameras.main.setZoom(RENDER_SCALE).centerOn(WORLD_WIDTH/2,WORLD_HEIGHT/2);
     const ancient=mapEra(this.bridge.map)==='ancient';
     const paintedGround=!ancient&&renderCretaceousTerrain(this,this.bridge.map.seed);
-    this.game.canvas.dataset.terrain=paintedGround?'cretaceous':ancient?'ancient-grid':'fallback-grid';
+    this.game.canvas.dataset.terrain=paintedGround?'cretaceous-natural':ancient?'ancient-grid':'fallback-grid';
     if(!paintedGround) {
     const grid = this.add.graphics();
     grid.fillStyle(ancient?0x29232e:0x142522, 1);

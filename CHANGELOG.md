@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.33 — Batch 033 Cretaceous terrain (proposed)
+## 0.0.34 — Batch 034 Natural forest terrain (proposed)
+
+- 參考Flow畫風重製地表，同名覆蓋舊ZIP；移除道路生成，改分散天然裸土與不規則過渡。
+- CI待素材上傳與驗證；玩法不變。
+
+## 0.0.33 — Batch 033 Cretaceous terrain (merged)
 
 - 四種地表貼圖、種子道路合成、驗證匯入與回歸檢查。
 - 待素材上傳及CI，未改玩法。

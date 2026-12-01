@@ -1,18 +1,32 @@
 import {describe,it,expect} from 'vitest';
-import {terrainLayout} from '../src/game/maps/terrainLayout';
-import {WORLD_WIDTH,WORLD_HEIGHT,SPAWN_POINT} from '../src/game/config/dimensions';
-describe('Cretaceous ground layout',()=>{
+import {terrainLayout,patchOutline} from '../src/game/maps/terrainLayout';
+import {WORLD_WIDTH,WORLD_HEIGHT} from '../src/game/config/dimensions';
+describe('Natural Cretaceous ground layout',()=>{
  it('is reproducible but changes with the expedition seed',()=>{
   expect(terrainLayout(123)).toEqual(terrainLayout(123));
   expect(terrainLayout(123)).not.toEqual(terrainLayout(124));
  });
- it('connects both edges through the central spawn and remains in bounds',()=>{
+ it('has no generated roads and keeps dirt patches separated across 256 seeds',()=>{
   for(let seed=0;seed<256;seed++){
-   const {patches,road}=terrainLayout(seed);
-   expect(road[0]?.x).toBe(0);expect(road.at(-1)?.x).toBe(WORLD_WIDTH);
-   expect(road[60]?.y).toBe(SPAWN_POINT.y);
-   expect(road.every(p=>p.halfWidth>30&&p.y-p.halfWidth>=0&&p.y+p.halfWidth<=WORLD_HEIGHT)).toBe(true);
+   const layout=terrainLayout(seed);
+   expect(Object.keys(layout)).toEqual(['patches']);
+   const {patches}=layout;
+   expect(patches.filter(p=>p.kind!=='dirt')).toHaveLength(12);
    expect(patches.every(p=>p.x>=0&&p.x<=WORLD_WIDTH&&p.y>=0&&p.y<=WORLD_HEIGHT)).toBe(true);
+   const dirt=patches.filter(p=>p.kind==='dirt');
+   for(const [i,p] of dirt.entries()){
+    expect(patchOutline(p)).toHaveLength(48);
+    expect(patchOutline(p).every(v=>v.x>10&&v.x<WORLD_WIDTH-10&&v.y>10&&v.y<WORLD_HEIGHT-10)).toBe(true);
+    for(const q of dirt.slice(i+1)){
+     expect(Math.abs(p.x-q.x)>1.2*(p.radiusX+q.radiusX)+16||Math.abs(p.y-q.y)>1.2*(p.radiusY+q.radiusY)+16).toBe(true);
+    }
+   }
   }
+ });
+ it('uses irregular contours rather than rectangular or perfectly elliptical transitions',()=>{
+  const p=terrainLayout(42).patches[0]!;
+  const outline=patchOutline(p);
+  const radii=outline.map(v=>Math.hypot((v.x-p.x)/p.radiusX,(v.y-p.y)/p.radiusY));
+  expect(Math.max(...radii)-Math.min(...radii)).toBeGreaterThan(.1);
  });
 });
