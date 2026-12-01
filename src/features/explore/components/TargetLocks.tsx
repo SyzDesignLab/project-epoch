@@ -1,3 +1,4 @@
+import { ResourcePopup } from './ResourcePopup';
 import type { CombatState } from '../../../game/systems/combat';
 import type { PrimitiveMap } from '../../../game/maps/primitiveMap';
 import type { ResourceNode } from '../../../data/resourceNodes';
@@ -19,7 +20,7 @@ export function LockArt({variant,compact=false}:{variant:LockStyle;compact?:bool
 }
 function WorldLock({point,size,variant,compact=false,label}:{point:WorldPoint;size:number;variant:LockStyle;compact?:boolean;label:string}){
  const anchor=worldLockAnchor(point,size);
- return <div className={'world-lock '+(compact?'world-lock-compact':'world-lock-creature')} data-lock-state={variant} role="img" aria-label={label} style={{left:anchor.x+'%',top:anchor.y+'cqw',width:anchor.size+'%'}}>
+ return <div className={'world-lock '+(compact?'world-lock-compact':'world-lock-creature')} data-lock-state={variant} role="img" aria-label={label} style={compact?{left:anchor.x+'%',top:anchor.y+'cqw',width:anchor.size+'%'}:{width:anchor.size+'%'}}>
   <LockArt key={variant} variant={variant} compact={compact}/>
  </div>;
 }
@@ -29,6 +30,9 @@ export function TargetLocks({combat,map,gathered,nearby,canGather}:{combat:Comba
  const resource=resourceLockTarget(combat.position,map.resources,gathered,nearby,canGather);
  return <div className="world-lock-layer">
   {enemy&&variant&&<WorldLock point={enemy.position} size={Math.max(58,map.enemy.radius*2+24)} variant={variant} label={map.enemy.name+' '+(variant==='attack'?'攻擊狀態':'警戒中')}/>}
-  {resource&&<WorldLock key={resource.node.id} point={{x:resource.node.x,y:resource.node.y-(resource.node.kind==='stone'?8:0)}} size={resource.node.kind==='stone'?70:56} variant={resource.style} compact label={resource.node.label+' '+(resource.style==='gather'?'可採集':'不可操作')}/>}
+  {resource&&<div key={resource.node.id} data-resource-lock={resource.node.id}>
+   <WorldLock point={{x:resource.node.x,y:resource.node.y-(resource.node.kind==='stone'?8:0)}} size={resource.node.kind==='stone'?70:56} variant={resource.style} compact label={resource.node.label+' '+(resource.style==='gather'?'可採集':'不可操作')}/>
+   <ResourcePopup node={resource.node} available={resource.style==='gather'}/>
+  </div>}
  </div>;
 }

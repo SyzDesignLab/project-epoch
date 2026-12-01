@@ -6,6 +6,7 @@ import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint } from '../config/di
 
 import { PlayerEntity } from '../entities/PlayerEntity';
 
+import { enemyOverlayVisible } from '../systems/hud';
 import { nearestResource } from '../systems/gathering';
 import { startCombat, stepCombat, type CombatState } from '../systems/combat';
 import { EnemyEntity } from '../entities/EnemyEntity';
@@ -66,6 +67,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.player = new PlayerEntity(this, this.bridge.playerName);
     this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
+    this.bridge.onFrame?.(this.combat);
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
@@ -84,7 +86,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     const position = this.combat.position;
     this.bridge.onPosition(position);
     const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft);
-    if (_time-this.lastHudUpdate>=100 || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
+    this.bridge.onFrame?.(this.combat);
+    if (before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
     const near = nearestResource(position, gathered, this.bridge.map.resources, this.bridge.map.obstacles)?.id ?? null;

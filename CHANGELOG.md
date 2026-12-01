@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.35 — Batch 035 Target locks and warehouse grouping (proposed)
+## 0.0.35 — Batch 035 smooth target follow and blue material card (proposed)
+
+- 每影格同步生物鎖定框與頭頂資訊；材料資訊改為同一鎖定物件旁的藍色生物同款框。
+- 無新素材、不改玩法，CI待確認。
+
+## 0.0.35 — Batch 035 Target locks and warehouse grouping (merged)
 
 - 四角霓虹鎖定框、中心十字、警戒/攻擊同步與互動提示；倉庫同類相鄰顯示。
 - 不改存檔、戰鬥及資產；CI待確認。

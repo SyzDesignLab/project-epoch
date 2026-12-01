@@ -4,6 +4,7 @@ import { SPAWN_POINT, WORLD_WIDTH, type WorldPoint } from '../../../game/config/
 import { directionFromKey, type Direction } from '../../../game/systems/movement';
 import { combinedDirections } from '../../../game/systems/joystick';
 import { heldQuickbarItem, quickbarIndexFromKey, stepQuickbar } from '../../../core/hud/preferences';
+import { enemyFramePosition } from '../../../game/systems/hud';
 import { nearestResource } from '../../../game/systems/gathering';
 import { newMapSeed } from '../../../game/maps/primitiveMap';
 import { generateEraMap, mapEra } from '../../../game/maps/eraMap';
@@ -17,7 +18,6 @@ import { CreatureHeadInfo, ExplorationHud, type HudWindow } from './ExplorationH
 import { ItemIcon } from '../../../components/ui/ItemIcon';
 import { categoryIcons } from '../../inventory/logic/presentation';
 import { TargetLocks } from './TargetLocks';
-import { ResourcePopup } from './ResourcePopup';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { ExpeditionPanel } from './ExpeditionPanel';
 import { startExpedition, collectNode, recordVictory, settleExpedition, enemyLoot, expeditionLoot, type Outcome } from '../../../game/systems/expedition';
@@ -124,6 +124,14 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
         readPaused: () => outcomeRef.current !== null || modalRef.current !== null,
         readCharacter: () => { if (!characterRef.current) throw new Error('角色尚未載入'); return characterRef.current; },
         readActions: () => { const next = new Set(actionQueue.current); actionQueue.current.clear(); return next; },
+        onFrame: (next) => {
+          if(!active||outcomeRef.current)return;
+          const element=wheelArea.current;
+          if(!element)return;
+          const anchor=enemyFramePosition(next.enemy.position);
+          element.style.setProperty('--enemy-frame-x',anchor.x);
+          element.style.setProperty('--enemy-frame-y',anchor.y);
+        },
         onCombat: (next) => {
           if (!active || outcomeRef.current) return;
           combatRef.current=next; setCombat(next);
@@ -217,9 +225,8 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       <div className="explore-map-wrap" ref={wheelArea}>
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集'} />
       {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
-      {!outcome&&combat&&<CreatureHeadInfo combat={combat} map={map}/>}
+      {!outcome&&combat&&status==='ready'&&!modal&&<CreatureHeadInfo combat={combat} map={map}/>}
       {!outcome&&combat&&heldId&&heldItem&&<span className="hud-held-item" style={{left:(combat.position.x/WORLD_WIDTH*100)+'%',top:(combat.position.y/WORLD_WIDTH*100)+'cqw'}} role="img" aria-label={'手持：'+heldItem.name}><ItemIcon id={heldId} fallback={categoryIcons[heldItem.category]} size={24}/></span>}
-      {!outcome && status === 'ready' && nearby && !modal && <ResourcePopup node={nearby} />}
       {!outcome&&state&&<ExplorationHud state={state} save={save} combat={combat??startCombat(state.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} attackPulse={attackPulse} dodgePulse={dodgePulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} act={act} gather={gather} withdraw={withdraw}/>}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}

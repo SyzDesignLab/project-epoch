@@ -121,3 +121,24 @@ describe('target lock presentation',()=>{
   expect(worldLockAnchor({x:480,y:270},96)).toEqual({x:50,y:28.125,size:10});
  });
 });
+
+import {enemyFramePosition,resourceInfoAnchor,enemyOverlayVisible} from '../src/game/systems/hud';
+import {startCombat} from '../src/game/systems/combat';
+import {fixedPrimitiveMap} from '../src/game/maps/primitiveMap';
+describe('frame-synchronous target overlays',()=>{
+ it('projects fractional per-frame positions without rounding or a timer',()=>{
+  expect(enemyFramePosition({x:480,y:270})).toEqual({x:'50cqw',y:'28.125cqw'});
+  expect(enemyFramePosition({x:480.5,y:270})).not.toEqual(enemyFramePosition({x:480,y:270}));
+ });
+ it('detects exact range transitions and hides dead targets',()=>{
+  const s=startCombat(base.character,fixedPrimitiveMap);
+  const near={...s,position:{x:100,y:100},enemy:{...s.enemy,position:{x:260,y:100}}};
+  expect(enemyOverlayVisible(near)).toBe(true);
+  expect(enemyOverlayVisible({...near,position:{x:99.9,y:100}})).toBe(false);
+  expect(enemyOverlayVisible({...near,enemy:{...near.enemy,mode:'defeated'}})).toBe(false);
+ });
+ it('places the resource card on the inward side and clamps its vertical position',()=>{
+  expect(resourceInfoAnchor({x:100,y:0})).toEqual({side:'right',x:15,y:64/960*100});
+  expect(resourceInfoAnchor({x:860,y:540})).toEqual({side:'left',x:85,y:476/960*100});
+ });
+});
