@@ -4,9 +4,13 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–029已合併；main 11de279b29961408acd8488b41bc2f924f95ffd5，CI46577337404、Pages46577337224成功。Batch030 分支 batch/030-hud-integration（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–030已合併；main fe986105bcc8493688d49880808315f67dbda67d，CI46588784243、Pages46588784222成功。HUD視覺修正分支 fix/030-hud-layout（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 030 本次內容
+## Batch 030 視覺修正
+Batch 030 HUD 視覺修正（使用者要求，非031）：以完整參考圖1188×669及玩家面板特寫為準；畫布相對定位，人物資訊／文字線、頭像框、時代邊框、數值底板獨立疊合；不再重複圖標及原圖任務標題。任務上／下保持原比例，中段直線背景垂直重複，內容最多5釘選並捲動，收合素材只補獨立箭頭。底部十格與外框按完整圖排列，預設展開，保留左側標籤收放（左向右揭開）；背包按鈕在右側。各圖片contain及原圖比例，左攻擊/閃避/互動、右搖桿、右上地圖與設定，底裝飾依圖定位。窄直式維持專用布局；極小橫式保留44px按鍵命中區，可能微調。原52 PNG ZIP 不變；不修改存檔、戰鬥、採集、通知、釘選規則或新批次。實機驗收及最新CI待確認。
+原PR #30素材已由使用者上傳並合併，主分支CI與部署均成功。此次不需重新上傳ZIP。
+
+## Batch 030 既有內容（以本次視覺修正為準）
 依使用者確認先插入HUD批次030，帳號等原030–039順延031–040。探索HUD以React DOM覆蓋Phaser，電腦與手機共用；左上頭像/名稱/ID/職業/等級及可收合五數值，HP接真實戰鬥，體力/飽食/水/體溫未開放顯示未開放；職業未開放、預設符號頭像。左側上方快捷欄標籤向右展開十格，背包獨立懸浮格狀視窗（搜尋/分類/稀有度/24格分頁），原永久背包改倉庫，既有存檔inventory與結算不搬移。捷徑只能在當次探索持有物資時設定，保存物品定義ID而非複製物品，未持有顯示0，按鍵檢視；真正裝備、食用、倉庫出發攜帶及獨立實體轉移未實作。釘選最多5，接受或完成任務可釘選/取消、可收合、內容依原任務規則及倉庫持有。近距離小地圖以玩家為中心半徑240世界單位，固定北向，敵紅/中立綠/NPC紫；不顯示資源/撤離點，只有實際敵人，無假中立或NPC。最近生物範圍160、NPC90（暫定，可調整）；敵人AI警戒/追擊顯示，未有中立/場景NPC。圖5按鍵：左攻擊紅劍、左閃避、旁綠手採集；右下搖桿，外圈及中心圓；上方設定開啟暫停、遮罩模糊及暫停文字，關閉清空輸入；背包懸浮也暫停（暫定安全操作）。不放奔跑鍵，物資取得通知原樣，正負狀態/撤離點/資源點不做。手機橫式覆蓋、窄直式精簡排列；未實機驗收。quickbarIds/pinnedQuestIds optional，schema2精確保存與驗證，原CAS，不增依賴。
 素材：使用者提供介面ZIP及五張新按鍵，已整理52張透明PNG及SHA256 manifest；工作容器無法解析GitHub主機，連接器不接受本機檔案路徑，故二進位素材需使用者將 Project_Epoch_HUD_52_assets.zip 上傳 docs/assets/ 同名路徑至030分支，程式 predev/prebuild 自動解包驗證，CI 最後嚴格要求素材。未上傳前使用CSS/文字fallback，不宣稱正式美術已導入或已完成驗收。素材包SHA256 34c8cc497dafeea9e8365664ea94cc5a7fc10d1f5e06dbf1b7f3242bcaf52dfd。實際CI 46586501422（b012c39）：npm ci、typecheck、lint（0 errors、2既有 warnings）、37檔283測試、build、七石頭PNG SHA256成功；唯一失敗為預期的hud:verify（GitHub缺少ZIP）。初次CI的Node globals lint已修。工作容器獨立執行相同Node匯入腳本及正式ZIP，52/52 PNG SHA256與解包全通過。最後提交再跑CI；未操作實機，素材尚未上傳。 不修改main或玩家存檔。
 
@@ -49,7 +53,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-使用者完成HUD素材上傳、驗收並合併Batch030且main CI/Pages成功後，Batch031 帳號（依原路線）才可開始。總40批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+使用者確認HUD視覺修正、合併修正PR且main CI/Pages成功後，Batch031 帳號（依原路線）才可開始。總40批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
