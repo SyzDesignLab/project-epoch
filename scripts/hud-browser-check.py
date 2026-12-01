@@ -40,6 +40,33 @@ def check_frame_follow(page):
     assert len(samples) >= 3 and all("cqw" in value for value in samples), samples
     print("frame-follow coordinate samples:", len(samples), flush=True)
 
+def check_camera_follow(page):
+    wrap = page.locator(".explore-map-wrap")
+    radar = page.locator(".hud-radar")
+    expect(radar).to_have_css("background-color", "rgb(8, 30, 41)")
+    before = radar.bounding_box()
+    camera_before = wrap.evaluate("el=>parseFloat(el.style.getPropertyValue('--camera-x'))")
+    page.locator(".phaser-frame").focus()
+    page.keyboard.down("d")
+    try:
+        page.wait_for_timeout(500)
+    finally:
+        page.keyboard.up("d")
+    page.wait_for_timeout(300)
+    camera_after = wrap.evaluate("el=>parseFloat(el.style.getPropertyValue('--camera-x'))")
+    assert camera_after > camera_before + .5, (camera_before,camera_after)
+    after = radar.bounding_box()
+    assert before and after and abs(before["x"]-after["x"])<1 and abs(before["y"]-after["y"])<1
+    canvas = page.locator(".phaser-host canvas")
+    bounds = canvas.bounding_box()
+    assert bounds
+    # Center click must inspect the corresponding world point, not fixed canvas coordinates.
+    page.mouse.click(bounds["x"]+bounds["width"]/2,bounds["y"]+bounds["height"]/2)
+    expected_x=400+camera_after*8
+    text = page.get_by_text("檢視座標 X",exact=False).inner_text()
+    actual_x=int(text.split("X ")[1].split(" /")[0])
+    assert abs(actual_x-expected_x)<5, (text,expected_x)
+
 def check_control_layout(page):
     expect(page.locator(".hud-tab")).to_have_count(0)
     expect(page.locator(".hud-slot")).to_have_count(10)
@@ -111,6 +138,7 @@ try:
         check_avatar(page)
         check_frame_follow(page)
         check_control_layout(page)
+        check_camera_follow(page)
         canvas = page.locator(".phaser-host canvas")
         canvas.scroll_into_view_if_needed()
         bounds = canvas.bounding_box()

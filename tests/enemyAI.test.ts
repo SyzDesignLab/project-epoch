@@ -26,7 +26,7 @@ describe('enemy AI', () => {
     const before = spawnEnemy(def);
     const state = tickEnemy(before, def, { x: 575, y: 180 }, 100);
     expect(state.mode).toBe('chase');
-    expect(state.position.y).toBeCloseTo(87);
+    expect(state.position.y).toBeCloseTo(93.5);
     expect(before.position).toEqual(def.spawn);
   });
   it('stops within contact range instead of walking into player', () => {
@@ -73,4 +73,14 @@ describe('health contract', () => {
     expect(() => createHealth(30, 31)).toThrow();
     expect(() => applyDamage(createHealth(30), -1)).toThrow();
   });
+});
+
+import {effectiveStats,emptyMastery} from '../src/core/progression/mastery';
+it('makes the raptor faster than even maximum normal running, with a territorial escape route',()=>{
+ const maxSpeed=effectiveStats(5,{...emptyMastery,running:100}).speed;
+ expect(def.chaseSpeed).toBeGreaterThan(maxSpeed);
+ const start={...spawnEnemy(def),mode:'chase' as const,position:{x:575,y:260}};
+ const inside={x:575,y:319},outside={x:575,y:321};
+ expect(tickEnemy(start,def,inside,100,[]).mode).toBe('chase');
+ expect(tickEnemy(start,def,outside,100,[]).mode).toBe('return');
 });
