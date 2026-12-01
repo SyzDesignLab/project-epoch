@@ -21,7 +21,7 @@ export class EnemyEntity {
     this.bar = scene.add.rectangle(-28, -33, 56, 6, 0xe88b92).setOrigin(0, 0.5);
     this.windupBackground = scene.add.rectangle(-28,-44,56,5,0x483039).setOrigin(0,0.5).setVisible(false);
     this.windupBar = scene.add.rectangle(-28,-44,56,5,0xffbf75).setOrigin(0,0.5).setVisible(false);
-    this.caption = scene.add.text(0, 24, definition.name + ' Lv.' + definition.level, { resolution: TEXT_RESOLUTION, fontSize: '15px', color: '#ffd8d8', backgroundColor: '#142522' }).setOrigin(0.5, 0);
+    this.caption = scene.add.text(0, 24, definition.name + ' Lv.' + definition.level, { resolution: TEXT_RESOLUTION, fontSize: '15px', color: '#ffd8d8', backgroundColor: '#142522' }).setOrigin(0.5, 0).setVisible(false);
     this.body = scene.add.container(definition.spawn.x, definition.spawn.y, [this.circle, face, background, this.bar, this.windupBackground, this.windupBar, this.caption]).setDepth(4);
   }
 

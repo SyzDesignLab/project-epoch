@@ -1,0 +1,35 @@
+import type { Catalog } from '../model/catalog';
+import type { GameState } from '../model/gameState';
+import type { ItemDefinitionId } from '../model/ids';
+import { isRecord } from '../validation/primitives';
+import { findQuest } from '../../data/quests';
+
+export const QUICKBAR_SIZE=10;
+export const QUEST_PIN_LIMIT=5;
+export function quickbarSlots(state:GameState): readonly (ItemDefinitionId|null)[] {
+  return state.quickbarIds??Array.from({length:QUICKBAR_SIZE},()=>null);
+}
+export function validQuickbar(value:unknown,catalog:Catalog):boolean {
+  if(!Array.isArray(value)||value.length!==QUICKBAR_SIZE)return false;
+  const ids=value.filter(x=>x!==null);
+  return ids.every(x=>typeof x==='string'&&catalog.items.has(x))&&new Set(ids).size===ids.length;
+}
+export function validQuestPins(value:unknown,quests:unknown):boolean {
+  return Array.isArray(value)&&value.length<=QUEST_PIN_LIMIT&&new Set(value).size===value.length&&
+    value.every(id=>typeof id==='string'&&Boolean(findQuest(id))&&Array.isArray(quests)&&quests.some(q=>isRecord(q)&&q.id===id&&(q.status==='accepted'||q.status==='claimed')));
+}
+/** Shortcut is a reference to an item definition, never an item grant. */
+export function assignQuickbar(state:GameState,catalog:Catalog,index:number,id:ItemDefinitionId|null):GameState {
+  if(!Number.isInteger(index)||index<0||index>=QUICKBAR_SIZE||(id!==null&&!catalog.items.has(id)))throw new Error('無效快捷欄設定。');
+  const slots=quickbarSlots(state).map((entry,i)=>i===index?id:id!==null&&entry===id?null:entry);
+  if(!validQuickbar(slots,catalog))throw new Error('無效快捷欄資料。');
+  return {...state,quickbarIds:slots};
+}
+export function toggleQuestPin(state:GameState,id:string):GameState {
+  const pins=state.pinnedQuestIds??[];
+  if(pins.includes(id))return {...state,pinnedQuestIds:pins.filter(x=>x!==id)};
+  if(pins.length>=QUEST_PIN_LIMIT)throw new Error('最多釘選五個任務。');
+  const next=[...pins,id];
+  if(!validQuestPins(next,state.quests))throw new Error('請先接受任務。');
+  return {...state,pinnedQuestIds:next};
+}

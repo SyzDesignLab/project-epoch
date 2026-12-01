@@ -90,3 +90,5 @@ Batch 027：文明科技樹、七研究節點、古文明解鎖資格。見 [科
 Batch 028：文明頁紀元通道、原始與古文明自由往返、古文明遺跡測試探索。見 [跨時代](docs/architecture/ERA_TRAVEL.md)。
 
 Batch 029：文明頁第一章階段性結局、任務條件與存檔；繼續遊玩。見 [章節結局](docs/architecture/CHAPTER_ENDINGS.md) 與 [競品及產品方向提案](docs/design/PRODUCT_DIRECTION.md)。
+
+Batch 030：優先整合使用者 HUD、快捷欄與釘選。素材包上傳及自動匯入見 [HUD_UPLOAD](docs/assets/HUD_UPLOAD.md)，實作見 [EXPLORATION_HUD](docs/architecture/EXPLORATION_HUD.md)。

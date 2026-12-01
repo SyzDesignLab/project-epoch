@@ -9,3 +9,6 @@ Prefer verified CC0 assets (commercial use, modification and redistribution) for
 
 ## Batch 029 量產提案
 美術量產採固定風格母板（3–6種不同材質的已核准圖，不再只參考石頭）、每類分批4×4或高細節2×2/3×3、每格明確物品清單/獨立剪影，Flow同一專案固定參考及風格模板，避免用上一張完整圖集作參考。分為背包icon、場景sprite、地形tile、角色/生物動畫、HUD；不得將icon直接作所有場景素材。4096正方圖集4×4每格1024（實際輸出依工具）；保留母檔，檢查格線/截斷/重複後批次裁切、去背、alpha邊緣QA、統一留白、icon256、場景建議最長512或依尺寸、按item ID命名、manifest連接路徑/來源/授權/審核。物品稀有度及工藝由程式邊框、顏色與標記表示，同一基礎物品不需每品相重畫。地形與家具模組化、動畫重用、同類部件組合；正式美術前保留幾何fallback。未提供素材或授權證明不匯入公開Repo；CC0優先，免費/商用不等於可重新散布原始檔。可參考 https://kenney.nl/assets 、https://itch.io/game-assets 、https://support.google.com/flow/answer/16729550 、https://support.google.com/flow/answer/17093911 、https://aseprite.org/docs/sprite-sheet/ 。本批未新增自動裁切工具、未下載第三方素材。
+
+## Batch 030 HUD 素材
+已整理介面ZIP的47張PNG（44原零件及3拆分）與新增5張PNG共52張。ZIP置於docs/assets/Project_Epoch_HUD_52_assets.zip，predev/prebuild以固定SHA256驗證、解包到public/assets/ui/hud，CI要求存在與驗證，產物忽略git（不重複保存）。未上傳前fallback，不修改石頭資產。見 docs/assets/HUD_UPLOAD.md。

@@ -21,6 +21,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   private enemy?: EnemyEntity;
   private enemyMode: EnemyMode = 'patrol';
   private resources: ResourceEntity[] = [];
+  private lastHudUpdate=0;
   private previousNear: string | null = null;
   private previousGathered?: readonly string[];
 
@@ -56,6 +57,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
       terrain.strokeCircle(x, y, radius);
     }
     this.resources = this.bridge.map.resources.map((node) => new ResourceEntity(this, node,this.bridge.map.seed));
+    this.lastHudUpdate=0;
     this.previousGathered = undefined;
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
@@ -82,7 +84,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     const position = this.combat.position;
     this.bridge.onPosition(position);
     const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft);
-    if (before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) this.bridge.onCombat(this.combat);
+    if (_time-this.lastHudUpdate>=100 || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
     const near = nearestResource(position, gathered, this.bridge.map.resources, this.bridge.map.obstacles)?.id ?? null;

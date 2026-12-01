@@ -2,7 +2,7 @@ export const navigation = [
   { id: 'home', label: '據點', icon: '⌂', description: '你的文明旅程起點' },
   { id: 'character', label: '角色', icon: '◉', description: '建立角色與查看角色屬性。' },
   { id: 'explore', label: '探索', icon: '◇', description: '前往未知區域，尋找物資與秘密。' },
-  { id: 'inventory', label: '背包', icon: '▣', description: '管理探索獲得的材料與裝備。' },
+  { id: 'inventory', label: '倉庫', icon: '▣', description: '管理探索獲得的材料與裝備。' },
   { id: 'codex', label: '圖鑑', icon: '▥', description: '收藏取得過的物品與已學配方。' },
   { id: 'crafting', label: '工坊', icon: '⚒', description: '研究圖紙，組合材料與製造商品。' },
   { id: 'shop', label: '商店', icon: '▤', description: '經營店鋪與販售商品。' },

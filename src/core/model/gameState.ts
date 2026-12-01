@@ -5,7 +5,7 @@ import type { PlacedDecoration } from './decoration';
 import type { Discovery } from '../codex/discovery';
 import type { Character } from './character';
 import type { CivilizationProgress } from './civilization';
-import type { PlayerId, RecipeId } from './ids';
+import type { PlayerId, RecipeId, ItemDefinitionId } from './ids';
 import type { ItemInstance } from './item';
 
 export interface GameState {
@@ -22,6 +22,8 @@ export interface GameState {
   readonly quests?:readonly QuestProgress[];
   readonly researchedTechIds?:readonly string[];
   readonly chapterOneEndingId?: EndingId;
+  readonly quickbarIds?: readonly (ItemDefinitionId|null)[];
+  readonly pinnedQuestIds?: readonly string[];
   readonly currency: number;
   readonly previewSuppliesClaimed?: true;
   readonly gatheredResourceIds?: readonly string[];

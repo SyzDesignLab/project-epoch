@@ -1,0 +1,36 @@
+import {useState} from 'react';
+import {ItemIcon} from '../../../components/ui/ItemIcon';
+import {gameCatalog} from '../../../data/catalog';
+import {categoryIcons,categoryLabels} from '../../inventory/logic/presentation';
+import {assignQuickbar,quickbarSlots,QUICKBAR_SIZE} from '../../../core/hud/preferences';
+import type {GameState} from '../../../core/model/gameState';
+import type {ItemDefinitionId} from '../../../core/model/ids';
+import type {LootLine} from '../../../game/systems/expedition';
+import type {useLocalSave} from '../../save/useLocalSave';
+const PAGE_SIZE=24;
+export function ExpeditionBackpack({state,save,loot,selected,onSelect}:{state:GameState;save:ReturnType<typeof useLocalSave>;loot:readonly LootLine[];selected:ItemDefinitionId|null;onSelect:(id:ItemDefinitionId|null)=>void}){
+ const [query,setQuery]=useState('');
+ const [category,setCategory]=useState('all');
+ const [rarity,setRarity]=useState('all');
+ const [page,setPage]=useState(0);
+ const [index,setIndex]=useState(0);
+ const slots=quickbarSlots(state);
+ const filtered=loot.filter(line=>{const item=gameCatalog.items.get(line.id);return !!item&&(category==='all'||item.category===category)&&(rarity==='all'||rarity==='common')&&(!query.trim()||(item.name+' '+item.id).toLowerCase().includes(query.trim().toLowerCase()));});
+ const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE)),current=Math.min(page,pages-1),visible=filtered.slice(current*PAGE_SIZE,(current+1)*PAGE_SIZE);
+ const detail=selected?gameCatalog.items.get(selected):undefined;
+ const amount=loot.find(line=>line.id===selected)?.quantity??0;
+ return <>
+  <p className="muted">本次探索取得的物資 · 共 {loot.reduce((n,line)=>n+line.quantity,0)} 件。結算後進入據點倉庫。快捷欄僅保存物品捷徑，不複製或移動物資。</p>
+  <div className="inventory-filters"><label>搜尋物品<input type="search" value={query} placeholder="名稱或 ID" onChange={e=>{setQuery(e.target.value);setPage(0);}}/></label>
+  <label>分類<select value={category} onChange={e=>{setCategory(e.target.value);setPage(0);}}><option value="all">全部分類</option>{Object.entries(categoryLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+  <label>稀有度<select value={rarity} onChange={e=>{setRarity(e.target.value);setPage(0);}}><option value="all">全部稀有度</option><option value="common">普通</option></select></label></div>
+  {!visible.length&&<p className="muted">目前沒有符合條件的探索物品。</p>}
+  <div className="inventory-grid">{visible.map(line=>{const item=gameCatalog.items.get(line.id);return item&&<button key={line.id} type="button" className="inventory-slot rarity-common" aria-pressed={selected===line.id} onClick={()=>onSelect(line.id)}><ItemIcon id={line.id} fallback={categoryIcons[item.category]} size={40}/><span className="item-name">{item.name}</span><span className="item-count">×{line.quantity}</span></button>;})}{Array.from({length:PAGE_SIZE-visible.length},(_,i)=><div className="inventory-slot empty-slot" key={'empty'+i} aria-hidden="true"/>)}</div>
+  <div className="inventory-pagination save-actions"><button disabled={current===0} onClick={()=>setPage(current-1)}>上一頁</button><span>第 {current+1} / {pages} 頁</span><button disabled={current+1>=pages} onClick={()=>setPage(current+1)}>下一頁</button></div>
+  <div className="hud-bag-details"><strong>{detail?detail.name:'選擇物品'}</strong>{detail&&<span>{categoryLabels[detail.category]} · 本次持有 {amount}</span>}
+  <p className="muted">尚未開放裝備、消耗品使用及倉庫出發攜帶，點擊捷徑先快速查看物品。</p>
+  <label>快捷欄位置 <select value={index} onChange={e=>setIndex(Number(e.target.value))}>{Array.from({length:QUICKBAR_SIZE},(_,i)=><option key={i} value={i}>{i+1} · {slots[i]?gameCatalog.items.get(slots[i]!)?.name:'空白'}</option>)}</select></label>
+  <div className="save-actions"><button disabled={save.busy||!selected||amount===0} onClick={()=>{if(selected&&amount>0)void save.mutateState(s=>assignQuickbar(s,gameCatalog,index,selected),'快捷欄已保存。');}}>放入快捷欄</button><button disabled={save.busy||!slots[index]} onClick={()=>void save.mutateState(s=>assignQuickbar(s,gameCatalog,index,null),'快捷欄已清除。')}>清除此格</button></div></div>
+  {save.error&&<p role="alert">{save.error}</p>}{save.message&&<p role="status">{save.message}</p>}
+ </>;
+}

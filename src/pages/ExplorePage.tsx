@@ -10,7 +10,7 @@ export function ExplorePage({ save }: { save: ReturnType<typeof useLocalSave> })
   const state=slot?.kind==='valid'?slot.envelope.state:undefined;
   const era=state?.civilization.currentEra;
   const playable=era!==undefined&&isPlayableEra(era)?era:undefined;
-  return <div className="page-stack">
+  return <div className="page-stack exploration-page">
     <div className="page-heading">
       <span className="eyebrow">SYSTEM / EXPLORATION</span>
       <h1>{era?gameCatalog.eras.get(era)?.name:'探索'} · 探索場景</h1>
