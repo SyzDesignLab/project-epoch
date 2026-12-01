@@ -202,7 +202,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     setInteractionPulse(value=>value+1);
     if(save.busy||!state||state.civilization.currentEra!==mapEra(map))return;
     const location=position.current;
-    const node=nearestResource(location,expeditionRef.current.gathered,map.resources,map.obstacles);
+    const node=nearestResource(location,expeditionRef.current.gathered,map.resources,map.obstacles,map.bounds);
     if(!node)return;
     const next=collectNode(expeditionRef.current,node.id,location);
     expeditionRef.current=next;setExpedition(next);

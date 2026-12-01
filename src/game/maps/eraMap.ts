@@ -1,6 +1,6 @@
 import type { PlayableEra } from '../../core/civilization/operations';
 import type { ResourceNode } from '../../data/resourceNodes';
-import { generatePrimitiveMap, type PrimitiveMap } from './primitiveMap';
+import { generatePrimitiveMap, generateCircularMap, type PrimitiveMap } from './primitiveMap';
 
 const ancientResources: readonly Pick<ResourceNode,'itemId'|'quantity'|'label'|'kind'>[] = [
   {itemId:'item.stone',quantity:5,label:'遺跡石材',kind:'stone'},
@@ -15,7 +15,7 @@ const ancientResources: readonly Pick<ResourceNode,'itemId'|'quantity'|'label'|'
 ];
 export function mapEra(map: PrimitiveMap): PlayableEra { return map.era ?? 'primitive'; }
 export function generateEraMap(era: PlayableEra, seed: number): PrimitiveMap {
-  if (era==='primitive') return generatePrimitiveMap(seed);
+  if (era==='primitive') return generateCircularMap(seed);
   if (era!=='ancient'||!Number.isInteger(seed)||seed<0||seed>0xffffffff) throw new Error('Invalid era or map seed');
   const base=generatePrimitiveMap((seed ^ 0xa4c19327)>>>0);
   return { ...base, seed, era,

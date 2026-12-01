@@ -45,3 +45,13 @@ export function terrainKindAt(point:{x:number;y:number},patches:readonly Terrain
 export function terrainLabelAt(point:{x:number;y:number},patches:readonly TerrainPatch[]):string{
  return groundLabels[terrainKindAt(point,patches)];
 }
+
+/** Region patches share one world coordinate system; no individual tile resets. */
+export function expeditionTerrainLayout(seed:number,width:number,height:number):{patches:TerrainPatch[]}{
+ const patches:TerrainPatch[]=[];
+ for(let y=0;y<height;y+=WORLD_HEIGHT)for(let x=0;x<width;x+=WORLD_WIDTH){
+  const local=terrainLayout((seed^Math.imul(x+1,73856093)^Math.imul(y+1,19349663))>>>0);
+  for(const p of local.patches)if(p.x+x<width&&p.y+y<height)patches.push({...p,x:p.x+x,y:p.y+y});
+ }
+ return {patches};
+}
