@@ -12,3 +12,7 @@ Prefer verified CC0 assets (commercial use, modification and redistribution) for
 
 ## Batch 030 HUD 素材
 已整理介面ZIP的47張PNG（44原零件及3拆分）與新增5張PNG共52張。ZIP置於docs/assets/Project_Epoch_HUD_52_assets.zip，predev/prebuild以固定SHA256驗證、解包到public/assets/ui/hud，CI要求存在與驗證，產物忽略git（不重複保存）。未上傳前fallback，不修改石頭資產。見 docs/assets/HUD_UPLOAD.md。
+
+
+## Batch 033 白堊紀地表
+Batch033：使用者改由ChatGPT製作地圖美術與工程，保留柔和日系手繪，白堊紀風格以蕨類/苔蘚/針葉落葉及天然裸土為主，非特定古生態精確復原。生成2×2地表圖集，裁4張512×512 RGB PNG，窄邊混合後水平及垂直最外緣像素一致；仍需視覺檢查重複圖樣。新ZIP docs/assets/Project_Epoch_Cretaceous_Terrain.zip，SHA256 93d5f722deadd238a83a3dde0250d96b23e05c766d7bf0facdd3b0d4743c88c9，使用者需上傳至batch/033-cretaceous-terrain，新增檔、不覆蓋原HUD/石頭。predev/prebuild自動解包，CI terrain:verify強制驗證。四種貼圖由Phaser CanvasTexture每次探索只合成一次，依種子產生苔蘚/腐植土混合區及穿過出生點的蜿蜒小徑；原始時代有素材時取代綠格，古文明保留舊格。缺圖fallback保留。世界仍960×540、碰撞與採集點/戰鬥/HUD/存檔皆不改，小路純美術不保證避開每個障礙。新增布局測試256種種子及瀏覽器資源載入檢查。草地被踩擺動需要獨立植被sprite，工具採集動作需要角色/工具動畫；本批不實作、不宣稱完成。無新依賴；實際瀏覽器及CI待確認，勿Merge直到素材上傳及全綠。原帳號順延034，其餘順延，未改其他批次內容。

@@ -13,6 +13,7 @@ import type { EnemyMode } from '../systems/enemyAI';
 import { assetVariant, rockSprites } from '../../data/assets';
 import { preloadSceneArt, sceneImage } from '../entities/SceneArt';
 import { ResourceEntity } from '../entities/ResourceEntity';
+import { renderCretaceousTerrain } from '../entities/CretaceousTerrain';
 
 /** Scene emits position and proximity only; React owns the persistent grant. */
 export class PrimitivePreviewScene extends Phaser.Scene {
@@ -35,6 +36,9 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     // Center the 2x camera on the original logical world; Phaser handles pointer-to-world conversion.
     this.cameras.main.setZoom(RENDER_SCALE).centerOn(WORLD_WIDTH/2,WORLD_HEIGHT/2);
     const ancient=mapEra(this.bridge.map)==='ancient';
+    const paintedGround=!ancient&&renderCretaceousTerrain(this,this.bridge.map.seed);
+    this.game.canvas.dataset.terrain=paintedGround?'cretaceous':ancient?'ancient-grid':'fallback-grid';
+    if(!paintedGround) {
     const grid = this.add.graphics();
     grid.fillStyle(ancient?0x29232e:0x142522, 1);
     grid.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
@@ -44,6 +48,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     }
     for (let y = 0; y <= WORLD_HEIGHT; y += GRID_SIZE) {
       grid.lineBetween(0, y, WORLD_WIDTH, y);
+    }
     }
     const terrain = this.add.graphics();
     terrain.fillStyle(ancient?0x66535a:0x294238, 1);

@@ -4,9 +4,16 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–031及PR #36已合併；main 22b2f9db4e91b270e0d3964cdf9d85a238f87b81，CI46650295877、Pages46650295845成功。Batch032分支 batch/032-primitive-forage（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–032及PR #37已合併；main bd050db1502f8b936c9e84177fa41d9e7d02c52a，CI46663416233、Pages46663416280成功。Batch033分支 batch/033-cretaceous-terrain（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 032 史前採集物與動畫規格（最新）
+## Batch 033 白堊紀地表（最新）
+Batch033：使用者改由ChatGPT製作地圖美術與工程，保留柔和日系手繪，白堊紀風格以蕨類/苔蘚/針葉落葉及天然裸土為主，非特定古生態精確復原。生成2×2地表圖集，裁4張512×512 RGB PNG，窄邊混合後水平及垂直最外緣像素一致；仍需視覺檢查重複圖樣。新ZIP docs/assets/Project_Epoch_Cretaceous_Terrain.zip，SHA256 93d5f722deadd238a83a3dde0250d96b23e05c766d7bf0facdd3b0d4743c88c9，使用者需上傳至batch/033-cretaceous-terrain，新增檔、不覆蓋原HUD/石頭。predev/prebuild自動解包，CI terrain:verify強制驗證。四種貼圖由Phaser CanvasTexture每次探索只合成一次，依種子產生苔蘚/腐植土混合區及穿過出生點的蜿蜒小徑；原始時代有素材時取代綠格，古文明保留舊格。缺圖fallback保留。世界仍960×540、碰撞與採集點/戰鬥/HUD/存檔皆不改，小路純美術不保證避開每個障礙。新增布局測試256種種子及瀏覽器資源載入檢查。草地被踩擺動需要獨立植被sprite，工具採集動作需要角色/工具動畫；本批不實作、不宣稱完成。無新依賴；實際瀏覽器及CI待確認，勿Merge直到素材上傳及全綠。原帳號順延034，其餘順延，未改其他批次內容。
+
+
+### 素材已上傳與CI修正
+使用者已上傳正確ZIP至 commit 6736202；Git blob a807b3a58930482069e7c97ac77e5e6543bc6f0a 與本機一致，SHA256及四張512×512 PNG的manifest校驗、CRC均通過。CI 46693224403：typecheck、lint通過，294/295測試通過（舊assets.test.ts仍限制6張場景貼圖）；現已修正為10張，檢查所有key與路徑唯一及四地表正確路徑，並新增Chromium確認地表合成成功而非退回網格的檢查。保留所有原素材及規則，不需重傳。最新CI待確認，尚未人工驗收。
+
+## Batch 032 已合併史前採集物與動畫規格
 Batch032：依使用者指定野生莓果更名「遠骨漿果」（非遠古漿果），保留 item.berries、原節點ID、交易、堆疊、追加配方與存檔；原始／古文明節點同步顯示新名。新增 item.fern_shoot 蕨類嫩芽，material、普通採集、堆疊99、原始時代可徒手採集×3、NPC售出基價2（暫定），新固定節點resource.primitive_fern_1 (350,430)，隨機原始地圖10資源點（原9不移除），古文明仍9點且不新增蕨芽。沿用採集、探索背包、撤離／戰敗、倉庫、取得圖鑑與存檔規則。暫用綠色蕨芽場景符號及物資預設圖示，無新PNG、無新依賴。料理、藥物、種植、食用效果未實作。動畫只提供美術及工程規格，不聲稱已導入角色或生物動畫：優先透明PNG精靈表，固定格512×512、固定腳底錨點、先測單方向再擴四／八向；可用Spine骨架輸出PNG幀，實時換裝視需求再評估授權與runtime；環境微動、HUD回饋由Phaser tween/CSS處理。詳細見docs/design/ANIMATION_SPEC.md。原帳號順延033、其餘路線順延；尚未採用大規模路線重排。CI待確認，使用者自行Merge。無素材上傳要求；日後上傳必列分支、目錄、檔名、連結與覆蓋/刪除規則。
 
 ## Batch 031 已合併製造與圖鑑修正
@@ -74,7 +81,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-Batch032合併且main CI/Pages成功後，依原順延路線Batch033帳號；動畫與單人場景優先等其他路線提案待使用者確認。總42批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+Batch033素材驗收、合併且main CI/Pages成功後，原路線Batch034帳號；建議優先獨立植被及踩踏動態，待使用者確認。總43批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。

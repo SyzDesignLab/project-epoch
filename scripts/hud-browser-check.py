@@ -11,6 +11,8 @@ url = f"http://127.0.0.1:{server.server_port}/"
 Path("hud-browser-results").mkdir(exist_ok=True)
 
 def enter(page):
+    terrain_loaded = set()
+    page.on("response", lambda response: terrain_loaded.add(response.url.rsplit("/",1)[-1]) if response.ok and "/assets/terrain/cretaceous/" in response.url else None)
     page.goto(url + "#/character")
     page.locator("#character-name").fill("HUD Test")
     page.get_by_role("button", name="建立角色，開始旅程").click()
@@ -19,6 +21,8 @@ def enter(page):
     expect(page.locator(".hud-attack")).to_be_enabled(timeout=20000)
     expect(page.locator(".phaser-host canvas")).to_be_visible()
     page.locator(".hud-avatar img").evaluate("(img) => img.decode()")
+    assert {"fern-ground.png", "moss-ground.png", "dirt-ground.png", "needle-litter.png"} <= terrain_loaded, terrain_loaded
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-terrain", "cretaceous")
 
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")

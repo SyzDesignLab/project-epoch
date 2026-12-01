@@ -5,7 +5,8 @@ export interface ImageAsset { readonly key: string; readonly path: string }
 export const stoneIcon: ImageAsset = { key: 'item.stone.icon', path: 'assets/icons/items/primitive/stone.png' };
 export const stoneSprites: readonly ImageAsset[] = ['a','b','c','d'].map(letter=>({key:'resource.stone.'+letter,path:'assets/sprites/resources/primitive/stone-'+letter+'.png'}));
 export const rockSprites: readonly ImageAsset[] = ['a','b'].map(letter=>({key:'obstacle.rock.'+letter,path:'assets/environments/primitive/rocks/rock-large-'+letter+'.png'}));
-export const sceneAssets = [...stoneSprites,...rockSprites];
+export const terrainAssets = ['fern-ground','moss-ground','dirt-ground','needle-litter'].map(name=>({key:'terrain.'+name,path:'assets/terrain/cretaceous/'+name+'.png'}));
+export const sceneAssets = [...stoneSprites,...rockSprites,...terrainAssets];
 export function itemIcon(id: ItemDefinitionId): ImageAsset | undefined {
   return id==='item.stone'?stoneIcon:undefined;
 }
