@@ -27,7 +27,7 @@ export function GameShell({ active, children }: { active: RouteId; children: Rea
       <main id="main-content" className="game-main" tabIndex={-1} ref={main}>
         {children}
       </main>
-      <footer className="game-footer">開發預覽 · 角色、背包與本機存檔 · 玩法開發中</footer>
+      <footer className="game-footer">開發預覽 · 角色、倉庫與本機存檔 · 玩法開發中</footer>
     </div>
   );
 }

@@ -1,0 +1,14 @@
+import {useState} from 'react';
+import {assetUrl} from '../../../data/assets';
+export function hudUrl(name:string){return assetUrl({key:'hud.'+name,path:'assets/ui/hud/'+name+'.png'});}
+export function HudArt({name,className=''}:{name:string;className?:string}){
+ const [failed,setFailed]=useState(false);
+ return failed?null:<img src={hudUrl(name)} className={'hud-art '+className} alt="" aria-hidden="true" draggable={false} onError={()=>setFailed(true)}/>;
+}
+export function HudButton({name,label,symbol,disabled,onClick,className='',expanded}:{name:string;label:string;symbol:string;disabled?:boolean;onClick:()=>void;className?:string;expanded?:boolean}){
+ const [ready,setReady]=useState(false);
+ const [failed,setFailed]=useState(false);
+ return <button type="button" className={'hud-button '+className+(ready?' hud-art-ready':'')} disabled={disabled??false} aria-label={label} title={label} aria-expanded={expanded} onClick={onClick}>
+  {!ready&&<span aria-hidden="true">{symbol}</span>}{!failed&&<img src={hudUrl(name)} alt="" aria-hidden="true" draggable={false} onLoad={()=>setReady(true)} onError={()=>{setFailed(true);setReady(false);}}/>}
+ </button>;
+}
