@@ -60,3 +60,5 @@
  .explore-map-wrap .resource-popup{top:4px;right:4px}
 }
 @media (max-width:700px) and (orientation:landscape){.epoch-hud{font-size:10px}.hud-player{width:24%}.hud-stats{gap:0}.hud-quests{top:28%;width:21%}.hud-drawer{top:49%}.hud-radar{width:13%}.hud-button{min-width:44px;min-height:44px}.hud-player-text small{font-size:.65em}}
+
+.hud-button-label{position:relative;z-index:1}.hud-settings.hud-art-ready img{filter:invert(1) drop-shadow(0 0 2px #41e5ed)}.hud-map-player{position:absolute;left:50%;top:50%;width:10%;aspect-ratio:1;z-index:2;pointer-events:none}

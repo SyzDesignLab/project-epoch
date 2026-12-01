@@ -34,13 +34,16 @@ function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:Pr
  </section>;
 }
 function MiniMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
+ const [frameLoaded,setFrameLoaded]=useState(false);
+ const [playerLoaded,setPlayerLoaded]=useState(false);
+ const heading=Math.atan2(combat.facing.x,-combat.facing.y)*180/Math.PI;
  const enemy=combat.enemy.mode==='defeated'?undefined:radarPoint(combat.position,combat.enemy.position);
- return <div className="hud-radar" aria-label="近距離小地圖，北方朝上"><HudArt name="minimap-frame"/><svg viewBox="0 0 100 100" role="img" aria-label="玩家與附近敵對生物">
+ return <div className="hud-radar" aria-label="近距離小地圖，北方朝上"><HudArt name="minimap-frame" onLoad={()=>setFrameLoaded(true)}/><svg viewBox="0 0 100 100" role="img" aria-label="玩家與附近敵對生物">
  <defs><clipPath id="hud-map-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><g clipPath="url(#hud-map-clip)"><circle cx="50" cy="50" r="44" fill="#10292e" fillOpacity=".72"/>{[15,30,44].map(n=><circle key={n} cx="50" cy="50" r={n} fill="none" stroke="#3595a1" strokeWidth=".35"/>)}<path d="M6 50H94M50 6V94" stroke="#3595a1" strokeWidth=".35"/>
  {map.obstacles.map((o,i)=>{const x=50+(o.x-combat.position.x)/HUD_RANGE.minimap*44,y=50+(o.y-combat.position.y)/HUD_RANGE.minimap*44;return <circle key={i} cx={x} cy={y} r={o.radius/HUD_RANGE.minimap*44} fill="#718b83" opacity=".65"/>;})}
  {enemy&&<circle cx={enemy.x} cy={enemy.y} r="2.8" fill={HUD_MARKER_COLORS.hostile}/>}
- <path d="M50 45L46.8 54L50 52L53.2 54Z" fill="#73ffff" transform={'rotate('+(Math.atan2(combat.facing.x,-combat.facing.y)*180/Math.PI)+' 50 50)'}/></g>
- <g fill="#dceef5" fontSize="6" textAnchor="middle"><text x="50" y="6">N</text><text x="50" y="99">S</text><text x="4" y="52">W</text><text x="96" y="52">E</text></g></svg></div>;
+ {!playerLoaded&&<path d="M50 45L46.8 54L50 52L53.2 54Z" fill="#73ffff" transform={'rotate('+heading+' 50 50)'}/>}</g>
+ {!frameLoaded&&<g fill="#dceef5" fontSize="6" textAnchor="middle"><text x="50" y="6">N</text><text x="50" y="99">S</text><text x="4" y="52">W</text><text x="96" y="52">E</text></g>}</svg><span className="hud-map-player" style={{transform:'translate(-50%,-50%) rotate('+heading+'deg)'}}><HudArt name="map-player" onLoad={()=>setPlayerLoaded(true)}/></span></div>;
 }
 function QuestHud({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave>}){
  const [open,setOpen]=useState(true);

@@ -1,3 +1,6 @@
+import process from 'node:process';
+import console from 'node:console';
+import {Buffer} from 'node:buffer';
 import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {inflateRawSync} from 'node:zlib';
