@@ -153,7 +153,7 @@ describe('automatic expedition quickbar allocation',()=>{
   expect(base.inventory).toEqual([]);
  });
  it('does not replace a full bar and preserves manual move/clear semantics',()=>{
-  const full=[...gameCatalog.items.keys()].slice(0,10);
+  const full=[...gameCatalog.items.values()].slice(0,10).map(item=>item.id);
   expect(autoFillQuickbar(full,['item.fern_shoot'])).toEqual(full);
   const next=autoFillQuickbar(quickbarSlots(base),['item.stone']);
   expect(setSessionQuickbarSlot(next,2,'item.stone').slice(0,3)).toEqual([null,null,'item.stone']);
