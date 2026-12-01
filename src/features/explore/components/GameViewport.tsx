@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { routeHref } from '../../../app/navigation';
 import { SPAWN_POINT, type WorldPoint } from '../../../game/config/dimensions';
 import { directionFromKey, type Direction } from '../../../game/systems/movement';
+import { combinedDirections } from '../../../game/systems/joystick';
+import { quickbarIndexFromKey } from '../../../core/hud/preferences';
 import { nearestResource } from '../../../game/systems/gathering';
 import { newMapSeed } from '../../../game/maps/primitiveMap';
 import { generateEraMap, mapEra } from '../../../game/maps/eraMap';
@@ -35,13 +37,18 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const [combat, setCombat] = useState<CombatState | null>(null);
   const held = useRef(new Map<string, Direction>());
   const stick = useRef<readonly Direction[]>([]);
+  const [inputDirections,setInputDirections]=useState<readonly Direction[]>([]);
+  const [activeSlot,setActiveSlot]=useState(0);
+  const [drawerOpen,setDrawerOpen]=useState(true);
+  const syncDirections=useCallback(()=>{const next=combinedDirections(held.current.values(),stick.current);setInputDirections(old=>old.length===next.length&&old.every((d,i)=>d===next[i])?old:next);},[]);
+  const clearInput=useCallback(()=>{held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;syncDirections();},[syncDirections]);
   const position = useRef<WorldPoint>(SPAWN_POINT);
   const root = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [error, setError] = useState('');
   const [modal,setModalState]=useState<HudWindow>(null);
   const modalRef=useRef<HudWindow>(null);
-  function setModal(next:HudWindow){modalRef.current=next;held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;setModalState(next);if(next===null)window.requestAnimationFrame(()=>{if(!modalRef.current)root.current?.focus({preventScroll:true});});}
+  function setModal(next:HudWindow){modalRef.current=next;clearInput();setModalState(next);if(next===null)window.requestAnimationFrame(()=>{if(!modalRef.current)root.current?.focus({preventScroll:true});});}
   const [point, setPoint] = useState<WorldPoint | null>(null);
   const [nearbyId, setNearbyId] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -53,7 +60,8 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const gatheredIds = expedition.gathered;
   const nearby = map.resources.find((node) => node.id === nearbyId && !gatheredIds?.includes(node.id));
   const canGather = alive && status === 'ready' && !save.busy && state?.civilization.currentEra === mapEra(map) && Boolean(nearby);
-  const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = modalRef.current?[]:directions; }, []);
+  const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = modalRef.current?[]:directions; syncDirections(); }, [syncDirections]);
+  useEffect(()=>{if(status==='ready'&&!modalRef.current)root.current?.focus({preventScroll:true});},[status]);
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => { if (!committedRef.current && (expeditionRef.current.gathered.length || expeditionRef.current.enemyDefeated || masteryKeys.some(key => (combatRef.current?.mastery[key] ?? initialMastery[key]) > initialMastery[key]))) { event.preventDefault(); event.returnValue = ''; } };
@@ -61,11 +69,10 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     return () => window.removeEventListener('beforeunload', warn);
   }, [initialMastery]);
   useEffect(() => {
-    const clear = () => { held.current.clear(); stick.current = []; actionQueue.current.clear(); soloCtrl.current = null; };
-    window.addEventListener('blur', clear);
-    document.addEventListener('visibilitychange', clear);
-    return () => { window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', clear); clear(); };
-  }, []);
+    window.addEventListener('blur', clearInput);
+    document.addEventListener('visibilitychange', clearInput);
+    return () => { window.removeEventListener('blur', clearInput); document.removeEventListener('visibilitychange', clearInput); };
+  }, [clearInput]);
 
   useEffect(() => {
     const container = root.current;
@@ -96,10 +103,10 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
             expeditionRef.current=updated; setExpedition(updated);
             for(const line of enemyLoot(map)) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity,line.id);
           }
-          if(next.health.current===0) { outcomeRef.current='defeated'; setOutcome('defeated'); }
+          if(next.health.current===0) { outcomeRef.current='defeated'; clearInput(); setOutcome('defeated'); }
         },
         onEnemyMode: () => {},
-        readDirections: () => new Set([...held.current.values(), ...stick.current]),
+        readDirections: () => new Set(combinedDirections(held.current.values(),stick.current)),
         readGathered: () => expeditionRef.current.gathered,
         onPosition: (next) => { if (active) position.current = next; },
         onNearby: (id) => { if (active) setNearbyId(id); },
@@ -117,14 +124,14 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       game?.destroy(true);
       host.remove();
     };
-  }, [attempt, playerName, notify, map]);
+  }, [attempt, playerName, notify, map, clearInput]);
 
   function act(action: CombatAction) { if (status === 'ready' && alive && !outcomeRef.current && !modalRef.current) actionQueue.current.add(action); }
   function withdraw() {
     if (status!=='ready' || outcomeRef.current || modalRef.current || !combatRef.current) return;
     if (!window.confirm('確定撤離？本次探索將結束並進入結算。')) return;
     outcomeRef.current='withdrawn'; setOutcome('withdrawn');
-    held.current.clear(); stick.current=[]; actionQueue.current.clear();
+    clearInput();
   }
   async function settle() {
     const result=outcomeRef.current, snapshot=combatRef.current;
@@ -147,30 +154,33 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
 
   return (
     <div className="explore-viewport" onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) { held.current.clear(); stick.current = []; actionQueue.current.clear(); soloCtrl.current = null; }
+      if (!event.currentTarget.contains(event.relatedTarget)) clearInput();
     }} onKeyDown={(event) => {
-      if(modalRef.current || (event.target!==root.current && !(event.target instanceof HTMLElement && event.target.closest('.virtual-joystick')))) return;
+      if(modalRef.current || outcomeRef.current || status!=='ready' || event.defaultPrevented || (event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable="true"],dialog'))) return;
       if (event.key === 'Control') {
-        if (!event.repeat && event.target === root.current && !event.altKey && !event.metaKey && !event.shiftKey) soloCtrl.current = soloCtrl.current ? null : event.code;
+        if (!event.repeat && !event.altKey && !event.metaKey && !event.shiftKey) soloCtrl.current = soloCtrl.current ? null : event.code;
         return;
       }
       soloCtrl.current = null;
       if (outcomeRef.current || status !== 'ready' || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key.toLowerCase() === 'e') { event.preventDefault(); if (!event.repeat) gather(); return; }
+      const slot=quickbarIndexFromKey(event.key);
+      if(slot!==undefined){event.preventDefault();if(!event.repeat){setActiveSlot(slot);setDrawerOpen(true);}return;}
       const direction = directionFromKey(event.key);
       if (!direction) return;
       event.preventDefault();
       held.current.set('key:' + event.code, direction);
+      syncDirections();
     }} onKeyUp={(event) => {
       if(modalRef.current)return;
       if (event.key === 'Control') { if (soloCtrl.current === event.code) act('dodge'); soloCtrl.current = null; return; }
-      if (directionFromKey(event.key)) { event.preventDefault(); held.current.delete('key:' + event.code); }
+      if (held.current.delete('key:' + event.code)) { event.preventDefault(); syncDirections(); }
     }}>
       <small className="muted">地圖種子：{map.seed.toString(16).padStart(8,'0')}</small>
       <div className="explore-map-wrap">
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集'} />
       {!outcome && status === 'ready' && nearby && !modal && <ResourcePopup node={nearby} />}
-      {!outcome&&state&&<ExplorationHud state={state} save={save} combat={combat??startCombat(state.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} modal={modal} setModal={setModal} onDirections={onDirections} act={act} gather={gather} withdraw={withdraw}/>}
+      {!outcome&&state&&<ExplorationHud state={state} save={save} combat={combat??startCombat(state.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} act={act} gather={gather} withdraw={withdraw}/>}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { if (!window.confirm('重新載入將清除本次未結算成果，確定？')) return; const fresh=startExpedition(expeditionRef.current.playerId,map); expeditionRef.current=fresh;setExpedition(fresh); combatRef.current=null;setCombat(null);setStatus('loading');setError('');setPoint(null);setNearbyId(null);setAttempt(value=>value+1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
@@ -180,7 +190,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}
       {point && <small className="muted">檢視座標 X {point.x} / Y {point.y}</small>}
-      <p className="muted">拖曳搖桿移動；電腦點擊畫布後使用 WASD／方向鍵，靠近資源按 E 或採集按鈕；滑鼠左鍵攻擊、單按 Ctrl（放開觸發）閃避。請撤離或戰敗結算後再離開；直接刷新或瀏覽器返回可能失去未結算進度。</p>
+      <p className="muted">拖曳搖桿移動；電腦使用 WASD／方向鍵（搖桿同步）、1～0 選取快捷欄，靠近資源按 E 或採集按鈕；滑鼠左鍵攻擊、單按 Ctrl（放開觸發）閃避。請撤離或戰敗結算後再離開；直接刷新或瀏覽器返回可能失去未結算進度。</p>
     </div>
   );
 }

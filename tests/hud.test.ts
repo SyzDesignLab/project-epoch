@@ -1,3 +1,4 @@
+import {quickbarIndexFromKey} from '../src/core/hud/preferences';
 import {describe,it,expect} from 'vitest';
 import {createInitialGameState} from '../src/core/model/gameState';
 import {gameCatalog} from '../src/data/catalog';
@@ -57,5 +58,12 @@ describe('HUD proximity and minimap',()=>{
   expect(radarPoint(p,{x:340,y:100})).toEqual({x:94,y:50});
   expect(radarPoint(p,{x:341,y:100})).toBeUndefined();
   expect(HUD_MARKER_COLORS).toEqual({hostile:'#ff405d',neutral:'#5ee778',npc:'#b270f3'});
+ });
+});
+
+describe('quickbar keyboard selection',()=>{
+ it('maps 1–0 to ten slots in order and rejects non-digits',()=>{
+  expect('1234567890'.split('').map(quickbarIndexFromKey)).toEqual([0,1,2,3,4,5,6,7,8,9]);
+  for(const key of ['','10','w','ArrowUp',' ','!','F1'])expect(quickbarIndexFromKey(key)).toBeUndefined();
  });
 });

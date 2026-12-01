@@ -55,8 +55,7 @@ function QuestHud({state,save}:{state:GameState;save:ReturnType<typeof useLocalS
  <details><summary>管理釘選</summary>{(state.quests??[]).map(q=><button type="button" key={q.id} aria-pressed={pins.includes(q.id)} disabled={save.busy||(!pins.includes(q.id)&&pins.length>=QUEST_PIN_LIMIT)} onClick={()=>void save.mutateState(s=>toggleQuestPin(s,q.id),'任務釘選已保存。')}>{pins.includes(q.id)?'取消':'釘選'} {findQuest(q.id)?.title}</button>)}{!state.quests?.length&&<small>請先與據點 NPC 交談並接受任務。</small>}</details>
  </div></div><div className="hud-quest-bottom"><HudArt name="quest-bottom"/></div></>}</section>;
 }
-export function ExplorationHud({state,save,combat,map,expedition,ready,canGather,modal,setModal,onDirections,act,gather,withdraw}:{state:GameState;save:ReturnType<typeof useLocalSave>;combat:CombatState;map:PrimitiveMap;expedition:Expedition;ready:boolean;canGather:boolean;modal:HudWindow;setModal:(v:HudWindow)=>void;onDirections:(d:readonly Direction[])=>void;act:(a:CombatAction)=>void;gather:()=>void;withdraw:()=>void}){
- const [drawer,setDrawer]=useState(true);
+export function ExplorationHud({state,save,combat,map,expedition,ready,canGather,modal,setModal,onDirections,inputDirections,activeSlot,setActiveSlot,drawerOpen,setDrawerOpen,act,gather,withdraw}:{state:GameState;save:ReturnType<typeof useLocalSave>;combat:CombatState;map:PrimitiveMap;expedition:Expedition;ready:boolean;canGather:boolean;modal:HudWindow;setModal:(v:HudWindow)=>void;onDirections:(d:readonly Direction[])=>void;inputDirections:readonly Direction[];activeSlot:number;setActiveSlot:(i:number)=>void;drawerOpen:boolean;setDrawerOpen:(v:boolean)=>void;act:(a:CombatAction)=>void;gather:()=>void;withdraw:()=>void}){
  const [touch,setTouch]=useState(true);
  const [selected,setSelected]=useState<ItemDefinitionId|null>(null);
  const loot=expeditionLoot(expedition),slots=quickbarSlots(state);
@@ -64,22 +63,26 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
  const mode=combat.enemy.mode;
  const blocked=!ready||modal!==null;
  const openBag=(id:ItemDefinitionId|null)=>{setSelected(id);setModal('backpack');};
+ const activeId=slots[activeSlot]??null;
+ const activeItem=activeId?gameCatalog.items.get(activeId):undefined;
+ const activeQuantity=loot.find(line=>line.id===activeId)?.quantity??0;
+ const selectSlot=(index:number,id:ItemDefinitionId|null)=>{setActiveSlot(index);if(id===null)openBag(null);};
  return <div className="epoch-hud">
   <PlayerHud state={state} combat={combat} map={map}/>
   <MiniMap map={map} combat={combat}/>
   <HudButton name="settings-button" symbol="⚙" label="設定（暫停遊戲）" className="hud-settings" onClick={()=>setModal('settings')}/>
   <QuestHud state={state} save={save}/>
   {target&&<section className={'hud-creature '+(mode==='chase'?'hud-danger':'hud-alert')} aria-label="附近生物資訊"><HudArt key={mode==='chase'?'danger':'alert'} name={mode==='chase'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small>Lv. {map.enemy.level} / {mode==='chase'?'敵對中':mode==='return'?'返回領地':'警戒中'}</small></section>}
-  <button type="button" className="hud-tab" aria-expanded={drawer} onClick={()=>setDrawer(!drawer)}>{drawer?'快捷欄 ◀':'快捷欄 ▶'}</button>
-  {drawer&&<div className="hud-drawer"><HudArt name="hotbar-frame"/><div className="hud-slots" aria-label="十格快捷欄">{slots.map((id,i)=>{
+  <button type="button" className="hud-tab" aria-expanded={drawerOpen} onClick={()=>setDrawerOpen(!drawerOpen)}>{drawerOpen?'快捷欄 ◀':'快捷欄 ▶'}</button>
+  {drawerOpen&&<div className="hud-drawer"><div className="hud-quickbar-summary" aria-label="目前選取物品"><span>{(activeSlot+1)%10} · {activeItem?activeItem.name+' ×'+activeQuantity:'空白快捷格'}</span><button type="button" onClick={()=>openBag(activeId)}>{activeItem?'查看／設定':'設定物品'}</button></div><HudArt name="hotbar-frame"/><div className="hud-slots" aria-label="十格快捷欄">{slots.map((id,i)=>{
    const qty=loot.find(line=>line.id===id)?.quantity??0;
-   return <button key={i} type="button" className="hud-slot" aria-label={'快捷欄 '+(i+1)+' '+(id?gameCatalog.items.get(id)?.name:'空白')} onClick={()=>openBag(id)}><HudArt name={id&&qty>0?'slot-selected':'slot-idle'}/><small>{(i+1)%10}</small>{id&&<><ItemIcon id={id} size={22}/><span>{qty}</span></>}</button>;
+   return <button key={i} type="button" className={'hud-slot'+(i===activeSlot?' hud-slot-active':'')+(id&&qty===0?' hud-slot-unavailable':'')} aria-pressed={i===activeSlot} aria-label={'快捷欄 '+((i+1)%10)+' '+(id?gameCatalog.items.get(id)?.name+'，本次持有 '+qty:'空白，點擊設定')} title={id?gameCatalog.items.get(id)?.name+' ×'+qty:'點擊設定此格'} onClick={()=>selectSlot(i,id)}><HudArt key={i===activeSlot?'selected':'idle'} name={i===activeSlot?'slot-selected':'slot-idle'}/><small>{(i+1)%10}</small>{id&&<><ItemIcon id={id} size={22}/><span>{qty}</span></>}</button>;
   })}</div></div>}
   <HudButton name="backpack-button" symbol="▣" label="探索背包" className="hud-backpack" onClick={()=>openBag(null)}/>
   <HudButton name="withdraw-button" symbol="撤離" label="撤離並結算" className="hud-withdraw" disabled={blocked} onClick={withdraw}/>
-  {touch&&<div className="hud-touch"><HudButton name="attack-button" symbol="⚔" label="攻擊" className="hud-attack" disabled={blocked} onClick={()=>act('attack')}/><HudButton name="dodge-button" symbol="≪" label="閃避" className="hud-dodge" disabled={blocked} onClick={()=>act('dodge')}/><HudButton name="interact-button" symbol="✋" label="採集／情境互動" className="hud-interact" disabled={blocked||!canGather} onClick={gather}/><div className="hud-joystick"><VirtualJoystick disabled={blocked} onDirections={onDirections}/></div></div>}
+  {touch&&<div className="hud-touch"><HudButton name="attack-button" symbol="⚔" label="攻擊" className="hud-attack" disabled={blocked} onClick={()=>act('attack')}/><HudButton name="dodge-button" symbol="≪" label="閃避" className="hud-dodge" disabled={blocked} onClick={()=>act('dodge')}/><HudButton name="interact-button" symbol="✋" label="採集／情境互動" className="hud-interact" disabled={blocked||!canGather} onClick={gather}/><div className="hud-joystick"><VirtualJoystick disabled={blocked} onDirections={onDirections} directions={inputDirections}/></div></div>}
   <div className="hud-decor-left"><HudArt name="screen-bottom-left"/></div><div className="hud-decor-right"><HudArt name="screen-bottom-right"/></div>
-  {modal==='settings'&&<HudModal title="遊戲已暫停" close={()=>setModal(null)}><p>探索中的移動、戰鬥及敵人活動已暫停。</p><label><input type="checkbox" checked={touch} onChange={e=>setTouch(e.target.checked)}/> 顯示觸控操作按鍵（電腦可關閉）</label><p>電腦操作：WASD / 方向鍵移動、滑鼠左鍵攻擊、單按 Ctrl 閃避、E 採集。</p><button className="character-primary" type="button" onClick={()=>setModal(null)}>繼續遊戲</button></HudModal>}
-  {modal==='backpack'&&<HudModal title="探索背包" close={()=>setModal(null)}><ExpeditionBackpack state={state} save={save} loot={loot} selected={selected} onSelect={setSelected}/></HudModal>}
+  {modal==='settings'&&<HudModal title="遊戲已暫停" close={()=>setModal(null)}><p>探索中的移動、戰鬥及敵人活動已暫停。</p><label><input type="checkbox" checked={touch} onChange={e=>setTouch(e.target.checked)}/> 顯示觸控操作按鍵（電腦可關閉）</label><p>電腦操作：WASD / 方向鍵移動、滑鼠左鍵攻擊、單按 Ctrl 閃避、E 採集、1～0 選取快捷欄。</p><button className="character-primary" type="button" onClick={()=>setModal(null)}>繼續遊戲</button></HudModal>}
+  {modal==='backpack'&&<HudModal title="探索背包" close={()=>setModal(null)}><ExpeditionBackpack state={state} save={save} loot={loot} selected={selected} onSelect={setSelected} initialIndex={activeSlot}/></HudModal>}
  </div>;
 }

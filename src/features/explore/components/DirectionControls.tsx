@@ -1,19 +1,17 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, type PointerEvent } from 'react';
 import { HudArt } from './HudArt';
-import { sampleJoystick } from '../../../game/systems/joystick';
+import { joystickOffset, sampleJoystick } from '../../../game/systems/joystick';
 import type { Direction } from '../../../game/systems/movement';
 
-const CENTER = { x: 0, y: 0 };
-
-export function VirtualJoystick({ disabled, onDirections }: {
+export function VirtualJoystick({ disabled, onDirections, directions=[] }: {
   disabled: boolean;
   onDirections: (directions: readonly Direction[]) => void;
+  directions?: readonly Direction[];
 }) {
   const pointer = useRef<number | null>(null);
-  const [offset, setOffset] = useState(CENTER);
+  const offset=joystickOffset(disabled?[]:directions);
   const reset = useCallback(() => {
     pointer.current = null;
-    setOffset(CENTER);
     onDirections([]);
   }, [onDirections]);
 
@@ -34,7 +32,6 @@ export function VirtualJoystick({ disabled, onDirections }: {
     const radius = Math.min(bounds.width, bounds.height) * 0.30;
     const sample = sampleJoystick((event.clientX - bounds.left - bounds.width / 2) / radius,
       (event.clientY - bounds.top - bounds.height / 2) / radius);
-    setOffset({ x: sample.x * 30, y: sample.y * 30 });
     onDirections(sample.directions);
   }
 

@@ -45,8 +45,6 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     for (let y = 0; y <= WORLD_HEIGHT; y += GRID_SIZE) {
       grid.lineBetween(0, y, WORLD_WIDTH, y);
     }
-    grid.lineStyle(3, 0x8de9df, 0.55);
-    grid.strokeRect(8, 8, WORLD_WIDTH - 16, WORLD_HEIGHT - 16);
     const terrain = this.add.graphics();
     terrain.fillStyle(ancient?0x66535a:0x294238, 1);
     for (const [index, { x, y, radius }] of this.bridge.map.obstacles.entries()) {
