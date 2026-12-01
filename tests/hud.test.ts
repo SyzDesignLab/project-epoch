@@ -1,4 +1,4 @@
-import {quickbarIndexFromKey} from '../src/core/hud/preferences';
+import {heldQuickbarItem,quickbarIndexFromKey,stepQuickbar} from '../src/core/hud/preferences';
 import {describe,it,expect} from 'vitest';
 import {createInitialGameState} from '../src/core/model/gameState';
 import {gameCatalog} from '../src/data/catalog';
@@ -65,5 +65,27 @@ describe('quickbar keyboard selection',()=>{
  it('maps 1–0 to ten slots in order and rejects non-digits',()=>{
   expect('1234567890'.split('').map(quickbarIndexFromKey)).toEqual([0,1,2,3,4,5,6,7,8,9]);
   for(const key of ['','10','w','ArrowUp',' ','!','F1'])expect(quickbarIndexFromKey(key)).toBeUndefined();
+ });
+});
+
+describe('quickbar scrolling and held selection',()=>{
+ it('cycles forward and backward through all ten slots without changing ownership',()=>{
+  expect(stepQuickbar(0,-1)).toBe(9);
+  expect(stepQuickbar(9,1)).toBe(0);
+  expect(stepQuickbar(3,120)).toBe(4);
+  expect(stepQuickbar(3,-0.5)).toBe(2);
+  expect(stepQuickbar(3,0)).toBe(3);
+  expect(stepQuickbar(3,NaN)).toBe(3);
+ });
+ it('holds only a currently owned item and empty/unavailable slots clear the hand',()=>{
+  const state=assignQuickbar(base,gameCatalog,2,'item.stone');
+  const loot=[{id:'item.stone' as const,quantity:4}];
+  expect(heldQuickbarItem(state,2,loot)).toBe('item.stone');
+  expect(heldQuickbarItem(state,0,loot)).toBeNull();
+  expect(heldQuickbarItem(state,2,[])).toBeNull();
+  expect(heldQuickbarItem(state,2,[{id:'item.stone',quantity:0}])).toBeNull();
+  expect(heldQuickbarItem(state,10,loot)).toBeNull();
+  expect(state.inventory).toBe(base.inventory);
+  expect(loot[0]?.quantity).toBe(4);
  });
 });
