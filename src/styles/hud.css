@@ -14,9 +14,9 @@
 .hud-player-collapsed .hud-player-backdrop{clip-path:inset(0 0 60% 0)}
 .hud-player-heading{position:absolute;left:0;top:-3.3%;width:56%;aspect-ratio:1280/531;display:block;padding:0;border:0;background:transparent;color:#eaf7ff;text-align:left;cursor:pointer;z-index:2}
 .hud-player-heading:not(:has(>.hud-image-loaded)){background:#14242e;border:1px solid #54c5d8}
-.hud-avatar{position:absolute;left:5.8%;top:50%;transform:translateY(-50%);width:28%;aspect-ratio:499/452;display:grid;place-items:center;color:#8feeff;font-size:1.7em}
+.hud-avatar{position:absolute;left:7.4%;top:50%;transform:translateY(-50%);height:55%;width:auto;max-width:26%;aspect-ratio:499/452;display:grid;place-items:center;color:#8feeff;font-size:1.7em;box-sizing:border-box;overflow:hidden}
 .hud-avatar::before{content:"";position:absolute;inset:1%;background:#203039;clip-path:polygon(0 11%,11% 0,89% 0,100% 11%,100% 89%,89% 100%,11% 100%,0 89%);pointer-events:none}
-.hud-avatar>.hud-art{z-index:1}
+.hud-avatar>.hud-art{z-index:1;display:block;object-fit:contain;width:100%;height:100%}
 .hud-avatar-placeholder{position:relative;z-index:2;opacity:.6}
 .hud-text-lines{left:40%;top:35%;width:49%;height:auto;aspect-ratio:512/120}
 .hud-player-text{position:absolute;left:40%;top:14%;width:49%;height:68%;display:grid;grid-template-rows:30% 42% 28%;align-items:center;overflow:hidden;font-size:.84em}
@@ -102,7 +102,11 @@
 .hud-held-item{position:absolute;transform:translate(35%,-105%);width:clamp(14px,2.4cqw,30px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none;z-index:1;color:#d5f8ff;text-shadow:0 1px 3px #000;background:#13242db0;border-radius:4px}
 .hud-held-item .game-item-icon{width:100%;height:100%;object-fit:contain}
 .hud-interact-idle:not(:disabled){opacity:.78}
-.hud-interaction-flash{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#d9fff2a6 5%,#67ff9b99 45%,#7cffb600 72%);box-shadow:0 0 12px 3px #8dffc3;z-index:2;animation:hud-interact-pulse 230ms ease-out both}
-@keyframes hud-interact-pulse{0%{opacity:1;transform:scale(.92)}30%{opacity:.9;transform:scale(1.05)}100%{opacity:0;transform:scale(1.12)}}
+.hud-interaction-flash{position:absolute;inset:0;border-radius:50%;pointer-events:none;--pulse-color:#8dffc3;background:radial-gradient(circle,#ffffffb3 5%,var(--pulse-color) 38%,transparent 72%);box-shadow:0 0 16px 4px var(--pulse-color);z-index:5;animation:hud-interact-pulse 420ms ease-out both}
+.hud-attack .hud-interaction-flash{--pulse-color:#ff557a}
+.hud-dodge .hud-interaction-flash{--pulse-color:#bc80ff}
+.hud-interact .hud-interaction-flash{--pulse-color:#8dffc3}
+.hud-button:has(.hud-interaction-flash:active){filter:brightness(1.25)}
+@keyframes hud-interact-pulse{0%,35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.hud-interaction-flash{animation-name:hud-interact-fade}}
 @keyframes hud-interact-fade{from{opacity:1}to{opacity:0}}

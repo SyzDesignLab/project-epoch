@@ -43,6 +43,8 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const [activeSlot,setActiveSlot]=useState(0);
   const [drawerOpen,setDrawerOpen]=useState(true);
   const [interactionPulse,setInteractionPulse]=useState(0);
+  const [attackPulse,setAttackPulse]=useState(0);
+  const [dodgePulse,setDodgePulse]=useState(0);
   const wheelArea=useRef<HTMLDivElement>(null);
   const syncDirections=useCallback(()=>{const next=combinedDirections(held.current.values(),stick.current);setInputDirections(old=>old.length===next.length&&old.every((d,i)=>d===next[i])?old:next);},[]);
   const clearInput=useCallback(()=>{held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;syncDirections();},[syncDirections]);
@@ -69,22 +71,24 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = modalRef.current?[]:directions; syncDirections(); }, [syncDirections]);
   useEffect(()=>{if(status==='ready'&&!modalRef.current)root.current?.focus({preventScroll:true});},[status]);
   useEffect(()=>{
-    const area=wheelArea.current;
-    if(!area)return;
     let lastStep=-Infinity;
     function wheel(event:WheelEvent){
-      if(status!=='ready'||outcomeRef.current||modalRef.current||event.ctrlKey||event.metaKey||event.altKey||event.defaultPrevented||!Number.isFinite(event.deltaY)||event.deltaY===0||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
-      if(event.target instanceof Element&&event.target.closest('dialog,.hud-quest-body,input,select,textarea,[contenteditable="true"]'))return;
-      if(!event.cancelable)return;
-      event.preventDefault();
+      const area=wheelArea.current;
+      if(!area||!(event.target instanceof Element)||!area.contains(event.target))return;
+      if(status!=='ready'||outcomeRef.current||modalRef.current||event.ctrlKey||event.metaKey||event.altKey||!Number.isFinite(event.deltaY)||event.deltaY===0||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
+      if(event.target.closest('dialog,.hud-quest-body,input,select,textarea,[contenteditable="true"]'))return;
+      // Capture before Phaser's canvas listener; non-cancelable continuation events
+      // still select slots. Never use defaultPrevented as an input eligibility gate.
+      if(event.cancelable)event.preventDefault();
+      event.stopPropagation();
       const now=performance.now();
-      if(now-lastStep<90)return;
+      if(now-lastStep<65)return;
       lastStep=now;
       setActiveSlot(index=>stepQuickbar(index,event.deltaY));
       setDrawerOpen(true);
     }
-    area.addEventListener('wheel',wheel,{passive:false});
-    return ()=>area.removeEventListener('wheel',wheel);
+    window.addEventListener('wheel',wheel,{capture:true,passive:false});
+    return ()=>window.removeEventListener('wheel',wheel,true);
   },[status]);
 
   useEffect(() => {
@@ -150,7 +154,14 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     };
   }, [attempt, playerName, notify, map, clearInput]);
 
-  function act(action: CombatAction) { if (status === 'ready' && alive && !outcomeRef.current && !modalRef.current) actionQueue.current.add(action); }
+  function act(action: CombatAction) {
+    if(status!=='ready'||!alive||outcomeRef.current||modalRef.current)return;
+    actionQueue.current.add(action);
+    // Feedback acknowledges input, including attacks/dodges still on cooldown.
+    if(action==='attack')setAttackPulse(value=>value+1);
+    else setDodgePulse(value=>value+1);
+    setInteractionPulse(value=>value+1);
+  }
   function withdraw() {
     if (status!=='ready' || outcomeRef.current || modalRef.current || !combatRef.current) return;
     if (!window.confirm('確定撤離？本次探索將結束並進入結算。')) return;
@@ -207,7 +218,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集'} />
       {!outcome&&combat&&heldId&&heldItem&&<span className="hud-held-item" style={{left:(combat.position.x/WORLD_WIDTH*100)+'%',top:(combat.position.y/WORLD_WIDTH*100)+'cqw'}} role="img" aria-label={'手持：'+heldItem.name}><ItemIcon id={heldId} fallback={categoryIcons[heldItem.category]} size={24}/></span>}
       {!outcome && status === 'ready' && nearby && !modal && <ResourcePopup node={nearby} />}
-      {!outcome&&state&&<ExplorationHud state={state} save={save} combat={combat??startCombat(state.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} act={act} gather={gather} withdraw={withdraw}/>}
+      {!outcome&&state&&<ExplorationHud state={state} save={save} combat={combat??startCombat(state.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} attackPulse={attackPulse} dodgePulse={dodgePulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} act={act} gather={gather} withdraw={withdraw}/>}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { if (!window.confirm('重新載入將清除本次未結算成果，確定？')) return; const fresh=startExpedition(expeditionRef.current.playerId,map); expeditionRef.current=fresh;setExpedition(fresh); combatRef.current=null;setCombat(null);setStatus('loading');setError('');setPoint(null);setNearbyId(null);setAttempt(value=>value+1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
