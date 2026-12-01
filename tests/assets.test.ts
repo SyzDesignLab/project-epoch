@@ -1,5 +1,5 @@
 import { describe,it,expect } from 'vitest';
-import { assetUrl, assetVariant, fitImage, itemIcon, stoneIcon, stoneSprites, rockSprites, sceneAssets } from '../src/data/assets';
+import { assetUrl, assetVariant, fitImage, itemIcon, stoneIcon, stoneSprites, rockSprites, terrainAssets, sceneAssets } from '../src/data/assets';
 describe('stone artwork registry',()=>{
   it('maps only stone to its icon and leaves unprovided items on fallback',()=>{
     expect(itemIcon('item.stone')).toEqual(stoneIcon);
@@ -11,8 +11,11 @@ describe('stone artwork registry',()=>{
     expect(assetUrl(stoneIcon,'/project-epoch/')).toBe('/project-epoch/assets/icons/items/primitive/stone.png');
     expect(assetUrl(stoneIcon,'/')).toBe('/assets/icons/items/primitive/stone.png');
   });
-  it('has six unique scene textures and deterministic visual variants',()=>{
-    expect(new Set(sceneAssets.map(x=>x.key)).size).toBe(6);
+  it('has ten unique scene textures and deterministic visual variants',()=>{
+    expect(sceneAssets).toHaveLength(10);
+    expect(new Set(sceneAssets.map(x=>x.key)).size).toBe(10);
+    expect(new Set(sceneAssets.map(x=>x.path)).size).toBe(10);
+    expect(terrainAssets.map(x=>x.path)).toEqual(['fern-ground','moss-ground','dirt-ground','needle-litter'].map(name=>'assets/terrain/cretaceous/'+name+'.png'));
     expect(stoneSprites).toHaveLength(4);
     expect(rockSprites).toHaveLength(2);
     expect(assetVariant(stoneSprites,123,'resource.primitive_stone_1')).toEqual(assetVariant(stoneSprites,123,'resource.primitive_stone_1'));
