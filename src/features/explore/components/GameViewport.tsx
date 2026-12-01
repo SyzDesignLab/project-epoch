@@ -41,7 +41,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const [error, setError] = useState('');
   const [modal,setModalState]=useState<HudWindow>(null);
   const modalRef=useRef<HudWindow>(null);
-  function setModal(next:HudWindow){modalRef.current=next;held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;setModalState(next);if(next===null)root.current?.focus({preventScroll:true});}
+  function setModal(next:HudWindow){modalRef.current=next;held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;setModalState(next);if(next===null)window.requestAnimationFrame(()=>{if(!modalRef.current)root.current?.focus({preventScroll:true});});}
   const [point, setPoint] = useState<WorldPoint | null>(null);
   const [nearbyId, setNearbyId] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
