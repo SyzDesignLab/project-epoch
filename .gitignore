@@ -8,3 +8,6 @@ coverage/
 
 # Generated from the verified user HUD archive
 /public/assets/ui/hud/*.png
+
+# Generated from the verified terrain archive
+/public/assets/terrain/cretaceous/*.png

@@ -22,6 +22,7 @@ jobs:
       - run: sha256sum -c docs/assets/stone-sha256.txt
 
       - run: npm run hud:verify
+      - run: npm run terrain:verify
       - name: Install Chromium regression test runner
         run: |
           python -m venv "$RUNNER_TEMP/hud-browser"

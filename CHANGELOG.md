@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.32 — Batch 032 primitive forage (proposed)
+## 0.0.33 — Batch 033 Cretaceous terrain (proposed)
+
+- 四種地表貼圖、種子道路合成、驗證匯入與回歸檢查。
+- 待素材上傳及CI，未改玩法。
+
+## 0.0.32 — Batch 032 primitive forage (merged)
 
 - 遠骨漿果更名，新增可採集蕨類嫩芽與圖鑑紀錄；動畫規格提案。
 - 不變更既有物品ID，無新素材，CI待確認。
