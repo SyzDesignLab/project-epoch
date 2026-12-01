@@ -1,12 +1,13 @@
 import { primitiveEnemy, type EnemyDefinition } from '../../data/enemies';
 import { primitiveResources, type ResourceNode } from '../../data/resourceNodes';
-import { SPAWN_POINT, type WorldPoint } from '../config/dimensions';
+import { SPAWN_POINT, CRETACEOUS_BOUNDS, type WorldBounds, type WorldPoint } from '../config/dimensions';
 import { primitiveObstacles, PLAYER_RADIUS, type Obstacle } from '../config/primitiveTerrain';
 import { isWalkable } from '../systems/movement';
 
 export interface PrimitiveMap {
   readonly era?: 'primitive' | 'ancient';
   readonly seed: number;
+  readonly bounds?:WorldBounds;
   readonly spawn: WorldPoint;
   readonly obstacles: readonly Obstacle[];
   readonly resources: readonly ResourceNode[];
@@ -51,4 +52,32 @@ export function generatePrimitiveMap(seed:number):PrimitiveMap {
   }
   if(obstacles.length!==4)throw new Error('Map obstacle placement failed');
   return {seed,spawn:SPAWN_POINT,obstacles,resources,enemy:{...primitiveEnemy,spawn:enemySpawn,patrol}};
+}
+
+/** Large expedition generation, separate from the small legacy map used by ancient ruins and tests. */
+export function generateCircularMap(seed:number):PrimitiveMap {
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Invalid map seed');
+ const random=seeded(seed),bounds=CRETACEOUS_BOUNDS,spawn=bounds.circle!.center;
+ const angle=random()*Math.PI*2;
+ const enemySpawn={x:spawn.x+Math.cos(angle)*380,y:spawn.y+Math.sin(angle)*380};
+ const patrol=[{x:enemySpawn.x+80,y:enemySpawn.y},{x:enemySpawn.x+80,y:enemySpawn.y+60},{x:enemySpawn.x,y:enemySpawn.y+60},enemySpawn];
+ const slots=shuffle(Array.from({length:19},(_,i)=>180+i*180).flatMap(x=>Array.from({length:19},(_,i)=>180+i*180).map(y=>({x:x+(random()-.5)*70,y:y+(random()-.5)*70}))).filter(p=>distance(p,spawn)<bounds.circle!.radius-105),random);
+ const obstacles:Obstacle[]=[];
+ for(const p of slots){
+  const radius=34+Math.floor(random()*17);
+  if(distance(p,spawn)<160||distance(p,enemySpawn)<340||obstacles.some(o=>distance(o,p)<o.radius+radius+2*PLAYER_RADIUS+36))continue;
+  obstacles.push({...p,radius});if(obstacles.length===52)break;
+ }
+ const nearAngle=random()*Math.PI*2;
+ const near={x:spawn.x+Math.cos(nearAngle)*110,y:spawn.y+Math.sin(nearAngle)*110};
+ const candidates=[near,...slots];
+ const resources:ResourceNode[]=[];
+ for(let i=0;i<60;i++){
+  const template=primitiveResources[i%primitiveResources.length]!;
+  const point=candidates.find(p=>isWalkable(p,obstacles,bounds)&&distance(p,spawn)>=80&&distance(p,enemySpawn)>=120&&resources.every(n=>distance(p,n)>=100));
+  if(!point)throw new Error('Circular resource placement failed');
+  resources.push({...template,...point,id:`resource.cretaceous_${i+1}`});
+ }
+ if(obstacles.length!==52)throw new Error('Circular obstacle placement failed');
+ return {seed,bounds,spawn,obstacles,resources,enemy:{...primitiveEnemy,spawn:enemySpawn,patrol}};
 }

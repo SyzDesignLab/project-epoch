@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {terrainLayout,terrainLabelAt} from '../../../game/maps/terrainLayout';
+import {terrainLayout,terrainLabelAt,expeditionTerrainLayout} from '../../../game/maps/terrainLayout';
 import type {GameState} from '../../../core/model/gameState';
 import type {ItemDefinitionId} from '../../../core/model/ids';
 import type {CombatAction,CombatState} from '../../../game/systems/combat';
@@ -24,7 +24,7 @@ function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:Pr
  const [open,setOpen]=useState(true);
  const {character}=state;
  const ancient=map.era==='ancient';
- const patches=useMemo(()=>ancient?[]:terrainLayout(map.seed).patches,[ancient,map.seed]);
+ const patches=useMemo(()=>ancient?[]:map.bounds?.circle?expeditionTerrainLayout(map.seed,map.bounds.width,map.bounds.height).patches:terrainLayout(map.seed).patches,[ancient,map.seed,map.bounds]);
  const eraName=gameCatalog.eras.get(map.era??'primitive')?.name??(ancient?'古文明':'白堊紀');
  const terrain=ancient?'古文明遺跡':terrainLabelAt(combat.position,patches);
  return <section className={'hud-player'+(open?'':' hud-player-collapsed')} aria-label="玩家資訊">
@@ -46,6 +46,7 @@ function MiniMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
  const enemy=combat.enemy.mode==='defeated'?undefined:radarPoint(combat.position,combat.enemy.position);
  return <div className="hud-radar" aria-label="近距離小地圖，北方朝上"><HudArt name="minimap-frame" onLoad={()=>setFrameLoaded(true)}/><svg viewBox="0 0 100 100" role="img" aria-label="玩家與附近敵對生物">
  <defs><clipPath id="hud-map-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><g clipPath="url(#hud-map-clip)"><circle cx="50" cy="50" r="44" fill="#081e29" fillOpacity="1"/>{!frameLoaded&&<>{[15,30,44].map(n=><circle key={n} cx="50" cy="50" r={n} fill="none" stroke="#3595a1" strokeWidth=".35"/>)}<path d="M6 50H94M50 6V94" stroke="#3595a1" strokeWidth=".35"/></>}
+ {map.bounds?.circle&&<circle cx={50+(map.bounds.circle.center.x-combat.position.x)/HUD_RANGE.minimap*44} cy={50+(map.bounds.circle.center.y-combat.position.y)/HUD_RANGE.minimap*44} r={map.bounds.circle.radius/HUD_RANGE.minimap*44} fill="none" stroke="#72e9f4" strokeWidth=".8"/>}
  {map.obstacles.map((o,i)=>{const x=50+(o.x-combat.position.x)/HUD_RANGE.minimap*44,y=50+(o.y-combat.position.y)/HUD_RANGE.minimap*44;return <circle key={i} cx={x} cy={y} r={o.radius/HUD_RANGE.minimap*44} fill="#173c46" stroke="#58b5c1" strokeWidth=".55" opacity=".9"/>;})}
  {enemy&&<circle cx={enemy.x} cy={enemy.y} r="2.8" fill={HUD_MARKER_COLORS.hostile}/>}
  {!playerLoaded&&<path d="M50 45L46.8 54L50 52L53.2 54Z" fill="#73ffff" transform={'rotate('+heading+' 50 50)'}/>}</g>

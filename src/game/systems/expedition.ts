@@ -34,7 +34,7 @@ export function startExpedition(playerId: PlayerId, map: PrimitiveMap = fixedPri
 }
 export function collectNode(expedition: Expedition, id: string, position: WorldPoint): Expedition {
   const node = expedition.map.resources.find(entry => entry.id === id);
-  if (!node || expedition.gathered.includes(id) || !isWalkable(position,expedition.map.obstacles) ||
+  if (!node || expedition.gathered.includes(id) || !isWalkable(position,expedition.map.obstacles,expedition.map.bounds) ||
     Math.hypot(position.x-node.x,position.y-node.y)>GATHER_RANGE) throw new Error('資源不可採集。');
   return { ...expedition, gathered: [...expedition.gathered, id] };
 }

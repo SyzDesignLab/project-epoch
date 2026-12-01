@@ -2,12 +2,12 @@ import type { GameState } from '../../core/model/gameState';
 import type { Catalog } from '../../core/model/catalog';
 import { addItems, createItemId, type ItemIdFactory } from '../../core/inventory/operations';
 import { GATHER_RANGE, primitiveResources, type ResourceNode } from '../../data/resourceNodes';
-import type { WorldPoint } from '../config/dimensions';
+import { LEGACY_BOUNDS,type WorldBounds,type WorldPoint } from '../config/dimensions';
 import { primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
 import { isWalkable } from './movement';
 
-export function nearestResource(position: WorldPoint, gathered: readonly string[], resources: readonly ResourceNode[] = primitiveResources, obstacles: readonly Obstacle[] = primitiveObstacles): ResourceNode | undefined {
-  if (!isWalkable(position, obstacles)) return undefined;
+export function nearestResource(position: WorldPoint, gathered: readonly string[], resources: readonly ResourceNode[] = primitiveResources, obstacles: readonly Obstacle[] = primitiveObstacles,bounds:WorldBounds=LEGACY_BOUNDS): ResourceNode | undefined {
+  if (!isWalkable(position, obstacles,bounds)) return undefined;
   let distance = GATHER_RANGE;
   let nearest: ResourceNode | undefined;
   for (const node of resources) {

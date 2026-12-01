@@ -15,6 +15,7 @@ import type { EnemyMode } from '../systems/enemyAI';
 import { assetVariant, rockSprites } from '../../data/assets';
 import { preloadSceneArt, sceneImage } from '../entities/SceneArt';
 import { ResourceEntity } from '../entities/ResourceEntity';
+import {createCircularTerrain} from '../entities/CircularTerrain';
 import { renderCretaceousTerrain } from '../entities/CretaceousTerrain';
 
 /** Scene emits position and proximity only; React owns the persistent grant. */
@@ -25,6 +26,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   private enemyMode: EnemyMode = 'patrol';
   private resources: ResourceEntity[] = [];
   private lastHudUpdate=0;
+  private circularTerrain?:ReturnType<typeof createCircularTerrain>;
   private cameraOrigin:WorldPoint={x:0,y:0};
   private syncCamera(){this.cameras.main.centerOn(this.cameraOrigin.x+VIEW_WIDTH/2,this.cameraOrigin.y+VIEW_HEIGHT/2);}
   private previousNear: string | null = null;
@@ -37,13 +39,18 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   preload() { preloadSceneArt(this); }
 
   create() {
-    this.cameraOrigin=cameraTarget(this.bridge.map.spawn);
+    this.cameraOrigin=cameraTarget(this.bridge.map.spawn,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.cameras.main.setZoom(CAMERA_ZOOM);
     this.syncCamera();
     const ancient=mapEra(this.bridge.map)==='ancient';
-    const paintedGround=!ancient&&renderCretaceousTerrain(this,this.bridge.map.seed);
+    const bounds=this.bridge.map.bounds;
+    this.circularTerrain=bounds?.circle?createCircularTerrain(this,this.bridge.map.seed,bounds):undefined;
+    this.circularTerrain?.update(this.cameraOrigin);
+    const paintedGround=this.circularTerrain?.available??(!ancient&&renderCretaceousTerrain(this,this.bridge.map.seed));
+    if(bounds?.circle)this.game.canvas.dataset.worldShape='circle';
+    this.game.canvas.dataset.worldWidth=String(bounds?.width??WORLD_WIDTH);
     this.game.canvas.dataset.terrain=paintedGround?'cretaceous-natural':ancient?'ancient-grid':'fallback-grid';
-    if(!paintedGround) {
+    if(!paintedGround&&!this.circularTerrain) {
     const grid = this.add.graphics();
     grid.fillStyle(ancient?0x29232e:0x142522, 1);
     grid.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
@@ -79,7 +86,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.bridge.onEnemyMode('patrol');
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       const world=this.cameras.main.getWorldPoint(pointer.x,pointer.y);
-      const point = toWorldPoint(world.x,world.y);
+      const point = toWorldPoint(world.x,world.y,this.bridge.map.bounds);
       this.bridge.onInspect(point);
     });
     this.bridge.onReady();
@@ -93,13 +100,14 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     const position = this.combat.position;
     this.bridge.onPosition(position);
     const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft);
-    this.cameraOrigin=followCamera(this.cameraOrigin,position,delta);
+    this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
+    this.circularTerrain?.update(this.cameraOrigin);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);
     if (before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
-    const near = nearestResource(position, gathered, this.bridge.map.resources, this.bridge.map.obstacles)?.id ?? null;
+    const near = nearestResource(position, gathered, this.bridge.map.resources, this.bridge.map.obstacles,this.bridge.map.bounds)?.id ?? null;
     if (near !== this.previousNear || gathered !== this.previousGathered) {
       this.resources.forEach((resource) => resource.refresh(gathered.includes(resource.node.id), resource.node.id === near));
       if (near !== this.previousNear) this.bridge.onNearby(near);

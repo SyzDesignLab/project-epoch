@@ -31,6 +31,11 @@ def enter(page):
     page.locator(".hud-avatar img").evaluate("(img) => img.decode()")
     assert {"fern-ground.png", "moss-ground.png", "dirt-ground.png", "needle-litter.png"} <= terrain_loaded, terrain_loaded
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-terrain", "cretaceous-natural")
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-world-shape", "circle")
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-world-width", "3600")
+    assert 1 <= int(page.locator(".phaser-host canvas").get_attribute("data-terrain-chunks")) <= 12
+    geometry = page.locator(".hud-era").evaluate("""el => {const a=el.getBoundingClientRect(),b=el.querySelector('.hud-era-copy').getBoundingClientRect();return [(b.x+b.width/2-a.x)/a.width,(b.y+b.height/2-a.y)/a.height]}""")
+    assert abs(geometry[0]-.5)<.015 and abs(geometry[1]-.35)<.025, geometry
 
 def check_frame_follow(page):
     wrap = page.locator(".explore-map-wrap")

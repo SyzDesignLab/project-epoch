@@ -182,12 +182,12 @@
 
 /* Two-line scene header within the original slanted art, without changing player panel geometry. */
 .hud-era{padding:0;display:block;white-space:nowrap}
-.hud-era-copy{position:absolute;top:22%;left:22%;right:14%;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;line-height:1.12;color:#f5fbff;text-shadow:0 1px 2px #061018,0 0 4px #061018,0 0 7px #061018;pointer-events:none}
+.hud-era-copy{position:absolute;top:35%;left:18%;right:18%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;line-height:1.12;color:#f5fbff;text-shadow:0 1px 2px #061018,0 0 4px #061018,0 0 7px #061018;pointer-events:none}
 .hud-era-copy .hud-era-title,.hud-era-copy .hud-era-terrain{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
 .hud-era-title{font-size:clamp(8px,1.42cqw,24px);font-weight:800}
 .hud-era-terrain{font-size:clamp(7px,1.03cqw,17px);font-weight:600;color:#e1f5fa}
 @media(max-width:600px) and (orientation:portrait){
  .hud-era{height:auto;min-height:34px;padding:3px 2px;background:#102630;border-bottom:1px solid #39b4cc}
- .hud-era-copy{position:relative;inset:auto}
+ .hud-era-copy{position:relative;inset:auto;transform:none}
  .hud-era-title{font-size:12px}.hud-era-terrain{font-size:10px}
 }
