@@ -42,7 +42,6 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const stick = useRef<readonly Direction[]>([]);
   const [inputDirections,setInputDirections]=useState<readonly Direction[]>([]);
   const [activeSlot,setActiveSlot]=useState(0);
-  const [drawerOpen,setDrawerOpen]=useState(true);
   const [interactionPulse,setInteractionPulse]=useState(0);
   const [attackPulse,setAttackPulse]=useState(0);
   const [dodgePulse,setDodgePulse]=useState(0);
@@ -86,7 +85,6 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       if(now-lastStep<65)return;
       lastStep=now;
       setActiveSlot(index=>stepQuickbar(index,event.deltaY));
-      setDrawerOpen(true);
     }
     window.addEventListener('wheel',wheel,{capture:true,passive:false});
     return ()=>window.removeEventListener('wheel',wheel,true);
@@ -210,7 +208,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       if (outcomeRef.current || status !== 'ready' || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key.toLowerCase() === 'e') { event.preventDefault(); if (!event.repeat) gather(); return; }
       const slot=quickbarIndexFromKey(event.key);
-      if(slot!==undefined){event.preventDefault();if(!event.repeat){setActiveSlot(slot);setDrawerOpen(true);}return;}
+      if(slot!==undefined){event.preventDefault();if(!event.repeat){setActiveSlot(slot);}return;}
       const direction = directionFromKey(event.key);
       if (!direction) return;
       event.preventDefault();
@@ -227,7 +225,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
       {!outcome&&combat&&status==='ready'&&!modal&&<CreatureHeadInfo combat={combat} map={map}/>}
       {!outcome&&combat&&heldId&&heldItem&&<span className="hud-held-item" style={{left:(combat.position.x/WORLD_WIDTH*100)+'%',top:(combat.position.y/WORLD_WIDTH*100)+'cqw'}} role="img" aria-label={'手持：'+heldItem.name}><ItemIcon id={heldId} fallback={categoryIcons[heldItem.category]} size={24}/></span>}
-      {!outcome&&state&&<ExplorationHud state={state} save={save} combat={combat??startCombat(state.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} attackPulse={attackPulse} dodgePulse={dodgePulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} act={act} gather={gather} withdraw={withdraw}/>}
+      {!outcome&&state&&<ExplorationHud state={state} save={save} combat={combat??startCombat(state.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} attackPulse={attackPulse} dodgePulse={dodgePulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} act={act} gather={gather} withdraw={withdraw}/>}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { if (!window.confirm('重新載入將清除本次未結算成果，確定？')) return; const fresh=startExpedition(expeditionRef.current.playerId,map); expeditionRef.current=fresh;setExpedition(fresh); combatRef.current=null;setCombat(null);setStatus('loading');setError('');setPoint(null);setNearbyId(null);setAttempt(value=>value+1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
@@ -237,7 +235,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}
       {point && <small className="muted">檢視座標 X {point.x} / Y {point.y}</small>}
-      <p className="muted">拖曳搖桿移動；電腦使用 WASD／方向鍵（搖桿同步）、1～0／滑鼠滾輪選取快捷欄，靠近資源按 E 或採集按鈕；滑鼠左鍵攻擊、單按 Ctrl（放開觸發）閃避。請撤離或戰敗結算後再離開；直接刷新或瀏覽器返回可能失去未結算進度。</p>
+      <p className="muted">拖曳搖桿移動；電腦使用 WASD／方向鍵（搖桿同步）、1～0／滑鼠滾輪選取快捷欄，靠近資源按 E 或採集按鈕；滑鼠左鍵自動選擇近距敵人攻擊、單按 Ctrl（放開觸發）閃避。請撤離或戰敗結算後再離開；直接刷新或瀏覽器返回可能失去未結算進度。</p>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
 import { emptyMastery, trainMastery, effectiveStats, mergeMastery, validMastery, effectiveDodge } from '../src/core/progression/mastery';
-import { startCombat, stepCombat, canHit, type CombatAction } from '../src/game/systems/combat';
+import { startCombat, stepCombat, canHit, selectAttackTarget, COMBAT, type CombatAction } from '../src/game/systems/combat';
 import type { Direction } from '../src/game/systems/movement';
 import { encodeSave, decodeSave } from '../src/core/save/codec';
 import { gameCatalog } from '../src/data/catalog';
@@ -104,4 +104,34 @@ describe('combat preview',()=>{
     expect(next.health.current).toBe(100);
     expect(next.mastery.attackPower).toBe(4);
   });
+});
+
+describe('nearest hostile automatic attack target',()=>{
+ const point={x:400,y:270},face={x:1,y:0};
+ const target=(id:string,x:number,y:number,hostile=true,current=30)=>({id,position:{x,y},hostile,health:{current,max:30}});
+ const pick=(targets:ReturnType<typeof target>[])=>selectAttackTarget(point,face,targets,COMBAT.attackRange,[])?.id;
+ it('prioritizes a clearly nearer enemy regardless of facing',()=>{
+  expect(pick([target('front',450,270),target('back',380,270)])).toBe('back');
+ });
+ it('prefers facing direction within a crowded five-unit distance tie',()=>{
+  const enemies=[target('back',370,270),target('front',434,270),target('side',400,301)];
+  expect(pick(enemies)).toBe('front');
+  expect(pick([...enemies].reverse())).toBe('front');
+  expect(pick([target('back',370,270),target('front',436,270)])).toBe('back');
+ });
+ it('ignores neutral, dead, distant and obstructed targets',()=>{
+  expect(pick([target('neutral',410,270,false),target('dead',420,270,true,0),target('far',470,270)])).toBeUndefined();
+  expect(selectAttackTarget(point,face,[target('blocked',455,270)],65,[{x:428,y:270,radius:4}])).toBeUndefined();
+ });
+ it('resolves identical positions deterministically and leaves empty range empty',()=>{
+  expect(pick([target('b',420,270),target('a',420,270)])).toBe('a');
+  expect(pick([])).toBeUndefined();
+ });
+ it('turns toward the chosen enemy on attack without moving the player',()=>{
+  const s=start();
+  const next=stepCombat(s,character,none,actions('attack'),16);
+  expect(next.facing).toEqual({x:0,y:-1});
+  expect(next.position).toEqual(s.position);
+  expect(next.enemy.health.current).toBe(26);
+ });
 });

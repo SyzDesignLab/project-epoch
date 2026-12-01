@@ -4,9 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–035及PR #40已合併；main ee2bba0c3416fc1e11b3cd2a42a4c6ed2187dda6，CI46713666493、Pages46713666380成功。Batch035修正分支 fix/035-smooth-target-info（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–035及PR #41已合併；main b7ef65c2ae486f9ad69717d06fdc0b345c49f9da，CI46717719381、Pages46717719125成功。Batch036分支 batch/036-controls-auto-target（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 035 鎖定框跟隨及材料資訊修正（最新）
+## Batch 036 操作區與自動選敵（最新）
+Batch036：依使用者截圖紅框對調整組操作區，搖桿從右下移左下，攻擊/閃避/採集/撤離從左移右，維持各自原尺寸與相對布局；背包、十格底部快捷欄、玩家/任務/小地圖、裝飾及鎖定資訊不改。窄直式亦左右調換；移除快捷欄側邊收合標籤與狀態，十格常駐，保留滑輪/數字/手機點選及背包設定。攻擊按鍵及電腦左鍵共用自動選敵：只從存活敵對、既有65世界單位射程且無地形阻擋的目標挑選，最近優先；距最短5世界單位內視為擁擠難判定（暫定門檻），按玩家面向夾角最小、再距離、再穩定ID排序，攻擊瞬間轉向該敵人，不自動移動/追擊/連續攻擊；原傷害、冷卻、閃避、熟練度與未命中規則保留。現有場景仍只有一隻敵人，多目標選擇函式已接入單敵戰鬥並以模擬多敵測試覆蓋；尚未新增多敵生成、AI或戰利品系統。未實作武器個別射程，仍用原65。新增單元與Chromium桌面/手機橫式左右配置、常駐十格測試，實際直式及實機待驗收。無新素材/依賴，不需手動上傳，原帳號順延037。前PR41已合併，main b7ef65c2ae486f9ad69717d06fdc0b345c49f9da，CI46717719381與Pages46717719125成功。
+
+## Batch 035 已合併鎖定框跟隨及材料資訊修正
 Batch035合併後修正：PR40已合併，main ee2bba0c3416fc1e11b3cd2a42a4c6ed2187dda6，CI46713666493、Pages46713666380成功。修正分支 fix/035-smooth-target-info（僅使用者Merge）。原生物畫面每影格更新但DOM鎖定框100ms快照，頭頂框另有90ms transition；現新增SceneBridge.onFrame，由Phaser每影格於render後直接寫入探索容器CSS座標，兩框共用同一座標並移除位移過渡，不提高React全HUD更新率；敵人模式/距離門檻變動即時送語意快照。固定960×540投影仍沿用，未改相機或戰鬥。材料資訊移除固定角落提示，改為與同一資源鎖定目標配對的旁側藍色資訊框：直接重用既有creature-alert PNG原輪廓，只對圖層色相旋轉160度（文字不變色），名稱、數量、普通、分類/來源及可採集/暫不可採集；左右依位置朝內，垂直限制避免出界，採完/離開/暫停隱藏。青綠/灰四角框與既有採集規則保持。無新素材、不需上傳，不改存檔或路線；新增規則、靜態渲染、Chromium座標更新檢查。最新CI及實際視覺、實際幀率尚待驗證。
 
 ## Batch 035 已合併鎖定框與倉庫整理
@@ -94,7 +97,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-Batch035合併且main CI/Pages成功後，原路線Batch036帳號；獨立植被及踩踏動態仍為建議優先項目。總45批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+Batch036合併且main CI/Pages成功後，原路線Batch037帳號；獨立植被及踩踏動態仍為建議優先項目。總46批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
