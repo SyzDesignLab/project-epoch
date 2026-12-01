@@ -2,6 +2,7 @@ import { primitiveEnemy, type EnemyDefinition } from '../../data/enemies';
 import { primitiveResources, type ResourceNode } from '../../data/resourceNodes';
 import { SPAWN_POINT, CRETACEOUS_BOUNDS, type WorldBounds, type WorldPoint } from '../config/dimensions';
 import { primitiveObstacles, PLAYER_RADIUS, type Obstacle } from '../config/primitiveTerrain';
+import {populationDefinitions} from '../systems/population';
 import { isWalkable } from '../systems/movement';
 
 export interface PrimitiveMap {
@@ -12,6 +13,7 @@ export interface PrimitiveMap {
   readonly obstacles: readonly Obstacle[];
   readonly resources: readonly ResourceNode[];
   readonly enemy: EnemyDefinition;
+  readonly enemies?:readonly EnemyDefinition[];
 }
 export const fixedPrimitiveMap: PrimitiveMap = { seed: 0, spawn: SPAWN_POINT, obstacles: primitiveObstacles, resources: primitiveResources, enemy: primitiveEnemy };
 const distance = (a: WorldPoint,b: WorldPoint)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -79,5 +81,6 @@ export function generateCircularMap(seed:number):PrimitiveMap {
   resources.push({...template,...point,id:`resource.cretaceous_${i+1}`});
  }
  if(obstacles.length!==52)throw new Error('Circular obstacle placement failed');
- return {seed,bounds,spawn,obstacles,resources,enemy:{...primitiveEnemy,spawn:enemySpawn,patrol}};
+ const map:PrimitiveMap={seed,bounds,spawn,obstacles,resources,enemy:{...primitiveEnemy,spawn:enemySpawn,patrol}};
+ return {...map,enemies:populationDefinitions(map)};
 }

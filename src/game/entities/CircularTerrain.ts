@@ -10,6 +10,9 @@ export function createCircularTerrain(scene:Phaser.Scene,seed:number,bounds:Worl
  const circle=bounds.circle!;
  const patches=expeditionTerrainLayout(seed,bounds.width,bounds.height).patches;
  const active=new Map<string,Phaser.GameObjects.Image>();
+ const scratch=document.createElement('canvas');scratch.width=(480+48)*RENDER_SCALE;scratch.height=scratch.width;
+ const layer=scratch.getContext('2d');
+ let pending=0;
  const available=terrainAssets.every(a=>scene.textures.exists(a.key));
  const border=scene.add.graphics().setDepth(3);
  border.lineStyle(12,0x48d8e9,.17).strokeCircle(circle.center.x,circle.center.y,circle.radius);
@@ -19,16 +22,17 @@ export function createCircularTerrain(scene:Phaser.Scene,seed:number,bounds:Worl
  function update(origin:WorldPoint){
   const chunks=visibleTerrainChunks(origin,bounds);
   const wanted=new Set(chunks.map(c=>c.key));
-  for(const key of [...active.keys()])if(!wanted.has(key))release(key);
-  for(const c of chunks){
+  for(const [key,image] of active)image.setVisible(wanted.has(key));
+  const missing=chunks.filter(c=>!active.has(c.key)).sort((a,b)=>Math.hypot(a.x+240-origin.x-400,a.y+240-origin.y-225)-Math.hypot(b.x+240-origin.x-400,b.y+240-origin.y-225));
+  pending=missing.length;
+  for(const c of missing.slice(0,1)){
    if(active.has(c.key))continue;
    const scale=RENDER_SCALE,pad=24;
    const width=c.width*scale,height=c.height*scale;
    const tex=scene.textures.createCanvas(c.key,width,height);
    if(!tex)continue;
    const ctx=tex.getContext();
-   const scratch=document.createElement('canvas');scratch.width=(c.width+pad*2)*scale;scratch.height=(c.height+pad*2)*scale;
-   const layer=scratch.getContext('2d');
+
    function pattern(target:CanvasRenderingContext2D,name:string,x:number,y:number,w:number,h:number){
     target.save();target.translate(-x*scale,-y*scale);
     const image=available?scene.textures.get('terrain.'+name).getSourceImage() as CanvasImageSource:undefined;
@@ -49,9 +53,11 @@ export function createCircularTerrain(scene:Phaser.Scene,seed:number,bounds:Worl
     ctx.drawImage(scratch,-pad*scale,-pad*scale);
    }
    ctx.restore();tex.refresh();
-   active.set(c.key,scene.add.image(c.x,c.y,c.key).setOrigin(0,0).setDisplaySize(c.width,c.height).setDepth(-10));
+   active.set(c.key,scene.add.image(c.x,c.y,c.key).setOrigin(0,0).setDisplaySize(c.width,c.height).setDepth(-10));pending--;
   }
-  scene.game.canvas.dataset.terrainChunks=String(active.size);
+  for(const key of [...active.keys()]){if(active.size<=12)break;if(!wanted.has(key))release(key);}
+  scene.game.canvas.dataset.terrainChunks=String([...active.keys()].filter(key=>wanted.has(key)).length);
+  scene.game.canvas.dataset.terrainCached=String(active.size);
  }
- return {available,update};
+ return {available,update,complete:()=>pending===0};
 }

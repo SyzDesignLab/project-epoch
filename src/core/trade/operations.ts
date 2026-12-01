@@ -20,9 +20,9 @@ export function buyOffers(state:GameState,catalog:Catalog){
  return d?.tradeable&&(d.category==='material'||d.category==='decoration')&&state.civilization.unlockedEraIds.includes(d.requiredUseEra);
  }).map(offer=>({...offer,remaining:offer.stock-(state.npcPurchased?.[offer.id]??0),maximum:Math.min(MAX_TRADE_QUANTITY,offer.stock-(state.npcPurchased?.[offer.id]??0),Math.floor(state.currency/offer.price))}));
 }
-function check(state:GameState,catalog:Catalog,count:number){
+function check(state:GameState,catalog:Catalog,count:number,maximum=MAX_TRADE_QUANTITY){
  if(validateGameState(state,catalog).length)throw new Error('角色資料無效。');
- if(!Number.isSafeInteger(count)||count<1||count>MAX_TRADE_QUANTITY)throw new Error('交易數量無效。');
+ if(!Number.isSafeInteger(count)||count<1||count>maximum)throw new Error('交易數量無效。');
 }
 export function buyNpc(state:GameState,catalog:Catalog,id:ItemDefinitionId,count:number,generate:ItemIdFactory=createItemId):GameState{
  check(state,catalog,count);
@@ -32,7 +32,7 @@ export function buyNpc(state:GameState,catalog:Catalog,id:ItemDefinitionId,count
  return {...next,currency:state.currency-offer.price*count,npcPurchased:{...state.npcPurchased,[id]:(state.npcPurchased?.[id]??0)+count}};
 }
 export function sellNpc(state:GameState,catalog:Catalog,id:ItemInstanceId,count:number):GameState{
- check(state,catalog,count);
+ check(state,catalog,count,Number.MAX_SAFE_INTEGER);
  const item=state.inventory.find(x=>x.id===id);
  const price=item?sellUnitPrice(item,catalog):0;
  if(!item||!price||count>item.quantity)throw new Error('物品不可出售或數量不足。');

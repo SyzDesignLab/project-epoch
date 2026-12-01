@@ -1,3 +1,4 @@
+import {useLandscape} from './useLandscape';
 import type {ItemDefinitionId} from '../../../core/model/ids';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { routeHref } from '../../../app/navigation';
@@ -22,7 +23,7 @@ import { categoryIcons } from '../../inventory/logic/presentation';
 import { TargetLocks } from './TargetLocks';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { ExpeditionPanel } from './ExpeditionPanel';
-import { startExpedition, collectNode, recordVictory, settleExpedition, enemyLoot, expeditionLoot, type Outcome } from '../../../game/systems/expedition';
+import { startExpedition, collectNode, recordVictory, recordPopulationVictories, settleExpedition, enemyLoot, expeditionLoot, type Outcome } from '../../../game/systems/expedition';
 
 export function GameViewport({ playerName, save, era }: { playerName: string; era: PlayableEra; save: ReturnType<typeof useLocalSave> }) {
   const { notices, notify } = useLootNotifications();
@@ -53,6 +54,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const cameraOrigin=useRef<WorldPoint>(cameraTarget(SPAWN_POINT));
   const syncDirections=useCallback(()=>{const next=combinedDirections(held.current.values(),stick.current);setInputDirections(old=>old.length===next.length&&old.every((d,i)=>d===next[i])?old:next);},[]);
   const clearInput=useCallback(()=>{held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;syncDirections();},[syncDirections]);
+  const landscape=useLandscape(clearInput);
   const position = useRef<WorldPoint>(SPAWN_POINT);
   const root = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -125,7 +127,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       game = createGame(host, {
         playerName,
         map,
-        readPaused: () => outcomeRef.current !== null || modalRef.current !== null,
+        readPaused: () => outcomeRef.current !== null || modalRef.current !== null || landscape.blockedRef.current,
         readCharacter: () => { if (!characterRef.current) throw new Error('角色尚未載入'); return characterRef.current; },
         readActions: () => { const next = new Set(actionQueue.current); actionQueue.current.clear(); return next; },
         onFrame: (next,origin) => {
@@ -146,11 +148,13 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
         onCombat: (next) => {
           if (!active || outcomeRef.current) return;
           combatRef.current=next; setCombat(next);
-          if (next.enemy.health.current===0 && !expeditionRef.current.enemyDefeated) {
-            const updated=recordVictory(expeditionRef.current);
+          const priorKills=expeditionRef.current.enemyKillCount??Number(expeditionRef.current.enemyDefeated);
+          const kills=next.killCount??Number(next.enemy.health.current===0);
+          if(kills>priorKills){
+            const updated=next.population?recordPopulationVictories(expeditionRef.current,kills):recordVictory(expeditionRef.current);
             expeditionRef.current=updated; setExpedition(updated);
             setSessionSlots(slots=>autoFillQuickbar(slots,enemyLoot(map).map(line=>line.id)));
-            for(const line of enemyLoot(map)) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity,line.id);
+            for(const line of enemyLoot(map)) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity*(kills-priorKills),line.id);
           }
           if(next.health.current===0) { outcomeRef.current='defeated'; clearInput(); setOutcome('defeated'); }
         },
@@ -173,10 +177,10 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       game?.destroy(true);
       host.remove();
     };
-  }, [attempt, playerName, notify, map, clearInput]);
+  }, [attempt, playerName, notify, map, clearInput,landscape.blockedRef]);
 
   function act(action: CombatAction) {
-    if(status!=='ready'||!alive||outcomeRef.current||modalRef.current)return;
+    if(status!=='ready'||!alive||outcomeRef.current||modalRef.current||landscape.blockedRef.current)return;
     actionQueue.current.add(action);
     // Feedback acknowledges input, including attacks/dodges still on cooldown.
     if(action==='attack')setAttackPulse(value=>value+1);
@@ -198,7 +202,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     } finally { committing.current=false; }
   }
   function gather() {
-    if (!alive || outcomeRef.current || modalRef.current || status!=='ready') return;
+    if (!alive || outcomeRef.current || modalRef.current || status!=='ready'||landscape.blockedRef.current) return;
     setInteractionPulse(value=>value+1);
     if(save.busy||!state||state.civilization.currentEra!==mapEra(map))return;
     const location=position.current;
@@ -214,6 +218,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     <div className="explore-viewport" onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) clearInput();
     }} onKeyDown={(event) => {
+      if(landscape.blockedRef.current)return;
       const editing=event.target instanceof HTMLElement&&event.target.closest('input,textarea,select,[contenteditable="true"]');
       if(outcomeRef.current||status!=='ready'||event.defaultPrevented||editing)return;
       if(event.key.toLowerCase()==='b'&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.shiftKey&&modalRef.current!=='settings'){
@@ -239,6 +244,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       if (event.key === 'Control') { if (soloCtrl.current === event.code) act('dodge'); soloCtrl.current = null; return; }
       if (held.current.delete('key:' + event.code)) { event.preventDefault(); syncDirections(); }
     }}>
+      {landscape.blocked&&!outcome&&<div className="explore-landscape-gate" role="dialog" aria-modal="true" aria-label="請旋轉手機"><strong>請將手機轉為橫向</strong><p>探索已暫停，轉成橫向後即可繼續。</p><button type="button" onClick={()=>void landscape.landscape()}>切換橫向全螢幕</button><a href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索？'))event.preventDefault();}}>返回據點</a></div>}
       <small className="muted">地圖種子：{map.seed.toString(16).padStart(8,'0')}</small>
       <div className="explore-map-wrap" ref={wheelArea}>
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包'} />

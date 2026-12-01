@@ -15,6 +15,7 @@ import type { EnemyMode } from '../systems/enemyAI';
 import { assetVariant, rockSprites } from '../../data/assets';
 import { preloadSceneArt, sceneImage } from '../entities/SceneArt';
 import { ResourceEntity } from '../entities/ResourceEntity';
+import {occlusionAlpha} from '../systems/occlusion';
 import {createCircularTerrain} from '../entities/CircularTerrain';
 import { renderCretaceousTerrain } from '../entities/CretaceousTerrain';
 
@@ -23,6 +24,9 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   private combat?: CombatState;
   private player?: PlayerEntity;
   private enemy?: EnemyEntity;
+  private enemies:EnemyEntity[]=[];
+  private rocks:{art:Phaser.GameObjects.Image;footY:number}[]=[];
+  private ready=false;
   private enemyMode: EnemyMode = 'patrol';
   private resources: ResourceEntity[] = [];
   private lastHudUpdate=0;
@@ -45,6 +49,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     const ancient=mapEra(this.bridge.map)==='ancient';
     const bounds=this.bridge.map.bounds;
     this.circularTerrain=bounds?.circle?createCircularTerrain(this,this.bridge.map.seed,bounds):undefined;
+    this.ready=false;
     this.circularTerrain?.update(this.cameraOrigin);
     const paintedGround=this.circularTerrain?.available??(!ancient&&renderCretaceousTerrain(this,this.bridge.map.seed));
     if(bounds?.circle)this.game.canvas.dataset.worldShape='circle';
@@ -66,7 +71,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     terrain.fillStyle(ancient?0x66535a:0x294238, 1);
     for (const [index, { x, y, radius }] of this.bridge.map.obstacles.entries()) {
       const art=ancient?undefined:sceneImage(this,assetVariant(rockSprites,this.bridge.map.seed,'rock.'+index),x,y+radius*0.75,radius*2,radius*2);
-      if (art) { art.setDepth(1); continue; }
+      if (art) { art.setDepth(1);this.rocks.push({art,footY:y+radius*.75}); continue; }
       terrain.fillCircle(x, y, radius);
       terrain.lineStyle(2, ancient?0xc5a28b:0x5b8670, 1);
       terrain.strokeCircle(x, y, radius);
@@ -76,10 +81,12 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.previousGathered = undefined;
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
-    this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
+    if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));
+    else this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
     this.player.render(this.combat);
-    this.enemy.render(this.combat.enemy,this.combat.windupLeft);
+    this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
+    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
@@ -89,22 +96,25 @@ export class PrimitivePreviewScene extends Phaser.Scene {
       const point = toWorldPoint(world.x,world.y,this.bridge.map.bounds);
       this.bridge.onInspect(point);
     });
-    this.bridge.onReady();
+    if(!this.circularTerrain||this.circularTerrain.complete()){this.ready=true;this.bridge.onReady();}
   }
 
   update(_time: number, delta: number) {
+    if(!this.ready){this.circularTerrain?.update(this.cameraOrigin);if(this.circularTerrain?.complete()){this.ready=true;this.bridge.onReady();}return;}
     if (!this.player || !this.combat || this.bridge.readPaused()) return;
     const before = this.combat;
     this.combat = stepCombat(before, this.bridge.readCharacter(), this.bridge.readDirections(), this.bridge.readActions(), delta, this.bridge.map);
     this.player.render(this.combat);
     const position = this.combat.position;
     this.bridge.onPosition(position);
-    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft);
+    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft)??this.combat.enemy.mode;
+    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));
+    for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setDepth(target<1?6:1);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
     this.circularTerrain?.update(this.cameraOrigin);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);
-    if (before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
+    if (before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.killCount!==this.combat.killCount || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
     const near = nearestResource(position, gathered, this.bridge.map.resources, this.bridge.map.obstacles,this.bridge.map.bounds)?.id ?? null;

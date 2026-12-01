@@ -39,3 +39,5 @@
 .expedition-panel { display:grid; gap:.5rem; padding:1rem; border:1px solid var(--line); border-radius:var(--radius); }
 .expedition-panel ul { margin:.25rem 0; padding-inline-start:1.5rem; }
 .exploration-shell .loot-notifications { bottom:max(1rem, env(safe-area-inset-bottom)); }
+
+.explore-landscape-gate{position:fixed;inset:0;z-index:10000;background:#101c26;color:#e7fcff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:1rem;touch-action:manipulation}.explore-landscape-gate strong{font-size:1.35rem}.explore-landscape-gate button{min-height:48px;border:1px solid #56e8ee;background:#173d49;color:#e7fcff;padding:.75rem 1rem;border-radius:.5rem}.explore-landscape-gate a{color:#9de9ed}
