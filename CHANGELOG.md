@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.39 — Batch 039 Camera follow, trade and chase balance (proposed)
+## 0.0.40 — Batch 040 Circular expedition and centered HUD (proposed)
+
+- 白堊紀3600直徑圓形副本、共用碰撞及採集邊界、相機分區地表載入、場景資訊置中。
+- CI、實際畫面及效能待驗證；古文明保留。
+
+## 0.0.39 — Batch 039 Camera follow, trade and chase balance (merged)
 
 - NPC購價1.5倍整數進位、迅猛龍追擊135、雷達不透明底、視窗與世界分離並跟隨玩家。
 - 圓形副本尚未實作；CI與實機待驗證。

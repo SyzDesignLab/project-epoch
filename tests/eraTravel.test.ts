@@ -5,7 +5,7 @@ import { canTravelTo,travelToEra } from '../src/core/civilization/operations';
 import { gameCatalog } from '../src/data/catalog';
 import { encodeSave,decodeSave } from '../src/core/save/codec';
 import { generateEraMap,mapEra } from '../src/game/maps/eraMap';
-import { generatePrimitiveMap } from '../src/game/maps/primitiveMap';
+import { generateCircularMap } from '../src/game/maps/primitiveMap';
 import { isWalkable } from '../src/game/systems/movement';
 import { startExpedition,collectNode,recordVictory,expeditionLoot,settleExpedition } from '../src/game/systems/expedition';
 import { emptyMastery } from '../src/core/progression/mastery';
@@ -28,8 +28,8 @@ describe('era travel',()=>{
     expect(decodeSave(encodeSave(ancient,gameCatalog,now),gameCatalog)).toMatchObject({ok:true,envelope:{state:ancient}});
     expect(travelToEra(ancient,gameCatalog,'primitive')).toEqual(unlocked);
   });
-  it('leaves primitive generation unchanged and validates ancient seeds',()=>{
-    expect(generateEraMap('primitive',42)).toEqual(generatePrimitiveMap(42));
+  it('routes Cretaceous to the circular map and validates ancient seeds',()=>{
+    expect(generateEraMap('primitive',42)).toEqual(generateCircularMap(42));
     expect(generateEraMap('ancient',42)).toEqual(generateEraMap('ancient',42));
     expect(generateEraMap('ancient',42)).not.toEqual(generateEraMap('ancient',43));
     expect(()=>generateEraMap('ancient',-1)).toThrow();
