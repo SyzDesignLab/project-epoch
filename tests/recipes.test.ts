@@ -1,3 +1,5 @@
+import {craftItems} from '../src/core/crafting/operations';
+import {codexEntries} from '../src/core/codex/entries';
 import { describe,it,expect } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
 import type { ItemInstanceId } from '../src/core/model/ids';
@@ -70,4 +72,20 @@ describe('blueprints and recipe knowledge',()=>{
     const learned=learnRecipe(s,gameCatalog,recipe.id,s.inventory[0]!.id);
     for(const state of [initial,learned])expect(decodeSave(encodeSave(state,gameCatalog,'2026-01-01T00:00:00.000Z'),gameCatalog)).toMatchObject({ok:true,envelope:{schemaVersion:2,state}});
   });
+});
+
+describe('new primitive stone tools',()=>{
+ it.each(['recipe.stone_shovel','recipe.stone_pickaxe'] as const)('learns and crafts %s using all four materials',id=>{
+  const gen=ids(),r=gameCatalog.recipes.get(id)!;
+  let s=claimPreviewBlueprint({...initial,smithingXp:100},gameCatalog,id,previewBlueprintIds,gen);
+  s=learnRecipe(s,gameCatalog,id,s.inventory[0]!.id);
+  expect(s.inventory).toEqual([]);
+  expect(codexEntries(s,gameCatalog).some(e=>e.itemId===r.output.definitionId)).toBe(false);
+  expect(r.ingredients.map(x=>x.definitionId)).toEqual(['item.stone','item.wood','item.fiber','item.flint']);
+  for(const ingredient of r.ingredients)s=addItems(s,gameCatalog,{...ingredient,rarity:'common',effects:[]},gen);
+  s=craftItems(s,gameCatalog,id,1,gen);
+  expect(s.inventory).toHaveLength(1);
+  expect(s.inventory[0]?.definitionId).toBe(r.output.definitionId);
+  expect(codexEntries(s,gameCatalog).find(e=>e.itemId===r.output.definitionId)?.unlocked).toBe(true);
+ });
 });

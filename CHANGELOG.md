@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.30 — Batch 030 updated HUD artwork and independent feedback (proposed)
+## 0.0.31 — Batch 031 crafting and codex polish (proposed)
+
+- 生物頭頂資訊框、四類石製配方、石鏟石鎬、倉庫學圖紙、親製成品圖鑑與名稱修正。
+- 舊存檔相容；原素材保留，CI待驗證。
+
+## 0.0.30 — Batch 030 updated HUD artwork and independent feedback (merged)
 
 - 新版上下底板、五組數值條與參考圖比例定位；需上傳12張補充ZIP，原52張保留。
 - 瀏覽器幾何測試及獨立發光、粉圈移除，最新CI待驗證。

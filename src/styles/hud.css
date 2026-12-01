@@ -142,3 +142,5 @@
 
 /* World coordinates anchored to the current full-width fixed camera, not the HUD grid. */
 .explore-map-wrap>.hud-creature-world{position:absolute;inset:auto;width:min(20cqw,220px);aspect-ratio:768/398;max-width:none;transform:translate(-50%,-100%);z-index:1;pointer-events:none;font-size:clamp(9px,1.15cqw,15px);margin:0;box-sizing:border-box}
+
+@media(prefers-reduced-motion:no-preference){.explore-map-wrap>.hud-creature-world{transition:left 90ms linear,top 90ms linear}}

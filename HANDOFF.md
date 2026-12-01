@@ -4,9 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–030及PR #34已合併；main dfa5c19333ff2078e090ac07d803d66b57fddef9，CI46601179302、Pages46601179311成功。HUD獨立回饋修正分支 fix/030-hud-independent-feedback（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–030及PR #35已合併；main 9566c06030d6207d3626d395c3fba030cc869388，CI46616844269、Pages46616844282成功。Batch031分支 batch/031-crafting-codex-polish（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 030 新版美術修正（最新）
+## Batch 031 製造與圖鑑修正（最新）
+Batch031：依使用者12/1要求插入單人製造／圖鑑修正，原031–040順延032–041（未採用其他未確認的大規模路線改動）。生物資訊框改為世界物件頭頂的獨立DOM overlay（不隨直式HUD移到下方）；依固定960×540世界與生物radius、血條高度投影，每次既有combat更新跟隨，維持最近生物/距離/死亡隱藏。未來跟隨鏡頭需改用相機world-to-screen；邊緣及實機待驗收。四類石製配方（石頭/遠古木/植物纖維/燧石）：石刀2/1/1/1、石斧3/2/2/1、石鏟3/2/2/1、石鎬4/2/2/2。石鏟優良、鍛造0；石鎬稀有、鍛造1；測試圖紙可於工坊領取，正式掉落遵循既有政策，暫無真寶箱/怪物掉落接線；新工具屬tool，屬性暫定，未實作挖掘/採礦及裝備生效。骨鳴刃維持骨製原配方與史詩來源；倉庫全部持有圖紙可在詳情學習，原子消耗一張、永久學習、已學/文明未達禁用，工坊高階已持有顯示真名。圖鑑不收圖紙或匿名格；有配方的成品必須親手製造才顯示，非配方天然物資/現有家具曾取得才顯示（合理例外），保留稀有度與永久紀錄。新增可選craftedItems歷史，舊schema2相容；舊檔從仍持有且craftedBy自己之物品回補，已丟棄/出售的舊製造品如無來源證明不推定。購買/測試贈送成品不算自己製造。舊圖紙與知識不刪除。原木長桌→遠古木桌，木材→遠古木，ID不變。白堊紀資源研究：早白堊紀已存在小型肉質果實及部分莓果類（https://pmc.ncbi.nlm.nih.gov/articles/PMC2838257/），晚白堊紀亦有肉質果實證據（https://doi.org/10.1126/science.adw9457），保留野生莓果，其他資源改名/新增待使用者確認；建議史前小漿果、針葉樹球果、樹皮、恐龍皮/牙、蛋殼、琥珀等。歷史植物可參考https://www.nhm.ac.uk/discover/the-cretaceous-period.html 。世界觀是跨時代科幻而非嚴格考古；工具為玩家製造，不是白堊紀本土人類。無新PNG、無新依賴；原HUD ZIP保留。每次新素材交付明示分支/目錄/檔名/新增或覆蓋/上傳連結；本批不用上傳。CI待查，不操作使用者實際存檔，不代Merge。
+
+## Batch 030 已合併新版美術
 Batch030新版美術修正（最新，續用PR35）：已核對使用者補充.zip 12張RGBA PNG與20261201-085726特寫參考。新增補充包 Project_Epoch_HUD_layout_update.zip（SHA256 c221dd0e1140b1533d2f9f68a9c9381810d758095bf3973364acb7c66912cd8a）於 docs/assets/，需使用者上傳一次；原52 PNG ZIP不動。十條數據條替換原名稱（978×62滿值、978×63空值，體力空980×63），保持真實HP裁切，四種未開放不顯示假值。上下底板獨立，上3516×1807原圖，下僅裁掉透明留白至8037×537。共驗證52+12項，最終54個不同PNG路徑。橫向參考以左上(3,32)為原點、可見上底板1051×540：玩家面板(-10,-22)586×243，頭像(30,18)174×157，文字線(227,63)287×67，五條起點x67、y242/299/363/428/488，寬290；依原美術尺寸統一等比定位。右延伸框依可見斜角估算對齊，動態文字放置在參考空白區；未宣稱像素完全一致。上底板占畫布寬3516/8280，底圖獨立底部，快捷欄左標籤下移少量避免覆蓋數值底板；其他元件不改。直式保留專用排版。新增Chromium幾何檢查，原獨立回饋、移除粉圈修正保留。CI需兩個ZIP且全部驗證；尚未上傳新包、未實際瀏覽器驗收，勿Merge。原路線031帳號，在35合併與main成功後再開始。
 
 ## Batch 030 既有獨立回饋修正
@@ -68,7 +71,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-使用者確認HUD視覺修正、合併修正PR且main CI/Pages成功後，Batch031 帳號（依原路線）才可開始。總40批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+Batch031合併且main CI/Pages成功後，依原順延路線Batch032帳號；單人場景優先等其他路線提案待使用者確認。總41批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。
