@@ -25,7 +25,7 @@ function Shop({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave>
  const offers=buyOffers(state,gameCatalog).filter(o=>category==='all'||gameCatalog.items.get(o.id)?.category===category);
  const items=state.inventory.filter(i=>sellUnitPrice(i,gameCatalog)>0);
  return <>
- <Panel><h2>旅人交易所 · NPC 開發預覽</h2><p>持有錢幣：<strong>{state.currency}</strong></p><p className="muted">販售採集物或製成品取得錢幣。購買庫存有限、依角色保存，暫不補貨；出售不會增加商店庫存。圖紙與玩家市場尚未開放。</p>
+ <Panel><h2>旅人交易所 · NPC 開發預覽</h2><p>持有錢幣：<strong>{state.currency}</strong></p><p className="muted">販售採集物或製成品取得錢幣。NPC 購買單價為普通無額外屬性物品的出售價 ×1.5（不足一錢幣無條件進位）。購買庫存有限、依角色保存，暫不補貨；出售不會增加商店庫存。圖紙與玩家市場尚未開放。</p>
  <div className="recipe-filters" role="group" aria-label="商店功能"><button type="button" aria-pressed={tab==='buy'} onClick={()=>setTab('buy')}>購買</button><button type="button" aria-pressed={tab==='sell'} onClick={()=>setTab('sell')}>出售</button><button type="button" aria-pressed={tab==='decorate'} onClick={()=>setTab('decorate')}>我的店鋪</button></div></Panel>
  {tab==='decorate'?<DecorationEditor state={state} save={save}/>:<Panel><h2>{tab==='buy'?'NPC 商品':'可出售物品'}</h2>
  {tab==='buy'&&<div className="inventory-filters"><label>商品分類<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">全部分類</option><option value="material">材料</option><option value="decoration">裝飾</option></select></label></div>}

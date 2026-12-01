@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.0.38 — Batch 038 Movement tuning and expedition V2 plan (proposed)
+## 0.0.39 — Batch 039 Camera follow, trade and chase balance (proposed)
+
+- NPC購價1.5倍整數進位、迅猛龍追擊135、雷達不透明底、視窗與世界分離並跟隨玩家。
+- 圓形副本尚未實作；CI與實機待驗證。
+- 修正兩處舊交易價格斷言；場景標題放大、動態地形副標題。
+
+## 0.0.38 — Batch 038 Movement tuning and expedition V2 plan (merged)
 
 - 玩家及迅猛龍移速下降；古文明守衛、攻擊及閃避保留。
 - 大型圓形副本、鏡頭、有限背包及掃描小地圖排入後續規格；尚未實作，CI待確認。

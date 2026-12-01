@@ -12,7 +12,7 @@ describe('NPC trade',()=>{
  it('buys common material, deducts coins, persists stock and unlocks codex',()=>{
   const s={...initial,currency:100};
   const next=buyNpc(s,gameCatalog,'item.stone',3,ids());
-  expect(next.currency).toBe(85);
+  expect(next.currency).toBe(91);
   expect(next.inventory[0]).toMatchObject({definitionId:'item.stone',quantity:3,rarity:'common'});
   expect(buyOffers(next,gameCatalog).find(x=>x.id==='item.stone')?.remaining).toBe(27);
   expect(codexEntries(next,gameCatalog).find(x=>x.itemId==='item.stone')?.unlocked).toBe(true);
@@ -27,7 +27,7 @@ describe('NPC trade',()=>{
  it('does not reset finite stock or restock when selling',()=>{
   const gen=ids();const s=buyNpc({...initial,currency:200},gameCatalog,'item.stone',30,gen);
   const sold=sellNpc(s,gameCatalog,s.inventory[0]!.id,30);
-  expect(sold.currency).toBe(110);expect(sold.inventory).toEqual([]);
+  expect(sold.currency).toBe(170);expect(sold.inventory).toEqual([]);
   expect(buyOffers(sold,gameCatalog).find(x=>x.id==='item.stone')?.remaining).toBe(0);
   expect(()=>buyNpc(sold,gameCatalog,'item.stone',1,gen)).toThrow();
  });
@@ -56,4 +56,16 @@ describe('NPC trade',()=>{
   for(const npcPurchased of invalidHistory)
    expect(()=>encodeSave({...s,npcPurchased},gameCatalog,'2026-01-01T00:00:00.000Z')).toThrow();
  });
+});
+
+it('charges 150 percent of the matching common sell price, rounding only fractional coins upward',()=>{
+ const offers=buyOffers({...initial,currency:1000},gameCatalog);
+ expect(offers.length).toBeGreaterThan(0);
+ for(const offer of offers){
+  const value=sellUnitPrice({id:'instance.sample',definitionId:offer.id,quantity:1,rarity:'common',effects:[]},gameCatalog);
+  expect(offer.price).toBe(Math.ceil(value*1.5));
+  expect(offer.price).toBeGreaterThan(value);
+ }
+ expect(offers.find(x=>x.id==='item.stone')?.price).toBe(3);
+ expect(offers.find(x=>x.id==='item.fiber')?.price).toBe(2);
 });

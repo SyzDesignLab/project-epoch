@@ -4,9 +4,15 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–037及PR #43已合併；main 44f2e6f7f5e0b0443ca47c452bff35e462cdfd2e，CI46726054326、Pages46726054381成功。Batch038分支 batch/038-movement-expedition-plan（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–038及PR #44已合併；main 5d7a7f2664e24fece6d4e280f8be6cdc108cdb39，CI46729446773、Pages46729446911成功。Batch039分支 batch/039-camera-trade-balance（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 038 移速與探索副本V2（最新）
+## Batch 039 跟隨鏡頭、交易與追擊平衡（最新）
+Batch039：NPC普通無額外屬性商品購買單價＝對應出售基準價×1.5，整數錢幣無條件進位（例如纖維1→2、樹脂3→5）；庫存、貨幣與高稀有/工藝出售倍率不改。玩家基礎90、滿熟練112.5維持；幼年迅猛龍巡邏35、追擊135（比基礎快50%、滿熟練快20%），領地追擊240、偵測140、失去目標210；沿用脫離領地返回與閃避，古文明守衛不改。現階段HP、攻防及攻擊冷卻維持，後續按物種體型、武器與實機平衡調整，不能把化石速度推估直接換算成遊戲數值。倫敦自然史博物館估計迅猛龍短距可能超過40 km/h，並非已知實測值。鏡頭先在960×540既有矩形世界驗證：視窗800×450、1920×1080 backing buffer維持，2.4 camera zoom，65ms平滑時間常數、到邊界停止；實際地圖未擴大、未生成圓形副本。每影格共享相機原點，敵人四角框/頭頂框、材料框與手持圖示對齊，世界覆蓋層裁切，HUD固定，點擊用Phaser相機反投影。小地圖深青黑實底#081e29，原PNG外框及北朝上/生物點位保留，障礙輪廓提高對比；完整掃描線條仍排042。無新素材/依賴、不需手動上傳。前PR44已合併，main 5d7a7f2664e24fece6d4e280f8be6cdc108cdb39，CI/Pages 46729446773、46729446911成功。本批新增單元及Chromium跟隨/座標/雷達測試；最新CI及實際手感未驗證。下一批040圓形副本。
+
+
+Batch039同分支修正：CI 46732138238 型別檢查通過，lint 0 errors/2 warnings，329項測試327通過、2失敗。已查實舊價格預期：石頭2件購價各3、出售1件2，100−6+2=96；遠古木桌2件各12，50−24=26。修正saveService與decoration斷言，保留CAS/庫存/獨立家具等原測試，不改交易規則。依使用者參考圖2將場景資訊改為大標題「白堊紀・探索場景」及次行「地形：…」，保留原era-terrain-frame及玩家面板尺寸，字體/陰影與直式布局改善。地形由相同seed及48點地表輪廓依渲染疊加順序判定（羽化視覺邊界以邏輯輪廓為準），使用現有combat位置更新，白堊紀顯示蕨林草地/苔蘚地/林下腐植土/天然裸土，古文明顯示古文明遺跡。新增地形單元測試及瀏覽器字級/無截字測試。無新素材，不需上傳；黃色Node與React警告未在本修正處理，最新CI及實際畫面待驗證。保持PR45，不開始040。
+
+## Batch 038 已合併移速與探索副本V2
 Batch038：依使用者回饋降低玩家基礎移速135→90、滿熟練112.5，迅猛龍巡邏55→35、追擊100→70；古文明守衛原速度明確保留55/100。攻擊、閃避、熟練度比例、地圖、HUD、存檔不改。角色旁菱形為選取持有物品的hud-held-item及缺Icon的◆替代符號，非鎖定或警示；本批保留。新增探索副本V2規格：環境受控的大型圓形隨機副本、有限且可換升級背包、鏡頭跟隨、固定北朝上且真實線條的掃描小地圖；見docs/design/EXPLORATION_V2.md。039優先鏡頭與座標分離，040圓形副本，041背包，042掃描小地圖，043獨立植被；3600直徑、24格均暫定提案，未實作。前PR43已合併，main 44f2e6f7f5e0b0443ca47c452bff35e462cdfd2e，CI46726054326與Pages46726054381成功。當前CI與實際手感待確認。無新素材/依賴，不需手動上傳。
 
 ## Batch 037 已合併白堊紀、倉庫與探索操作
@@ -103,7 +109,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-Batch038合併且main CI/Pages成功後優先Batch039跟隨鏡頭，後續040–043依探索副本V2提案，帳號順延044。總53批暫定。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+Batch039合併且main CI/Pages成功後優先Batch040圓形副本，後續041–043依探索副本V2提案，帳號順延044。總53批暫定。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。

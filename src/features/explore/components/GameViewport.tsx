@@ -1,10 +1,11 @@
 import type {ItemDefinitionId} from '../../../core/model/ids';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { routeHref } from '../../../app/navigation';
-import { SPAWN_POINT, WORLD_WIDTH, type WorldPoint } from '../../../game/config/dimensions';
+import { SPAWN_POINT, type WorldPoint } from '../../../game/config/dimensions';
 import { directionFromKey, type Direction } from '../../../game/systems/movement';
 import { combinedDirections } from '../../../game/systems/joystick';
 import { heldQuickbarItem, quickbarIndexFromKey, stepQuickbar, quickbarSlots, autoFillQuickbar, setSessionQuickbarSlot } from '../../../core/hud/preferences';
+import { cameraTarget } from '../../../game/systems/camera';
 import { enemyFramePosition } from '../../../game/systems/hud';
 import { nearestResource } from '../../../game/systems/gathering';
 import { newMapSeed } from '../../../game/maps/primitiveMap';
@@ -49,6 +50,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const [attackPulse,setAttackPulse]=useState(0);
   const [dodgePulse,setDodgePulse]=useState(0);
   const wheelArea=useRef<HTMLDivElement>(null);
+  const cameraOrigin=useRef<WorldPoint>(cameraTarget(SPAWN_POINT));
   const syncDirections=useCallback(()=>{const next=combinedDirections(held.current.values(),stick.current);setInputDirections(old=>old.length===next.length&&old.every((d,i)=>d===next[i])?old:next);},[]);
   const clearInput=useCallback(()=>{held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;syncDirections();},[syncDirections]);
   const position = useRef<WorldPoint>(SPAWN_POINT);
@@ -126,13 +128,20 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
         readPaused: () => outcomeRef.current !== null || modalRef.current !== null,
         readCharacter: () => { if (!characterRef.current) throw new Error('角色尚未載入'); return characterRef.current; },
         readActions: () => { const next = new Set(actionQueue.current); actionQueue.current.clear(); return next; },
-        onFrame: (next) => {
+        onFrame: (next,origin) => {
           if(!active||outcomeRef.current)return;
           const element=wheelArea.current;
           if(!element)return;
-          const anchor=enemyFramePosition(next.enemy.position);
+          cameraOrigin.current=origin;
+          const anchor=enemyFramePosition(next.enemy.position,origin);
+          const player=enemyFramePosition(next.position,origin);
+          const camera=enemyFramePosition(origin);
           element.style.setProperty('--enemy-frame-x',anchor.x);
           element.style.setProperty('--enemy-frame-y',anchor.y);
+          element.style.setProperty('--player-frame-x',player.x);
+          element.style.setProperty('--player-frame-y',player.y);
+          element.style.setProperty('--camera-x',camera.x);
+          element.style.setProperty('--camera-y',camera.y);
         },
         onCombat: (next) => {
           if (!active || outcomeRef.current) return;
@@ -233,9 +242,11 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       <small className="muted">地圖種子：{map.seed.toString(16).padStart(8,'0')}</small>
       <div className="explore-map-wrap" ref={wheelArea}>
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包'} />
-      {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
+      <div className="world-viewport-overlays">
+      {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks cameraOrigin={cameraOrigin.current} combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
       {!outcome&&combat&&status==='ready'&&!modal&&<CreatureHeadInfo combat={combat} map={map}/>}
-      {!outcome&&combat&&heldId&&heldItem&&<span className="hud-held-item" style={{left:(combat.position.x/WORLD_WIDTH*100)+'%',top:(combat.position.y/WORLD_WIDTH*100)+'cqw'}} role="img" aria-label={'手持：'+heldItem.name}><ItemIcon id={heldId} fallback={categoryIcons[heldItem.category]} size={24}/></span>}
+      {!outcome&&combat&&heldId&&heldItem&&<span className="hud-held-item" role="img" aria-label={'手持：'+heldItem.name}><ItemIcon id={heldId} fallback={categoryIcons[heldItem.category]} size={24}/></span>}
+      </div>
       {!outcome&&hudState&&<ExplorationHud state={hudState} onQuickbarChange={onQuickbarChange} save={save} combat={combat??startCombat(hudState.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} attackPulse={attackPulse} dodgePulse={dodgePulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} act={act} gather={gather} withdraw={withdraw}/>}
       </div>
       {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}

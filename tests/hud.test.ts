@@ -94,9 +94,9 @@ describe('quickbar scrolling and held selection',()=>{
 import {creatureHeadAnchor} from '../src/game/systems/hud';
 describe('world creature card anchor',()=>{
  it('follows the creature position and accounts for head height',()=>{
-  expect(creatureHeadAnchor({x:480,y:270},18)).toEqual({x:50,y:220/960*100});
-  expect(creatureHeadAnchor({x:600,y:270},18).x).toBe(62.5);
-  expect(creatureHeadAnchor({x:480,y:300},60).y).toBe(228/960*100);
+  expect(creatureHeadAnchor({x:480,y:270},18)).toEqual({x:60,y:220/800*100});
+  expect(creatureHeadAnchor({x:600,y:270},18).x).toBe(75);
+  expect(creatureHeadAnchor({x:480,y:300},60).y).toBe(228/800*100);
  });
 });
 
@@ -119,7 +119,7 @@ describe('target lock presentation',()=>{
   expect(resourceLockTarget(p,[node],[node.id],node,true)).toBeUndefined();
  });
  it('centers and sizes the overlay in world coordinates',()=>{
-  expect(worldLockAnchor({x:480,y:270},96)).toEqual({x:50,y:28.125,size:10});
+  expect(worldLockAnchor({x:480,y:270},96)).toEqual({x:60,y:33.75,size:12});
  });
 });
 
@@ -128,7 +128,7 @@ import {startCombat} from '../src/game/systems/combat';
 import {fixedPrimitiveMap} from '../src/game/maps/primitiveMap';
 describe('frame-synchronous target overlays',()=>{
  it('projects fractional per-frame positions without rounding or a timer',()=>{
-  expect(enemyFramePosition({x:480,y:270})).toEqual({x:'50cqw',y:'28.125cqw'});
+  expect(enemyFramePosition({x:480,y:270},{x:80,y:45})).toEqual({x:'50cqw',y:'28.125cqw'});
   expect(enemyFramePosition({x:480.5,y:270})).not.toEqual(enemyFramePosition({x:480,y:270}));
  });
  it('detects exact range transitions and hides dead targets',()=>{
@@ -138,9 +138,10 @@ describe('frame-synchronous target overlays',()=>{
   expect(enemyOverlayVisible({...near,position:{x:99.9,y:100}})).toBe(false);
   expect(enemyOverlayVisible({...near,enemy:{...near.enemy,mode:'defeated'}})).toBe(false);
  });
- it('places the resource card on the inward side and clamps its vertical position',()=>{
-  expect(resourceInfoAnchor({x:100,y:0})).toEqual({side:'right',x:15,y:64/960*100});
-  expect(resourceInfoAnchor({x:860,y:540})).toEqual({side:'left',x:85,y:476/960*100});
+ it('chooses an inward side relative to camera and keeps the world anchor for live CSS projection',()=>{
+  expect(resourceInfoAnchor({x:100,y:0})).toEqual({side:'right',x:18,y:0});
+  expect(resourceInfoAnchor({x:860,y:540})).toEqual({side:'left',x:102,y:67.5});
+  expect(resourceInfoAnchor({x:450,y:250},{x:100,y:0}).side).toBe('right');
  });
 });
 

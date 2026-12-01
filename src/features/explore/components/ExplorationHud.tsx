@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useMemo,useState} from 'react';
+import {terrainLayout,terrainLabelAt} from '../../../game/maps/terrainLayout';
 import type {GameState} from '../../../core/model/gameState';
 import type {ItemDefinitionId} from '../../../core/model/ids';
 import type {CombatAction,CombatState} from '../../../game/systems/combat';
@@ -22,9 +23,13 @@ const bars=[['health','生命值','♥'],['energy','體力','ϟ'],['hunger','飽
 function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:PrimitiveMap}){
  const [open,setOpen]=useState(true);
  const {character}=state;
+ const ancient=map.era==='ancient';
+ const patches=useMemo(()=>ancient?[]:terrainLayout(map.seed).patches,[ancient,map.seed]);
+ const eraName=gameCatalog.eras.get(map.era??'primitive')?.name??(ancient?'古文明':'白堊紀');
+ const terrain=ancient?'古文明遺跡':terrainLabelAt(combat.position,patches);
  return <section className={'hud-player'+(open?'':' hud-player-collapsed')} aria-label="玩家資訊">
   <HudArt name="screen-player-backdrop-v2" className="hud-player-backdrop"/>
-  <div className="hud-era"><HudArt name="era-terrain-frame"/><span>{gameCatalog.eras.get(state.civilization.currentEra)?.name} · {map.era==='ancient'?'古文明遺跡':'白堊紀森林'}</span></div>
+  <div className="hud-era" aria-label="場景資訊"><HudArt name="era-terrain-frame"/><div className="hud-era-copy"><strong className="hud-era-title">{eraName}・探索場景</strong><span className="hud-era-terrain">地形：{terrain}</span></div></div>
   <button className="hud-player-heading" type="button" aria-label="玩家資訊／數值收放" aria-expanded={open} onClick={()=>setOpen(!open)}>
    <HudArt name="player-panel"/><span className="hud-avatar" aria-hidden="true"><HudArt name="player-avatar-frame"/><span className="hud-avatar-placeholder">◈</span></span><HudArt name="player-text-lines" className="hud-text-lines"/><span className="hud-player-text"><strong>{character.name}</strong><span className="hud-player-meta"><small>ID: {character.id}</small><small>職業：未開放</small></span><b>Lv. {character.level}</b></span>
   </button>
@@ -40,8 +45,8 @@ function MiniMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
  const heading=Math.atan2(combat.facing.x,-combat.facing.y)*180/Math.PI;
  const enemy=combat.enemy.mode==='defeated'?undefined:radarPoint(combat.position,combat.enemy.position);
  return <div className="hud-radar" aria-label="近距離小地圖，北方朝上"><HudArt name="minimap-frame" onLoad={()=>setFrameLoaded(true)}/><svg viewBox="0 0 100 100" role="img" aria-label="玩家與附近敵對生物">
- <defs><clipPath id="hud-map-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><g clipPath="url(#hud-map-clip)"><circle cx="50" cy="50" r="44" fill="#10292e" fillOpacity=".36"/>{!frameLoaded&&<>{[15,30,44].map(n=><circle key={n} cx="50" cy="50" r={n} fill="none" stroke="#3595a1" strokeWidth=".35"/>)}<path d="M6 50H94M50 6V94" stroke="#3595a1" strokeWidth=".35"/></>}
- {map.obstacles.map((o,i)=>{const x=50+(o.x-combat.position.x)/HUD_RANGE.minimap*44,y=50+(o.y-combat.position.y)/HUD_RANGE.minimap*44;return <circle key={i} cx={x} cy={y} r={o.radius/HUD_RANGE.minimap*44} fill="#718b83" opacity=".65"/>;})}
+ <defs><clipPath id="hud-map-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><g clipPath="url(#hud-map-clip)"><circle cx="50" cy="50" r="44" fill="#081e29" fillOpacity="1"/>{!frameLoaded&&<>{[15,30,44].map(n=><circle key={n} cx="50" cy="50" r={n} fill="none" stroke="#3595a1" strokeWidth=".35"/>)}<path d="M6 50H94M50 6V94" stroke="#3595a1" strokeWidth=".35"/></>}
+ {map.obstacles.map((o,i)=>{const x=50+(o.x-combat.position.x)/HUD_RANGE.minimap*44,y=50+(o.y-combat.position.y)/HUD_RANGE.minimap*44;return <circle key={i} cx={x} cy={y} r={o.radius/HUD_RANGE.minimap*44} fill="#173c46" stroke="#58b5c1" strokeWidth=".55" opacity=".9"/>;})}
  {enemy&&<circle cx={enemy.x} cy={enemy.y} r="2.8" fill={HUD_MARKER_COLORS.hostile}/>}
  {!playerLoaded&&<path d="M50 45L46.8 54L50 52L53.2 54Z" fill="#73ffff" transform={'rotate('+heading+' 50 50)'}/>}</g>
  {!frameLoaded&&<g fill="#dceef5" fontSize="6" textAnchor="middle"><text x="50" y="6">N</text><text x="50" y="99">S</text><text x="4" y="52">W</text><text x="96" y="52">E</text></g>}</svg><span className="hud-map-player" style={{transform:'translate(-50%,-50%) rotate('+heading+'deg)'}}><HudArt name="map-player" onLoad={()=>setPlayerLoaded(true)}/></span></div>;

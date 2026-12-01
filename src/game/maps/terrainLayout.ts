@@ -24,3 +24,24 @@ export function patchOutline(patch:TerrainPatch){
   return {x:patch.x+Math.cos(angle)*patch.radiusX*scale,y:patch.y+Math.sin(angle)*patch.radiusY*scale};
  });
 }
+
+export type GroundKind='fern'|TerrainPatch['kind'];
+const groundLabels:Record<GroundKind,string>={fern:'蕨林草地',moss:'苔蘚地',litter:'林下腐植土',dirt:'天然裸土'};
+/** Same contour and paint order as CretaceousTerrain; feathered edges are classified by their logical polygon. */
+export function terrainKindAt(point:{x:number;y:number},patches:readonly TerrainPatch[]):GroundKind{
+ for(let i=patches.length-1;i>=0;i--){
+  const patch=patches[i]!;
+  if(Math.abs(point.x-patch.x)>patch.radiusX*1.2||Math.abs(point.y-patch.y)>patch.radiusY*1.2)continue;
+  const polygon=patchOutline(patch);
+  let inside=false;
+  for(let j=0,k=polygon.length-1;j<polygon.length;k=j++){
+   const a=polygon[j]!,b=polygon[k]!;
+   if((a.y>point.y)!==(b.y>point.y)&&point.x<(b.x-a.x)*(point.y-a.y)/(b.y-a.y)+a.x)inside=!inside;
+  }
+  if(inside)return patch.kind;
+ }
+ return 'fern';
+}
+export function terrainLabelAt(point:{x:number;y:number},patches:readonly TerrainPatch[]):string{
+ return groundLabels[terrainKindAt(point,patches)];
+}

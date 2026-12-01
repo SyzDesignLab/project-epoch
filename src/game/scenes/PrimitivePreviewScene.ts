@@ -1,8 +1,9 @@
 import Phaser from 'phaser';
 import { mapEra } from '../maps/eraMap';
-import { RENDER_SCALE } from '../config/renderResolution';
+import { cameraTarget,followCamera } from '../systems/camera';
+import { CAMERA_ZOOM,VIEW_WIDTH,VIEW_HEIGHT } from '../config/renderResolution';
 import type { SceneBridge } from '../bridge/types';
-import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint } from '../config/dimensions';
+import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint, type WorldPoint } from '../config/dimensions';
 
 import { PlayerEntity } from '../entities/PlayerEntity';
 
@@ -24,6 +25,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   private enemyMode: EnemyMode = 'patrol';
   private resources: ResourceEntity[] = [];
   private lastHudUpdate=0;
+  private cameraOrigin:WorldPoint={x:0,y:0};
+  private syncCamera(){this.cameras.main.centerOn(this.cameraOrigin.x+VIEW_WIDTH/2,this.cameraOrigin.y+VIEW_HEIGHT/2);}
   private previousNear: string | null = null;
   private previousGathered?: readonly string[];
 
@@ -34,8 +37,9 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   preload() { preloadSceneArt(this); }
 
   create() {
-    // Center the 2x camera on the original logical world; Phaser handles pointer-to-world conversion.
-    this.cameras.main.setZoom(RENDER_SCALE).centerOn(WORLD_WIDTH/2,WORLD_HEIGHT/2);
+    this.cameraOrigin=cameraTarget(this.bridge.map.spawn);
+    this.cameras.main.setZoom(CAMERA_ZOOM);
+    this.syncCamera();
     const ancient=mapEra(this.bridge.map)==='ancient';
     const paintedGround=!ancient&&renderCretaceousTerrain(this,this.bridge.map.seed);
     this.game.canvas.dataset.terrain=paintedGround?'cretaceous-natural':ancient?'ancient-grid':'fallback-grid';
@@ -67,12 +71,15 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.player = new PlayerEntity(this, this.bridge.playerName);
     this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
-    this.bridge.onFrame?.(this.combat);
+    this.player.render(this.combat);
+    this.enemy.render(this.combat.enemy,this.combat.windupLeft);
+    this.bridge.onFrame?.(this.combat,this.cameraOrigin);
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      const point = toWorldPoint(pointer.worldX, pointer.worldY);
+      const world=this.cameras.main.getWorldPoint(pointer.x,pointer.y);
+      const point = toWorldPoint(world.x,world.y);
       this.bridge.onInspect(point);
     });
     this.bridge.onReady();
@@ -86,7 +93,9 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     const position = this.combat.position;
     this.bridge.onPosition(position);
     const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft);
-    this.bridge.onFrame?.(this.combat);
+    this.cameraOrigin=followCamera(this.cameraOrigin,position,delta);
+    this.syncCamera();
+    this.bridge.onFrame?.(this.combat,this.cameraOrigin);
     if (before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
