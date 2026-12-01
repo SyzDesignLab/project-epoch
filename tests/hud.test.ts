@@ -1,3 +1,4 @@
+import {autoFillQuickbar,setSessionQuickbarSlot} from '../src/core/hud/preferences';
 import {heldQuickbarItem,quickbarIndexFromKey,stepQuickbar} from '../src/core/hud/preferences';
 import {describe,it,expect} from 'vitest';
 import {createInitialGameState} from '../src/core/model/gameState';
@@ -140,5 +141,22 @@ describe('frame-synchronous target overlays',()=>{
  it('places the resource card on the inward side and clamps its vertical position',()=>{
   expect(resourceInfoAnchor({x:100,y:0})).toEqual({side:'right',x:15,y:64/960*100});
   expect(resourceInfoAnchor({x:860,y:540})).toEqual({side:'left',x:85,y:476/960*100});
+ });
+});
+
+describe('automatic expedition quickbar allocation',()=>{
+ it('fills first null slots without replacing preferences or duplicating a definition',()=>{
+  const initial=quickbarSlots(assignQuickbar(base,gameCatalog,1,'item.stone'));
+  const next=autoFillQuickbar(initial,['item.wood','item.stone','item.bone','item.wood']);
+  expect(next.slice(0,4)).toEqual(['item.wood','item.stone','item.bone',null]);
+  expect(initial.slice(0,3)).toEqual([null,'item.stone',null]);
+  expect(base.inventory).toEqual([]);
+ });
+ it('does not replace a full bar and preserves manual move/clear semantics',()=>{
+  const full=[...gameCatalog.items.values()].slice(0,10).map(item=>item.id);
+  expect(autoFillQuickbar(full,['item.fern_shoot'])).toEqual(full);
+  const next=autoFillQuickbar(quickbarSlots(base),['item.stone']);
+  expect(setSessionQuickbarSlot(next,2,'item.stone').slice(0,3)).toEqual([null,null,'item.stone']);
+  expect(setSessionQuickbarSlot(next,0,null)).toEqual(quickbarSlots(base));
  });
 });

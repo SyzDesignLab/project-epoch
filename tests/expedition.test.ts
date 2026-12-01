@@ -1,3 +1,4 @@
+import {expeditionStacks,shortcutStackQuantity} from '../src/game/systems/expedition';
 import { describe,it,expect } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
 import { gameCatalog } from '../src/data/catalog';
@@ -50,4 +51,14 @@ describe('expedition settlement',()=>{
     expect(()=>settleExpedition(base,gameCatalog,startExpedition('player.other'),'withdrawn',emptyMastery,ids())).toThrow();
     expect(fresh().gathered).toEqual([]);
   });
+});
+
+it('splits expedition stacks independently of warehouse capacity and never duplicates ledger quantity',()=>{
+ const loot=[{id:'item.stone' as const,quantity:201},{id:'item.roasted_meat' as const,quantity:21}];
+ expect(expeditionStacks(loot,gameCatalog).map(x=>x.quantity)).toEqual([99,99,3,20,1]);
+ expect(shortcutStackQuantity('item.stone',loot,gameCatalog)).toBe(99);
+ expect(shortcutStackQuantity('item.roasted_meat',loot,gameCatalog)).toBe(20);
+ expect(shortcutStackQuantity(null,loot,gameCatalog)).toBe(0);
+ expect(expeditionStacks(loot,gameCatalog).reduce((n,x)=>n+x.quantity,0)).toBe(222);
+ expect(loot.map(x=>x.quantity)).toEqual([201,21]);
 });

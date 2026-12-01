@@ -11,7 +11,7 @@ export function HomePage({ save }: { save: ReturnType<typeof useLocalSave> }) {
         <span className="eyebrow">EPOCH / 0001</span>
         <h1>文明的起點</h1>
         <p>跨越失落的紀元，尋找未知的資源與故事。</p>
-        <span className="preview-tag">{save.slot?.kind==='valid'?gameCatalog.eras.get(save.slot.envelope.state.civilization.currentEra)?.name:'原始時代'} · 概念預覽</span>
+        <span className="preview-tag">{save.slot?.kind==='valid'?gameCatalog.eras.get(save.slot.envelope.state.civilization.currentEra)?.name:'白堊紀'} · 概念預覽</span>
       </section>
       <Panel>
         {save.busy ? <p role="status">讀取角色中…</p> : save.slot?.kind === 'valid' ? (

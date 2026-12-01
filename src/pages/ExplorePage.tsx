@@ -14,7 +14,7 @@ export function ExplorePage({ save }: { save: ReturnType<typeof useLocalSave> })
     <div className="page-heading">
       <span className="eyebrow">SYSTEM / EXPLORATION</span>
       <h1>{era?gameCatalog.eras.get(era)?.name:'探索'} · 探索場景</h1>
-      <p className="muted">{playable==='ancient'?'古文明遺跡 · 隨機測試地圖':playable==='primitive'?'隨機原始森林 · 每次進入生成新地圖':'場景開放狀態'}</p>
+      <p className="muted">{playable==='ancient'?'古文明遺跡 · 隨機測試地圖':playable==='primitive'?'隨機白堊紀森林 · 每次進入生成新地圖':'場景開放狀態'}</p>
     </div>
     <Panel>
       {state&&playable?<><span className="preview-tag">隨機地圖測試 · 物資暫存在探索背包</span>

@@ -1,3 +1,4 @@
+import {warehouseStackLimit} from '../../../core/inventory/limits';
 import {workmanshipLabels,workmanshipStats} from '../../../core/crafting/smithing';
 import { ItemIcon } from '../../../components/ui/ItemIcon';
 import type { ItemDefinition, ItemInstance } from '../../../core/model/item';
@@ -12,7 +13,7 @@ export function ItemDetails({ item, definition }: { item: ItemInstance; definiti
       <p className={'item-rarity rarity-' + item.rarity}>{rarityLabels[item.rarity]} · {categoryLabels[definition.category]}</p>
       <dl className="save-details">
         {item.customName && <><dt>基礎物品</dt><dd>{definition.name}</dd></>}
-        <dt>數量</dt><dd>{item.quantity} / {definition.maxStack}</dd>
+        <dt>數量</dt><dd>{item.quantity} / {warehouseStackLimit(definition).toLocaleString('en-US')}</dd>
         <dt>來源時代</dt><dd>{gameCatalog.eras.get(definition.originEra)?.name}</dd>
         <dt>使用需求</dt><dd>{gameCatalog.eras.get(definition.requiredUseEra)?.name}</dd>
         <dt>交易資格（預留）</dt><dd>{definition.tradeable ? '可交易類型' : '不可交易類型'}</dd>

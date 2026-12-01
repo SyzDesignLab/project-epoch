@@ -19,6 +19,7 @@ def enter(page):
     page.get_by_role("heading", name="角色檔案").wait_for()
     page.goto(url + "#/explore")
     expect(page.locator(".hud-attack")).to_be_enabled(timeout=20000)
+    expect(page.get_by_role("heading",name="白堊紀 · 探索場景")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_be_visible()
     page.locator(".hud-avatar img").evaluate("(img) => img.decode()")
     assert {"fern-ground.png", "moss-ground.png", "dirt-ground.png", "needle-litter.png"} <= terrain_loaded, terrain_loaded
@@ -51,6 +52,10 @@ def check_control_layout(page):
         assert bounds, selector
         x = bounds["x"] + bounds["width"]/2
         assert (x < center if selector == ".hud-joystick" else x > center), (selector, bounds, hud)
+        if selector in (".hud-attack", ".hud-dodge", ".hud-interact"):
+            rx=(x-hud["x"])/hud["width"]
+            ry=(bounds["y"]+bounds["height"]/2-hud["y"])/hud["height"]
+            assert .78 <= rx <= .95 and .60 <= ry <= .90, (selector,rx,ry)
 
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")
@@ -135,6 +140,13 @@ try:
         check_action(page, ".hud-dodge", lambda: page.keyboard.press("Control"))
         check_action(page, ".hud-interact", lambda: page.locator(".hud-interact").click())
         check_action(page, ".hud-interact", lambda: page.keyboard.press("e"))
+        page.keyboard.press("b")
+        expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
+        page.locator(".hud-modal input[type=search]").fill("b")
+        expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
+        page.locator(".hud-modal .dialog-close").focus()
+        page.keyboard.press("b")
+        expect(page.get_by_role("dialog", name="探索背包")).to_have_count(0)
         page.locator(".hud-backpack").click()
         expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
         page.locator(".hud-modal .dialog-close").click()

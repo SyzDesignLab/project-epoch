@@ -1,3 +1,4 @@
+import {WAREHOUSE_STACK_LIMIT} from '../src/core/inventory/limits';
 import { describe, expect, it } from 'vitest';
 import { mergeStacks } from '../src/core/inventory/operations';
 import { createInitialGameState } from '../src/core/model/gameState';
@@ -15,11 +16,11 @@ describe('targeted stack merge', () => {
     expect(before.inventory.map((x) => x.quantity)).toEqual([1, 5, 12]);
   });
   it('fills target only to max stack and preserves remaining source', () => {
-    const before = state(item('source', 20), item('target', 90));
-    expect(mergeStacks(before, gameCatalog, 'instance.source', 'instance.target').inventory).toEqual([item('source', 11), item('target', 99)]);
+    const before = state(item('source', 20), item('target', WAREHOUSE_STACK_LIMIT-9));
+    expect(mergeStacks(before, gameCatalog, 'instance.source', 'instance.target').inventory).toEqual([item('source', 11), item('target', WAREHOUSE_STACK_LIMIT)]);
   });
   it('rejects incompatible metadata, full targets, missing or identical IDs', () => {
-    const before = state(item('source', 20), item('full', 99), { ...item('rare', 1), rarity: 'rare' });
+    const before = state(item('source', 20), item('full', WAREHOUSE_STACK_LIMIT), { ...item('rare', 1), rarity: 'rare' });
     for (const target of ['instance.full', 'instance.rare', 'instance.missing', 'instance.source'] as const) {
       expect(() => mergeStacks(before, gameCatalog, 'instance.source', target)).toThrow();
     }

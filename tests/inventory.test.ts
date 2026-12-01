@@ -1,3 +1,4 @@
+import {WAREHOUSE_STACK_LIMIT} from '../src/core/inventory/limits';
 import { describe, expect, it } from 'vitest';
 import { addItems, canStack, consolidateInventory, removeItems, splitStack, type ItemGrant } from '../src/core/inventory/operations';
 import { createInitialGameState } from '../src/core/model/gameState';
@@ -16,14 +17,14 @@ describe('inventory operations', () => {
   it('adds stacks up to the definition limit without mutating the input', () => {
     const state = initial();
     const next = addItems(state, gameCatalog, { ...stone, quantity: 201 }, ids());
-    expect(next.inventory.map((item) => item.quantity)).toEqual([99, 99, 3]);
+    expect(next.inventory.map((item) => item.quantity)).toEqual([201]);
     expect(state.inventory).toEqual([]);
   });
   it('fills existing compatible stacks before allocating more', () => {
     const generate = ids();
     const first = addItems(initial(), gameCatalog, { ...stone, quantity: 90 }, generate);
     const next = addItems(first, gameCatalog, { ...stone, quantity: 12 }, generate);
-    expect(next.inventory.map((item) => item.quantity)).toEqual([99, 3]);
+    expect(next.inventory.map((item) => item.quantity)).toEqual([102]);
     expect(next.inventory[0]?.id).toBe(first.inventory[0]?.id);
   });
   it('never stacks equipment', () => {
@@ -84,7 +85,7 @@ describe('inventory operations', () => {
     const split = splitStack(state, gameCatalog, state.inventory[0]!.id, 10, generate);
     const mixed = addItems(split, gameCatalog, { ...stone, quantity: 2, rarity: 'rare' }, generate);
     const result = consolidateInventory(mixed, gameCatalog);
-    expect(result.inventory.map((item) => item.quantity)).toEqual([99, 21, 2]);
+    expect(result.inventory.map((item) => item.quantity)).toEqual([120, 2]);
     expect(result.inventory.at(-1)?.rarity).toBe('rare');
     expect(consolidateInventory(result, gameCatalog)).toEqual(result);
   });
@@ -128,9 +129,20 @@ it('groups existing and overflow stacks by definition without merging metadata o
  s=addItems(s,gameCatalog,{...stone,quantity:7},gen);
  s=addItems(s,gameCatalog,{...stone,rarity:'rare',quantity:2},gen);
  s=addItems(s,gameCatalog,{...stone,definitionId:'item.wood',quantity:40},gen);
+ s=splitStack(s,gameCatalog,s.inventory.find(x=>x.definitionId==='item.stone'&&x.rarity==='common')!.id,7,gen);
+ s=splitStack(s,gameCatalog,s.inventory.find(x=>x.definitionId==='item.wood')!.id,40,gen);
  const original=s.inventory.map(x=>x.id);
  const sorted=groupInventory(s.inventory);
  expect(sorted.map(x=>[x.definitionId,x.quantity,x.rarity])).toEqual([['item.stone',99,'common'],['item.stone',7,'common'],['item.stone',2,'rare'],['item.wood',99,'common'],['item.wood',40,'common']]);
  expect(s.inventory.map(x=>x.id)).toEqual(original);
  expect(new Set(sorted.map(x=>x.id))).toEqual(new Set(original));
+});
+
+it('accepts 99,990,000 per compatible warehouse stack, splits overflow, and round trips saves',()=>{
+ const gen=ids();
+ const before={...initial(),inventory:[{...stone,id:'instance.existing' as const,quantity:WAREHOUSE_STACK_LIMIT-1}]};
+ const next=addItems(before,gameCatalog,{...stone,quantity:3},gen);
+ expect(next.inventory.map(x=>x.quantity)).toEqual([WAREHOUSE_STACK_LIMIT,2]);
+ expect(decodeSave(encodeSave(next,gameCatalog,'2026-01-01T00:00:00.000Z'),gameCatalog)).toMatchObject({ok:true,envelope:{state:next}});
+ expect(()=>encodeSave({...before,inventory:[{...before.inventory[0]!,quantity:WAREHOUSE_STACK_LIMIT+1}]},gameCatalog,'2026-01-01T00:00:00.000Z')).toThrow();
 });

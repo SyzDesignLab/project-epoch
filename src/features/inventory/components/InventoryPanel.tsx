@@ -1,3 +1,4 @@
+import {warehouseStackLimit} from '../../../core/inventory/limits';
 import { useState } from 'react';
 import { ItemIcon } from '../../../components/ui/ItemIcon';
 import { Panel } from '../../../components/ui/Panel';
@@ -55,7 +56,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
       )}
       <Panel>
         <h2>物品欄</h2>
-        <p className="muted">{state.inventory.length} 個堆疊 · 共 {total} 件物品 · 每頁 {PAGE_SIZE} 格（非容量上限）</p>
+        <p className="muted">{state.inventory.length} 個堆疊 · 共 {total} 件物品 · 每頁 {PAGE_SIZE} 格（非容量上限） · 可堆疊物資每格上限 9999 萬</p>
         <div className="inventory-filters">
           <label>搜尋物品<input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); setSelectedId(null); }} placeholder="名稱或 ID" /></label>
           <label>分類<select value={category} onChange={(e) => { setCategory(e.target.value); setPage(0); setSelectedId(null); }}><option value="all">全部分類</option>{Object.entries(categoryLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
@@ -73,7 +74,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
             const entry = gameCatalog.items.get(item.definitionId);
             if (!entry) return null;
             const isTarget = drag.target === item.id && drag.source !== item.id;
-            const compatible = dragItem && canStack(dragItem, item, gameCatalog) && item.quantity < entry.maxStack;
+            const compatible = dragItem && canStack(dragItem, item, gameCatalog) && item.quantity < warehouseStackLimit(entry);
             return (
               <button key={item.id} type="button" className={'inventory-slot rarity-' + item.rarity + (drag.source === item.id || mergeSource === item.id ? ' stack-source' : '') + (isTarget ? compatible ? ' stack-target' : ' stack-invalid' : '')} data-stack-id={item.id} disabled={busy}
                 aria-haspopup="dialog" aria-pressed={selectedId === item.id} aria-label={(item.customName ?? entry.name) + '，' + rarityLabels[item.rarity] + '，數量 ' + item.quantity}

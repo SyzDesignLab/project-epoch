@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.36 — Batch 036 Control layout and automatic target selection (proposed)
+## 0.0.37 — Batch 037 Cretaceous inventory and controls (proposed)
+
+- 白堊紀名稱、倉庫9999萬上限、探索堆疊、B鍵、物資自動填入快捷格、右側操作區重定位。
+- 既有存檔與素材相容，CI待確認。
+
+## 0.0.36 — Batch 036 Control layout and automatic target selection (merged)
 
 - 操作區左右對調、移除側欄標籤、十格常駐、近距敵人自動選敵及面向優先。
 - 不改既有素材及存檔，CI待確認。

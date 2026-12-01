@@ -1,3 +1,4 @@
+import {warehouseStackLimit} from '../inventory/limits';
 import { validQuickbar, validQuestPins } from '../hud/preferences';
 import { validChapterEnding } from '../endings/rules';
 import {validResearch} from '../technology/rules';
@@ -105,7 +106,7 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
       } else seen.add(item.id);
       const definition = typeof item.definitionId === 'string' ? catalog.items.get(item.definitionId) : undefined;
       if (!definition) add(path + '.definitionId', 'Unknown item definition');
-      if (!isInteger(item.quantity, 1) || (definition && item.quantity > definition.maxStack)) {
+      if (!isInteger(item.quantity, 1) || (definition && item.quantity > warehouseStackLimit(definition))) {
         add(path + '.quantity', 'Invalid stack quantity');
       }
       if (!rarities.some((rarity) => rarity === item.rarity)) add(path + '.rarity', 'Unknown rarity');
