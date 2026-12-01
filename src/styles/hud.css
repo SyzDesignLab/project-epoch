@@ -144,3 +144,16 @@
 .explore-map-wrap>.hud-creature-world{position:absolute;inset:auto;width:min(20cqw,220px);aspect-ratio:768/398;max-width:none;transform:translate(-50%,-100%);z-index:1;pointer-events:none;font-size:clamp(9px,1.15cqw,15px);margin:0;box-sizing:border-box}
 
 @media(prefers-reduced-motion:no-preference){.explore-map-wrap>.hud-creature-world{transition:left 90ms linear,top 90ms linear}}
+
+/* World overlays follow fixed 960x540 projection; independent of responsive HUD layout. */
+.world-lock-layer{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;overflow:hidden;pointer-events:none;z-index:1}
+.world-lock{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.lock-art{display:block;width:100%;height:100%;overflow:visible}
+.lock-edge{filter:drop-shadow(0 0 1px currentColor) drop-shadow(0 0 3px currentColor)}
+.world-lock[data-lock-state=unavailable] .lock-art{opacity:.65}
+@media(prefers-reduced-motion:no-preference){
+ .world-lock[data-lock-state=attack] .lock-edge,.world-lock[data-lock-state=gather] .lock-edge{animation:lock-breathe 1s ease-in-out infinite alternate}
+ .lock-scan{animation:lock-sweep 300ms ease-out 1}
+}
+@keyframes lock-breathe{from{opacity:.75}to{opacity:1}}
+@keyframes lock-sweep{0%{transform:translateY(0);opacity:.65}85%{transform:translateY(64%);opacity:.5}100%{transform:translateY(64%);opacity:0}}

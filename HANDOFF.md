@@ -4,9 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–033及PR #38已合併；main f325ab111b1b23d228bccc713860c769fcfaa36b，CI46694151679、Pages46694151654成功。Batch034分支 batch/034-natural-forest-terrain（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–034及PR #39已合併；main ce889d25c7ac6bb1e337a345ec7547b0deb693dc，CI46707166592、Pages46707166382成功。Batch035分支 batch/035-target-locks-warehouse（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 034 自然森林地表（最新）
+## Batch 035 鎖定框與倉庫整理（最新）
+Batch035：使用者確認鎖定框概念版（四個斜切霓虹角、中心十字、無實心背景）。以可縮放SVG重建，不直接裁展示圖；色彩近似參考，非逐像素複製。敵對與頭頂資訊同步：patrol/return黃色警戒，chase（追擊、蓄力及戰鬥）紅桃攻擊，defeated/HP0或超160距離隱藏；沿用最近生物與NPC90規則。可採集綠青、不可操作灰（暫定105近距提示）；採集框依實際nearestResource與canGather，已採集消失，距離不足不授權採集。中立青、NPC紫、可拾取藍、互動紫、未鎖定灰樣式已備，現場無對應實體時不製造假目標。保留小地圖紅/綠/紫點位。世界overlay獨立於手機HUD，依固定960×540世界投影，每100ms既有combat更新；未實作更大鏡頭或正式Sprite貼合，未改命中判定；保留頭頂資訊框及原素材，攻擊/採集短掃描與呼吸光，減少動態偏好停用。倉庫依物品definitionId相鄰顯示，組順序依首次出現、組內數量大優先，跨分頁仍連續；保留所有堆疊ID、稀有度、工藝、數量、原存檔順序及合併規則；不改背包或實際持有。新增單元測試與SVG靜態渲染測試，最新CI/人工驗收待確認。無新PNG/ZIP、無新依賴、不需手動上傳。原帳號順延036，其餘順延。
+
+## Batch 034 已合併自然森林地表
 Batch034：依使用者Flow畫風參考（深色細線稿、低飽和青綠/嫩綠、暖灰棕、平塗水彩色塊）重製四張512×512地表PNG，18px窄邊混合、最外緣相同，ZIP/manifest/CRC本機校驗。展示排版圖不作遊戲素材。沿用原檔 docs/assets/Project_Epoch_Cretaceous_Terrain.zip 與四個內部路徑，使用者上傳至 batch/034-natural-forest-terrain 同名覆蓋舊包；SHA256 266202be561bb2e3b428842944f80b7fda29d173acaca4773626672f43b82dae。不要新增v2檔，不刪HUD/岩石。原始時代不留下人類痕跡：完全移除跨地圖道路生成器；地表以蕨類、苔蘚、腐植土與分離的小型天然裸土斑塊組合，裸土貼圖保留供未來道路使用，但不生成路徑。使用不規則48點輪廓及窄羽化，降低直線拼接/整片模糊；不是專用手繪過渡tile，仍需視覺驗收重複與植物截切。加入256種種子測試（分離裸土、無road輸出）與瀏覽器新地表模式檢查，固定960×540世界、碰撞、HUD、採集、戰鬥、存檔及古文明不變。草叢/蕨類仍是平面地表，獨立植被與動畫尚未做，原石頭畫風也未改。無新依賴。CI需上傳替換包後驗證，僅使用者Merge。原帳號順延035。
 
 
@@ -88,7 +91,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-Batch034驗收、合併且main CI/Pages成功後，原路線Batch035帳號；建議優先獨立植被及踩踏動態，待使用者確認。總44批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+Batch035合併且main CI/Pages成功後，原路線Batch036帳號；獨立植被及踩踏動態仍為建議優先項目。總45批。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。

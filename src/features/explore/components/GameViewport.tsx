@@ -16,6 +16,7 @@ import type { Character } from '../../../core/model/character';
 import { CreatureHeadInfo, ExplorationHud, type HudWindow } from './ExplorationHud';
 import { ItemIcon } from '../../../components/ui/ItemIcon';
 import { categoryIcons } from '../../inventory/logic/presentation';
+import { TargetLocks } from './TargetLocks';
 import { ResourcePopup } from './ResourcePopup';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { ExpeditionPanel } from './ExpeditionPanel';
@@ -215,6 +216,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       <small className="muted">地圖種子：{map.seed.toString(16).padStart(8,'0')}</small>
       <div className="explore-map-wrap" ref={wheelArea}>
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集'} />
+      {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
       {!outcome&&combat&&<CreatureHeadInfo combat={combat} map={map}/>}
       {!outcome&&combat&&heldId&&heldItem&&<span className="hud-held-item" style={{left:(combat.position.x/WORLD_WIDTH*100)+'%',top:(combat.position.y/WORLD_WIDTH*100)+'cqw'}} role="img" aria-label={'手持：'+heldItem.name}><ItemIcon id={heldId} fallback={categoryIcons[heldItem.category]} size={24}/></span>}
       {!outcome && status === 'ready' && nearby && !modal && <ResourcePopup node={nearby} />}

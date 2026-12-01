@@ -7,7 +7,7 @@ import { canStack, consolidateInventory, mergeStacks } from '../../../core/inven
 import { gameCatalog } from '../../../data/catalog';
 import { previewSupplies } from '../../../data/previewSupplies';
 import { claimPreviewSupplies } from '../logic/claimSupplies';
-import { categoryIcons, categoryLabels, filterInventory, rarityLabels } from '../logic/presentation';
+import { categoryIcons, categoryLabels, filterInventory, groupInventory, rarityLabels } from '../logic/presentation';
 import { ItemActionDialog } from './ItemActionDialog';
 
 import { useStackDrag } from './useStackDrag';
@@ -34,7 +34,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
   }
   const drag = useStackDrag(merge, select, busy);
   const dragItem = state.inventory.find((item) => item.id === drag.source);
-  const filtered = filterInventory(state.inventory, gameCatalog, query, category, rarity);
+  const filtered = groupInventory(filterInventory(state.inventory, gameCatalog, query, category, rarity));
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const activePage = Math.min(page, pageCount - 1);
   const visible = filtered.slice(activePage * PAGE_SIZE, (activePage + 1) * PAGE_SIZE);

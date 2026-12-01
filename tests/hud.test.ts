@@ -98,3 +98,26 @@ describe('world creature card anchor',()=>{
   expect(creatureHeadAnchor({x:480,y:300},60).y).toBe(228/960*100);
  });
 });
+
+import {hostileLockStyle,LOCK_COLORS,resourceLockTarget,worldLockAnchor} from '../src/game/systems/hud';
+import {primitiveResources} from '../src/data/resourceNodes';
+describe('target lock presentation',()=>{
+ it('maps patrol/return to yellow, combat chase to pink and defeated to hidden',()=>{
+  expect(hostileLockStyle('patrol')).toBe('alert');
+  expect(hostileLockStyle('return')).toBe('alert');
+  expect(hostileLockStyle('chase')).toBe('attack');
+  expect(hostileLockStyle('defeated')).toBeUndefined();
+  expect(LOCK_COLORS.alert).toBe('#ffe451');expect(LOCK_COLORS.attack).toBe('#ff398d');
+ });
+ it('shares real gather eligibility, never marks a depleted resource, and limits gray hint distance',()=>{
+  const node=primitiveResources[0]!,p={x:node.x,y:node.y};
+  expect(resourceLockTarget(p,[node],[],node,true)).toEqual({node,style:'gather'});
+  expect(resourceLockTarget(p,[node],[],node,false)).toEqual({node,style:'unavailable'});
+  expect(resourceLockTarget({x:p.x+90,y:p.y},[node],[],undefined,false)).toEqual({node,style:'unavailable'});
+  expect(resourceLockTarget({x:p.x+106,y:p.y},[node],[],undefined,false)).toBeUndefined();
+  expect(resourceLockTarget(p,[node],[node.id],node,true)).toBeUndefined();
+ });
+ it('centers and sizes the overlay in world coordinates',()=>{
+  expect(worldLockAnchor({x:480,y:270},96)).toEqual({x:50,y:28.125,size:10});
+ });
+});
