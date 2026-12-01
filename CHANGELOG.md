@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.30 — Batch 030 HUD controls fix (proposed)
+## 0.0.30 — Batch 030 HUD selection and feedback fix (proposed)
+
+- 快捷欄滾輪及手持選取、背包獨立、互動光效、頭像框比例與置中。
+- 新增2規則測試；原素材、存檔及結算不變，待CI與實機驗收。
+
+## 0.0.30 — Batch 030 HUD controls fix (merged)
 
 - 移除綠色場景內框、搖桿向內、WASD/方向鍵同步、十格快捷欄選取與指定格設定。
 - 新增3規則測試；原素材及遊戲資料不變，待CI與實機驗收。
