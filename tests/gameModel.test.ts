@@ -45,7 +45,7 @@ describe('game state validation', () => {
   it('rejects duplicate instance IDs', () => {
     expect(paths({ ...initial(), inventory: [stone, stone] })).toContain('inventory[1].id');
   });
-  it.each([0, -1, 1.5, 100, Infinity])('rejects invalid stack quantity %s', (quantity) => {
+  it.each([0, -1, 1.5, 99_990_001, Infinity])('rejects invalid stack quantity %s', (quantity) => {
     expect(paths({ ...initial(), inventory: [{ ...stone, quantity }] })).toContain('inventory[0].quantity');
   });
   it('rejects equipment stacking', () => {

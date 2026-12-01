@@ -71,7 +71,7 @@ describe('basic crafting',()=>{
     expect(inspectCraft(s,gameCatalog,roast).maximum).toBe(MAX_CRAFT_BATCH);
     const a=craftItems(s,gameCatalog,roast,21,gen);
     const next=craftItems(a,gameCatalog,roast,2,gen);
-    expect(next.inventory.filter(x=>x.definitionId==='item.roasted_meat').map(x=>x.quantity)).toEqual([1,20,3]);
+    expect(next.inventory.filter(x=>x.definitionId==='item.roasted_meat').map(x=>x.quantity)).toEqual([1,23]);
     expect(decodeSave(encodeSave(next,gameCatalog,'2026-01-01T00:00:00.000Z'),gameCatalog)).toMatchObject({ok:true,envelope:{state:next}});
   });
 });

@@ -65,3 +65,5 @@ describe('era travel',()=>{
     expect(defeated.inventory.reduce((sum,i)=>sum+i.quantity,0)).toBe(3);
   });
 });
+
+it('renames the displayed era without changing existing era identity',()=>{expect(gameCatalog.eras.get('primitive')?.name).toBe('白堊紀');expect(base.civilization.currentEra).toBe('primitive');});
