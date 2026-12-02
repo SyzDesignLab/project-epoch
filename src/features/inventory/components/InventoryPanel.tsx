@@ -76,12 +76,16 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
           {visible.map((item) => {
             const entry = gameCatalog.items.get(item.definitionId);
             if (!entry) return null;
+            const scanEvents=popover.bind(item.id,{definition:entry,quantity:item.quantity,rarity:item.rarity,name:item.customName});
+            const dragEvents=drag.bind(item.id);
             const isTarget = drag.target === item.id && drag.source !== item.id;
             const compatible = dragItem && canStack(dragItem, item, gameCatalog) && item.quantity < warehouseStackLimit(entry);
             return (
               <button key={item.id} type="button" className={'inventory-slot rarity-' + item.rarity + (drag.source === item.id || mergeSource === item.id ? ' stack-source' : '') + (isTarget ? compatible ? ' stack-target' : ' stack-invalid' : '')} data-stack-id={item.id} disabled={busy}
                 aria-haspopup="dialog" aria-pressed={selectedId === item.id} aria-label={(item.customName ?? entry.name) + '，' + rarityLabels[item.rarity] + '，數量 ' + item.quantity}
-                {...popover.bind(item.id,{definition:entry,quantity:item.quantity,rarity:item.rarity,name:item.customName})} {...drag.bind(item.id)}>
+                {...scanEvents} {...dragEvents}
+                onPointerDown={event=>{popover.clear();dragEvents.onPointerDown(event);}}
+                onPointerMove={event=>{dragEvents.onPointerMove(event);if(!mergeMode)scanEvents.onPointerMove(event);}}>
                 <ItemIcon id={item.definitionId} fallback={categoryIcons[entry.category]} size={42} />
                 <span className="item-name">{item.customName ?? entry.name}</span>
                 <span className="item-count">×{item.quantity}</span>
