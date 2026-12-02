@@ -19,5 +19,6 @@ export interface Character {
   readonly experience: number;
   readonly stats: CharacterStats;
   readonly mastery?: Mastery;
+  readonly masteryPractice?: Mastery;
   readonly appearance?: CharacterAppearance;
 }

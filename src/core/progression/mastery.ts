@@ -42,3 +42,20 @@ export function effectiveStats(baseAttack: number, mastery: Mastery) {
     attackInterval: BASE_ATTACK_INTERVAL / (1 + masteryBonus(mastery, 'attackSpeed')),
     attack: Math.floor(baseAttack * (1 + masteryBonus(mastery, 'attackPower'))) };
 }
+
+/** Five practice units per whole skill point; partial units survive settlement. */
+export const MASTERY_PRACTICE_COST=5;
+export function validMasteryPractice(value:unknown):boolean{
+ return validMastery(value)&&masteryKeys.every(k=>(value as Mastery)[k]<MASTERY_PRACTICE_COST)&&Object.keys(value as object).length===masteryKeys.length;
+}
+export function earnPractice(mastery:Mastery,practice:Mastery,key:MasteryKey,units:number){
+ if(!Number.isSafeInteger(units)||units<0)throw new Error('Invalid practice units');
+ const total=practice[key]+units;
+ const next=trainMastery(mastery,key,Math.floor(total/MASTERY_PRACTICE_COST));
+ return {mastery:next,practice:{...practice,[key]:next[key]===MASTERY_MAX?0:total%MASTERY_PRACTICE_COST}};
+}
+export function mergeMasteryPractice(saved:Mastery,savedPractice:Mastery,earned:Mastery,earnedPractice:Mastery):Mastery{
+ const result={...emptyMastery};
+ for(const k of masteryKeys)result[k]=Math.max(saved[k],earned[k])===MASTERY_MAX?0:saved[k]>earned[k]?savedPractice[k]:earned[k]>saved[k]?earnedPractice[k]:Math.max(savedPractice[k],earnedPractice[k]);
+ return result;
+}

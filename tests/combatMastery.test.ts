@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
-import { emptyMastery, trainMastery, effectiveStats, mergeMastery, validMastery, effectiveDodge } from '../src/core/progression/mastery';
+import { emptyMastery, trainMastery, earnPractice, mergeMasteryPractice, validMasteryPractice, effectiveStats, mergeMastery, validMastery, effectiveDodge } from '../src/core/progression/mastery';
 import { startCombat, stepCombat, canHit, selectAttackTarget, COMBAT, type CombatAction } from '../src/game/systems/combat';
 import type { Direction } from '../src/game/systems/movement';
 import { encodeSave, decodeSave } from '../src/core/save/codec';
@@ -51,8 +51,10 @@ describe('combat preview',()=>{
   it('hits in range, trains skills and respects cooldown',()=>{
     const s=stepCombat(start(),character,none,actions('attack'),16);
     expect(s.enemy.health.current).toBe(26);
-    expect(s.mastery.attackSpeed).toBe(1);
-    expect(s.mastery.attackPower).toBe(1);
+    expect(s.mastery.attackSpeed).toBe(0);
+    expect(s.mastery.attackPower).toBe(0);
+    expect(s.masteryPractice.attackSpeed).toBe(1);
+    expect(s.masteryPractice.attackPower).toBe(1);
     expect(stepCombat(s,character,none,actions('attack'),16).enemy.health.current).toBe(26);
   });
   it('misses out of range and grants no skill points',()=>{
@@ -75,7 +77,8 @@ describe('combat preview',()=>{
     const s=stepCombat({...start(),windupLeft:1},character,none,actions('dodge'),16);
     expect(s.health.current).toBe(100);
     expect(s.dodgeWait).toBe(1500);
-    expect(s.mastery.dodge).toBe(1);
+    expect(s.mastery.dodge).toBe(0);
+    expect(s.masteryPractice.dodge).toBe(1);
     expect(s.position.y).toBeGreaterThan(120);
     expect(stepCombat(s,character,none,actions('dodge'),100).dodgeWait).toBe(1400);
   });
@@ -93,16 +96,18 @@ describe('combat preview',()=>{
   it('trains only actual normal movement, not idle or wall pushing',()=>{
     let s=startCombat(character);
     for(let i=0;i<12;i++)s=stepCombat(s,character,new Set(['right']),actions(),100);
-    expect(s.mastery.running).toBe(1);
+    expect(s.mastery.running).toBe(0);
+    expect(s.masteryPractice.running).toBe(1);
     const wall={...s,position:{x:935,y:270},runRemainder:0};
-    expect(stepCombat(wall,character,new Set(['right']),actions(),100).mastery.running).toBe(1);
+    expect(stepCombat(wall,character,new Set(['right']),actions(),100).mastery.running).toBe(0);
   });
   it('defeats an enemy and stops its attacks',()=>{
     const s=start();
     const next=stepCombat({...s,enemy:{...s.enemy,health:{current:1,max:30}},windupLeft:1},character,none,actions('attack'),16);
     expect(next.enemy.mode).toBe('defeated');
     expect(next.health.current).toBe(100);
-    expect(next.mastery.attackPower).toBe(4);
+    expect(next.mastery.attackPower).toBe(0);
+    expect(next.masteryPractice.attackPower).toBe(4);
   });
 });
 
@@ -156,5 +161,23 @@ describe('dodge and attack input buffer',()=>{
   expect(s.pendingAttack).toBe(true);expect(s.attackWait).toBe(50);
   s=stepCombat(s,character,none,actions(),50);
   expect(s.pendingAttack).toBe(false);expect(s.attackWait).toBeGreaterThan(50);
+ });
+});
+
+describe('slower persistent mastery practice',()=>{
+ it('requires five units and carries the remainder without lowering existing points',()=>{
+  const a=earnPractice({...emptyMastery,running:12},emptyMastery,'running',4);
+  expect(a.mastery.running).toBe(12);expect(a.practice.running).toBe(4);
+  const b=earnPractice(a.mastery,a.practice,'running',2);
+  expect(b.mastery.running).toBe(13);expect(b.practice.running).toBe(1);
+  expect(mergeMasteryPractice(a.mastery,a.practice,b.mastery,b.practice).running).toBe(1);
+  expect(mergeMasteryPractice(b.mastery,b.practice,b.mastery,b.practice).running).toBe(1);
+  expect(earnPractice({...emptyMastery,dodge:99},{...emptyMastery,dodge:4},'dodge',3).practice.dodge).toBe(0);
+ });
+ it('round trips partial practice and rejects invalid remainder',()=>{
+  const state={...initial,character:{...character,masteryPractice:{...emptyMastery,dodge:4}}};
+  expect(decodeSave(encodeSave(state,gameCatalog,'2026-01-01T00:00:00.000Z'),gameCatalog)).toMatchObject({ok:true,envelope:{state}});
+  expect(validMasteryPractice({...emptyMastery,dodge:5})).toBe(false);
+  expect(startCombat(state.character).masteryPractice.dodge).toBe(4);
  });
 });
