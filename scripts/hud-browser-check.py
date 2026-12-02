@@ -316,6 +316,47 @@ try:
         mobile.set_viewport_size({"width":932,"height":430})
         expect(mobile.get_by_role("dialog",name="請旋轉手機")).to_have_count(0)
         expect(mobile.locator(".hud-attack")).to_be_enabled()
+        for touch in (False,True):
+            inventory=browser.new_page(viewport={"width":932,"height":700},has_touch=touch)
+            inventory.goto(url + "#/character")
+            inventory.locator("#character-name").fill("Scan Test")
+            inventory.get_by_role("button",name="建立角色，開始旅程").click()
+            inventory.get_by_role("heading",name="角色檔案").wait_for()
+            inventory.goto(url + "#/inventory")
+            inventory.get_by_role("button",name="領取預覽補給").click()
+            slot=inventory.locator("button.inventory-slot").first
+            expect(slot).to_be_enabled()
+            # The one-time supply panel disappears after the save; finish that
+            # layout change before moving the pointer to the actual item.
+            expect(inventory.get_by_role("button",name="領取預覽補給")).to_have_count(0)
+            slot.scroll_into_view_if_needed()
+            try:
+                if touch:
+                    slot.tap()
+                    dialog=inventory.get_by_role("dialog",name="物品詳情與操作")
+                    expect(dialog.locator(".item-scan-description")).to_be_visible()
+                    expect(dialog.locator(".eden-readout-header")).to_contain_text("EDEN EYE")
+                    dialog.get_by_role("button",name="關閉物品視窗").click()
+                    expect(dialog).to_have_count(0)
+                else:
+                    inventory.mouse.move(1,1)
+                    slot.hover()
+                    tooltip=inventory.get_by_role("tooltip")
+                    expect(tooltip.locator(".item-scan-description")).to_be_visible()
+                    expect(tooltip.locator(".eden-readout-header")).to_contain_text("EDEN EYE")
+                    inventory.screenshot(path="hud-browser-results/warehouse-hover.png")
+                    inventory.mouse.move(1,1)
+                    expect(tooltip).to_have_count(0)
+                    slot.click()
+                    dialog=inventory.get_by_role("dialog",name="物品詳情與操作")
+                    expect(dialog.locator(".item-scan-description")).to_be_visible()
+                    dialog.get_by_role("button",name="關閉物品視窗").click()
+                    expect(dialog).to_have_count(0)
+            except Exception:
+                inventory.screenshot(path="hud-browser-results/warehouse-"+("touch" if touch else "hover")+"-failure.png")
+                raise
+            finally:
+                inventory.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
 finally:

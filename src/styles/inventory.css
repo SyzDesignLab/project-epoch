@@ -57,3 +57,12 @@ button.inventory-slot { touch-action: none; user-select: none; }
 
 .game-item-icon { display:inline-block; object-fit:contain; max-width:100%; flex-shrink:0; vertical-align:middle; user-select:none; pointer-events:none; }
 .item-art-row, .stack-drag-ghost { display:flex; align-items:center; gap:.4rem; }
+
+.item-scan-card{background:#09232c;border:1px solid #397883;border-radius:5px;overflow:hidden;font-size:13px;color:#d8f8fc;text-align:left}
+.item-scan-card>.eden-readout{border:0;border-radius:0;box-shadow:none;background:transparent}
+.item-scan-description{border-top:1px solid #32616d;padding:.7em .8em;color:#c6e5e8;line-height:1.5}
+.item-scan-description>b{font-size:.76em;color:#78cbd0}
+.item-scan-description>p{margin:.3em 0 0;overflow-wrap:anywhere}
+.item-scan-popover{position:fixed;width:min(320px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;z-index:100;pointer-events:none;box-shadow:0 4px 18px #0009;border-radius:5px}
+.item-scan-popover-touch{pointer-events:auto;inset:auto 8px 8px auto!important;max-height:75dvh;overscroll-behavior:contain;background:#09232c}
+.item-scan-dismiss{display:block;margin:4px 4px 4px auto;min-height:32px;min-width:36px;color:#d8f8fc;background:#173b45;border:1px solid #5ab8c4;border-radius:3px}

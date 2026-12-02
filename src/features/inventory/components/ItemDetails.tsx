@@ -1,16 +1,14 @@
+import {ItemScanCard} from './ItemScanCard';
 import {warehouseStackLimit} from '../../../core/inventory/limits';
 import {workmanshipLabels,workmanshipStats} from '../../../core/crafting/smithing';
-import { ItemIcon } from '../../../components/ui/ItemIcon';
 import type { ItemDefinition, ItemInstance } from '../../../core/model/item';
 import { gameCatalog } from '../../../data/catalog';
-import { categoryIcons, categoryLabels, effectLabels, rarityLabels } from '../logic/presentation';
+import { effectLabels } from '../logic/presentation';
 
 export function ItemDetails({ item, definition }: { item: ItemInstance; definition: ItemDefinition }) {
   return (
     <div className="item-detail">
-      <ItemIcon id={definition.id} fallback={categoryIcons[definition.category]} size={96} />
-      <h2>{item.customName ?? definition.name}</h2>
-      <p className={'item-rarity rarity-' + item.rarity}>{rarityLabels[item.rarity]} · {categoryLabels[definition.category]}</p>
+      <ItemScanCard definition={definition} quantity={item.quantity} rarity={item.rarity} name={item.customName}/>
       <dl className="save-details">
         {item.customName && <><dt>基礎物品</dt><dd>{definition.name}</dd></>}
         <dt>數量</dt><dd>{item.quantity} / {warehouseStackLimit(definition).toLocaleString('en-US')}</dd>

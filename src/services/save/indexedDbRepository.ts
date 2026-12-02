@@ -1,3 +1,4 @@
+import {releaseStorage} from '../../core/release/channel';
 import type { SaveRepository } from '../../core/save/repository';
 
 const STORE = 'saves';
@@ -6,7 +7,7 @@ import {validProfileId} from '../../core/account/localProfiles';
 export class IndexedDbSaveRepository implements SaveRepository {
   constructor(
     private readonly factory: () => IDBFactory | undefined = () => globalThis.indexedDB,
-    private readonly dbName = 'project-epoch-local',
+    private readonly dbName = releaseStorage.database,
     private readonly slotKey = 'primary',
   ) {if(!validProfileId(slotKey))throw new Error('Invalid local profile');}
 
