@@ -1,3 +1,4 @@
+import {eveScanRadius,eveScanPhase} from '../../../game/systems/eve';
 import {memo,useId,useMemo,useState} from 'react';
 import type {PrimitiveMap} from '../../../game/maps/primitiveMap';
 import type {CombatState} from '../../../game/systems/combat';
@@ -43,4 +44,23 @@ export function ExpandedMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
  <path className="scanner-player" d="M0 -2L-1.3 1.3L0 .7L1.3 1.3Z" fill="#0a2936" stroke="#65ffff" strokeWidth=".55" transform={'translate('+p.x+' '+p.y+') rotate('+heading+') scale('+unit+')'}/>
  <g fill="#dcffff" fontSize={unit*3} textAnchor="middle"><text x={bounds.width/2} y={-unit}>N</text><text x={bounds.width/2} y={bounds.height+unit*3}>S</text><text x={-unit*2.5} y={bounds.height/2}>W</text><text x={bounds.width+unit*2.5} y={bounds.height/2}>E</text></g></svg>
  <div className="scanner-legend scanner-terrain-legend"><span><i className="scanner-line-key"/>地表掃描輪廓</span><span><i className="scanner-rock-key"/>岩石障礙</span></div><div className="scanner-legend"><span>▲ 玩家</span><span style={{color:HUD_MARKER_COLORS.hostile}}>● 敵對</span><span style={{color:HUD_MARKER_COLORS.neutral}}>● 中立</span><span style={{color:HUD_MARKER_COLORS.npc}}>● NPC</span></div><small>青藍明暗為地表掃描訊號，粗線為區域覆蓋變化，非道路或海拔；全圖顯示所有存活生物，小地圖顯示近距生物。探索已暫停，按 M 或關閉視窗繼續。</small></div>;
+}
+
+/** Entry-only reveal of the same real map geometry and living entities. */
+export function EveEntryScan({map,combat,progress,onSkip}:{map:PrimitiveMap;combat:CombatState;progress:number;onSkip:()=>void}){
+ const {bounds}=useMemo(()=>scannerGeometry(map),[map]),clip=useId();
+ const p=combat.position,unit=Math.max(bounds.width,bounds.height)/100,radius=eveScanRadius(progress,bounds);
+ const phase=eveScanPhase(progress);
+ const enemies=scannerHostiles(map,combat,'world').filter(e=>Math.hypot(e.position.x-p.x,e.position.y-p.y)<=radius);
+ return <section className="eve-entry-scan" aria-label="EVE 副本入場掃描" data-phase={phase}>
+  <header><strong>E.V.E. // AREA SCAN</strong><span>{phase==='deploy'?'環形核心展開':phase==='scan'?'正在掃描副本':'掃描完成'}</span></header>
+  <svg viewBox={[-unit*3,-unit*3,bounds.width+unit*6,bounds.height+unit*6].join(' ')} role="img" aria-label="真實副本掃描進度">
+   <defs><clipPath id={clip}><circle cx={p.x} cy={p.y} r={radius}/></clipPath></defs>
+   <g fill="#081b24" stroke="#317b84" strokeWidth={unit*.45}>{bounds.circle?<circle cx={bounds.circle.center.x} cy={bounds.circle.center.y} r={bounds.circle.radius}/>:<rect width={bounds.width} height={bounds.height}/>}</g>
+   <g clipPath={'url(#'+clip+')'}><WorldScan map={map} overview/>{enemies.map(e=><circle key={e.id} cx={e.position.x} cy={e.position.y} r={unit*1.35} fill={HUD_MARKER_COLORS.hostile}/>)}</g>
+   <circle cx={p.x} cy={p.y} r={radius} fill="none" stroke="#77ffff" strokeOpacity=".75" strokeWidth={unit*.45}/>
+   <circle cx={p.x} cy={p.y} r={unit*1.5} fill="#89ffff"/>
+  </svg>
+  <progress aria-label="掃描進度" max={1} value={progress}/><button type="button" onClick={onSkip}>略過動畫</button>
+ </section>;
 }
