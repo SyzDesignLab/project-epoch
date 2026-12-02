@@ -19,6 +19,14 @@ def enter(page):
     page.get_by_role("button", name="建立角色，開始旅程").click()
     page.get_by_role("heading", name="角色檔案").wait_for()
     page.goto(url + "#/explore")
+    scan=page.locator(".eve-entry-scan")
+    expect(scan).to_be_visible(timeout=90000)
+    expect(page.locator(".hud-attack")).to_be_disabled()
+    expect(scan.get_by_role("img",name="真實副本掃描進度")).to_be_visible()
+    if page.evaluate("navigator.maxTouchPoints>0"):
+        scan.get_by_role("button",name="略過動畫").tap()
+    else:
+        page.screenshot(path="hud-browser-results/eve-entry-scan.png")
     expect(page.locator(".hud-attack")).to_be_enabled(timeout=90000)
     expect(page.get_by_role("heading",name="白堊紀 · 探索場景")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_be_visible()

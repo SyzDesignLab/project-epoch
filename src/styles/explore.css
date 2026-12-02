@@ -45,7 +45,7 @@
 .explore-loading{position:absolute;inset:0;z-index:9;background:#10242dec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:#e7fcff;text-align:center}.explore-loading progress{width:min(70%,360px);accent-color:#64e9ed}.explore-loading strong{font-size:clamp(15px,2.4cqw,28px)}
 
 /* EVE entry scan is a small non-blocking visual overlay; scene gates gameplay until ready. */
-.eve-entry-scan{position:absolute;z-index:8;top:3%;left:50%;transform:translateX(-50%);width:23%;padding:.6em;display:grid;gap:.35em;color:#c7ffff;background:#071f2be8;border:1px solid #53d8df;border-radius:5px;font-size:clamp(6px,1.05cqw,14px);pointer-events:none;box-shadow:0 0 12px #42b9c844}
+.eve-entry-scan{position:absolute;z-index:8;top:3%;right:16.5%;width:19%;padding:.6em;display:grid;gap:.35em;color:#c7ffff;background:#071f2be8;border:1px solid #53d8df;border-radius:5px;font-size:clamp(6px,1.05cqw,14px);pointer-events:none;box-shadow:0 0 12px #42b9c844}
 .eve-entry-scan header{display:grid;gap:.15em}.eve-entry-scan header strong{letter-spacing:.06em}.eve-entry-scan header span{color:#9fced8}
 .eve-entry-scan svg{width:100%;height:auto;max-height:19cqw}
 .eve-entry-scan progress{width:100%;height:.4em;accent-color:#7afff3}

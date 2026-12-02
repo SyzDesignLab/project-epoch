@@ -3,7 +3,7 @@ import { mapEra } from '../maps/eraMap';
 import { cameraTarget,followCamera } from '../systems/camera';
 import { CAMERA_ZOOM,VIEW_WIDTH,VIEW_HEIGHT } from '../config/renderResolution';
 import type { SceneBridge } from '../bridge/types';
-import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint, type WorldPoint } from '../config/dimensions';
+import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, LEGACY_BOUNDS, toWorldPoint, type WorldPoint } from '../config/dimensions';
 
 import {EveCompanion,preloadEve} from '../entities/EveCompanion';
 import {EVE_SCAN_DURATION,EVE_REDUCED_SCAN_DURATION,eveScanProgress} from '../systems/eve';
@@ -100,7 +100,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));
     else this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
-    this.eve=new EveCompanion(this,this.combat.position,this.combat.facing,this.bridge.map.bounds);
+    this.eve=new EveCompanion(this,this.combat.position,this.combat.facing,this.bridge.map.bounds??LEGACY_BOUNDS);
     this.game.canvas.dataset.enemyPopulation=String(this.combat.population?.length??1);
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
