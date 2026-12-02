@@ -1,0 +1,37 @@
+name: Build release candidate (no deployment)
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Build a test or release candidate; does not publish a website"
+        required: true
+        type: choice
+        options:
+          - staging
+          - live
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Build selected channel
+        env:
+          EPOCH_CHANNEL: ${{ inputs.channel }}
+        run: npm run build -- --mode "$EPOCH_CHANNEL"
+      - run: npm run hud:verify
+      - run: npm run terrain:verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epoch-${{ inputs.channel }}-${{ github.sha }}
+          path: dist
+          if-no-files-found: error

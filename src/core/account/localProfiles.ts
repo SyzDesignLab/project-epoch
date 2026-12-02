@@ -1,9 +1,10 @@
+import {releaseStorage} from '../release/channel';
 /** Local visitor profiles are not authenticated accounts or trusted online assets. */
 export const PRIMARY_PROFILE={id:'primary',name:'原有訪客'} as const;
 export interface LocalProfile{readonly id:string;readonly name:string}
 export const PROFILE_LIMIT=8;
-export const PROFILE_STORAGE_KEY='epoch.local-profiles.v1';
-export const ACTIVE_PROFILE_KEY='epoch.active-profile.v1';
+export const PROFILE_STORAGE_KEY=releaseStorage.profiles;
+export const ACTIVE_PROFILE_KEY=releaseStorage.active;
 export function validProfileId(id:unknown):id is string{
  return typeof id==='string'&&(id==='primary'||/^profile\.[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id));
 }

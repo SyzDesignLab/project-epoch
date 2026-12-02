@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import {releaseChannel,channelLabels} from '../../core/release/channel';
 import { projectInfo } from '../../core/projectInfo';
 import { type RouteId } from '../../app/navigation';
 import { GameNavigation } from './GameNavigation';
@@ -21,13 +22,13 @@ export function GameShell({ active, children }: { active: RouteId; children: Rea
           <span aria-hidden="true" className="brand-mark">◈</span>
           <div><strong>{projectInfo.name}</strong><small>文明紀元 / EPOCH</small></div>
         </div>
-        <span className="version-tag">DEV · {projectInfo.version}</span>
+        <span className="version-tag">{releaseChannel.toUpperCase()} · {projectInfo.version}</span>
       </header>
       {active !== 'explore' && <GameNavigation active={active} />}
       <main id="main-content" className="game-main" tabIndex={-1} ref={main}>
         {children}
       </main>
-      <footer className="game-footer">開發預覽 · 角色、倉庫與本機存檔 · 玩法開發中</footer>
+      <footer className="game-footer">{channelLabels[releaseChannel]} · 本機存檔 · 線上帳號尚未啟用</footer>
     </div>
   );
 }
