@@ -10,9 +10,10 @@ const WorldScan=memo(function WorldScan({map}:{map:PrimitiveMap}){
  const clip=useId(),grid=useId();
  const boundary=bounds.circle?<circle cx={bounds.circle.center.x} cy={bounds.circle.center.y} r={bounds.circle.radius}/>:<rect width={bounds.width} height={bounds.height}/>;
  return <g className="scanner-world"><defs><clipPath id={clip}>{boundary}</clipPath><pattern id={grid} width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#1a6976" strokeWidth="1.5"/></pattern></defs>
- <g clipPath={'url(#'+clip+')'}><rect width={bounds.width} height={bounds.height} fill="#0a2632"/><rect width={bounds.width} height={bounds.height} fill={'url(#'+grid+')'}/>
- {contours.map((p,i)=><path key={i} className="scanner-contour" d={p.d} fill={p.kind==='moss'?'#16515a':p.kind==='litter'?'#183f48':'#102a38'} fillOpacity=".48" stroke={p.kind==='dirt'?'#70ccd4':'#40aab7'} strokeWidth="3" strokeLinejoin="round"/>)}
- {obstacles.map((o,i)=><circle key={i} cx={o.x} cy={o.y} r={o.radius} fill="#102b37" stroke="#83cbd1" strokeWidth="3"/>)}</g>
+ <g clipPath={'url(#'+clip+')'}><rect width={bounds.width} height={bounds.height} fill="#15333f"/>
+ {contours.map((p,i)=><path key={i} className="scanner-contour" d={p.d} fill={p.kind==='moss'?'#26625f':p.kind==='litter'?'#344955':'#527982'} stroke="none"/>)}
+ <rect width={bounds.width} height={bounds.height} fill={'url(#'+grid+')'} opacity=".23"/>
+ {obstacles.map((o,i)=><circle key={i} cx={o.x} cy={o.y} r={o.radius} fill="#0c2632" stroke="#a0e0e4" strokeWidth="4"/>)}</g>
  <g fill="none" stroke="#76f7fa" strokeWidth="5">{boundary}</g></g>;
 });
 export function MiniMap({map,combat,open,disabled}:{map:PrimitiveMap;combat:CombatState;open:()=>void;disabled:boolean}){
@@ -38,5 +39,5 @@ export function ExpandedMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
  {scannerHostiles(map,combat).map(e=><circle key={e.id} cx={e.position.x} cy={e.position.y} r={unit*.8} fill={HUD_MARKER_COLORS.hostile}/>)}
  <path d="M0 -2L-1.3 1.3L0 .7L1.3 1.3Z" fill="#9effff" stroke="#092532" strokeWidth=".18" transform={'translate('+p.x+' '+p.y+') rotate('+heading+') scale('+unit+')'}/>
  <g fill="#dcffff" fontSize={unit*3} textAnchor="middle"><text x={bounds.width/2} y={-unit}>N</text><text x={bounds.width/2} y={bounds.height+unit*3}>S</text><text x={-unit*2.5} y={bounds.height/2}>W</text><text x={bounds.width+unit*2.5} y={bounds.height/2}>E</text></g></svg>
- <div className="scanner-legend"><span>▲ 玩家</span><span style={{color:HUD_MARKER_COLORS.hostile}}>● 敵對</span><span style={{color:HUD_MARKER_COLORS.neutral}}>● 中立</span><span style={{color:HUD_MARKER_COLORS.npc}}>● NPC</span></div><small>顯示全域地形；生物僅顯示掃描範圍內。探索已暫停，按 M 或關閉視窗繼續。</small></div>;
+ <div className="scanner-legend scanner-terrain-legend"><span><i style={{background:"#15333f"}}/>蕨林草地</span><span><i style={{background:"#26625f"}}/>苔蘚地</span><span><i style={{background:"#344955"}}/>腐植土</span><span><i style={{background:"#527982"}}/>天然裸土</span><span><i className="scanner-rock-key"/>岩石</span></div><div className="scanner-legend"><span>▲ 玩家</span><span style={{color:HUD_MARKER_COLORS.hostile}}>● 敵對</span><span style={{color:HUD_MARKER_COLORS.neutral}}>● 中立</span><span style={{color:HUD_MARKER_COLORS.npc}}>● NPC</span></div><small>顯示全域地形；生物僅顯示掃描範圍內。探索已暫停，按 M 或關閉視窗繼續。</small></div>;
 }
