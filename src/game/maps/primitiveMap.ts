@@ -3,6 +3,7 @@ import { primitiveResources, type ResourceNode } from '../../data/resourceNodes'
 import { SPAWN_POINT, CRETACEOUS_BOUNDS, type WorldBounds, type WorldPoint } from '../config/dimensions';
 import { primitiveObstacles, PLAYER_RADIUS, type Obstacle } from '../config/primitiveTerrain';
 import {populationDefinitions} from '../systems/population';
+import {resourceYield} from './resourceYield';
 import { isWalkable } from '../systems/movement';
 
 export interface PrimitiveMap {
@@ -50,7 +51,7 @@ export function generatePrimitiveMap(seed:number):PrimitiveMap {
   for(const template of primitiveResources){
     const point=candidates.find(p=>isWalkable(p,obstacles)&&distance(p,SPAWN_POINT)>=80&&distance(p,patrolCenter)>=100&&resources.every(n=>distance(p,n)>=70));
     if(!point)throw new Error('Map resource placement failed');
-    resources.push({...template,...point});
+    resources.push({...template,...point,quantity:resourceYield(seed,resources.length,template.quantity)});
   }
   if(obstacles.length!==4)throw new Error('Map obstacle placement failed');
   return {seed,spawn:SPAWN_POINT,obstacles,resources,enemy:{...primitiveEnemy,spawn:enemySpawn,patrol}};
@@ -78,7 +79,7 @@ export function generateCircularMap(seed:number):PrimitiveMap {
   const template=primitiveResources[i%primitiveResources.length]!;
   const point=candidates.find(p=>isWalkable(p,obstacles,bounds)&&distance(p,spawn)>=80&&distance(p,enemySpawn)>=120&&resources.every(n=>distance(p,n)>=100));
   if(!point)throw new Error('Circular resource placement failed');
-  resources.push({...template,...point,id:`resource.cretaceous_${i+1}`});
+  resources.push({...template,...point,id:`resource.cretaceous_${i+1}`,quantity:resourceYield(seed,i,template.quantity)});
  }
  if(obstacles.length!==52)throw new Error('Circular obstacle placement failed');
  const map:PrimitiveMap={seed,bounds,spawn,obstacles,resources,enemy:{...primitiveEnemy,spawn:enemySpawn,patrol}};

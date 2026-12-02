@@ -45,7 +45,10 @@ describe('era travel',()=>{
       expect(map.resources.find(n=>n.itemId==='item.berries')?.label).toBe('遠骨漿果');
       expect(new Set(map.resources.map(n=>n.id)).size).toBe(9);
       for(const p of [map.spawn,map.enemy.spawn,...map.enemy.patrol,...map.resources])expect(isWalkable(p,map.obstacles)).toBe(true);
-      for(const n of map.resources)expect(gameCatalog.items.has(n.itemId)).toBe(true);
+      for(const [i,n] of map.resources.entries()){
+        expect(gameCatalog.items.has(n.itemId)).toBe(true);
+        expect(Number.isInteger(n.quantity)&&n.quantity>=1&&n.quantity<=[5,4,5,4,3,2,3,3,2][i]!).toBe(true);
+      }
     }
   });
   it('uses the correct loot, preserves settlement rules and rejects cross-era settlement',()=>{
