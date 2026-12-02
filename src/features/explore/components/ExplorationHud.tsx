@@ -86,5 +86,5 @@ export function CreatureHeadInfo({combat,map}:{combat:CombatState;map:PrimitiveM
  const mode=combat.enemy.mode,style=hostileLockStyle(mode);
  if(!target||!style||combat.enemy.health.current<=0)return null;
  const anchor=creatureHeadAnchor({x:0,y:0},map.enemy.radius);
- return <section className={'hud-creature hud-creature-world '+(style==='attack'?'hud-danger':'hud-alert')} style={{left:0,top:anchor.y+'cqw'}} aria-label="附近生物資訊"><HudArt key={style==='attack'?'danger':'alert'} name={style==='attack'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small>Lv. {map.enemy.level} / {style==='attack'?'攻擊中':mode==='return'?'返回領地':'警戒中'}</small></section>;
+ return <section className={'hud-creature hud-creature-world '+(style==='attack'?'hud-danger':'hud-alert')} style={{left:0,top:anchor.y+'cqw'}} aria-label="附近生物資訊"><HudArt key={style==='attack'?'danger':'alert'} name={style==='attack'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small className="eden-scan-line">伊甸之眼 · 生物辨識／安全分級待定</small><small>Lv. {map.enemy.level} / {style==='attack'?'攻擊中':mode==='return'?'返回領地':'警戒中'}</small></section>;
 }

@@ -17,6 +17,7 @@ import { preloadSceneArt, sceneImage } from '../entities/SceneArt';
 import { ResourceEntity } from '../entities/ResourceEntity';
 import {occlusionAlpha} from '../systems/occlusion';
 import {createCircularTerrain} from '../entities/CircularTerrain';
+import {VegetationLayer} from '../entities/VegetationLayer';
 import { renderCretaceousTerrain } from '../entities/CretaceousTerrain';
 
 /** Scene emits position and proximity only; React owns the persistent grant. */
@@ -26,6 +27,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   private enemy?: EnemyEntity;
   private enemies:EnemyEntity[]=[];
   private rocks:{art:Phaser.GameObjects.Image;footY:number}[]=[];
+  private vegetation?:VegetationLayer;
   private ready=false;
   private enemyMode: EnemyMode = 'patrol';
   private resources: ResourceEntity[] = [];
@@ -76,6 +78,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
       terrain.lineStyle(2, ancient?0xc5a28b:0x5b8670, 1);
       terrain.strokeCircle(x, y, radius);
     }
+    this.vegetation=new VegetationLayer(this,this.bridge.map);
+    this.vegetation.update(this.bridge.map.spawn,this.bridge.map.spawn,this.cameraOrigin,16);
     this.resources = this.bridge.map.resources.map((node) => new ResourceEntity(this, node,this.bridge.map.seed));
     this.lastHudUpdate=0;
     this.previousGathered = undefined;
@@ -114,6 +118,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
     this.circularTerrain?.update(this.cameraOrigin);
+    this.vegetation?.update(position,before.position,this.cameraOrigin,delta);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);
     if (before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.killCount!==this.combat.killCount || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }

@@ -35,6 +35,7 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-world-width", "3600")
     assert 1 <= int(page.locator(".phaser-host canvas").get_attribute("data-terrain-chunks")) <= 12
     assert 12 <= int(page.locator(".phaser-host canvas").get_attribute("data-enemy-population")) <= 16
+    assert int(page.locator(".phaser-host canvas").get_attribute("data-vegetation-count")) > 100
     terrain_canvas=page.locator(".phaser-host canvas")
     total=int(terrain_canvas.get_attribute("data-terrain-total"))
     assert 40 < total <= 64
