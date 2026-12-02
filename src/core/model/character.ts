@@ -1,3 +1,4 @@
+import type {BackpackTier} from './backpack';
 import type { Mastery } from '../progression/mastery';
 import type { PlayerId } from './ids';
 
@@ -18,6 +19,7 @@ export interface Character {
   readonly level: number;
   readonly experience: number;
   readonly stats: CharacterStats;
+  readonly backpackTier?:BackpackTier;
   readonly mastery?: Mastery;
   readonly masteryPractice?: Mastery;
   readonly appearance?: CharacterAppearance;

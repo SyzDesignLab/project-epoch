@@ -22,7 +22,10 @@ describe('scanner map',()=>{
   const map=generateCircularMap(42),c=startCombat(createInitialGameState('player.test','旅人').character,map);
   const entry=c.population![0]!,p=c.position;
   expect(scannerHostiles(map,{...c,population:[{...entry,state:{...entry.state,position:{x:p.x+100,y:p.y}}}]})).toHaveLength(1);
-  expect(scannerHostiles(map,{...c,population:[{...entry,state:{...entry.state,position:{x:p.x+250,y:p.y}}}]})).toHaveLength(0);
+  const distant={...c,population:[{...entry,state:{...entry.state,position:{x:p.x+250,y:p.y}}}]};
+  expect(scannerHostiles(map,distant)).toHaveLength(0);
+  expect(scannerHostiles(map,distant,'world')).toHaveLength(1);
+  expect(scannerHostiles(map,{...c,population:[{...entry,state:{...entry.state,position:p,health:{...entry.state.health,current:0}}}]},'world')).toHaveLength(0);
   expect(scannerHostiles(map,{...c,population:[{...entry,state:{...entry.state,position:p,health:{...entry.state.health,current:0}}}]})).toHaveLength(0);
   expect(scannerHeading({x:0,y:-1})).toBe(0);expect(scannerHeading({x:1,y:0})).toBe(90);
  });

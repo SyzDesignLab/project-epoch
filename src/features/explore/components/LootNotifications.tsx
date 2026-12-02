@@ -4,7 +4,7 @@ import { ItemIcon } from '../../../components/ui/ItemIcon';
 import type { ItemDefinitionId } from '../../../core/model/ids';
 
 import type { Rarity,Workmanship } from '../../../core/model/item';
-export interface NoticeOptions { kind?: 'craft'; rarity?: Rarity; grade?: Workmanship['grade']|undefined }
+export interface NoticeOptions { kind?: 'craft'|'overflow'|'remaining'; rarity?: Rarity; grade?: Workmanship['grade']|undefined }
 interface LootNotice { id: number; label: string; quantity: number; itemId: ItemDefinitionId; options?:NoticeOptions }
 
 export function useLootNotifications() {
@@ -31,6 +31,6 @@ export function useLootNotifications() {
 
 export function LootNotifications({ notices }: { notices: readonly LootNotice[] }) {
   return <div className="loot-notifications" role="log" aria-live="polite" aria-label="物品取得通知">
-    {notices.map((notice) => <div className={'loot-notice item-art-row'+(notice.options?.kind==='craft'?' craft-notice rarity-'+notice.options.rarity+(notice.options.grade?' workmanship-'+notice.options.grade:''):'')} key={notice.id}><ItemIcon id={notice.itemId} size={26} /><span>✓ {notice.options?.kind==='craft'?'製造成功':'探索取得'}：{notice.label} ×{notice.quantity}</span></div>)}
+    {notices.map((notice) => <div className={'loot-notice item-art-row'+(notice.options?.kind==='craft'?' craft-notice rarity-'+notice.options.rarity+(notice.options.grade?' workmanship-'+notice.options.grade:''):'')} key={notice.id}><ItemIcon id={notice.itemId} size={26} /><span>{notice.options?.kind==='overflow'?'背包容量不足・未收取':notice.options?.kind==='remaining'?'背包容量不足・留在資源點':notice.options?.kind==='craft'?'✓ 製造成功':'✓ 探索取得'}：{notice.label} ×{notice.quantity}</span></div>)}
   </div>;
 }

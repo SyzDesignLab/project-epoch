@@ -24,7 +24,7 @@ function WorldLock({point,size,variant,compact=false,label}:{point:WorldPoint;si
   <LockArt key={variant} variant={variant} compact={compact}/>
  </div>;
 }
-export function TargetLocks({combat,map,gathered,nearby,canGather,cameraOrigin}:{cameraOrigin:WorldPoint;combat:CombatState;map:PrimitiveMap;gathered:readonly string[];nearby:ResourceNode|undefined;canGather:boolean}){
+export function TargetLocks({combat,map,gathered,collectedByNode,nearby,canGather,cameraOrigin}:{cameraOrigin:WorldPoint;combat:CombatState;map:PrimitiveMap;gathered:readonly string[];collectedByNode?:Readonly<Record<string,number>>;nearby:ResourceNode|undefined;canGather:boolean}){
  const variant=hostileLockStyle(combat.enemy.mode);
  const enemy=nearestHudTarget(combat.position,[{id:map.enemy.id,kind:'hostile' as const,position:combat.enemy.position,visible:variant!==undefined&&combat.enemy.health.current>0}]);
  const resource=resourceLockTarget(combat.position,map.resources,gathered,nearby,canGather);
@@ -32,7 +32,7 @@ export function TargetLocks({combat,map,gathered,nearby,canGather,cameraOrigin}:
   {enemy&&variant&&<WorldLock point={enemy.position} size={Math.max(58,map.enemy.radius*2+24)} variant={variant} label={map.enemy.name+' '+(variant==='attack'?'攻擊狀態':'警戒中')}/>}
   {resource&&<div key={resource.node.id} data-resource-lock={resource.node.id}>
    <WorldLock point={{x:resource.node.x,y:resource.node.y-(resource.node.kind==='stone'?8:0)}} size={resource.node.kind==='stone'?70:56} variant={resource.style} compact label={resource.node.label+' '+(resource.style==='gather'?'可採集':'不可操作')}/>
-   <ResourcePopup cameraOrigin={cameraOrigin} node={resource.node} available={resource.style==='gather'}/>
+   <ResourcePopup cameraOrigin={cameraOrigin} node={{...resource.node,quantity:resource.node.quantity-(collectedByNode?.[resource.node.id]??0)}} available={resource.style==='gather'}/>
   </div>}
  </div>;
 }

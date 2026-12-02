@@ -158,6 +158,8 @@ def check_scanner(page, touch=False):
     assert dialog.locator(".scanner-contour").count()==radar.locator(".scanner-contour").count()
     assert dialog.locator(".scanner-surface").count()==radar.locator(".scanner-surface").count()
     expect(dialog.locator(".scanner-rim")).to_be_visible()
+    assert dialog.locator(".scanner-hostile").count()>=radar.locator(".scanner-hostile").count()
+    assert dialog.locator(".scanner-hostile").count()>0
     dialog.screenshot(path="hud-browser-results/"+("mobile" if touch else "desktop")+"-map.png")
     before=page.locator(".explore-map-wrap").evaluate("el=>el.style.getPropertyValue('--camera-x')")
     page.keyboard.press("d")
@@ -276,6 +278,8 @@ try:
         check_action(page, ".hud-interact", lambda: page.keyboard.press("e"))
         page.keyboard.press("b")
         expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
+        expect(page.locator(".expedition-capacity")).to_have_attribute("data-capacity","24")
+        expect(page.locator(".hud-modal .inventory-slot")).to_have_count(24)
         page.locator(".hud-modal input[type=search]").fill("b")
         expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
         page.locator(".hud-modal .dialog-close").focus()
