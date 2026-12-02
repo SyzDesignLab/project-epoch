@@ -2,7 +2,7 @@ import type { GameState } from '../../core/model/gameState';
 import type { Catalog } from '../../core/model/catalog';
 import type { ItemDefinitionId, PlayerId } from '../../core/model/ids';
 import { addItems, createItemId, type ItemIdFactory } from '../../core/inventory/operations';
-import { mergeMastery, normalizeMastery, type Mastery } from '../../core/progression/mastery';
+import { mergeMastery, mergeMasteryPractice, normalizeMastery, type Mastery } from '../../core/progression/mastery';
 import { fixedPrimitiveMap, type PrimitiveMap } from '../maps/primitiveMap';
 import { mapEra } from '../maps/eraMap';
 import { GATHER_RANGE } from '../../data/resourceNodes';
@@ -59,9 +59,9 @@ export function settlementLines(expedition: Expedition, outcome: Outcome): Settl
   });
 }
 /** Apply once using the save hook's compare-and-swap. Does not mutate the input. */
-export function settleExpedition(state: GameState, catalog: Catalog, expedition: Expedition, outcome: Outcome, mastery: Mastery, generate: ItemIdFactory=createItemId): GameState {
+export function settleExpedition(state: GameState, catalog: Catalog, expedition: Expedition, outcome: Outcome, mastery: Mastery, generate: ItemIdFactory=createItemId, practice?:Mastery): GameState {
   if(state.character.id!==expedition.playerId || state.civilization.currentEra!==mapEra(expedition.map) || !state.civilization.unlockedEraIds.includes(mapEra(expedition.map))) throw new Error('探索角色或時代已變更。');
-  let result: GameState={...state,character:{...state.character,mastery:mergeMastery(normalizeMastery(state.character.mastery),mastery),stats:{...state.character.stats,health:state.character.stats.maxHealth}}};
+  let result: GameState={...state,character:{...state.character,mastery:mergeMastery(normalizeMastery(state.character.mastery),mastery),...(practice?{masteryPractice:mergeMasteryPractice(normalizeMastery(state.character.mastery),normalizeMastery(state.character.masteryPractice),mastery,practice)}:{}),stats:{...state.character.stats,health:state.character.stats.maxHealth}}};
   for(const line of settlementLines(expedition,outcome)) if(line.kept>0) result=addItems(result,catalog,{definitionId:line.id,quantity:line.kept,rarity:'common',effects:[]},generate);
   return result;
 }

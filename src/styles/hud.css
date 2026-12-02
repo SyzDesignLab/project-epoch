@@ -231,3 +231,39 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .scanner-map-meta,.scanner-legend{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap;font-size:.85rem}
 .scanner-expanded small{font-size:.8rem}
 @media (orientation:landscape) and (max-height:500px){.scanner-expanded svg{height:42dvh}.scanner-expanded{gap:.2rem;padding:.3rem}}
+
+/* Batch 044: rebuild scalable quest frame, retaining the original cyan/magenta silhouette. */
+.hud-quests{--quest-cut:10px;box-sizing:border-box;padding:2px;isolation:isolate;font:inherit;font-size:var(--hud-info-text);line-height:1.25;clip-path:polygon(var(--quest-cut) 0,calc(100% - var(--quest-cut)) 0,100% var(--quest-cut),100% calc(100% - var(--quest-cut)),calc(100% - var(--quest-cut)) 100%,var(--quest-cut) 100%,0 calc(100% - var(--quest-cut)),0 var(--quest-cut));background:linear-gradient(105deg,#e56bb8,#486d7b 36%,#62dce4 85%,#b78ae2)}
+.hud-quests::before{content:"";position:absolute;inset:2px;z-index:-1;clip-path:inherit;background:rgb(13 35 40 / 78%)}
+.hud-quest-header,.hud-quest-header:not(:has(>.hud-image-loaded:not(.hud-quest-arrow))),.hud-quests-collapsed .hud-quest-header{display:flex;align-items:center;gap:.42em;min-height:0;aspect-ratio:auto;background:rgb(14 37 43 / 55%);border:0;border-bottom:1px solid #6c9aa47d;padding:.38em .55em;font:inherit;font-weight:650;text-align:left;color:#f1fbff}
+.hud-quest-symbol{width:1.08em;height:1.08em;flex:none;color:#e68cbf}
+.hud-quest-chevron{margin-left:auto;color:#8edce4}
+.hud-quest-body{min-height:0;max-height:none;flex:1;overflow:auto;background:none;font:inherit}
+.hud-quest-content{min-height:0;padding:.45em .55em;gap:.3em}
+.hud-quest-bottom{height:.48em;aspect-ratio:auto;display:flex;justify-content:flex-end;padding:0 .6em .18em}
+.hud-quest-bottom span{width:1.4em;background:repeating-linear-gradient(125deg,transparent 0 3px,#be80dc 3px 5px,transparent 5px 7px)}
+.hud-quests-collapsed{width:max(8.1%,92px)}
+.hud-backpack.hud-art-ready{background:rgb(20 37 47 / 58%);border-color:#da6eb780}
+.scanner-terrain-legend{justify-content:flex-start;gap:.45em .8em;font-size:.76rem}
+.scanner-terrain-legend span{display:inline-flex;align-items:center;gap:.25em}
+.scanner-terrain-legend i{display:inline-block;width:.85em;height:.85em;border:1px solid #a0e0e455;border-radius:2px}
+.scanner-terrain-legend .scanner-rock-key{border-radius:50%;border-color:#a0e0e4;background:#0c2632}
+@media (min-width:601px), (orientation:landscape){
+ .hud-withdraw{left:.9%;top:39.8%;right:auto;bottom:auto;width:8.15%}
+ .hud-attack{right:2%;bottom:4.5%;width:8.5%}
+ .hud-dodge{right:2.7%;bottom:19%;width:5.5%}
+ .hud-interact{right:10%;bottom:19%;width:5.5%}
+}
+@media (orientation:landscape) and (max-width:700px){
+ .hud-attack{right:2%;bottom:2%;width:8.5%}
+ .hud-dodge{right:2.5%;bottom:20%;width:5.5%}
+ .hud-interact{right:11%;bottom:20%;width:5.5%}
+}
+@media (max-width:600px) and (orientation:portrait){.hud-quests{max-height:150px}.hud-quests-collapsed{width:92px}}
+
+
+/* Keep quest interior genuinely translucent; the gradient is only the outline. */
+.hud-quests{background:rgb(13 35 40 / 58%)}
+.hud-quests::before{inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,#e56bb8,#486d7b 36%,#62dce4 85%,#b78ae2);clip-path:polygon(evenodd,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px,10px 0,11px 2px,2px 11px,2px calc(100% - 11px),11px calc(100% - 2px),calc(100% - 11px) calc(100% - 2px),calc(100% - 2px) calc(100% - 11px),calc(100% - 2px) 11px,calc(100% - 11px) 2px,11px 2px)}
+@media (min-width:701px){.hud-dodge,.hud-interact{bottom:20.5%}}
+

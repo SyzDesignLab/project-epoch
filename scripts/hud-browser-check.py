@@ -99,11 +99,11 @@ def check_control_layout(page):
         bounds = page.locator(selector).bounding_box()
         assert bounds, selector
         x = bounds["x"] + bounds["width"]/2
-        assert (x < center if selector == ".hud-joystick" else x > center), (selector, bounds, hud)
+        assert (x < center if selector in (".hud-joystick", ".hud-withdraw") else x > center), (selector, bounds, hud)
         if selector in (".hud-attack", ".hud-dodge", ".hud-interact"):
             rx=(x-hud["x"])/hud["width"]
             ry=(bounds["y"]+bounds["height"]/2-hud["y"])/hud["height"]
-            assert .78 <= rx <= .95 and .60 <= ry <= .90, (selector,rx,ry)
+            assert .83 <= rx <= .98 and .65 <= ry <= .94, (selector,rx,ry)
 
 def check_multitouch(page):
     joystick=page.locator(".virtual-joystick")
@@ -131,12 +131,16 @@ def check_scanner(page, touch=False):
     radar=page.locator(".hud-radar")
     assert radar.locator(".scanner-contour").count()>0
     expect(page.locator(".hud-quest-body")).to_have_css("background-color","rgba(0, 0, 0, 0)")
+    assert radar.locator(".scanner-contour").first.get_attribute("stroke")=="none"
+    expect(page.locator(".hud-quest-header")).to_contain_text("任務")
+    expect(page.locator(".hud-quest-symbol")).to_be_visible()
     if touch: radar.tap()
     else:
         page.locator(".phaser-frame").focus()
         page.keyboard.press("m")
     dialog=page.get_by_role("dialog",name="探索地圖")
     expect(dialog).to_be_visible()
+    expect(dialog.locator(".scanner-terrain-legend")).to_contain_text("天然裸土")
     assert dialog.locator(".scanner-contour").count()==radar.locator(".scanner-contour").count()
     before=page.locator(".explore-map-wrap").evaluate("el=>el.style.getPropertyValue('--camera-x')")
     page.keyboard.press("d")

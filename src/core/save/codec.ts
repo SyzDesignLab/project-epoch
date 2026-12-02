@@ -78,6 +78,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
       experience: valid.character.experience,
       ...(valid.character.appearance === undefined ? {} : { appearance: { outfitId: valid.character.appearance.outfitId } }),
       ...(valid.character.mastery === undefined ? {} : { mastery: normalizeMastery(valid.character.mastery) }),
+      ...(valid.character.masteryPractice === undefined ? {} : { masteryPractice: normalizeMastery(valid.character.masteryPractice) }),
       stats: {
         maxHealth: valid.character.stats.maxHealth,
         health: valid.character.stats.health,

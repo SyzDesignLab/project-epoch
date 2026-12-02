@@ -31,6 +31,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const [expedition, setExpedition] = useState(() => startExpedition(initialCharacter!.id, generateEraMap(era,newMapSeed())));
   const expeditionRef = useRef(expedition);
   const [initialMastery] = useState(() => normalizeMastery(initialCharacter?.mastery));
+  const [initialPractice] = useState(() => normalizeMastery(initialCharacter?.masteryPractice));
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const outcomeRef = useRef<Outcome | null>(null);
   const [committed, setCommitted] = useState(false);
@@ -100,10 +101,10 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   },[status]);
 
   useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => { if (!committedRef.current && (expeditionRef.current.gathered.length || expeditionRef.current.enemyDefeated || masteryKeys.some(key => (combatRef.current?.mastery[key] ?? initialMastery[key]) > initialMastery[key]))) { event.preventDefault(); event.returnValue = ''; } };
+    const warn = (event: BeforeUnloadEvent) => { if (!committedRef.current && (expeditionRef.current.gathered.length || expeditionRef.current.enemyDefeated || masteryKeys.some(key => (combatRef.current?.mastery[key] ?? initialMastery[key]) > initialMastery[key] || (combatRef.current?.masteryPractice[key] ?? initialPractice[key]) > initialPractice[key]))) { event.preventDefault(); event.returnValue = ''; } };
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [initialMastery]);
+  }, [initialMastery,initialPractice]);
   useEffect(() => {
     window.addEventListener('blur', clearInput);
     document.addEventListener('visibilitychange', clearInput);
@@ -199,7 +200,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     if (!result || !snapshot || committing.current || committedRef.current || save.busy) return;
     committing.current=true;
     try {
-      await save.mutateState(current=>settleExpedition(current,gameCatalog,expeditionRef.current,result,snapshot.mastery),
+      await save.mutateState(current=>settleExpedition(current,gameCatalog,expeditionRef.current,result,snapshot.mastery,undefined,snapshot.masteryPractice),
         '探索結算已保存。',()=>{committedRef.current=true;setCommitted(true);});
     } finally { committing.current=false; }
   }
