@@ -15,6 +15,7 @@ export function ExpeditionPanel({ expedition, outcome, committed, busy, mastery,
     <small className="muted">地圖種子：{expedition.map.seed.toString(16).padStart(8,'0')}</small>
     <p className="muted">{outcome?(committed?'結算成功，保留物資與熟練度已保存。':'待結算：確認後一次保存物資及熟練度。'):'本次物資尚未進入永久背包，請先結算再離開。'}</p>
     {lines.length===0?<p>尚無探索物資。</p>:<ul>{lines.map(line=><li key={line.id}><span className="item-art-row"><ItemIcon id={line.id} size={30} /><span>{gameCatalog.items.get(line.id)?.name??line.id} ×{line.quantity}{outcome?' · 保留 '+line.kept+' / 損失 '+line.lost:''}</span></span></li>)}</ul>}
+    {expedition.uncollectedLoot.length>0&&<div><h3>未收取戰利品（背包容量不足）</h3><ul>{expedition.uncollectedLoot.map(line=><li key={line.id}>{gameCatalog.items.get(line.id)?.name??line.id} ×{line.quantity}（未入包，不計入結算）</li>)}</ul></div>}
     {outcome&&<><h3>熟練度成長（全部保留）</h3><ul>{masteryKeys.map(key=><li key={key}>{labels[key]} +{Math.max(0,mastery[key]-initial[key])}</li>)}</ul>
       {committed?<a className="explore-return" href={routeHref('home')}>← 返回據點</a>:<button type="button" className="character-primary" disabled={busy} onClick={settle}>{busy?'結算儲存中…':'確認結算並保存'}</button>}</>}
   </section>;

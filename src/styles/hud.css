@@ -301,3 +301,10 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .scanner-rings{pointer-events:none}
 .scanner-expanded{background:radial-gradient(ellipse at center,#0c2633,#06151e);border-color:#2a7785}
 .scanner-rim{filter:drop-shadow(0 0 3px #22cce8)}
+
+/* Batch 047: actual backpack capacity, shortcuts do not allocate slots. */
+.hud-backpack-count{position:absolute;left:73.2%;top:87.3%;width:4.55%;text-align:center;color:#e0fcff;font-size:.72em;font-weight:700;text-shadow:0 1px 3px #001219;background:#122833d9;border-radius:3px;pointer-events:none;z-index:4}
+.hud-backpack-full{color:#ffbe7d}
+.expedition-capacity{display:grid;gap:.25rem;color:#a9fbff}
+.expedition-capacity progress{width:100%;accent-color:#45d9e5}
+.expedition-capacity span{font-size:.85rem;color:var(--muted)}

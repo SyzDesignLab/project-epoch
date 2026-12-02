@@ -5,7 +5,8 @@ import type {ItemDefinitionId} from '../../../core/model/ids';
 import type {CombatAction,CombatState} from '../../../game/systems/combat';
 import type {PrimitiveMap} from '../../../game/maps/primitiveMap';
 import type {Expedition} from '../../../game/systems/expedition';
-import {expeditionLoot,shortcutStackQuantity} from '../../../game/systems/expedition';
+import {backpackCapacity} from '../../../core/model/backpack';
+import {expeditionLoot,shortcutStackQuantity,occupiedBackpackSlots} from '../../../game/systems/expedition';
 import type {Direction} from '../../../game/systems/movement';
 import {nearestHudTarget,creatureHeadAnchor,hostileLockStyle} from '../../../game/systems/hud';
 import {gameCatalog} from '../../../data/catalog';
@@ -53,6 +54,7 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
  const [touch,setTouch]=useState(true);
  const [selected,setSelected]=useState<ItemDefinitionId|null>(null);
  const loot=expeditionLoot(expedition),slots=quickbarSlots(state);
+ const capacity=backpackCapacity(expedition.backpackTier),used=occupiedBackpackSlots(loot);
  const blocked=!ready||modal!==null;
  const openBag=()=>{setSelected(null);setModal('backpack');};
  const activeId=slots[activeSlot]??null;
@@ -68,13 +70,13 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
    const qty=shortcutStackQuantity(id,loot,gameCatalog);
    return <button key={i} type="button" className={'hud-slot'+(i===activeSlot?' hud-slot-active':'')+(id&&qty===0?' hud-slot-unavailable':'')} aria-pressed={i===activeSlot} aria-label={'快捷欄 '+((i+1)%10)+' '+(id?gameCatalog.items.get(id)?.name+'，本次持有 '+qty:'空白，選取後空手')} title={id?gameCatalog.items.get(id)?.name+' ×'+qty:'空白快捷格'} onClick={()=>setActiveSlot(i)}><HudArt key={i===activeSlot?'selected':'idle'} name={i===activeSlot?'slot-selected':'slot-idle'}/><small>{(i+1)%10}</small>{id&&<><ItemIcon id={id} size={22}/><span>{qty}</span></>}</button>;
   })}</div></div>
-  <HudButton name="backpack-button" symbol="▣" label="探索背包" className="hud-backpack" onClick={openBag}/>
+  <HudButton name="backpack-button" symbol="▣" label="探索背包" className="hud-backpack" onClick={openBag}/><span className={'hud-backpack-count'+(used===capacity?' hud-backpack-full':'')}>{used}/{capacity}</span>
   <HudButton name="withdraw-button" symbol="撤離" label="撤離並結算" className="hud-withdraw" disabled={blocked} onClick={withdraw}/>
   {touch&&<div className="hud-touch"><HudButton name="attack-button" immediateTouch symbol="⚔" label="攻擊" className="hud-attack" disabled={blocked} pulse={attackPulse} onClick={()=>act('attack')}/><HudButton name="dodge-button" immediateTouch symbol="≪" label="閃避" className="hud-dodge" disabled={blocked} pulse={dodgePulse} onClick={()=>act('dodge')}/><HudButton name="interact-button" immediateTouch symbol="✋" label={canGather?'採集／情境互動':'互動（附近無可採集物）'} className={'hud-interact'+(!canGather?' hud-interact-idle':'')} disabled={blocked} pulse={interactionPulse} onClick={gather}/><div className="hud-joystick"><VirtualJoystick disabled={blocked} onDirections={onDirections} directions={inputDirections}/></div></div>}
   <div className="hud-decor-bottom"><HudArt name="screen-bottom-v2"/></div>
   {modal==='settings'&&<HudModal title="遊戲已暫停" close={()=>setModal(null)}><p>探索中的移動、戰鬥及敵人活動已暫停。</p><label><input type="checkbox" checked={touch} onChange={e=>setTouch(e.target.checked)}/> 顯示觸控操作按鍵（電腦可關閉）</label><p>電腦操作：WASD / 方向鍵移動、滑鼠左鍵自動選擇近距敵人攻擊、單按 Ctrl 閃避、E 採集、1～0 或滑鼠滾輪切換手持物品；手機點選快捷格。按 B 或背包按鍵開啟探索背包，再按 B 關閉。點擊小地圖或按 M 開關探索地圖。</p><button className="character-primary" type="button" onClick={()=>setModal(null)}>繼續遊戲</button></HudModal>}
   {modal==='map'&&<HudModal title="探索地圖" close={()=>setModal(null)}><ExpandedMap map={map} combat={combat}/></HudModal>}
-  {modal==='backpack'&&<HudModal title="探索背包" close={()=>setModal(null)}><ExpeditionBackpack state={state} save={save} loot={loot} selected={selected} onSelect={setSelected} initialIndex={activeSlot} onQuickbarChange={onQuickbarChange}/></HudModal>}
+  {modal==='backpack'&&<HudModal title="探索背包" close={()=>setModal(null)}><ExpeditionBackpack state={state} save={save} loot={loot} capacity={capacity} selected={selected} onSelect={setSelected} initialIndex={activeSlot} onQuickbarChange={onQuickbarChange}/></HudModal>}
  </div>;
 }
 

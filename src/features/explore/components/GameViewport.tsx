@@ -23,12 +23,13 @@ import { categoryIcons } from '../../inventory/logic/presentation';
 import { TargetLocks } from './TargetLocks';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { ExpeditionPanel } from './ExpeditionPanel';
-import { startExpedition, collectNode, recordVictory, recordPopulationVictories, settleExpedition, enemyLoot, expeditionLoot, type Outcome } from '../../../game/systems/expedition';
+import {backpackCapacity} from '../../../core/model/backpack';
+import { startExpedition, collectNode, recordVictory, recordPopulationVictories, settleExpedition, lootDelta, remainingBackpackQuantity, remainingNodeQuantity, expeditionLoot, type Outcome } from '../../../game/systems/expedition';
 
 export function GameViewport({ playerName, save, era }: { playerName: string; era: PlayableEra; save: ReturnType<typeof useLocalSave> }) {
   const { notices, notify } = useLootNotifications();
   const initialCharacter = save.slot?.kind === 'valid' ? save.slot.envelope.state.character : undefined;
-  const [expedition, setExpedition] = useState(() => startExpedition(initialCharacter!.id, generateEraMap(era,newMapSeed())));
+  const [expedition, setExpedition] = useState(() => startExpedition(initialCharacter!.id, generateEraMap(era,newMapSeed()),initialCharacter?.backpackTier));
   const expeditionRef = useRef(expedition);
   const [initialMastery] = useState(() => normalizeMastery(initialCharacter?.mastery));
   const [initialPractice] = useState(() => normalizeMastery(initialCharacter?.masteryPractice));
@@ -77,7 +78,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const map = expedition.map;
   const gatheredIds = expedition.gathered;
   const nearby = map.resources.find((node) => node.id === nearbyId && !gatheredIds?.includes(node.id));
-  const canGather = alive && status === 'ready' && !save.busy && state?.civilization.currentEra === mapEra(map) && Boolean(nearby);
+  const canGather = alive && status === 'ready' && !save.busy && state?.civilization.currentEra === mapEra(map) && Boolean(nearby&&remainingBackpackQuantity(expedition.loot,nearby.itemId,backpackCapacity(expedition.backpackTier))>0);
   const onDirections = useCallback((directions: readonly Direction[]) => { stick.current = modalRef.current?[]:directions; syncDirections(); }, [syncDirections]);
   useEffect(()=>{if(status==='ready'&&!modalRef.current)root.current?.focus({preventScroll:true});},[status]);
   useEffect(()=>{
@@ -153,10 +154,16 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
           const priorKills=expeditionRef.current.enemyKillCount??Number(expeditionRef.current.enemyDefeated);
           const kills=next.killCount??Number(next.enemy.health.current===0);
           if(kills>priorKills){
-            const updated=next.population?recordPopulationVictories(expeditionRef.current,kills):recordVictory(expeditionRef.current);
+            const before=expeditionRef.current;
+            const updated=next.population?recordPopulationVictories(before,kills):recordVictory(before);
+            const received=lootDelta(before,updated);
             expeditionRef.current=updated; setExpedition(updated);
-            setSessionSlots(slots=>autoFillQuickbar(slots,enemyLoot(map).map(line=>line.id)));
-            for(const line of enemyLoot(map)) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity*(kills-priorKills),line.id);
+            setSessionSlots(slots=>autoFillQuickbar(slots,received.map(line=>line.id)));
+            for(const line of received) notify(gameCatalog.items.get(line.id)?.name??line.id,line.quantity,line.id);
+            for(const line of updated.uncollectedLoot){
+              const missed=line.quantity-(before.uncollectedLoot.find(x=>x.id===line.id)?.quantity??0);
+              if(missed>0)notify(gameCatalog.items.get(line.id)?.name??line.id,missed,line.id,{kind:'overflow'});
+            }
           }
           if(next.health.current===0) { outcomeRef.current='defeated'; clearInput(); setOutcome('defeated'); }
         },
@@ -211,10 +218,16 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     const location=position.current;
     const node=nearestResource(location,expeditionRef.current.gathered,map.resources,map.obstacles,map.bounds);
     if(!node)return;
-    const next=collectNode(expeditionRef.current,node.id,location);
-    expeditionRef.current=next;setExpedition(next);
-    setSessionSlots(slots=>autoFillQuickbar(slots,[node.itemId]));
-    notify(node.label,node.quantity,node.itemId);
+    const before=expeditionRef.current;
+    const next=collectNode(before,node.id,location);
+    const amount=lootDelta(before,next).find(line=>line.id===node.itemId)?.quantity??0;
+    if(amount>0){
+      expeditionRef.current=next;setExpedition(next);
+      setSessionSlots(slots=>autoFillQuickbar(slots,[node.itemId]));
+      notify(node.label,amount,node.itemId);
+    }
+    const remaining=remainingNodeQuantity(next,node.id);
+    if(remaining>0)notify(node.label,remaining,node.itemId,{kind:'remaining'});
   }
 
   return (
@@ -256,14 +269,14 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true }); if (event.pointerType === 'mouse' && event.button === 0 && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) { if(event.ctrlKey&&soloCtrl.current)act('dodge'); if(!event.ctrlKey||soloCtrl.current)act('attack'); } soloCtrl.current = null; }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包，M 地圖'} />
       {status==='loading'&&<div className="explore-loading" role="status"><strong>正在生成探索副本</strong><span>{terrainProgress.total?'地形 '+terrainProgress.done+' / '+terrainProgress.total:'載入美術素材與地圖資料…'}</span><progress max={terrainProgress.total||1} value={terrainProgress.done}/></div>}
       <div className="world-viewport-overlays">
-      {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks cameraOrigin={cameraOrigin.current} combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
+      {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks cameraOrigin={cameraOrigin.current} combat={combat} map={map} gathered={gatheredIds} collectedByNode={expedition.collectedByNode} nearby={nearby} canGather={canGather}/>}
       {!outcome&&combat&&status==='ready'&&!modal&&<CreatureHeadInfo combat={combat} map={map}/>}
       {!outcome&&combat&&heldId&&heldItem&&<span className="hud-held-item" role="img" aria-label={'手持：'+heldItem.name}><ItemIcon id={heldId} fallback={categoryIcons[heldItem.category]} size={24}/></span>}
       </div>
       {!outcome&&hudState&&<ExplorationHud state={hudState} onQuickbarChange={onQuickbarChange} save={save} combat={combat??startCombat(hudState.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} attackPulse={attackPulse} dodgePulse={dodgePulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} act={act} gather={gather} withdraw={withdraw}/>}
       </div>
 
-      {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { if (!window.confirm('重新載入將清除本次未結算成果，確定？')) return; const fresh=startExpedition(expeditionRef.current.playerId,map); expeditionRef.current=fresh;setExpedition(fresh);if(state)setSessionSlots(quickbarSlots(state)); combatRef.current=null;setCombat(null);setStatus('loading');setError('');setPoint(null);setNearbyId(null);setAttempt(value=>value+1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
+      {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { if (!window.confirm('重新載入將清除本次未結算成果，確定？')) return; const fresh=startExpedition(expeditionRef.current.playerId,map,expeditionRef.current.backpackTier); expeditionRef.current=fresh;setExpedition(fresh);if(state)setSessionSlots(quickbarSlots(state)); combatRef.current=null;setCombat(null);setStatus('loading');setError('');setPoint(null);setNearbyId(null);setAttempt(value=>value+1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
       {outcome && combat && <ExpeditionPanel expedition={expedition} outcome={outcome} committed={committed} busy={save.busy} mastery={combat.mastery} initial={initialMastery} settle={()=>void settle()} />}
       {!committed && outcome && save.error && <button type="button" disabled={save.busy} onClick={()=>void save.reload()}>重新讀取存檔（保留待結算內容）</button>}
       <LootNotifications notices={notices} />
