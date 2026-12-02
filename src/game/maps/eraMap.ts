@@ -1,4 +1,5 @@
 import type { PlayableEra } from '../../core/civilization/operations';
+import {resourceYield} from './resourceYield';
 import type { ResourceNode } from '../../data/resourceNodes';
 import { generatePrimitiveMap, generateCircularMap, type PrimitiveMap } from './primitiveMap';
 
@@ -19,7 +20,7 @@ export function generateEraMap(era: PlayableEra, seed: number): PrimitiveMap {
   if (era!=='ancient'||!Number.isInteger(seed)||seed<0||seed>0xffffffff) throw new Error('Invalid era or map seed');
   const base=generatePrimitiveMap((seed ^ 0xa4c19327)>>>0);
   return { ...base, seed, era,
-    resources:base.resources.slice(0,ancientResources.length).map((node,index)=>({...node,...ancientResources[index]!,id:`resource.ancient_${index+1}` as const})),
+    resources:base.resources.slice(0,ancientResources.length).map((node,index)=>({...node,...ancientResources[index]!,id:`resource.ancient_${index+1}` as const,quantity:resourceYield(seed,index,ancientResources[index]!.quantity)})),
     enemy:{...base.enemy,id:'enemy.ancient_guardian',name:'遺跡守衛',level:2,maxHealth:40,attack:5,defense:1,patrolSpeed:55,chaseSpeed:100},
   };
 }

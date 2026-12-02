@@ -364,3 +364,11 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .eden-world-card .eden-readout-specimen{grid-template-columns:3.7em minmax(0,1fr);gap:.6em}
 .eden-world-card .eden-readout-copy{gap:.12em}
 .eden-world-card .eden-readout-id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Batch 052: inset the scan content from the original cut-corner artwork.
+   Keep the frame and the full inventory readout untouched. */
+.resource-info-world.eden-world-card,.world-viewport-overlays>.hud-creature-world.eden-world-card{padding:clamp(4px,1.05cqw,13px) clamp(9px,2.25cqw,27px);font-size:clamp(5px,1.13cqw,14px)}
+.eden-world-card>.eden-readout-compact{gap:.56em}
+.eden-world-card .eden-readout-header{position:relative;border-bottom:0;padding-bottom:.58em}
+.eden-world-card .eden-readout-header::after{content:"";position:absolute;left:.45em;right:.45em;bottom:0;height:1px;background:#32616d;pointer-events:none}
+.eden-world-card .eden-readout-specimen{grid-template-columns:3.45em minmax(0,1fr);gap:.65em}

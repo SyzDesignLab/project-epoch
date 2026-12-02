@@ -1,3 +1,4 @@
+import {primitiveResources} from '../src/data/resourceNodes';
 import {describe,it,expect} from 'vitest';
 import {generateCircularMap} from '../src/game/maps/primitiveMap';
 import {generateEraMap} from '../src/game/maps/eraMap';
@@ -18,6 +19,7 @@ describe('circular Cretaceous expedition',()=>{
    const map=generateCircularMap(seed);
    expect(map.bounds).toEqual(CRETACEOUS_BOUNDS);
    expect(map.obstacles).toHaveLength(52);expect(map.resources).toHaveLength(60);
+   expect(map.resources.every((n,i)=>Number.isInteger(n.quantity)&&n.quantity>=1&&n.quantity<=primitiveResources[i%primitiveResources.length]!.quantity)).toBe(true);
    expect(new Set(map.resources.map(n=>n.id)).size).toBe(60);
    for(const p of [map.spawn,map.enemy.spawn,...map.enemy.patrol,...map.resources])expect(isWalkable(p,map.obstacles,map.bounds)).toBe(true);
    expect(Math.hypot(map.enemy.spawn.x-map.spawn.x,map.enemy.spawn.y-map.spawn.y)).toBeGreaterThan(map.enemy.leashRange);

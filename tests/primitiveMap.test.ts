@@ -21,7 +21,8 @@ describe('seeded primitive maps',()=>{
       const map=generatePrimitiveMap(seed);
       expect(map.obstacles).toHaveLength(4);
       expect(map.resources).toHaveLength(10);
-      expect(map.resources.map(n=>[n.id,n.quantity,n.itemId])).toEqual(primitiveResources.map(n=>[n.id,n.quantity,n.itemId]));
+      expect(map.resources.map(n=>[n.id,n.itemId])).toEqual(primitiveResources.map(n=>[n.id,n.itemId]));
+      expect(map.resources.every((n,i)=>Number.isInteger(n.quantity)&&n.quantity>=1&&n.quantity<=primitiveResources[i]!.quantity)).toBe(true);
       expect(isWalkable(map.spawn,map.obstacles)).toBe(true);
       expect(d(map.spawn,map.enemy.spawn)).toBeGreaterThan(map.enemy.detectRange);
       for(const p of [map.enemy.spawn,...map.enemy.patrol,...map.resources])expect(isWalkable(p,map.obstacles)).toBe(true);
@@ -61,7 +62,7 @@ it('collects fern shoots in an expedition and preserves normal settlement rules'
  const map=generatePrimitiveMap(42),state=createInitialGameState('player.test','旅人');
  const fern=map.resources.find(n=>n.itemId==='item.fern_shoot')!;
  const run=collectNode(startExpedition(state.character.id,map),fern.id,fern);
- expect(expeditionLoot(run)).toEqual([{id:'item.fern_shoot',quantity:3}]);
- expect(settlementLines(run,'withdrawn')).toEqual([{id:'item.fern_shoot',quantity:3,kept:3,lost:0}]);
- expect(settlementLines(run,'defeated')).toEqual([{id:'item.fern_shoot',quantity:3,kept:1,lost:2}]);
+ expect(expeditionLoot(run)).toEqual([{id:'item.fern_shoot',quantity:fern.quantity}]);
+ expect(settlementLines(run,'withdrawn')).toEqual([{id:'item.fern_shoot',quantity:fern.quantity,kept:fern.quantity,lost:0}]);
+ expect(settlementLines(run,'defeated')).toEqual([{id:'item.fern_shoot',quantity:fern.quantity,kept:Math.floor(fern.quantity/2),lost:Math.ceil(fern.quantity/2)}]);
 });
