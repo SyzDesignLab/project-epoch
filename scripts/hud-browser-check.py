@@ -144,6 +144,8 @@ def check_scanner(page, touch=False):
     expect(radar.locator(".scanner-major")).to_have_count(1)
     assert radar.locator(".scanner-major").get_attribute("fill")=="none"
     expect(radar.locator(".scanner-player")).to_be_visible()
+    assert radar.locator(".scanner-surface").count()>0
+    expect(radar.locator(".scanner-rings")).to_have_count(1)
     expect(page.locator(".hud-quest-header")).to_contain_text("任務")
     expect(page.locator(".hud-quest-symbol")).to_be_visible()
     if touch: radar.tap()
@@ -154,6 +156,9 @@ def check_scanner(page, touch=False):
     expect(dialog).to_be_visible()
     expect(dialog.locator(".scanner-terrain-legend")).to_contain_text("地表掃描輪廓")
     assert dialog.locator(".scanner-contour").count()==radar.locator(".scanner-contour").count()
+    assert dialog.locator(".scanner-surface").count()==radar.locator(".scanner-surface").count()
+    expect(dialog.locator(".scanner-rim")).to_be_visible()
+    dialog.screenshot(path="hud-browser-results/"+("mobile" if touch else "desktop")+"-map.png")
     before=page.locator(".explore-map-wrap").evaluate("el=>el.style.getPropertyValue('--camera-x')")
     page.keyboard.press("d")
     assert page.locator(".explore-map-wrap").evaluate("el=>el.style.getPropertyValue('--camera-x')")==before
@@ -165,6 +170,24 @@ def check_scanner(page, touch=False):
         expect(dialog).to_be_visible()
         dialog.locator(".dialog-close").click()
         expect(dialog).to_have_count(0)
+
+def check_overlay_resize(page):
+    # Desktop narrow viewport reproduces the reported portrait fallback, without touch orientation gating.
+    for width,height in ((489,894),(375,812),(650,850)):
+        page.set_viewport_size({"width":width,"height":height})
+        hud=page.locator(".epoch-hud").bounding_box()
+        frame=page.locator(".phaser-frame").bounding_box()
+        assert hud and frame
+        for k in ("x","y","width","height"):
+            assert abs(hud[k]-frame[k])<2,(width,k,hud,frame)
+        expect(page.locator(".epoch-hud")).to_have_css("position","absolute")
+        expect(page.locator(".hud-slot")).to_have_count(10)
+        assert page.locator(".hud-slots").evaluate("el=>el.scrollWidth<=el.clientWidth+2")
+        assert page.locator(".hud-player-backdrop").is_visible()
+        assert page.locator(".hud-decor-bottom").is_visible()
+        check_control_layout(page)
+        if width==489: page.screenshot(path="hud-browser-results/narrow-overlay.png")
+    page.set_viewport_size({"width":1366,"height":900})
 
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")
@@ -262,6 +285,7 @@ try:
         expect(page.get_by_role("dialog", name="探索背包")).to_be_visible()
         page.locator(".hud-modal .dialog-close").click()
         page.screenshot(path="hud-browser-results/desktop.png")
+        check_overlay_resize(page)
         page.close()
         mobile = browser.new_page(viewport={"width": 932, "height": 430}, is_mobile=True, has_touch=True, device_scale_factor=1)
         enter(mobile)

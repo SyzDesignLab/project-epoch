@@ -10,7 +10,7 @@ const SCAN_STEP=20;
  */
 function scanContours(map:PrimitiveMap){
  const bounds=map.bounds??LEGACY_BOUNDS;
- if(map.era==='ancient')return [];
+ if(map.era==='ancient')return {contours:[],surface:[]};
  const patches=bounds.circle?expeditionTerrainLayout(map.seed,bounds.width,bounds.height).patches:terrainLayout(map.seed).patches;
  const nx=Math.ceil(bounds.width/SCAN_STEP),ny=Math.ceil(bounds.height/SCAN_STEP),stride=nx+1;
  const dx=bounds.width/nx,dy=bounds.height/ny;
@@ -37,8 +37,38 @@ function scanContours(map:PrimitiveMap){
   }
   field=next;
  }
- const levels=[{kind:'major' as const,level:.32},{kind:'minor' as const,level:.66},{kind:'detail' as const,level:.85}];
- return levels.map(({kind,level})=>{
+ // The broad channel models regional density; finer channels retain local scanner texture.
+ const fine=field;
+ let broad=field;
+ for(let pass=0;pass<3;pass++){
+  const next=new Float32Array(broad.length);
+  for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){
+   let sum=0,count=0;
+   for(let oy=-3;oy<=3;oy++)for(let ox=-3;ox<=3;ox++){
+    const sx=x+ox,sy=y+oy;if(sx<0||sx>nx||sy<0||sy>ny)continue;
+    sum+=broad[sy*stride+sx]!;count++;
+   }
+   next[y*stride+x]=sum/count;
+  }
+  broad=next;
+ }
+ // Low-opacity scanner return intensity; horizontally joined sampled cells, not a fabricated map texture.
+ const surface=[.22,.48,.76].map((threshold,index)=>{
+  const segments:string[]=[];
+  for(let y=0;y<ny;y++){
+   let begin=-1;
+   for(let x=0;x<=nx;x++){
+    const v=x<nx?(fine[y*stride+x]!+fine[y*stride+x+1]!+fine[(y+1)*stride+x]!+fine[(y+1)*stride+x+1]!)/4:0;
+    if(v>=threshold&&begin<0)begin=x;
+    if(v<threshold&&begin>=0){
+     segments.push('M'+(begin*dx).toFixed(1)+' '+(y*dy).toFixed(1)+'h'+((x-begin)*dx).toFixed(1)+'v'+dy.toFixed(1)+'h-'+((x-begin)*dx).toFixed(1)+'Z');begin=-1;
+    }
+   }
+  }
+  return {index,d:segments.join('')};
+ }).filter(p=>p.d.length>0);
+ const levels=[{kind:'major' as const,level:.42,field:broad},{kind:'minor' as const,level:.38,field:fine},{kind:'detail' as const,level:.76,field:fine}];
+ const contours=levels.map(({kind,level,field})=>{
   const segments:string[]=[];
   for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
    const points=[[x*dx,y*dy],[(x+1)*dx,y*dy],[(x+1)*dx,(y+1)*dy],[x*dx,(y+1)*dy]] as const;
@@ -59,12 +89,13 @@ function scanContours(map:PrimitiveMap){
   }
   return {kind,d:segments.join('')};
  }).filter(p=>p.d.length>0);
+ return {contours,surface};
 }
-type ScannerGeometry={bounds:NonNullable<PrimitiveMap['bounds']>;contours:ReturnType<typeof scanContours>;obstacles:PrimitiveMap['obstacles']};
+type ScannerGeometry={bounds:NonNullable<PrimitiveMap['bounds']>;obstacles:PrimitiveMap['obstacles']}&ReturnType<typeof scanContours>;
 const geometryCache=new WeakMap<PrimitiveMap,ScannerGeometry>();
 export function scannerGeometry(map:PrimitiveMap):ScannerGeometry{
  const cached=geometryCache.get(map);if(cached)return cached;
- const result={bounds:map.bounds??LEGACY_BOUNDS,contours:scanContours(map),obstacles:map.obstacles};
+ const result={bounds:map.bounds??LEGACY_BOUNDS,...scanContours(map),obstacles:map.obstacles};
  geometryCache.set(map,result);return result;
 }
 export function scannerHostiles(map:PrimitiveMap,combat:CombatState){
