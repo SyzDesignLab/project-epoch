@@ -76,17 +76,7 @@
 .hud-bag-details{display:grid;gap:.4rem;padding:.7rem;border:1px solid #526c7a;border-radius:8px}
 .hud-bag-details select{background:#14232d;color:#e7faff;max-width:100%;min-height:44px;font:inherit}
 .explore-map-wrap .resource-popup{top:65%;right:24%;z-index:3}
-@media (max-width:600px) and (orientation:portrait){
- .epoch-hud{position:relative;inset:auto;min-height:315px;font-size:12px;background:#13242c;padding:6px;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:start}
- .hud-player,.hud-quests,.hud-radar,.hud-creature,.hud-drawer,.hud-touch,.hud-backpack,.hud-withdraw{position:relative;inset:auto;transform:none;width:auto;max-width:none}
- .hud-player{grid-column:1;grid-row:1/3;aspect-ratio:auto;min-height:184px}.hud-player-backdrop{display:none}.hud-player-heading{position:relative;inset:auto;width:100%;aspect-ratio:1280/531}.hud-player-text{font-size:10px}.hud-player-meta small{font-size:7px}.hud-era{position:relative;inset:auto;width:100%;aspect-ratio:auto;height:24px;padding:3px;white-space:normal}.hud-era>.hud-art{display:none}.hud-stats{position:relative;inset:auto;width:100%;height:auto;grid-template-rows:repeat(5,20px)}.hud-player-collapsed{min-height:0}
- .hud-radar{grid-column:2;grid-row:1;width:94px;justify-self:end}.hud-settings{position:absolute;top:6px;right:106px;left:auto;transform:none;width:44px}.hud-quests{grid-column:2;grid-row:2;max-height:150px;width:100%}.hud-quest-body{min-height:32px;max-height:100px}.hud-quests-collapsed{width:80px;justify-self:end}
- .hud-creature{grid-column:1/-1;aspect-ratio:768/398;width:150px;justify-self:center}
- .hud-drawer{grid-column:1/-1;width:100%;aspect-ratio:auto;min-height:52px}.hud-drawer>.hud-art{display:none}.hud-slots{position:relative;inset:auto;display:flex;gap:3px;overflow-x:auto;max-width:100%;padding:3px;border:1px solid #3ddce9}.hud-slot{flex:0 0 44px;height:44px}
- .hud-touch{grid-column:1/-1;height:134px}.hud-touch .hud-button,.hud-joystick{position:absolute}.hud-attack{right:5%;bottom:5%;width:62px}.hud-dodge{right:16%;bottom:60%;width:48px}.hud-interact{right:28%;bottom:8%;width:48px}.hud-joystick{left:5%;bottom:4px;width:120px}
- .hud-backpack,.hud-withdraw{width:48px;height:44px;justify-self:start}.hud-withdraw{width:82px;justify-self:end}.hud-decor-left,.hud-decor-right{display:none}
- .explore-map-wrap .resource-popup{top:4px;right:4px}
-}
+
 @media (max-width:700px) and (orientation:landscape){.epoch-hud{font-size:9px}.hud-button{min-width:44px;min-height:44px}.hud-player-meta small{font-size:6px}.hud-quest-header{min-height:24px}.hud-quest-body{max-height:14cqw}.hud-slot{min-height:0}}
 @media (prefers-reduced-motion:reduce){.hud-drawer{animation:none}}
 
@@ -94,7 +84,7 @@
 .hud-quickbar-summary{position:absolute;bottom:100%;left:0;max-width:100%;display:flex;align-items:center;gap:.5em;padding:.2em .45em;background:#132832e8;color:#d9f7ff;border:1px solid #46a8b6;border-radius:4px;font-size:.85em;z-index:4;white-space:nowrap}
 .hud-quickbar-summary span{overflow:hidden;text-overflow:ellipsis}.hud-quickbar-summary button{flex:none;background:#233b46;color:#e0f9ff;border:1px solid #5d9ca8;border-radius:3px;padding:.2em .4em;cursor:pointer;font:inherit}
 .hud-slot-active{outline:1px solid #ff42bb;outline-offset:1px;box-shadow:0 0 6px #ed53b780}.hud-slot-unavailable>.game-item-icon,.hud-slot-unavailable>.item-symbol{opacity:.45}
-@media(max-width:600px) and (orientation:portrait){.hud-quickbar-summary{position:relative;bottom:auto;left:auto;width:max-content;max-width:100%;margin-bottom:3px}}
+
 
 /* Held item marker is attached to the logical player position, not the inventory.
  * Width-based vertical projection also works with the portrait HUD below the canvas. */
@@ -115,7 +105,7 @@
  * New split source width 3516 / original Illustrator export width 8280.
  * No arbitrary independent stretching or offsets. */
 .hud-decor-bottom{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:8037/537;z-index:0;pointer-events:none}
-@media (min-width:601px), (orientation:landscape){
+
  .hud-player{width:42.463768%;aspect-ratio:3516/1807}
  .hud-player-backdrop{aspect-ratio:3516/1807}
  .hud-player-collapsed .hud-player-backdrop{clip-path:inset(0 0 64.5% 0)}
@@ -135,8 +125,8 @@
  .hud-stat>div{position:absolute;left:6.374881%;top:0;width:27.592769%}
  .hud-stat-label{position:absolute;bottom:100%;left:0;width:100%;margin:0 0 1px;font-size:.74em}
  .hud-stat-track{width:100%;aspect-ratio:978/63}
-}
-@media (max-width:600px) and (orientation:portrait){.hud-decor-bottom{display:none}}
+
+
 
 /* World coordinates anchored to the current full-width fixed camera, not the HUD grid. */
 .world-viewport-overlays>.hud-creature-world{position:absolute;inset:auto;width:min(20cqw,220px);aspect-ratio:768/398;max-width:none;transform:translate(-50%,-100%);z-index:1;pointer-events:none;font-size:clamp(9px,1.15cqw,15px);margin:0;box-sizing:border-box}
@@ -186,11 +176,7 @@
 .hud-era-copy .hud-era-title,.hud-era-copy .hud-era-terrain{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
 .hud-era-title{font-size:clamp(8px,1.42cqw,24px);font-weight:800}
 .hud-era-terrain{font-size:clamp(7px,1.03cqw,17px);font-weight:600;color:#e1f5fa}
-@media(max-width:600px) and (orientation:portrait){
- .hud-era{height:auto;min-height:34px;padding:3px 2px;background:#102630;border-bottom:1px solid #39b4cc}
- .hud-era-copy{position:relative;inset:auto;transform:none}
- .hud-era-title{font-size:12px}.hud-era-terrain{font-size:10px}
-}
+
 
 /* Batch 042: larger action artwork and readable in-world text; withdraw frame stays the same. */
 .phaser-frame,.hud-touch .hud-button,.hud-joystick .virtual-joystick{touch-action:none}
@@ -206,11 +192,11 @@
 .resource-info-world .resource-info-action{color:#a3e5ff}
 .world-viewport-overlays>.hud-creature-world{width:min(24cqw,280px);font-size:clamp(11px,1.4cqw,20px)}
 .hud-creature small{font-size:.95em}
-@media (min-width:601px), (orientation:landscape){
+
  .hud-attack{width:11.5%;right:5.65%;bottom:13.5%}
  .hud-dodge{width:7.5%;right:11.2%;bottom:32.5%}
  .hud-interact{width:7.3%;right:18%;bottom:17.5%}
-}
+
 
 /* Batch 043: shared information text size, original quest art only. */
 .explore-map-wrap{--hud-info-text:clamp(12px,1.75cqw,24px)}
@@ -222,7 +208,7 @@
 .resource-info-world[data-side=left]{--card-shift:min(28cqw,340px)}
 .resource-info-world :is(strong,small),.hud-creature :is(strong,small){font-size:inherit;white-space:normal;overflow-wrap:anywhere}
 .hud-creature :is(strong,small){text-shadow:0 1px 3px #07141c,0 0 4px #07141c}
-@media (min-width:601px), (orientation:landscape){.hud-interact{width:9.2%;right:17%;bottom:21%;clip-path:circle(50%)}}
+.hud-interact{width:9.2%;right:17%;bottom:21%;clip-path:circle(50%)}
 button.hud-radar{padding:0;border:0;cursor:pointer;min-height:0;min-width:0;display:block;touch-action:manipulation}
 button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .hud-radar svg{pointer-events:none}
@@ -248,18 +234,18 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .scanner-terrain-legend span{display:inline-flex;align-items:center;gap:.25em}
 .scanner-terrain-legend i{display:inline-block;width:.85em;height:.85em;border:1px solid #a0e0e455;border-radius:2px}
 .scanner-terrain-legend .scanner-rock-key{border-radius:50%;border-color:#a0e0e4;background:#0c2632}
-@media (min-width:601px), (orientation:landscape){
+
  .hud-withdraw{left:.9%;top:39.8%;right:auto;bottom:auto;width:8.15%}
  .hud-attack{right:2%;bottom:4.5%;width:8.5%}
  .hud-dodge{right:2.7%;bottom:19%;width:5.5%}
  .hud-interact{right:10%;bottom:19%;width:5.5%}
-}
+
 @media (orientation:landscape) and (max-width:700px){
  .hud-attack{right:2%;bottom:2%;width:8.5%}
  .hud-dodge{right:2.5%;bottom:20%;width:5.5%}
  .hud-interact{right:11%;bottom:20%;width:5.5%}
 }
-@media (max-width:600px) and (orientation:portrait){.hud-quests{max-height:150px}.hud-quests-collapsed{width:92px}}
+
 
 
 /* Keep quest interior genuinely translucent; the gradient is only the outline. */
@@ -269,12 +255,12 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 
 
 /* Batch 045: centers and diameters measured from the reference HUD (836 x 469). */
-@media (min-width:601px), (orientation:landscape){
+
  .hud-touch .hud-attack,.hud-touch .hud-dodge,.hud-touch .hud-interact{right:auto;bottom:auto;transform:translate(-50%,-50%);height:auto;aspect-ratio:1;clip-path:circle(50%)}
  .hud-touch .hud-attack{left:92.8%;top:86.6%;width:11.25%}
  .hud-touch .hud-dodge{left:89.6%;top:68%;width:6.25%}
  .hud-touch .hud-interact{left:84%;top:78.5%;width:6.8%}
-}
+
 /* Minimum hit targets remain reachable when the 16:9 viewport is especially small. */
 @media (orientation:landscape) and (max-width:700px){
  .hud-touch .hud-attack{left:92%;top:86%;width:11.25%}
@@ -284,3 +270,34 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .scanner-major{filter:drop-shadow(0 0 3px #28e6ea80)}
 .scanner-player,.scanner-hostile{filter:drop-shadow(0 0 1px currentColor)}
 .scanner-terrain-legend .scanner-line-key{height:2px;width:1.15em;background:#4cf1ef;border:0;border-radius:0;box-shadow:0 0 4px #28e6ea}
+
+/* Batch 046: the 16:9 canvas is the sole HUD coordinate space, at any viewport orientation. */
+.explore-map-wrap{aspect-ratio:16/9}
+.epoch-hud{position:absolute;inset:0;overflow:hidden;display:block;font-size:clamp(4px,1.15cqw,18px);background:transparent;padding:0}
+.explore-map-wrap{--hud-info-text:clamp(5px,1.75cqw,24px)}
+.hud-quests{--quest-cut:clamp(3px,1cqw,10px);max-height:38%;padding:clamp(1px,.2cqw,2px)}
+.hud-quests-collapsed{width:10%}
+.hud-era-title{font-size:clamp(4px,1.42cqw,24px)}
+.hud-era-terrain{font-size:clamp(3px,1.03cqw,17px)}
+.hud-withdraw .hud-button-label{font-size:clamp(5px,1.4cqw,21px)}
+.hud-slots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));overflow:visible}
+.hud-slot{min-width:0;min-height:0;height:auto;padding:min(2px,.2cqw)}
+.hud-slot>.game-item-icon{width:65%;height:auto;max-width:22px;aspect-ratio:1;object-fit:contain}
+.hud-slot>small{left:min(3px,.3cqw);top:min(2px,.2cqw)}
+.hud-slot>span{right:min(3px,.3cqw);bottom:min(1px,.1cqw)}
+/* Keep the reference centers/diameters when the canvas is shrunk, rather than letting fixed 44px targets collide. */
+@container (max-width:700px){
+ .epoch-hud{font-size:1.15cqw}
+ .hud-button,.hud-joystick .virtual-joystick{min-width:0;min-height:0}
+ .hud-player-meta small{font-size:.68em}
+ .hud-quest-header{min-height:0}
+ .hud-touch .hud-attack{left:92.8%;top:86.6%;width:11.25%}
+ .hud-touch .hud-dodge{left:89.6%;top:68%;width:6.25%}
+ .hud-touch .hud-interact{left:84%;top:78.5%;width:6.8%}
+}
+.scanner-major{filter:drop-shadow(0 0 2px #3cfcff99)}
+.scanner-minor,.scanner-detail{filter:none}
+.scanner-surface{pointer-events:none;shape-rendering:geometricPrecision}
+.scanner-rings{pointer-events:none}
+.scanner-expanded{background:radial-gradient(ellipse at center,#0c2633,#06151e);border-color:#2a7785}
+.scanner-rim{filter:drop-shadow(0 0 3px #22cce8)}

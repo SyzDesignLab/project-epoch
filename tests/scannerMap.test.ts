@@ -9,6 +9,10 @@ describe('scanner map',()=>{
   expect(g.contours.some(p=>p.kind==='major'&&p.d.startsWith('M'))).toBe(true);
   expect(g.contours.every(p=>!p.d.includes('NaN')&&!p.d.includes('Infinity')&&!p.d.includes('Z'))).toBe(true);
   expect(scannerGeometry(map)).toBe(g);
+  expect(g.surface.length).toBeGreaterThan(0);
+  expect(g.surface.every(p=>p.d.startsWith('M')&&!p.d.includes('NaN'))).toBe(true);
+  expect(scannerGeometry(generateCircularMap(43)).surface).not.toEqual(g.surface);
+  expect(scannerGeometry({...fixedPrimitiveMap,era:'ancient'}).surface).toEqual([]);
   expect(g.bounds).toEqual(map.bounds);expect(g.obstacles).toBe(map.obstacles);
   expect(scannerGeometry(map)).toEqual(g);
   expect(scannerGeometry(generateCircularMap(43)).contours).not.toEqual(g.contours);
