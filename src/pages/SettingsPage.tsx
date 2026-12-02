@@ -1,18 +1,20 @@
+import {LocalProfilePanel} from '../features/account/LocalProfilePanel';
 import { ResetCharacterPanel } from '../features/save/components/ResetCharacterPanel';
 import { Panel } from '../components/ui/Panel';
 import type { useLocalSave } from '../features/save/useLocalSave';
 import { SAVE_VERSION } from '../core/save/codec';
 import { gameCatalog } from '../data/catalog';
 
-export function SettingsPage({ save }: { save: ReturnType<typeof useLocalSave> }) {
+export function SettingsPage({ save,profileId='primary',switchProfile }: { save: ReturnType<typeof useLocalSave>;profileId?:string;switchProfile?:(id:string)=>void }) {
   const { slot, busy, error, message } = save;
   return (
     <div className="page-stack">
       <div className="page-heading">
         <span className="eyebrow">SYSTEM / SETTINGS</span>
         <h1>設定與存檔</h1>
-        <p className="muted">本機單一存檔槽 · 不含雲端同步</p>
+        <p className="muted">本機訪客獨立存檔 · 不含雲端同步</p>
       </div>
+      {switchProfile&&<LocalProfilePanel active={profileId} busy={busy} onSwitch={switchProfile}/>}
       <Panel>
         <h2>遊戲進度</h2>
         <p className="muted">角色建立請至角色頁；此處提供存檔管理。</p>

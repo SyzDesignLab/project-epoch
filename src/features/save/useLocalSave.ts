@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createCharacterState } from '../character/logic/createCharacter';
 import type { GameState } from '../../core/model/gameState';
 import { MAX_SAVE_BYTES } from '../../core/save/codec';
@@ -6,9 +6,8 @@ import { SaveService, type SaveSlot } from '../../core/save/service';
 import { gameCatalog } from '../../data/catalog';
 import { IndexedDbSaveRepository } from '../../services/save/indexedDbRepository';
 
-const service = new SaveService(new IndexedDbSaveRepository(), gameCatalog);
-
-export function useLocalSave() {
+export function useLocalSave(profileId='primary') {
+  const service=useMemo(()=>new SaveService(new IndexedDbSaveRepository(undefined,undefined,profileId),gameCatalog),[profileId]);
   const [slot, setSlot] = useState<SaveSlot | null>(null);
   const [busy, setBusy] = useState(true);
   const [message, setMessage] = useState('');
@@ -24,7 +23,7 @@ export function useLocalSave() {
       if (active) { running.current = false; setBusy(false); }
     });
     return () => { active = false; };
-  }, []);
+  }, [service]);
 
   async function run(action: () => Promise<SaveSlot>, success: string) {
     if (running.current) return false;
