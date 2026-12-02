@@ -127,6 +127,29 @@ def check_multitouch(page):
     expect(page.locator(".joystick-knob")).to_have_attribute("style","left: 50%; top: 50%;")
     assert pulse(page,".hud-attack")==before+1
 
+def check_scanner(page, touch=False):
+    radar=page.locator(".hud-radar")
+    assert radar.locator(".scanner-contour").count()>0
+    expect(page.locator(".hud-quest-body")).to_have_css("background-color","rgba(0, 0, 0, 0)")
+    if touch: radar.tap()
+    else:
+        page.locator(".phaser-frame").focus()
+        page.keyboard.press("m")
+    dialog=page.get_by_role("dialog",name="探索地圖")
+    expect(dialog).to_be_visible()
+    assert dialog.locator(".scanner-contour").count()==radar.locator(".scanner-contour").count()
+    before=page.locator(".explore-map-wrap").evaluate("el=>el.style.getPropertyValue('--camera-x')")
+    page.keyboard.press("d")
+    assert page.locator(".explore-map-wrap").evaluate("el=>el.style.getPropertyValue('--camera-x')")==before
+    if touch: dialog.locator(".dialog-close").tap()
+    else: page.keyboard.press("m")
+    expect(dialog).to_have_count(0)
+    if not touch:
+        radar.click()
+        expect(dialog).to_be_visible()
+        dialog.locator(".dialog-close").click()
+        expect(dialog).to_have_count(0)
+
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")
     expect(page.locator(".hud-slot[aria-pressed=true]")).to_have_count(1)
@@ -182,6 +205,7 @@ try:
         check_frame_follow(page)
         check_control_layout(page)
         check_camera_follow(page)
+        check_scanner(page)
         canvas = page.locator(".phaser-host canvas")
         canvas.scroll_into_view_if_needed()
         bounds = canvas.bounding_box()
@@ -233,6 +257,7 @@ try:
         check_action(mobile, ".hud-dodge", lambda: mobile.locator(".hud-dodge").tap())
         check_action(mobile, ".hud-interact", lambda: mobile.locator(".hud-interact").tap())
         check_multitouch(mobile)
+        check_scanner(mobile,True)
         mobile.screenshot(path="hud-browser-results/mobile-landscape.png")
         mobile.set_viewport_size({"width":430,"height":932})
         expect(mobile.get_by_role("dialog",name="請旋轉手機")).to_be_visible()

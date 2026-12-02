@@ -135,3 +135,26 @@ describe('nearest hostile automatic attack target',()=>{
   expect(next.enemy.health.current).toBe(26);
  });
 });
+
+describe('dodge and attack input buffer',()=>{
+ it('keeps just one attack during dodge and executes it after dodge, respecting cooldown',()=>{
+  let s=stepCombat(start(),character,none,actions('attack','dodge'),16);
+  expect(s.pendingAttack).toBe(true);expect(s.dodgeLeft).toBeGreaterThan(0);expect(s.enemy.health.current).toBe(30);
+  s=stepCombat(s,character,none,actions('attack'),100);
+  s=stepCombat(s,character,none,actions('attack'),100);
+  expect(s.dodgeLeft).toBe(0);expect(s.pendingAttack).toBe(true);
+  s=stepCombat(s,character,none,actions(),16);
+  expect(s.pendingAttack).toBe(false);expect(s.attackWait).toBeGreaterThan(0);
+  const wait=s.attackWait;
+  s=stepCombat(s,character,none,actions(),16);
+  expect(s.attackWait).toBe(wait-16);
+ });
+ it('does not consume the buffered strike until the existing attack cooldown is ready',()=>{
+  let s=stepCombat({...start(),attackWait:350},character,none,actions('attack','dodge'),100);
+  s=stepCombat(s,character,none,actions(),100);
+  s=stepCombat(s,character,none,actions(),100);
+  expect(s.pendingAttack).toBe(true);expect(s.attackWait).toBe(50);
+  s=stepCombat(s,character,none,actions(),50);
+  expect(s.pendingAttack).toBe(false);expect(s.attackWait).toBeGreaterThan(50);
+ });
+});

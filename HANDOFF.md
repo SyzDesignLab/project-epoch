@@ -4,9 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–041及PR #47已合併；main bb5fe60085a7e3567663f4b7438f86f19be174d7，CI/Pages 46745434033、46745433580成功。Batch042分支 batch/042-terrain-preload-multitouch（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–042及PR #48已合併；main 37b61e9b806234fe693bf6c777d3bdc67712cb75，CI/Pages 46820796478、46820796454成功。Batch043分支 batch/043-scanner-map-hud-combat（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 042 全圖預生成、多指與HUD閱讀性（最新）
+## Batch 043 掃描地圖、HUD與閃避接攻擊（最新）
+Batch043：前PR48已合併，main 37b61e9b806234fe693bf6c777d3bdc67712cb75，CI及Pages 46820796478、46820796454成功。依使用者指定優先掃描地圖與HUD細修，有限背包順延044。小地圖與展開地圖共用實際seed、地形輪廓及障礙資料，青藍描線與格線、不透明底、北朝上、保留原PNG外框與箭頭；小圖玩家居中240單位掃描、全圖顯示實際完整圓形/古文明矩形地形及玩家位置，敵對紅點僅附近活體，中立綠/NPC紫保留圖例（尚無對應場景生物資料），不顯示資源或撤離點。點擊小地圖或M開關探索地圖，沿用HudModal及暫停、ESC及關閉鍵；不影響B、不擅自新增迷霧、縮放或導航。掃描輪廓使用實際邏輯地形輪廓（非地表羽化像素描摹），靜態SVG地形memo化。資訊框及任務內容統一字級clamp(12px,1.75cqw,24px)，名稱粗體、描述同尺寸；材料/生物框加寬至28cqw/340px，去除任務中段額外深色方形背景，保留原框PNG。採集鍵7.3→9.2%寬、右17%、底21%，依紅框位置估算，攻擊/閃避/撤離不改。攻擊與閃避同時輸入時閃避先行，保留一次攻擊請求，閃避完成且冷卻就緒才執行，沿用當下射程/最近敵人與碰撞判定，不保證命中、不累積連擊；電腦Ctrl+左鍵觸發同組，手機維持多指操作。單元與Chromium測試新增，最新CI與實際美術/觸控待驗證。無新素材或依賴，不需上傳。下一批044有限背包，045植被，046帳號。
+
+## Batch 042 已合併全圖預生成、多指與HUD閱讀性
 Batch042：前PR47已合併，main bb5fe60085a7e3567663f4b7438f86f19be174d7，CI/Pages 46745434033、46745433580成功。依使用者五項回饋，白堊紀進入副本時一次決定全部地形並逐幀預生成所有圓內相交480單位貼圖，顯示進度，全部完成才開放移動/戰鬥；探索期間保留全圖貼圖、只切換可見性，不再重繪、釋放或重新建立貼圖。為全圖記憶體預算，電腦地表1.5倍、觸控裝置1倍，原地表2倍縮放比例保持物件尺度；HUD、場景物件、1920×1080主畫布不降解析度。載入時間增加，實測FPS、手機記憶體及畫質未驗證。地形邊緣改以世界座標的多尺度擾動遮罩混合，保留草地、苔蘚、腐植土、天然裸土，無道路，避免僅高斯模糊貼合；原4素材的色彩/線條差異仍存在，未新增真正過渡手繪素材，視覺待確認。右側攻擊寬9.2→11.5%、閃避5.05→7.5%、採集4.6→7.3%，調整相對位置避免重疊，撤離外框大小不改；撤離文字、任務內容、材料與生物框字級/對比增加，資訊框適度加寬，原美術保留。手機攻擊/閃避/採集使用touch pointerdown獨立觸發、避免合成click重複，搖桿持有自己的pointerId，觸控不搶焦點；移動可與其他操作並行，閃避與攻擊戰鬥規則不改。新增全圖覆蓋、混合遮罩、Chromium真實雙指及全圖預載檢查；本批CI/真機未驗證。無新素材/依賴，不需上傳。有限背包順延043、掃描小地圖044、植被045、帳號046。
 
 ## Batch 041 已合併生態重生、效能、遮擋與橫向
@@ -118,7 +121,7 @@ Workmanship optional metadata：殘工rough隨機一項現有攻擊/耐久/防�
 前批257項；新增7科技規則、1 CAS測試。程式 commit 628acac CI 46378723029 全通過：npm ci、typecheck、lint（2 warnings，0 errors）、34檔265項（新增8）、build及七張PNG SHA256。最終文件提交以PR Checks為準。人工驗收：文明頁、三分支、前置與材料/錢幣/配方/熟練/店鋪/任務條件、同時代解鎖、刷新保存、存檔失敗與多分頁、桌面手機。未實際瀏覽器或玩家存檔操作；既有警告及正式美術限制保留。
 
 ## 下一批
-Batch042合併且main CI/Pages成功後優先Batch043有限背包，044掃描小地圖、045植被，帳號順延046。總55批暫定。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
+Batch043合併且main CI/Pages成功後優先Batch044有限背包，045植被，帳號046。總55批暫定。另建議先確認是否將裝備/店鋪營收等單人循環補強排在帳號之前，尚未改除此HUD外的原排程。
 
 ## 文件索引
  docs/batches/batch-030.md、docs/architecture/EXPLORATION_HUD.md、docs/assets/HUD_UPLOAD.md、 docs/batches/batch-029.md、docs/architecture/CHAPTER_ENDINGS.md、docs/design/PRODUCT_DIRECTION.md、 docs/batches/batch-028.md、docs/architecture/ERA_TRAVEL.md、AGENTS.md、ROADMAP.md、CHANGELOG.md、README.md、docs/batches/batch-027.md、docs/batches/batch-026.md、docs/batches/batch-025.md、docs/batches/batch-024.md、docs/batches/batch-023.md、docs/batches/batch-022.md、docs/batches/batch-021.md、docs/design/GDD.md、docs/architecture/TECHNOLOGY_TREE.md、QUESTS.md、NPC_AFFINITY.md、NPC_DIALOGUE.md、SHOP_DECORATION.md、NPC_TRADE.md、SMITHING.md、CRAFTING.md、ADVANCED_CRAFTING.md、CODEX.md、BLUEPRINTS_RECIPES.md、GAME_ENGINE.md、ASSET_PIPELINE.md、PROCEDURAL_MAP.md、EXPEDITION.md、COMBAT_MASTERY.md、ENEMY_AI.md、SAVE_SYSTEM.md、DATA_MODEL.md、ARCHITECTURE.md、GATHERING.md、INVENTORY.md。

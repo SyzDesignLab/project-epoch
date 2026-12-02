@@ -223,7 +223,10 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       if(landscape.blockedRef.current)return;
       const editing=event.target instanceof HTMLElement&&event.target.closest('input,textarea,select,[contenteditable="true"]');
       if(outcomeRef.current||status!=='ready'||event.defaultPrevented||editing)return;
-      if(event.key.toLowerCase()==='b'&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.shiftKey&&modalRef.current!=='settings'){
+      if(event.key.toLowerCase()==='m'&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.shiftKey&&(modalRef.current===null||modalRef.current==='map')){
+        event.preventDefault();if(!event.repeat)setModal(modalRef.current==='map'?null:'map');return;
+      }
+      if(event.key.toLowerCase()==='b'&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.shiftKey&&(modalRef.current===null||modalRef.current==='backpack')){
         event.preventDefault();if(!event.repeat)setModal(modalRef.current==='backpack'?null:'backpack');return;
       }
       if(modalRef.current || (event.target instanceof HTMLElement && event.target.closest('dialog')))return;
@@ -249,7 +252,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       {landscape.blocked&&!outcome&&<div className="explore-landscape-gate" role="dialog" aria-modal="true" aria-label="請旋轉手機"><strong>請將手機轉為橫向</strong><p>探索已暫停，轉成橫向後即可繼續。</p><button type="button" onClick={()=>void landscape.landscape()}>切換橫向全螢幕</button><a href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索？'))event.preventDefault();}}>返回據點</a></div>}
       <small className="muted">地圖種子：{map.seed.toString(16).padStart(8,'0')}</small>
       <div className="explore-map-wrap" ref={wheelArea}>
-      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包'} />
+      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true }); if (event.pointerType === 'mouse' && event.button === 0 && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) { if(event.ctrlKey&&soloCtrl.current)act('dodge'); if(!event.ctrlKey||soloCtrl.current)act('attack'); } soloCtrl.current = null; }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包，M 地圖'} />
       {status==='loading'&&<div className="explore-loading" role="status"><strong>正在生成探索副本</strong><span>{terrainProgress.total?'地形 '+terrainProgress.done+' / '+terrainProgress.total:'載入美術素材與地圖資料…'}</span><progress max={terrainProgress.total||1} value={terrainProgress.done}/></div>}
       <div className="world-viewport-overlays">
       {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks cameraOrigin={cameraOrigin.current} combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
@@ -266,7 +269,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}
       {point && <small className="muted">檢視座標 X {point.x} / Y {point.y}</small>}
-      <p className="muted">拖曳搖桿移動；電腦使用 WASD／方向鍵（搖桿同步）、1～0／滑鼠滾輪選取快捷欄，B 開關探索背包，靠近資源按 E 或採集按鈕；滑鼠左鍵自動選擇近距敵人攻擊、單按 Ctrl（放開觸發）閃避。請撤離或戰敗結算後再離開；直接刷新或瀏覽器返回可能失去未結算進度。</p>
+      <p className="muted">拖曳搖桿移動；電腦使用 WASD／方向鍵（搖桿同步）、1～0／滑鼠滾輪選取快捷欄，B 開關探索背包、M 開關地圖，靠近資源按 E 或採集按鈕；滑鼠左鍵自動選擇近距敵人攻擊、單按 Ctrl（放開觸發）閃避。請撤離或戰敗結算後再離開；直接刷新或瀏覽器返回可能失去未結算進度。</p>
     </div>
   );
 }
