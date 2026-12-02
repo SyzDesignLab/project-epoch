@@ -9,6 +9,7 @@ import { gameCatalog } from '../../../data/catalog';
 import { previewSupplies } from '../../../data/previewSupplies';
 import { claimPreviewSupplies } from '../logic/claimSupplies';
 import { categoryIcons, categoryLabels, filterInventory, groupInventory, rarityLabels } from '../logic/presentation';
+import {ItemScanPopover,useItemScanPopover} from './ItemScanPopover';
 import { ItemActionDialog } from './ItemActionDialog';
 
 import { useStackDrag } from './useStackDrag';
@@ -17,6 +18,7 @@ const PAGE_SIZE = 24;
 type Mutate = (transform: (state: GameState) => GameState, success: string) => Promise<void>;
 
 export function InventoryPanel({ state, busy, error, message, mutate }: { state: GameState; busy: boolean; error: string; message: string; mutate: Mutate }) {
+  const popover=useItemScanPopover();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [rarity, setRarity] = useState('all');
@@ -29,6 +31,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
     void mutate((current) => mergeStacks(current, gameCatalog, source, target), '指定堆疊已合併並自動存檔。');
   }
   function select(id: ItemInstanceId) {
+    popover.clear();
     if (!mergeMode) { setSelectedId(id); return; }
     if (!mergeSource || mergeSource === id) { setMergeSource(id); return; }
     merge(mergeSource, id);
@@ -78,7 +81,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
             return (
               <button key={item.id} type="button" className={'inventory-slot rarity-' + item.rarity + (drag.source === item.id || mergeSource === item.id ? ' stack-source' : '') + (isTarget ? compatible ? ' stack-target' : ' stack-invalid' : '')} data-stack-id={item.id} disabled={busy}
                 aria-haspopup="dialog" aria-pressed={selectedId === item.id} aria-label={(item.customName ?? entry.name) + '，' + rarityLabels[item.rarity] + '，數量 ' + item.quantity}
-                {...drag.bind(item.id)}>
+                {...popover.bind(item.id,{definition:entry,quantity:item.quantity,rarity:item.rarity,name:item.customName})} {...drag.bind(item.id)}>
                 <ItemIcon id={item.definitionId} fallback={categoryIcons[entry.category]} size={42} />
                 <span className="item-name">{item.customName ?? entry.name}</span>
                 <span className="item-count">×{item.quantity}</span>
@@ -87,6 +90,7 @@ export function InventoryPanel({ state, busy, error, message, mutate }: { state:
           })}
           {Array.from({ length: PAGE_SIZE - visible.length }, (_, i) => <div key={'empty-' + i} className="inventory-slot empty-slot" aria-hidden="true" />)}
         </div>
+        <ItemScanPopover preview={!drag.source&&!mergeMode&&!selected&&visible.some(item=>item.id===popover.preview?.key)?popover.preview:null} onDismiss={popover.clear}/>
         {drag.cursor && dragItem && <div className="stack-drag-ghost" aria-hidden="true" style={{ left: drag.cursor.x, top: drag.cursor.y }}><ItemIcon id={dragItem.definitionId} size={24} />{dragItem.customName ?? gameCatalog.items.get(dragItem.definitionId)?.name} ×{dragItem.quantity}</div>}
         <div className="inventory-pagination save-actions">
           <button disabled={activePage === 0} onClick={() => { setPage(activePage - 1); setSelectedId(null); }}>上一頁</button>

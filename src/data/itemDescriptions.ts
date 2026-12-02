@@ -1,0 +1,30 @@
+import type {ItemDefinitionId} from '../core/model/ids';
+/** In-universe dry commentary, never a promise of unimplemented gameplay effects. */
+export const itemDescriptions:Readonly<Partial<Record<ItemDefinitionId,string>>>={
+ 'item.wood_table':'遠古木製成的桌子。文明進步的第一步：終於不用把東西放在地上。',
+ 'item.stone_stool':'一張石製矮凳。坐久了你會發現，屁股比文明更需要進化。',
+ 'item.fern_planter':'把蕨類搬進店裡。恭喜，你花了材料來模仿外面免費的風景。',
+ 'item.resin':'從植物取得的黏性材料。黏得住東西，黏不住你花掉的時間。',
+ 'item.stone':'常見的石器製作材料。看起來很普通，沒它你連把像樣的破刀都做不出來。',
+ 'item.wood':'來自遠古的木材。它活了很久，直到遇見一個缺材料的渡界者。',
+ 'item.bone':'恐龍留下的骨骼材料。前主人已經沒意見了，請放心使用。',
+ 'item.fiber':'從植物取得的纖維。文明的進步，有時候只是把一堆草綁得更緊。',
+ 'item.dinosaur_meat':'取自恐龍的生肉。曾經想吃掉你的東西，現在輪到你考慮菜單。',
+ 'item.flint':'適合製作石器的堅硬材料。比你的求生計畫還可靠一點。',
+ 'item.clay':'柔軟的泥質材料。至少它願意被塑造成你想要的樣子。',
+ 'item.berries':'遠古植物結出的漿果。顏色很討喜，別因此擅自把安全報告當食譜。',
+ 'item.fern_shoot':'尚未展開的蕨類嫩芽。它原本有遠大的生長計畫，現在沒有了。',
+ 'item.stone_blade':'以石材製成的基礎刀具。看起來寒酸，但對你的工藝而言已是重大突破。',
+ 'item.stone_axe':'石製工具。若木頭有意見，建議它先學會逃跑。',
+ 'item.roasted_meat':'經過烹調的恐龍肉。恭喜，這次至少想起來要生火。',
+ 'item.bone_blade':'以骨骼製成的刀刃。讓前主人以另一種形式繼續參與戰鬥。',
+ 'item.blueprint_bone_blade':'記錄骨鳴刃的製作方法。看懂圖紙不代表你就有一雙巧手。',
+ 'item.blueprint_blade':'記錄石刀製法的圖紙。人類終於決定不再隨便敲兩塊石頭碰運氣。',
+ 'item.blueprint_axe':'石斧的製造指引。樹木對這項技術進步表示遺憾。',
+ 'item.blueprint_roast':'記錄烤肉方法的配方。原來生肉和焦炭之間還有第三種選擇。',
+ 'item.stone_shovel':'石製挖掘工具。用來挖土，不是幫你把過去的失敗埋起來。',
+ 'item.stone_pickaxe':'石製採掘工具。石頭的壞消息，工坊的好消息。',
+ 'item.blueprint_shovel':'石鏟的製造圖紙。終於有文件證明挖坑也需要技術。',
+ 'item.blueprint_pickaxe':'石鎬製造圖紙。讀完它，石頭仍然不會自己走進你的背包。',
+};
+export function describeItem(id:ItemDefinitionId):string{return itemDescriptions[id]??'研究院尚未補齊這份樣本介紹。連報告都在拖延，你倒是挺有耐心。';}
