@@ -276,7 +276,6 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .epoch-hud{position:absolute;inset:0;overflow:hidden;display:block;font-size:clamp(4px,1.15cqw,18px);background:transparent;padding:0}
 .explore-map-wrap{--hud-info-text:clamp(5px,1.75cqw,24px)}
 .hud-quests{--quest-cut:clamp(3px,1cqw,10px);max-height:38%;padding:clamp(1px,.2cqw,2px)}
-.hud-quests::before{clip-path:inherit;background:none;border:1px solid #56bfce;box-shadow:inset 0 0 5px #c865ad}
 .hud-quests-collapsed{width:10%}
 .hud-era-title{font-size:clamp(4px,1.42cqw,24px)}
 .hud-era-terrain{font-size:clamp(3px,1.03cqw,17px)}
