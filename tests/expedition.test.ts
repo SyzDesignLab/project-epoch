@@ -93,7 +93,7 @@ describe('limited expedition backpack',()=>{
  it('supports larger saved capacity presets without changing existing saves',()=>{
   expect(backpackCapacity()).toBe(24);
   const s={...base,character:{...base.character,backpackTier:'expanded' as const}};
-  expect(decodeSave(encodeSave(s,gameCatalog,'2026-01-01T00:00:00Z'),gameCatalog)).toMatchObject({ok:true,envelope:{state:s}});
+  expect(decodeSave(encodeSave(s,gameCatalog,'2026-01-01T00:00:00.000Z'),gameCatalog)).toMatchObject({ok:true,envelope:{state:s}});
   expect(backpackCapacity(startExpedition(s.character.id,undefined,s.character.backpackTier).backpackTier)).toBe(36);
  });
 });
