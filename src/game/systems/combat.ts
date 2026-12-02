@@ -20,6 +20,7 @@ export interface CombatState {
   readonly mastery: Mastery;
   readonly runRemainder: number;
   readonly attackWait: number;
+  readonly pendingAttack?:boolean;
   readonly dodgeWait: number;
   readonly dodgeLeft: number;
   readonly dodgeDirection: WorldPoint;
@@ -81,9 +82,13 @@ export function stepCombat(previous: CombatState, character: Character, directio
     const points = Math.floor(total / COMBAT.distancePerPoint);
     if (points) s.mastery = trainMastery(s.mastery,'running',points);
   }
+  // A dodge wins the current frame. Keep at most one attack until a legal post-dodge strike.
+  if(dodging&&actions.has('attack'))s.pendingAttack=true;
+  const attackReady=!dodging&&s.attackWait===0&&(actions.has('attack')||s.pendingAttack===true);
+  if(attackReady)s.pendingAttack=false;
   if(s.population){
     const enemies=[...s.population];
-    if(!dodging&&actions.has('attack')&&s.attackWait===0){
+    if(attackReady){
       s.attackWait=stats.attackInterval;
       const target=selectAttackTarget(s.position,s.facing,enemies.map((e,index)=>({id:e.definition.id,index,position:e.state.position,health:e.state.health,hostile:e.state.mode!=='defeated'})),COMBAT.attackRange,map.obstacles,map.bounds);
       if(target){
@@ -126,7 +131,7 @@ export function stepCombat(previous: CombatState, character: Character, directio
     s.enemy=nearest.state;s.enemyWait=nearest.wait;s.windupLeft=nearest.windup;
     return s;
   }
-  if (!dodging && actions.has('attack') && s.attackWait === 0) {
+  if (attackReady) {
     s.attackWait = stats.attackInterval;
     const target=selectAttackTarget(s.position,s.facing,[{...s.enemy,id:map.enemy.id,hostile:s.enemy.mode!=='defeated'}],COMBAT.attackRange,map.obstacles,map.bounds);
     if (target) {

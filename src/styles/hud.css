@@ -211,3 +211,23 @@
  .hud-dodge{width:7.5%;right:11.2%;bottom:32.5%}
  .hud-interact{width:7.3%;right:18%;bottom:17.5%}
 }
+
+/* Batch 043: shared information text size, original quest art only. */
+.explore-map-wrap{--hud-info-text:clamp(12px,1.75cqw,24px)}
+.hud-quest-body{background-color:transparent;font-size:var(--hud-info-text);line-height:1.25}
+.hud-quest-content{padding:.4em .6em}
+.hud-quest-content :is(p,strong,small,summary,button){font-size:inherit}
+.hud-quest-content p{margin:0}
+.resource-info-world,.world-viewport-overlays>.hud-creature-world{width:min(28cqw,340px);font-size:var(--hud-info-text);line-height:1.14;gap:.2em;padding:.65em}
+.resource-info-world[data-side=left]{--card-shift:min(28cqw,340px)}
+.resource-info-world :is(strong,small),.hud-creature :is(strong,small){font-size:inherit;white-space:normal;overflow-wrap:anywhere}
+.hud-creature :is(strong,small){text-shadow:0 1px 3px #07141c,0 0 4px #07141c}
+@media (min-width:601px), (orientation:landscape){.hud-interact{width:9.2%;right:17%;bottom:21%;clip-path:circle(50%)}}
+button.hud-radar{padding:0;border:0;cursor:pointer;min-height:0;min-width:0;display:block;touch-action:manipulation}
+button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
+.hud-radar svg{pointer-events:none}
+.scanner-expanded{display:grid;gap:.45rem;color:#d8faff;background:#081e29;padding:.65rem;border:1px solid #328893;border-radius:.35rem;text-align:center}
+.scanner-expanded svg{display:block;width:100%;height:min(58dvh,480px);max-height:58dvh}
+.scanner-map-meta,.scanner-legend{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap;font-size:.85rem}
+.scanner-expanded small{font-size:.8rem}
+@media (orientation:landscape) and (max-height:500px){.scanner-expanded svg{height:42dvh}.scanner-expanded{gap:.2rem;padding:.3rem}}

@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.42 — Batch 042 Terrain preload and multi-touch (proposed)
+## 0.0.43 — Batch 043 Scanner map and HUD combat input (proposed)
+
+- 實際地形掃描、點擊/M開關大地圖、資訊框字級、任務背景、採集位置及單次攻擊緩衝。
+- 最新CI與實機待驗證。
+
+## 0.0.42 — Batch 042 Terrain preload and multi-touch (merged)
 
 - 全副本地表預生成、地表擾動過渡、觸控多指、右側按鍵放大與資訊字級增加。
 - 本批CI、畫質、實際載入時間與真機效能待確認。

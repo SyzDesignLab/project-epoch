@@ -7,7 +7,7 @@ import type {PrimitiveMap} from '../../../game/maps/primitiveMap';
 import type {Expedition} from '../../../game/systems/expedition';
 import {expeditionLoot,shortcutStackQuantity} from '../../../game/systems/expedition';
 import type {Direction} from '../../../game/systems/movement';
-import {HUD_MARKER_COLORS,HUD_RANGE,nearestHudTarget,radarPoint,creatureHeadAnchor,hostileLockStyle} from '../../../game/systems/hud';
+import {nearestHudTarget,creatureHeadAnchor,hostileLockStyle} from '../../../game/systems/hud';
 import {gameCatalog} from '../../../data/catalog';
 import {findQuest} from '../../../data/quests';
 import {questView} from '../../../core/quests/rules';
@@ -18,7 +18,8 @@ import {VirtualJoystick} from './DirectionControls';
 import {HudArt,HudButton,hudUrl} from './HudArt';
 import {HudModal} from './HudModal';
 import {ExpeditionBackpack} from './ExpeditionBackpack';
-export type HudWindow='settings'|'backpack'|null;
+import {MiniMap,ExpandedMap} from './ScannerMap';
+export type HudWindow='settings'|'backpack'|'map'|null;
 const bars=[['health','生命值','♥'],['energy','體力','ϟ'],['hunger','飽食度','◒'],['water','水量','◈'],['temperature','體溫','♨']] as const;
 function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:PrimitiveMap}){
  const [open,setOpen]=useState(true);
@@ -38,19 +39,6 @@ function PlayerHud({state,combat,map}:{state:GameState;combat:CombatState;map:Pr
    return <div className={'hud-stat '+(!live?'hud-stat-inactive':'')} key={id}><span className="hud-stat-icon"><HudArt name={'stat-'+id+'-icon'}/><span className="hud-stat-fallback" aria-hidden="true">{symbol}</span></span><div><span className="hud-stat-label">{label} <b>{live?combat.health.current+' / '+combat.health.max:'未開放'}</b></span><div className="hud-stat-track" role={live?'progressbar':undefined} aria-label={label} aria-valuemin={live?0:undefined} aria-valuemax={live?combat.health.max:undefined} aria-valuenow={live?combat.health.current:undefined} style={{backgroundImage:'url("'+hudUrl('stat-'+id+'-empty')+'")'}}>{live&&<span className="hud-stat-fill" style={{clipPath:'inset(0 '+(100-percent)+'% 0 0)',backgroundImage:'url("'+hudUrl('stat-'+id+'-full')+'")'}}/>}</div></div></div>;
   })}</div>}
  </section>;
-}
-function MiniMap({map,combat}:{map:PrimitiveMap;combat:CombatState}){
- const [frameLoaded,setFrameLoaded]=useState(false);
- const [playerLoaded,setPlayerLoaded]=useState(false);
- const heading=Math.atan2(combat.facing.x,-combat.facing.y)*180/Math.PI;
- const enemies=(combat.population?combat.population.filter(e=>e.state.health.current>0).map(e=>({id:e.definition.id,position:e.state.position})):combat.enemy.mode==='defeated'?[]:[{id:map.enemy.id,position:combat.enemy.position}]).flatMap(e=>{const p=radarPoint(combat.position,e.position);return p?[{id:e.id,...p}]:[]});
- return <div className="hud-radar" aria-label="近距離小地圖，北方朝上"><HudArt name="minimap-frame" onLoad={()=>setFrameLoaded(true)}/><svg viewBox="0 0 100 100" role="img" aria-label="玩家與附近敵對生物">
- <defs><clipPath id="hud-map-clip"><circle cx="50" cy="50" r="44"/></clipPath></defs><g clipPath="url(#hud-map-clip)"><circle cx="50" cy="50" r="44" fill="#081e29" fillOpacity="1"/>{!frameLoaded&&<>{[15,30,44].map(n=><circle key={n} cx="50" cy="50" r={n} fill="none" stroke="#3595a1" strokeWidth=".35"/>)}<path d="M6 50H94M50 6V94" stroke="#3595a1" strokeWidth=".35"/></>}
- {map.bounds?.circle&&<circle cx={50+(map.bounds.circle.center.x-combat.position.x)/HUD_RANGE.minimap*44} cy={50+(map.bounds.circle.center.y-combat.position.y)/HUD_RANGE.minimap*44} r={map.bounds.circle.radius/HUD_RANGE.minimap*44} fill="none" stroke="#72e9f4" strokeWidth=".8"/>}
- {map.obstacles.map((o,i)=>{const x=50+(o.x-combat.position.x)/HUD_RANGE.minimap*44,y=50+(o.y-combat.position.y)/HUD_RANGE.minimap*44;return <circle key={i} cx={x} cy={y} r={o.radius/HUD_RANGE.minimap*44} fill="#173c46" stroke="#58b5c1" strokeWidth=".55" opacity=".9"/>;})}
- {enemies.map(enemy=><circle key={enemy.id} cx={enemy.x} cy={enemy.y} r="2.8" fill={HUD_MARKER_COLORS.hostile}/>)}
- {!playerLoaded&&<path d="M50 45L46.8 54L50 52L53.2 54Z" fill="#73ffff" transform={'rotate('+heading+' 50 50)'}/>}</g>
- {!frameLoaded&&<g fill="#dceef5" fontSize="6" textAnchor="middle"><text x="50" y="6">N</text><text x="50" y="99">S</text><text x="4" y="52">W</text><text x="96" y="52">E</text></g>}</svg><span className="hud-map-player" style={{transform:'translate(-50%,-50%) rotate('+heading+'deg)'}}><HudArt name="map-player" onLoad={()=>setPlayerLoaded(true)}/></span></div>;
 }
 function QuestHud({state,save}:{state:GameState;save:ReturnType<typeof useLocalSave>}){
  const [open,setOpen]=useState(true);
@@ -73,7 +61,7 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
 
  return <div className="epoch-hud">
   <PlayerHud state={state} combat={combat} map={map}/>
-  <MiniMap map={map} combat={combat}/>
+  <MiniMap map={map} combat={combat} disabled={blocked} open={()=>setModal('map')}/>
   <HudButton name="settings-button" symbol="⚙" label="設定（暫停遊戲）" className="hud-settings" onClick={()=>setModal('settings')}/>
   <QuestHud state={state} save={save}/>
   <div className="hud-drawer"><div className="hud-quickbar-summary" aria-label="目前選取物品"><span>{(activeSlot+1)%10} · {activeItem&&activeQuantity>0?'手持 '+activeItem.name+' ×'+activeQuantity:activeItem?activeItem.name+' ×0（未持有）':'空手'}</span></div><HudArt name="hotbar-frame"/><div className="hud-slots" aria-label="十格快捷欄">{slots.map((id,i)=>{
@@ -84,7 +72,8 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
   <HudButton name="withdraw-button" symbol="撤離" label="撤離並結算" className="hud-withdraw" disabled={blocked} onClick={withdraw}/>
   {touch&&<div className="hud-touch"><HudButton name="attack-button" immediateTouch symbol="⚔" label="攻擊" className="hud-attack" disabled={blocked} pulse={attackPulse} onClick={()=>act('attack')}/><HudButton name="dodge-button" immediateTouch symbol="≪" label="閃避" className="hud-dodge" disabled={blocked} pulse={dodgePulse} onClick={()=>act('dodge')}/><HudButton name="interact-button" immediateTouch symbol="✋" label={canGather?'採集／情境互動':'互動（附近無可採集物）'} className={'hud-interact'+(!canGather?' hud-interact-idle':'')} disabled={blocked} pulse={interactionPulse} onClick={gather}/><div className="hud-joystick"><VirtualJoystick disabled={blocked} onDirections={onDirections} directions={inputDirections}/></div></div>}
   <div className="hud-decor-bottom"><HudArt name="screen-bottom-v2"/></div>
-  {modal==='settings'&&<HudModal title="遊戲已暫停" close={()=>setModal(null)}><p>探索中的移動、戰鬥及敵人活動已暫停。</p><label><input type="checkbox" checked={touch} onChange={e=>setTouch(e.target.checked)}/> 顯示觸控操作按鍵（電腦可關閉）</label><p>電腦操作：WASD / 方向鍵移動、滑鼠左鍵自動選擇近距敵人攻擊、單按 Ctrl 閃避、E 採集、1～0 或滑鼠滾輪切換手持物品；手機點選快捷格。按 B 或背包按鍵開啟探索背包，再按 B 關閉。</p><button className="character-primary" type="button" onClick={()=>setModal(null)}>繼續遊戲</button></HudModal>}
+  {modal==='settings'&&<HudModal title="遊戲已暫停" close={()=>setModal(null)}><p>探索中的移動、戰鬥及敵人活動已暫停。</p><label><input type="checkbox" checked={touch} onChange={e=>setTouch(e.target.checked)}/> 顯示觸控操作按鍵（電腦可關閉）</label><p>電腦操作：WASD / 方向鍵移動、滑鼠左鍵自動選擇近距敵人攻擊、單按 Ctrl 閃避、E 採集、1～0 或滑鼠滾輪切換手持物品；手機點選快捷格。按 B 或背包按鍵開啟探索背包，再按 B 關閉。點擊小地圖或按 M 開關探索地圖。</p><button className="character-primary" type="button" onClick={()=>setModal(null)}>繼續遊戲</button></HudModal>}
+  {modal==='map'&&<HudModal title="探索地圖" close={()=>setModal(null)}><ExpandedMap map={map} combat={combat}/></HudModal>}
   {modal==='backpack'&&<HudModal title="探索背包" close={()=>setModal(null)}><ExpeditionBackpack state={state} save={save} loot={loot} selected={selected} onSelect={setSelected} initialIndex={activeSlot} onQuickbarChange={onQuickbarChange}/></HudModal>}
  </div>;
 }
