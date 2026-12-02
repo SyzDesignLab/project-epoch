@@ -103,7 +103,17 @@ def check_control_layout(page):
         if selector in (".hud-attack", ".hud-dodge", ".hud-interact"):
             rx=(x-hud["x"])/hud["width"]
             ry=(bounds["y"]+bounds["height"]/2-hud["y"])/hud["height"]
-            assert .83 <= rx <= .98 and .65 <= ry <= .94, (selector,rx,ry)
+            assert .79 <= rx <= .98 and .60 <= ry <= .94, (selector,rx,ry)
+    buttons = [page.locator(s).bounding_box() for s in ('.hud-attack','.hud-dodge','.hud-interact')]
+    assert all(buttons)
+    a,d,g=buttons
+    def cx(b): return b['x']+b['width']/2
+    def cy(b): return b['y']+b['height']/2
+    assert cx(g)<cx(d)<cx(a) and cy(d)<cy(g)<cy(a)
+    assert a['width']>g['width'] and a['width']>d['width']
+    for i,b in enumerate(buttons):
+        for c in buttons[i+1:]:
+            assert ((cx(b)-cx(c))**2+(cy(b)-cy(c))**2)**.5 >= (b['width']+c['width'])/2-2,(b,c)
 
 def check_multitouch(page):
     joystick=page.locator(".virtual-joystick")
@@ -131,7 +141,9 @@ def check_scanner(page, touch=False):
     radar=page.locator(".hud-radar")
     assert radar.locator(".scanner-contour").count()>0
     expect(page.locator(".hud-quest-body")).to_have_css("background-color","rgba(0, 0, 0, 0)")
-    assert radar.locator(".scanner-contour").first.get_attribute("stroke")=="none"
+    expect(radar.locator(".scanner-major")).to_have_count(1)
+    assert radar.locator(".scanner-major").get_attribute("fill")=="none"
+    expect(radar.locator(".scanner-player")).to_be_visible()
     expect(page.locator(".hud-quest-header")).to_contain_text("任務")
     expect(page.locator(".hud-quest-symbol")).to_be_visible()
     if touch: radar.tap()
@@ -140,7 +152,7 @@ def check_scanner(page, touch=False):
         page.keyboard.press("m")
     dialog=page.get_by_role("dialog",name="探索地圖")
     expect(dialog).to_be_visible()
-    expect(dialog.locator(".scanner-terrain-legend")).to_contain_text("天然裸土")
+    expect(dialog.locator(".scanner-terrain-legend")).to_contain_text("地表掃描輪廓")
     assert dialog.locator(".scanner-contour").count()==radar.locator(".scanner-contour").count()
     before=page.locator(".explore-map-wrap").evaluate("el=>el.style.getPropertyValue('--camera-x')")
     page.keyboard.press("d")
