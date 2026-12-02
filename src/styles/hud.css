@@ -267,3 +267,20 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .hud-quests::before{inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,#e56bb8,#486d7b 36%,#62dce4 85%,#b78ae2);clip-path:polygon(evenodd,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px,10px 0,11px 2px,2px 11px,2px calc(100% - 11px),11px calc(100% - 2px),calc(100% - 11px) calc(100% - 2px),calc(100% - 2px) calc(100% - 11px),calc(100% - 2px) 11px,calc(100% - 11px) 2px,11px 2px)}
 @media (min-width:701px){.hud-dodge,.hud-interact{bottom:20.5%}}
 
+
+/* Batch 045: centers and diameters measured from the reference HUD (836 x 469). */
+@media (min-width:601px), (orientation:landscape){
+ .hud-touch .hud-attack,.hud-touch .hud-dodge,.hud-touch .hud-interact{right:auto;bottom:auto;transform:translate(-50%,-50%);height:auto;aspect-ratio:1;clip-path:circle(50%)}
+ .hud-touch .hud-attack{left:92.8%;top:86.6%;width:11.25%}
+ .hud-touch .hud-dodge{left:89.6%;top:68%;width:6.25%}
+ .hud-touch .hud-interact{left:84%;top:78.5%;width:6.8%}
+}
+/* Minimum hit targets remain reachable when the 16:9 viewport is especially small. */
+@media (orientation:landscape) and (max-width:700px){
+ .hud-touch .hud-attack{left:92%;top:86%;width:11.25%}
+ .hud-touch .hud-dodge{left:89%;top:63%;width:6.25%}
+ .hud-touch .hud-interact{left:80.5%;top:77%;width:6.8%}
+}
+.scanner-major{filter:drop-shadow(0 0 3px #28e6ea80)}
+.scanner-player,.scanner-hostile{filter:drop-shadow(0 0 1px currentColor)}
+.scanner-terrain-legend .scanner-line-key{height:2px;width:1.15em;background:#4cf1ef;border:0;border-radius:0;box-shadow:0 0 4px #28e6ea}

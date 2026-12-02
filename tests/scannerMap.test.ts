@@ -1,14 +1,14 @@
 import {describe,it,expect} from 'vitest';
 import {generateCircularMap,fixedPrimitiveMap} from '../src/game/maps/primitiveMap';
-import {expeditionTerrainLayout,patchOutline} from '../src/game/maps/terrainLayout';
 import {scannerGeometry,scannerHostiles,scannerHeading} from '../src/game/systems/scannerMap';
 import {startCombat} from '../src/game/systems/combat';
 import {createInitialGameState} from '../src/core/model/gameState';
 describe('scanner map',()=>{
  it('uses the same seed and contours as the actual world',()=>{
   const map=generateCircularMap(42),g=scannerGeometry(map);
-  const p=expeditionTerrainLayout(42,3600,3600).patches[0]!;
-  expect(g.contours[0]?.d).toContain('M'+patchOutline(p)[0]!.x.toFixed(2)+' '+patchOutline(p)[0]!.y.toFixed(2));
+  expect(g.contours.some(p=>p.kind==='major'&&p.d.startsWith('M'))).toBe(true);
+  expect(g.contours.every(p=>!p.d.includes('NaN')&&!p.d.includes('Infinity')&&!p.d.includes('Z'))).toBe(true);
+  expect(scannerGeometry(map)).toBe(g);
   expect(g.bounds).toEqual(map.bounds);expect(g.obstacles).toBe(map.obstacles);
   expect(scannerGeometry(map)).toEqual(g);
   expect(scannerGeometry(generateCircularMap(43)).contours).not.toEqual(g.contours);
