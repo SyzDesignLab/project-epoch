@@ -193,7 +193,7 @@
 }
 
 /* Batch 042: larger action artwork and readable in-world text; withdraw frame stays the same. */
-.explore-map-wrap,.hud-touch .hud-button,.hud-joystick .virtual-joystick{touch-action:none}
+.phaser-frame,.hud-touch .hud-button,.hud-joystick .virtual-joystick{touch-action:none}
 .hud-withdraw .hud-button-label{font-size:clamp(12px,1.4cqw,21px);font-weight:750;text-shadow:0 1px 3px #061018,0 0 4px #061018}
 .hud-quest-body{font-size:clamp(11px,1.35cqw,20px);line-height:1.35;background-color:#0b1d26a6}
 .hud-quest-content{padding:.45em .65em;gap:.35em}

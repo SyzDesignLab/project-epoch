@@ -4,7 +4,7 @@ import {generateEraMap} from '../src/game/maps/eraMap';
 import {CRETACEOUS_BOUNDS,toWorldPoint} from '../src/game/config/dimensions';
 import {isWalkable,moveWithCollision} from '../src/game/systems/movement';
 import {cameraTarget,followCamera} from '../src/game/systems/camera';
-import {visibleTerrainChunks} from '../src/game/maps/terrainChunks';
+import {visibleTerrainChunks,allTerrainChunks} from '../src/game/maps/terrainChunks';
 import {expeditionTerrainLayout,terrainLabelAt} from '../src/game/maps/terrainLayout';
 import {nearestResource} from '../src/game/systems/gathering';
 import {startExpedition,collectNode,expeditionLoot} from '../src/game/systems/expedition';
@@ -62,4 +62,14 @@ describe('circular Cretaceous expedition',()=>{
   expect(terrain.patches.some(p=>p.x>960&&p.y>540)).toBe(true);
   expect(terrainLabelAt({x:1800,y:1800},terrain.patches)).toBeTruthy();
  });
+});
+
+it('enumerates all circular tiles once, including every camera-reachable ground tile',()=>{
+ const bounds=CRETACEOUS_BOUNDS,tiles=allTerrainChunks(bounds),keys=new Set(tiles.map(t=>t.key));
+ expect(tiles.length).toBeGreaterThan(40);expect(tiles.length).toBeLessThanOrEqual(64);
+ expect(keys.size).toBe(tiles.length);
+ for(let y=0;y<3600;y+=120)for(let x=0;x<3600;x+=120){
+  if(Math.hypot(x-1800,y-1800)>1800)continue;
+  expect(tiles.some(t=>x>=t.x&&x<t.x+t.width&&y>=t.y&&y<t.y+t.height)).toBe(true);
+ }
 });

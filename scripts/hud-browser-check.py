@@ -18,7 +18,7 @@ def enter(page):
     page.get_by_role("button", name="建立角色，開始旅程").click()
     page.get_by_role("heading", name="角色檔案").wait_for()
     page.goto(url + "#/explore")
-    expect(page.locator(".hud-attack")).to_be_enabled(timeout=20000)
+    expect(page.locator(".hud-attack")).to_be_enabled(timeout=90000)
     expect(page.get_by_role("heading",name="白堊紀 · 探索場景")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_be_visible()
     expect(page.locator(".hud-era-title")).to_have_text("白堊紀・探索場景")
@@ -35,7 +35,12 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-world-width", "3600")
     assert 1 <= int(page.locator(".phaser-host canvas").get_attribute("data-terrain-chunks")) <= 12
     assert 12 <= int(page.locator(".phaser-host canvas").get_attribute("data-enemy-population")) <= 16
-    assert int(page.locator(".phaser-host canvas").get_attribute("data-terrain-cached")) <= 12
+    terrain_canvas=page.locator(".phaser-host canvas")
+    total=int(terrain_canvas.get_attribute("data-terrain-total"))
+    assert 40 < total <= 64
+    assert int(terrain_canvas.get_attribute("data-terrain-cached")) == total
+    assert int(terrain_canvas.get_attribute("data-terrain-baked")) == total
+    expect(page.locator(".explore-loading")).to_have_count(0)
     geometry = page.locator(".hud-era").evaluate("""el => {const a=el.getBoundingClientRect(),b=el.querySelector('.hud-era-copy').getBoundingClientRect();return [(b.x+b.width/2-a.x)/a.width,(b.y+b.height/2-a.y)/a.height]}""")
     assert abs(geometry[0]-.5)<.015 and abs(geometry[1]-.35)<.025, geometry
 
@@ -69,6 +74,8 @@ def check_camera_follow(page):
     page.wait_for_timeout(300)
     camera_after = wrap.evaluate("el=>parseFloat(el.style.getPropertyValue('--camera-x'))")
     assert camera_after > camera_before + .5, (camera_before,camera_after)
+    baked=page.locator(".phaser-host canvas")
+    assert baked.get_attribute("data-terrain-baked")==baked.get_attribute("data-terrain-total")
     after = radar.bounding_box()
     assert before and after and abs(before["x"]-after["x"])<1 and abs(before["y"]-after["y"])<1
     canvas = page.locator(".phaser-host canvas")
@@ -97,6 +104,28 @@ def check_control_layout(page):
             rx=(x-hud["x"])/hud["width"]
             ry=(bounds["y"]+bounds["height"]/2-hud["y"])/hud["height"]
             assert .78 <= rx <= .95 and .60 <= ry <= .90, (selector,rx,ry)
+
+def check_multitouch(page):
+    joystick=page.locator(".virtual-joystick")
+    joystick.scroll_into_view_if_needed()
+    j=joystick.bounding_box()
+    a=page.locator(".hud-attack").bounding_box()
+    assert j and a
+    session=page.context.new_cdp_session(page)
+    finger={"x":j["x"]+j["width"]*.68,"y":j["y"]+j["height"]*.5,"id":1}
+    attack={"x":a["x"]+a["width"]*.5,"y":a["y"]+a["height"]*.5,"id":2}
+    before=pulse(page,".hud-attack")
+    try:
+        session.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[finger]})
+        expect(page.locator(".joystick-knob")).not_to_have_attribute("style","left: 50%; top: 50%;")
+        session.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[finger,attack]})
+        expect(page.locator(".hud-attack")).to_have_attribute("data-pulse",str(before+1))
+        assert page.locator(".joystick-knob").evaluate("el=>parseFloat(el.style.left)>55")
+    finally:
+        session.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+        session.detach()
+    expect(page.locator(".joystick-knob")).to_have_attribute("style","left: 50%; top: 50%;")
+    assert pulse(page,".hud-attack")==before+1
 
 def check_slot(page, i):
     expect(page.locator(".hud-slot").nth(i)).to_have_attribute("aria-pressed", "true")
@@ -203,6 +232,7 @@ try:
         check_action(mobile, ".hud-attack", lambda: mobile.locator(".hud-attack").tap())
         check_action(mobile, ".hud-dodge", lambda: mobile.locator(".hud-dodge").tap())
         check_action(mobile, ".hud-interact", lambda: mobile.locator(".hud-interact").tap())
+        check_multitouch(mobile)
         mobile.screenshot(path="hud-browser-results/mobile-landscape.png")
         mobile.set_viewport_size({"width":430,"height":932})
         expect(mobile.get_by_role("dialog",name="請旋轉手機")).to_be_visible()
