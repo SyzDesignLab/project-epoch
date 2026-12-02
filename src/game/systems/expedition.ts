@@ -1,3 +1,4 @@
+import {scanSample} from '../../core/biosafety/edenEye';
 import type { GameState } from '../../core/model/gameState';
 import {gameCatalog} from '../../data/catalog';
 import {backpackCapacity,type BackpackTier} from '../../core/model/backpack';
@@ -24,7 +25,7 @@ export interface Expedition {
   readonly uncollectedLoot:readonly LootLine[];
 }
 export interface LootLine { readonly id: ItemDefinitionId; readonly quantity: number }
-export interface SettlementLine extends LootLine { readonly kept: number; readonly lost: number }
+export interface SettlementLine extends LootLine { readonly kept: number; readonly lost: number; readonly biosafetyBlocked?:number }
 export const DEFEAT_KEEP_RATIO = 0.5;
 export const RAPTOR_LOOT: readonly LootLine[] = [
   { id: 'item.dinosaur_meat', quantity: 4 },
@@ -92,8 +93,9 @@ export function expeditionLoot(expedition: Expedition): LootLine[] {
 }
 export function settlementLines(expedition: Expedition, outcome: Outcome): SettlementLine[] {
   return expeditionLoot(expedition).map(line=>{
-    const kept=outcome==='withdrawn'?line.quantity:Math.floor(line.quantity*DEFEAT_KEEP_RATIO);
-    return {...line,kept,lost:line.quantity-kept};
+    const retained=outcome==='withdrawn'?line.quantity:Math.floor(line.quantity*DEFEAT_KEEP_RATIO);
+    const kept=scanSample(line.id).authorized?retained:0;
+    return {...line,kept,lost:line.quantity-kept,...(retained>kept?{biosafetyBlocked:retained-kept}:{})};
   });
 }
 /** Apply once using the save hook's compare-and-swap. Does not mutate the input. */

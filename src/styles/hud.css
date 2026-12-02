@@ -308,3 +308,6 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .expedition-capacity{display:grid;gap:.25rem;color:#a9fbff}
 .expedition-capacity progress{width:100%;accent-color:#45d9e5}
 .expedition-capacity span{font-size:.85rem;color:var(--muted)}
+
+/* Batch 048 EDEN EYE readout. */
+.eden-scan-line{color:#a4f3de!important}.eden-scan-line[data-safety-class=X]{color:#d8a8ff!important}.eden-terminal{display:grid;gap:.2em;border:1px solid #3d939e;background:#09232c;padding:.65em;color:#a6eee8;border-radius:4px}.eden-terminal small{color:#b4ced6}
