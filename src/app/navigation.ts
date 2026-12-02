@@ -11,9 +11,11 @@ export const navigation = [
   { id: 'settings', label: '設定', icon: '⚙', description: '本機存檔與備份管理。' },
 ] as const;
 
-export type RouteId = (typeof navigation)[number]['id'];
+import {releaseChannel} from '../core/release/channel';
+export type RouteId = (typeof navigation)[number]['id']|'eve-lab';
 
 export function routeFromHash(hash: string): RouteId {
+  if(hash==='#/eve-lab'&&releaseChannel==='dev')return 'eve-lab';
   return navigation.find((entry) => hash === '#/' + entry.id)?.id ?? 'home';
 }
 

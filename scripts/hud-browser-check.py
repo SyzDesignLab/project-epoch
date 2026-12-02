@@ -31,7 +31,7 @@ def enter(page):
     expect(page.get_by_role("heading",name="白堊紀 · 探索場景")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-skin","eve.white.00")
-    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","reference")
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan","complete")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan-count","1")
     expect(page.locator(".eve-entry-scan")).to_have_count(0)
