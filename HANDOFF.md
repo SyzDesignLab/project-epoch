@@ -4,9 +4,16 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–053及PR #59已合併；main 6646de61d3288b868b538b3625e79a312b02dce2，CI/Pages 46897068664、46897069048成功。Batch054分支 batch/054-eve-companion-scan（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–054及PR #60已合併；main b8748756baf404dbdffd7953585434753f8ef9aa。Batch055分支 batch/055-eve-layered-renderer（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 054 白色EVE實體與入場掃描（最新）
+## Batch 055 EVE分層渲染與動畫測試室（最新）
+Batch055：PR60已合併，main b8748756baf404dbdffd7953585434753f8ef9aa。使用者要求重做EVE，拒絕96×65裁切貼圖及過度簡化線圈，依EVE白色設定與月季花水彩繪本參考建立程式分層美術。探索不再載入舊WebP（保留檔案作歷史參考），以256×256 CanvasTexture、共用EveRenderer及手工Path2D曲線/陶瓷色塊/接縫/乾刷顆粒/前後機械環遮擋替代；靜態機身依視角與圖層快取、動態眼睛與環獨立繪製。程式繪本風原型尚非人工高品質插畫，需實際驗收，可替換為分層美術；四視角目前為同一機殼加不同面板透視的近似圖，並非獨立精修三視圖。13層集中定義，trail預留未啟用；動畫狀態分離移動/功能/表情、時間平滑插值、眨眼及休眠、環慣性、光色與環展開。探索接入閒置/移動/閃避加速/轉向/休眠（安全且靜止18秒暫定）及既有入場scan與追擊attack色警戒；保留原跟隨/地圖掃描機制與2.2秒/低動態300ms/略過，取消舊世界巨型掃描線圈及舊拖尾，真實地圖揭露仍在原入場面板，新的細緻世界掃描波及軌跡拖尾下批實作。notice/analyze/interact、全部9種電子眼、5種基礎與6種功能狀態在共享預覽可選，非所有狀態已接入遊戲事件。機身直徑約19世界單位，對現有玩家34直徑約56%，參數集中，前後環較寬；畫布更新約30Hz、掃描沿原scene循環，場景shutdown移除texture。DEV設定頁新增EVE測試室#/eve-lab，正式版不開放路由，預覽與實機共用renderer/animation、四視角/背景/縮放/尺寸/暫停/圖層/高度環速光強粒子品質/透明PNG匯出，拖尾開關暫禁用，後續實際移速控制、SVG輸出（Canvas非SVG）及特效獨立測試尚未完成。新增狀態單元與桌面/手機瀏覽器預覽回歸測試；本批尚未實際執行完整CI、實機視覺與效能驗收。不修改HUD、物品、戰鬥、地圖生成、採集、掃描規則或數值，不製作其他皮膚、不啟用帳號/交易/付費。僅使用者Merge。
+
+Batch055 CI備援：PR61未合併，原head c5c7c1e79e3e096a7de0ffbc72aeb08234289fad 查無Actions及check runs，關閉再開啟亦未觸發，確切原因未明。原分支增加CI workflow_dispatch及workflow_call；既有預設分支已註冊的Build release candidate (no deployment) 手動入口，在選擇本批分支執行時，先以同一ref的完整CI（含DEV build、石頭雜湊、Chromium及美術驗證）作為必要前置，再建置所選候選模式。使用者於Actions→Build release candidate (no deployment)→Run workflow，Branch選batch/055-eve-layered-renderer，channel選staging，確認本批最新commit及full_ci、candidate全部成功。不得選main測舊版，不部署、不修改遊戲內容、不放寬任何測試；待合併後CI本身亦可手動執行。手動結果未必滿足PR事件的必要狀態檢查，不得繞過保護規則。尚未執行新版workflow，僅使用者Merge。
+
+Batch055 CI補修：手動候選#2 46949223087同head fac2d6b384e1f1606e6d32a0fb0a70fbd4405fa0的full_ci成功，55測試檔381測試通過，Chromium成功；自動CI#193 46948790112與#194 46949472422均在hud-browser-check.py:296閃避按鍵等待4000ms未解除冷卻失敗，其他步驟通過。成敗不一致，可能與慢速軟體渲染及stepCombat既有100ms步長上限有關，未重現確切根因。EVE texture refresh改用獨立實際幀時間自適應節流，正常約30Hz、慢速至少隔兩幀，入場掃描不再每幀強制上傳，只在完成強制最後姿勢；保持256解析度與每幀跟隨、狀態更新，未改戰鬥、HUD、地圖或冷卻數值。新增cadence測試。Chromium閃避恢復等待上限由4秒調整為12秒以容納模擬時鐘受慢幀影響，保留冷卻變暗、禁用、冷卻期間不得觸發、恢復可用及再次閃避等所有原驗收；失敗時輸出EVE幀時間及截圖。此變更不證明真機效能改善或根因已解決，最新CI待確認。原PR61補修，僅使用者Merge。
+
+## Batch 054 白色EVE實體與入場掃描（已合併）
 Batch054：前PR59已合併，main 6646de61d3288b868b538b3625e79a312b02dce2，CI46897068664、Pages46897069048成功。使用者決定暫不配置Supabase，先完善本機遊戲、美術、劇情、動畫與操作；正式認證、伺服器資產、市場、付款及營運後端全部延後至完整遊戲體驗之後，不刪除可選053程式、不啟用服務。使用者提供EVE水彩科幻設計稿，確認白色球體、青藍獨眼、環形懸浮結構為初始造型，圖中直徑約25–35cm；只做白色版本，其他皮膚暫不製作。擷取使用者設計稿正面三視圖中的單一EVE並以輪廓遮罩移除底色，輸出96×65透明WebP，直接提交public/assets/sprites/companions/eve-white.webp；非全新重繪，解析度受設計稿原尺寸限制，待正式獨立高解析分件素材替換。以獨立EveCompanion render-only entity及預設skin ID eve.white.00實作身側/斜後方平滑跟隨、遠距回位、上下浮動、移動粒子拖尾、傾斜及與玩家重疊淡化；不加入物理body、背包、戰鬥、傷害或數值。每次新探索場景在素材與整張地圖生成完畢後進入一次2.2秒掃描（暫定，降低動態偏好300ms，可略過表現），先飛向玩家旁、額外青藍環形光效展開、掃描波、真實完整地圖輪廓與存活敵對座標逐步揭露、完成才解鎖操作；不重抽資源、不生成假標記、掃描期間不進行戰鬥或敵人移動，暫停/直式旋轉時暫停，開關M/B不重播。縮短動畫只影響表現，不跳過地圖初始化。現有貼圖含固定環，環形機械本體分件收合/三視圖切換、精緻手繪動畫、六種眼部表情、語音、商城/外觀選擇未完成；本次環展開以程式光環模擬，不是正式逐幀美術。圖中EDEN VIRTUAL ENTITY標題與舊劇情Epoch Voyager's Escort不同，暫不擅改劇情全稱；EDEN EYE掃描設備與EVE AI分工保留。新增純邏輯與Chromium回歸檢查、入場截圖；本批CI及真機視覺尚未驗證。無新增套件、無需使用者手動上傳。僅使用者Merge。
 
 ## Batch 053 線上認證與伺服器資產邊界（已合併）

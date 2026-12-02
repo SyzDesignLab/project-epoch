@@ -1,3 +1,4 @@
+import {releaseChannel} from '../core/release/channel';
 import {OnlineAccountPanel} from '../features/account/OnlineAccountPanel';
 import {LocalProfilePanel} from '../features/account/LocalProfilePanel';
 import { ResetCharacterPanel } from '../features/save/components/ResetCharacterPanel';
@@ -17,6 +18,7 @@ export function SettingsPage({ save,profileId='primary',switchProfile }: { save:
       </div>
       {switchProfile&&<LocalProfilePanel active={profileId} busy={busy} onSwitch={switchProfile}/>}
       <OnlineAccountPanel/>
+      {releaseChannel==='dev'&&<Panel><h2>開發工具</h2><a className="action-link" href="#/eve-lab">EVE 美術與動畫測試室</a></Panel>}
       <Panel>
         <h2>遊戲進度</h2>
         <p className="muted">角色建立請至角色頁；此處提供存檔管理。</p>

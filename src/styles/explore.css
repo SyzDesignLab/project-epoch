@@ -50,3 +50,5 @@
 .eve-entry-scan svg{width:100%;height:auto;max-height:19cqw}
 .eve-entry-scan progress{width:100%;height:.4em;accent-color:#7afff3}
 .eve-entry-scan button{pointer-events:auto;min-height:0;padding:.35em;border:1px solid #438b95;color:#bbf4f6;background:#123742;font:inherit}
+
+.eve-lab-preview{height:clamp(260px,50vw,500px);display:grid;place-items:center;overflow:hidden;border:1px solid #42616c;border-radius:5px}.eve-lab-preview canvas{height:auto;max-width:100%;image-rendering:auto}.eve-bg-dark{background:#10222d}.eve-bg-light{background:#e5e0d4}.eve-bg-transparent{background:repeating-conic-gradient(#c4c8cb 0 25%,#e9e9e9 0 50%) 0 0/24px 24px}.eve-lab-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.75rem}.eve-lab-controls label{display:grid;gap:.3rem;align-content:start}.eve-lab-controls select{max-width:100%;min-height:38px;background:#112632;color:#d4eef0;border:1px solid #4a747c;padding:.4rem}.eve-lab-controls input[type=checkbox]{justify-self:start}.eve-lab .save-actions{flex-wrap:wrap}

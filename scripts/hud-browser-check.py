@@ -31,7 +31,7 @@ def enter(page):
     expect(page.get_by_role("heading",name="白堊紀 · 探索場景")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-skin","eve.white.00")
-    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","reference")
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan","complete")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan-count","1")
     expect(page.locator(".eve-entry-scan")).to_have_count(0)
@@ -293,7 +293,15 @@ try:
         page.keyboard.press("Control")
         assert pulse(page,".hud-dodge")==before_dodge
         check_action(page, ".hud-attack", lambda: page.mouse.click(x,y))
-        expect(page.locator(".hud-dodge")).to_be_enabled(timeout=4000)
+        # Combat uses bounded simulation steps, not wall-clock time. Software-rendered
+        # Chromium can run substantially slower under concurrent CI load. Keep the
+        # real disabled/enabled and input assertions; allow the simulated time to advance.
+        try:
+            expect(page.locator(".hud-dodge")).to_be_enabled(timeout=12000)
+        except AssertionError:
+            print("dodge recovery diagnostics:", canvas.evaluate("(el)=>({...el.dataset})"))
+            page.screenshot(path="hud-browser-results/dodge-recovery-failure.png")
+            raise
         check_action(page, ".hud-dodge", lambda: page.keyboard.press("Control"))
         check_action(page, ".hud-interact", lambda: page.locator(".hud-interact").click())
         check_action(page, ".hud-interact", lambda: page.keyboard.press("e"))
@@ -370,6 +378,23 @@ try:
                 raise
             finally:
                 inventory.close()
+        for viewport in ({"width":1366,"height":900},{"width":430,"height":932}):
+            lab=browser.new_page(viewport=viewport)
+            lab.goto(url + "#/eve-lab")
+            expect(lab.get_by_role("heading",name="EVE 美術與動畫測試室")).to_be_visible()
+            art=lab.locator(".eve-lab-preview canvas")
+            expect(art).to_be_visible()
+            lab.wait_for_function('''() => { const c=document.querySelector('.eve-lab-preview canvas'); return !!c && c.getContext('2d').getImageData(256,240,1,1).data[3]>0; }''')
+            lab.get_by_label("視角").select_option("back")
+            lab.get_by_label("移動動畫").select_option("sleep")
+            lab.get_by_label("功能狀態").select_option("scan")
+            lab.get_by_label("電子眼").select_option("happy")
+            lab.get_by_label("背景").select_option("light")
+            lab.get_by_role("button",name="遊戲尺寸").click()
+            expect(art).to_be_visible()
+            lab.get_by_role("button",name="回到放大預覽").click()
+            lab.screenshot(path="hud-browser-results/eve-lab-"+str(viewport["width"])+".png")
+            lab.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
 finally:

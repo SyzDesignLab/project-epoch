@@ -5,7 +5,7 @@ import { CAMERA_ZOOM,VIEW_WIDTH,VIEW_HEIGHT } from '../config/renderResolution';
 import type { SceneBridge } from '../bridge/types';
 import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, LEGACY_BOUNDS, toWorldPoint, type WorldPoint } from '../config/dimensions';
 
-import {EveCompanion,preloadEve} from '../entities/EveCompanion';
+import {EveCompanion} from '../entities/EveCompanion';
 import {EVE_SCAN_DURATION,EVE_REDUCED_SCAN_DURATION,eveScanProgress} from '../systems/eve';
 import { PlayerEntity } from '../entities/PlayerEntity';
 
@@ -54,7 +54,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     super('primitive-preview');
   }
 
-  preload() { preloadSceneArt(this);preloadEve(this); }
+  preload() { preloadSceneArt(this); }
 
   create() {
     this.cameraOrigin=cameraTarget(this.bridge.map.spawn,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
@@ -134,7 +134,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.combat = stepCombat(before, this.bridge.readCharacter(), this.bridge.readDirections(), this.bridge.readActions(), delta, this.bridge.map);
     this.player.render(this.combat);
     const position = this.combat.position;
-    this.eve?.update(position,this.combat.facing,delta);
+    const chasing=this.combat.enemy.mode==='chase'||this.combat.population?.some(entry=>entry.state.mode==='chase');
+    this.eve?.update(position,this.combat.facing,delta,this.combat.dodgeLeft>0,chasing?'attack':undefined);
     this.bridge.onPosition(position);
     const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft)??this.combat.enemy.mode;
     this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));

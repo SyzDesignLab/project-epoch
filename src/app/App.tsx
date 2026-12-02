@@ -9,6 +9,7 @@ import { CodexPage } from '../pages/CodexPage';
 import { QuestsPage } from '../pages/QuestsPage';
 import { ShopPage } from '../pages/ShopPage';
 import { WorkshopPage } from '../pages/WorkshopPage';
+import { EveLabPage } from '../pages/EveLabPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { CivilizationPage } from '../pages/CivilizationPage';
 import { useLocalSave } from '../features/save/useLocalSave';
@@ -40,6 +41,7 @@ function ProfileGame({profileId,switchProfile}:{profileId:string;switchProfile:(
         route === 'crafting' ? <WorkshopPage save={save} /> :
         route === 'shop' ? <ShopPage save={save} /> :
         route === 'quests' ? <QuestsPage save={save} /> :
+        route === 'eve-lab' ? <EveLabPage/> :
         route === 'settings' ? <SettingsPage save={save} profileId={profileId} switchProfile={switchProfile} /> :
         <CivilizationPage save={save} />}
     </GameShell>
