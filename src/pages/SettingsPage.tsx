@@ -1,3 +1,4 @@
+import {OnlineAccountPanel} from '../features/account/OnlineAccountPanel';
 import {LocalProfilePanel} from '../features/account/LocalProfilePanel';
 import { ResetCharacterPanel } from '../features/save/components/ResetCharacterPanel';
 import { Panel } from '../components/ui/Panel';
@@ -15,6 +16,7 @@ export function SettingsPage({ save,profileId='primary',switchProfile }: { save:
         <p className="muted">本機訪客獨立存檔 · 不含雲端同步</p>
       </div>
       {switchProfile&&<LocalProfilePanel active={profileId} busy={busy} onSwitch={switchProfile}/>}
+      <OnlineAccountPanel/>
       <Panel>
         <h2>遊戲進度</h2>
         <p className="muted">角色建立請至角色頁；此處提供存檔管理。</p>

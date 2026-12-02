@@ -22,6 +22,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+        env:
+          VITE_EPOCH_DEV_SUPABASE_URL: ${{ vars.EPOCH_DEV_SUPABASE_URL }}
+          VITE_EPOCH_DEV_SUPABASE_PUBLISHABLE_KEY: ${{ vars.EPOCH_DEV_SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
