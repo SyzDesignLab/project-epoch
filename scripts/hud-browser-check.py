@@ -1,3 +1,4 @@
+import re
 """Exercise the built game in Chromium with an isolated temporary browser save."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
@@ -273,7 +274,13 @@ try:
         check_slot(page, 6)
         check_action(page, ".hud-attack", lambda: page.locator(".hud-attack").click())
         check_action(page, ".hud-dodge", lambda: page.locator(".hud-dodge").click())
+        expect(page.locator(".hud-dodge")).to_have_class(re.compile("hud-dodge-cooling"))
+        expect(page.locator(".hud-dodge")).to_be_disabled()
+        before_dodge=pulse(page,".hud-dodge")
+        page.keyboard.press("Control")
+        assert pulse(page,".hud-dodge")==before_dodge
         check_action(page, ".hud-attack", lambda: page.mouse.click(x,y))
+        expect(page.locator(".hud-dodge")).to_be_enabled(timeout=4000)
         check_action(page, ".hud-dodge", lambda: page.keyboard.press("Control"))
         check_action(page, ".hud-interact", lambda: page.locator(".hud-interact").click())
         check_action(page, ".hud-interact", lambda: page.keyboard.press("e"))

@@ -7,7 +7,9 @@ describe('material card art and status',()=>{
  it('uses the EDEN EYE terminal and displays the actual target and quantity',()=>{
   const node=primitiveResources[0]!;
   const html=renderToStaticMarkup(createElement(ResourcePopup,{node,available:true}));
-  expect(html).not.toContain('creature-alert.png');
+  expect(html).toContain('creature-alert.png');
+  expect(html).toContain('eden-original-frame');
+  expect(html).toContain('resource-info-art');
   expect(html).toContain('eden-world-card');
   expect(html).toContain('eden-readout-header');
   expect(html).toContain('BIOSAFETY SCAN TERMINAL');

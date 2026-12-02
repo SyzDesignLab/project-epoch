@@ -26,3 +26,5 @@
 .reset-confirm { display: grid; gap: var(--space-1); border: 1px solid var(--pink); border-radius: var(--radius); padding: var(--space-2); }
 .reset-confirm label { display: grid; gap: var(--space-1); }
 .reset-confirm input { min-width: 0; min-height: 44px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem; font: inherit; }
+
+.local-profile-list{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.local-profile-list button[aria-pressed=true]{border-color:#63e3df;color:#a5fff7;opacity:1}

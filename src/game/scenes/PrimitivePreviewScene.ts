@@ -9,7 +9,7 @@ import { PlayerEntity } from '../entities/PlayerEntity';
 
 import { enemyOverlayVisible } from '../systems/hud';
 import { nearestResource } from '../systems/gathering';
-import { startCombat, stepCombat, type CombatState } from '../systems/combat';
+import { startCombat, stepCombat, dodgeReady, type CombatState } from '../systems/combat';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import type { EnemyMode } from '../systems/enemyAI';
 import { assetVariant, rockSprites } from '../../data/assets';
@@ -120,7 +120,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.circularTerrain?.update(this.cameraOrigin);
     this.vegetation?.update(position,before.position,this.cameraOrigin,delta);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);
-    if (before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.killCount!==this.combat.killCount || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
+    if (dodgeReady(before)!==dodgeReady(this.combat) || before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.killCount!==this.combat.killCount || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
     const near = nearestResource(position, gathered, this.bridge.map.resources, this.bridge.map.obstacles,this.bridge.map.bounds)?.id ?? null;

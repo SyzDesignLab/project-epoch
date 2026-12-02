@@ -22,6 +22,17 @@ describe('IndexedDB repository (simulated IndexedDB)', () => {
     expect(await a.replace(current, 'next')).toBe(true);
     expect(await b.read()).toBe('next');
   });
+  it('isolates profile slots while preserving the existing primary save',async()=>{
+    const factory=new IDBFactory();
+    const guest=new IndexedDbSaveRepository(()=>factory);
+    const other=new IndexedDbSaveRepository(()=>factory,undefined,'profile.12345678-1234-4123-8123-123456789abc');
+    expect(await guest.replace(null,'legacy')).toBe(true);
+    expect(await other.read()).toBeNull();
+    expect(await other.replace(null,'other')).toBe(true);
+    expect(await guest.read()).toBe('legacy');
+    expect(await other.replace('other',null)).toBe(true);
+    expect(await guest.read()).toBe('legacy');
+  });
   it('reports missing IndexedDB', async () => {
     await expect(new IndexedDbSaveRepository(() => undefined).read()).rejects.toThrow('IndexedDB unavailable');
   });
