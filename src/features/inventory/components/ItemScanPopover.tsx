@@ -19,7 +19,10 @@ export function useItemScanPopover(){
    onPointerLeave:()=>setPreview(old=>old?.key===key&&!old.touch?null:old)};
  }
  function tap(key:string,item:ItemScanProps,event:MouseEvent<HTMLButtonElement>){
-  if((event.nativeEvent as PointerEvent).pointerType==='touch'||window.matchMedia('(hover: none)').matches)show(key,item,event.currentTarget,true);
+  const native=event.nativeEvent;
+  // Click may be a native MouseEvent or PointerEvent depending on the browser.
+  const fromTouch='pointerType' in native&&native.pointerType==='touch';
+  if(fromTouch||window.matchMedia('(hover: none)').matches)show(key,item,event.currentTarget,true);
  }
  return {preview,bind,tap,clear:()=>setPreview(null)};
 }
