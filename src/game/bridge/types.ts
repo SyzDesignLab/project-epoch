@@ -18,6 +18,7 @@ export interface SceneBridge {
   readonly playerName: string;
   readonly onEnemyMode: (mode: EnemyMode) => void;
   readonly onReady: () => void;
+  readonly onTerrainProgress?: (done:number,total:number)=>void;
   readonly onInspect: (point: WorldPoint) => void;
   readonly readDirections: () => ReadonlySet<Direction>;
   readonly readGathered: () => readonly string[];

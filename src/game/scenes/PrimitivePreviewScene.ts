@@ -48,7 +48,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.syncCamera();
     const ancient=mapEra(this.bridge.map)==='ancient';
     const bounds=this.bridge.map.bounds;
-    this.circularTerrain=bounds?.circle?createCircularTerrain(this,this.bridge.map.seed,bounds):undefined;
+    this.circularTerrain=bounds?.circle?createCircularTerrain(this,this.bridge.map.seed,bounds,this.bridge.onTerrainProgress):undefined;
     this.ready=false;
     this.circularTerrain?.update(this.cameraOrigin);
     const paintedGround=this.circularTerrain?.available??(!ancient&&renderCretaceousTerrain(this,this.bridge.map.seed));

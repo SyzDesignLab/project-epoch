@@ -59,6 +59,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const root = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [error, setError] = useState('');
+  const [terrainProgress,setTerrainProgress]=useState({done:0,total:0});
   const [modal,setModalState]=useState<HudWindow>(null);
   const modalRef=useRef<HudWindow>(null);
   function setModal(next:HudWindow){modalRef.current=next;clearInput();setModalState(next);if(next===null)window.requestAnimationFrame(()=>{if(!modalRef.current)root.current?.focus({preventScroll:true});});}
@@ -123,7 +124,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       if (!active) return;
       timer = setTimeout(() => {
         if (active) { setError('遊戲場景啟動逾時，請重試。'); setStatus('error'); }
-      }, 15000);
+      }, 90000);
       game = createGame(host, {
         playerName,
         map,
@@ -164,6 +165,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
         onPosition: (next) => { if (active) position.current = next; },
         onNearby: (id) => { if (active) setNearbyId(id); },
         onReady: () => { clearTimeout(timer); if (active) setStatus('ready'); },
+        onTerrainProgress: (done,total)=>{if(active)setTerrainProgress({done,total});},
         onInspect: (next) => { if (active) setPoint(next); },
       });
     }).catch((reason: unknown) => {
@@ -216,7 +218,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
 
   return (
     <div className="explore-viewport" onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) clearInput();
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) clearInput();
     }} onKeyDown={(event) => {
       if(landscape.blockedRef.current)return;
       const editing=event.target instanceof HTMLElement&&event.target.closest('input,textarea,select,[contenteditable="true"]');
@@ -247,7 +249,8 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       {landscape.blocked&&!outcome&&<div className="explore-landscape-gate" role="dialog" aria-modal="true" aria-label="請旋轉手機"><strong>請將手機轉為橫向</strong><p>探索已暫停，轉成橫向後即可繼續。</p><button type="button" onClick={()=>void landscape.landscape()}>切換橫向全螢幕</button><a href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索？'))event.preventDefault();}}>返回據點</a></div>}
       <small className="muted">地圖種子：{map.seed.toString(16).padStart(8,'0')}</small>
       <div className="explore-map-wrap" ref={wheelArea}>
-      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包'} />
+      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true }); soloCtrl.current = null; if (event.pointerType === 'mouse' && event.button === 0 && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) act('attack'); }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包'} />
+      {status==='loading'&&<div className="explore-loading" role="status"><strong>正在生成探索副本</strong><span>{terrainProgress.total?'地形 '+terrainProgress.done+' / '+terrainProgress.total:'載入美術素材與地圖資料…'}</span><progress max={terrainProgress.total||1} value={terrainProgress.done}/></div>}
       <div className="world-viewport-overlays">
       {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks cameraOrigin={cameraOrigin.current} combat={combat} map={map} gathered={gatheredIds} nearby={nearby} canGather={canGather}/>}
       {!outcome&&combat&&status==='ready'&&!modal&&<CreatureHeadInfo combat={combat} map={map}/>}
@@ -255,7 +258,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       </div>
       {!outcome&&hudState&&<ExplorationHud state={hudState} onQuickbarChange={onQuickbarChange} save={save} combat={combat??startCombat(hudState.character,map)} map={map} expedition={expedition} ready={status==='ready'&&alive} canGather={canGather} interactionPulse={interactionPulse} attackPulse={attackPulse} dodgePulse={dodgePulse} modal={modal} setModal={setModal} onDirections={onDirections} inputDirections={inputDirections} activeSlot={activeSlot} setActiveSlot={setActiveSlot} act={act} gather={gather} withdraw={withdraw}/>}
       </div>
-      {status === 'loading' && <p role="status">載入 2D 引擎中…</p>}
+
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { if (!window.confirm('重新載入將清除本次未結算成果，確定？')) return; const fresh=startExpedition(expeditionRef.current.playerId,map); expeditionRef.current=fresh;setExpedition(fresh);if(state)setSessionSlots(quickbarSlots(state)); combatRef.current=null;setCombat(null);setStatus('loading');setError('');setPoint(null);setNearbyId(null);setAttempt(value=>value+1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
       {outcome && combat && <ExpeditionPanel expedition={expedition} outcome={outcome} committed={committed} busy={save.busy} mastery={combat.mastery} initial={initialMastery} settle={()=>void settle()} />}
       {!committed && outcome && save.error && <button type="button" disabled={save.busy} onClick={()=>void save.reload()}>重新讀取存檔（保留待結算內容）</button>}
