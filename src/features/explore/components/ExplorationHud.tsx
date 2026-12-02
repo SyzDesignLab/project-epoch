@@ -19,6 +19,7 @@ import {VirtualJoystick} from './DirectionControls';
 import {HudArt,HudButton,hudUrl} from './HudArt';
 import {HudModal} from './HudModal';
 import {ExpeditionBackpack} from './ExpeditionBackpack';
+import {EdenScanReadout} from './EdenScanReadout';
 import {MiniMap,ExpandedMap} from './ScannerMap';
 export type HudWindow='settings'|'backpack'|'map'|null;
 const bars=[['health','生命值','♥'],['energy','體力','ϟ'],['hunger','飽食度','◒'],['water','水量','◈'],['temperature','體溫','♨']] as const;
@@ -86,5 +87,5 @@ export function CreatureHeadInfo({combat,map}:{combat:CombatState;map:PrimitiveM
  const mode=combat.enemy.mode,style=hostileLockStyle(mode);
  if(!target||!style||combat.enemy.health.current<=0)return null;
  const anchor=creatureHeadAnchor({x:0,y:0},map.enemy.radius);
- return <section className={'hud-creature hud-creature-world '+(style==='attack'?'hud-danger':'hud-alert')} style={{left:0,top:anchor.y+'cqw'}} aria-label="附近生物資訊"><HudArt key={style==='attack'?'danger':'alert'} name={style==='attack'?'creature-danger':'creature-alert'}/><strong>{map.enemy.name}</strong><small className="eden-scan-line">伊甸之眼 · 生物辨識／安全分級待定</small><small>Lv. {map.enemy.level} / {style==='attack'?'攻擊中':mode==='return'?'返回領地':'警戒中'}</small></section>;
+ return <section className={'hud-creature hud-creature-world eden-world-card '+(style==='attack'?'hud-danger':'hud-alert')} style={{left:0,top:anchor.y+'cqw'}} aria-label="附近生物資訊"><EdenScanReadout sampleId={map.enemy.id} name={map.enemy.name} meta={'Lv. '+map.enemy.level+' · 敵對生物'} icon={<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor"/><path d="M16 4v6m0 12v6M4 16h6m12 0h6M12 16l4-5 4 5-4 5Z" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>} action={style==='attack'?'攻擊中':mode==='return'?'返回領地':'警戒中'}/></section>;
 }

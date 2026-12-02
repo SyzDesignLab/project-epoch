@@ -1,3 +1,4 @@
+import {EdenScanReadout} from './EdenScanReadout';
 import {scanSample} from '../../../core/biosafety/edenEye';
 import {useState} from 'react';
 import {ItemIcon} from '../../../components/ui/ItemIcon';
@@ -38,7 +39,7 @@ export function ExpeditionBackpack({state,save,loot,capacity,selected,onSelect,i
   <div className="inventory-grid">{visible.map((line,i)=>{if(!line)return <div className="inventory-slot empty-slot" key={'empty'+i} aria-hidden="true"/>;const item=gameCatalog.items.get(line.id);return item&&<button key={line.id+':'+(current*PAGE_SIZE+i)} type="button" className="inventory-slot rarity-common" aria-pressed={selected===line.id} onClick={()=>onSelect(line.id)}><ItemIcon id={line.id} fallback={categoryIcons[item.category]} size={40}/><span className="item-name">{item.name}</span><span className="item-count">×{line.quantity}</span></button>;})}</div>
   <div className="inventory-pagination save-actions"><button disabled={current===0} onClick={()=>setPage(current-1)}>上一頁</button><span>第 {current+1} / {pages} 頁</span><button disabled={current+1>=pages} onClick={()=>setPage(current+1)}>下一頁</button></div>
   <div className="hud-bag-details"><strong>{detail?detail.name:'選擇物品'}</strong>{detail&&<span>{categoryLabels[detail.category]} · 本次持有 {amount}</span>}
-  {detail&&scan&&<section className="eden-terminal" aria-label="伊甸之眼安全掃描"><strong>EDEN EYE // 生態分析系統</strong><small>BIOSAFETY SCAN TERMINAL</small><span>SPECIMEN ID：{detail.id}</span><span>CLASS {scan.level} · {scan.rule}</span><small>{scan.authorized?'TRANSFER AUTHORIZED':'TRANSFER NOT AUTHORIZED'} · 暫定測試資料</small></section>}
+  {detail&&scan&&<section className="eden-bag-readout" aria-label="伊甸之眼安全掃描"><EdenScanReadout sampleId={detail.id} name={detail.name} meta={categoryLabels[detail.category]+' · 持有 '+amount} scan={scan} icon={<ItemIcon id={detail.id} fallback={categoryIcons[detail.category]} size={48}/>}/></section>}
   <p className="muted">請在背包內配置十格捷徑。探索時以數字鍵、滾輪或點選切換手持物品，不會開啟背包。實際裝備、食用及倉庫出發攜帶尚未開放。</p>
   <label>快捷欄位置 <select value={index} onChange={e=>setIndex(Number(e.target.value))}>{Array.from({length:QUICKBAR_SIZE},(_,i)=><option key={i} value={i}>{(i+1)%10} · {slots[i]?gameCatalog.items.get(slots[i]!)?.name:'空白'}</option>)}</select></label>
   <div className="save-actions"><button disabled={save.busy||!selected||amount===0} onClick={()=>{if(selected&&amount>0)void save.mutateState(s=>assignQuickbar(s,gameCatalog,index,selected),'快捷欄已保存。',()=>onQuickbarChange(index,selected));}}>放入第 {(index+1)%10} 格</button><button disabled={save.busy||!slots[index]} onClick={()=>void save.mutateState(s=>assignQuickbar(s,gameCatalog,index,null),'快捷欄已清除。',()=>onQuickbarChange(index,null))}>清除此格</button></div></div>

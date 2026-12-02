@@ -311,3 +311,29 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 
 /* Batch 048 EDEN EYE readout. */
 .eden-scan-line{color:#a4f3de!important}.eden-scan-line[data-safety-class=X]{color:#d8a8ff!important}.eden-terminal{display:grid;gap:.2em;border:1px solid #3d939e;background:#09232c;padding:.65em;color:#a6eee8;border-radius:4px}.eden-terminal small{color:#b4ced6}
+
+/* Batch 049: shared EDEN EYE terminal, geometry grows with content instead of stretching old art. */
+.resource-info-world.eden-world-card,.world-viewport-overlays>.hud-creature-world.eden-world-card{width:min(30cqw,360px);max-width:none;aspect-ratio:auto;display:block;padding:0;gap:0;background:none;border:0;clip-path:none;font-size:clamp(5px,1.2cqw,15px);line-height:1.22}
+.resource-info-world.eden-world-card[data-side=left]{--card-shift:min(30cqw,360px)}
+.eden-readout{--eden-accent:#69e6e2;display:grid;gap:.38em;padding:.62em;background:linear-gradient(145deg,rgba(6,29,39,.95),rgba(8,36,44,.92));border:1px solid var(--eden-accent);border-radius:.48em;color:#d8f8fc;box-shadow:inset 0 0 .8em #29c7ce18,0 .15em .6em #0006;box-sizing:border-box;line-height:1.22;min-width:0}
+.hud-alert .eden-readout{--eden-accent:#e9cb65}.hud-danger .eden-readout{--eden-accent:#ff739f}
+.eden-readout-header{display:flex;align-items:center;gap:.45em;padding-bottom:.4em;border-bottom:1px solid #32616d;color:var(--eden-accent)}
+.eden-readout-header>svg{width:1.9em;height:1.9em;flex:none}
+.eden-readout-header>div,.eden-readout-transfer>div,.eden-readout-copy{display:grid;gap:.12em;min-width:0}
+.eden-readout-header b{font-size:1.08em;letter-spacing:.07em}
+.eden-readout-header span,.eden-readout-id,.eden-readout-transfer span,.eden-readout-provisional{font-size:.68em;letter-spacing:.015em;color:#a4c3ce;overflow-wrap:anywhere}
+.eden-readout-signal{margin-left:auto;color:var(--eden-accent)!important}
+.eden-readout-specimen{display:grid;grid-template-columns:3.3em minmax(0,1fr);align-items:center;gap:.5em;padding:.1em 0}
+.eden-readout-icon{display:grid;place-items:center;aspect-ratio:1;border:1px solid #2b626e;background:#12303a88;border-radius:.25em;color:var(--eden-accent)}
+.eden-readout-icon>svg,.eden-readout-icon>.game-item-icon{width:85%;height:auto;max-width:none;object-fit:contain}
+.eden-readout-copy strong{font-size:1.12em!important;line-height:1.15;font-weight:700;color:#e4ffff}
+.eden-readout-copy>span:not(.eden-readout-id):not(.eden-readout-provisional){font-size:.82em;color:#b6d3dc}
+.eden-readout-class{color:#79edb1;font-size:1em;letter-spacing:.03em}
+.eden-readout[data-authorized=false] .eden-readout-class{color:#d8a8ff}
+.eden-readout-transfer{display:flex;align-items:center;gap:.45em;padding-top:.4em;border-top:1px solid #32616d;color:#79edb1}
+.eden-readout-transfer[data-authorized=false]{color:#e9bcf8}
+.eden-readout-transfer>svg{width:1.5em;height:1.5em;flex:none}
+.eden-readout-transfer b{font-size:.87em;font-weight:600}
+.eden-readout-transfer span{color:inherit}
+.eden-readout-action{padding-top:.3em;border-top:1px solid #32616d88;color:var(--eden-accent);font-size:.8em}
+.eden-bag-readout{max-width:420px;font-size:14px}
