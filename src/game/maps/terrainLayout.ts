@@ -55,3 +55,17 @@ export function expeditionTerrainLayout(seed:number,width:number,height:number):
  }
  return {patches};
 }
+
+/** World-space organic fringe: small overlapping leaf-shaped islands, not a Gaussian outline.
+ * All samples use absolute coordinates so adjacent texture chunks agree.
+ */
+export function terrainBlendAlpha(p:TerrainPatch,x:number,y:number){
+ const dx=(x-p.x)/p.radiusX,dy=(y-p.y)/p.radiusY;
+ const angle=Math.atan2(dy,dx),r=Math.hypot(dx,dy);
+ const outline=1+.11*Math.sin(angle*3+p.phase)+.065*Math.sin(angle*7+p.phase2)+.025*Math.sin(angle*13+p.phase);
+ const signed=(outline-r)*Math.min(p.radiusX,p.radiusY);
+ const noise=7*Math.sin(x*.119+y*.081+p.phase)*Math.cos(y*.173-x*.041)+4*Math.sin(x*.39+y*.27+p.phase2)+3*Math.cos(x*.61-y*.22);
+ const edge= p.kind==='dirt'?14:25;
+ const t=Math.max(0,Math.min(1,(signed+noise+edge*.55)/edge));
+ return t*t*(3-2*t);
+}

@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.41 — Batch 041 Ecology, performance and mobile exploration (proposed)
+## 0.0.42 — Batch 042 Terrain preload and multi-touch (proposed)
+
+- 全副本地表預生成、地表擾動過渡、觸控多指、右側按鍵放大與資訊字級增加。
+- 本批CI、畫質、實際載入時間與真機效能待確認。
+
+## 0.0.41 — Batch 041 Ecology, performance and mobile exploration (merged)
 
 - 按持有量出售、多敵領地及重生、分幀地形與快取、岩石遮擋透明、手機橫向限制。
 - CI、實機效能與手機驗收待確認。

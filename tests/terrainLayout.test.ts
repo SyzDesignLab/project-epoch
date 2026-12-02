@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {terrainLayout,patchOutline,terrainKindAt,terrainLabelAt,type TerrainPatch} from '../src/game/maps/terrainLayout';
+import {terrainLayout,patchOutline,terrainKindAt,terrainLabelAt,terrainBlendAlpha,type TerrainPatch} from '../src/game/maps/terrainLayout';
 import {WORLD_WIDTH,WORLD_HEIGHT} from '../src/game/config/dimensions';
 describe('Natural Cretaceous ground layout',()=>{
  it('is reproducible but changes with the expedition seed',()=>{
@@ -40,4 +40,15 @@ describe('local terrain label',()=>{
   expect(terrainLabelAt({x:200,y:200},[patch,{...patch,kind:'dirt'}])).toBe('天然裸土');
   expect(terrainKindAt({x:251,y:239},[patch])).toBe('fern');
  });
+});
+
+it('blends ground with deterministic world-space irregular coverage rather than a uniform blur',()=>{
+ const patch:TerrainPatch={x:480,y:240,radiusX:90,radiusY:70,kind:'litter',phase:1,phase2:2};
+ expect(terrainBlendAlpha(patch,480,240)).toBe(1);
+ expect(terrainBlendAlpha(patch,700,240)).toBe(0);
+ const samples=Array.from({length:80},(_,i)=>terrainBlendAlpha(patch,480+i-40,310));
+ expect(samples.some(v=>v>0&&v<1)).toBe(true);
+ expect(new Set(samples).size).toBeGreaterThan(10);
+ expect(samples.every(v=>v>=0&&v<=1)).toBe(true);
+ expect(terrainBlendAlpha(patch,479.5,280)).toBeCloseTo(terrainBlendAlpha(patch,480.5,280),0);
 });

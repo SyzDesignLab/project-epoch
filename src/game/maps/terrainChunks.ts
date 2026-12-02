@@ -12,3 +12,15 @@ export function visibleTerrainChunks(origin:WorldPoint,bounds:WorldBounds){
  }
  return result;
 }
+
+/** Enumerate the complete circular world's texture grid exactly once. */
+export function allTerrainChunks(bounds:WorldBounds){
+ const result:{x:number;y:number;width:number;height:number;key:string}[]=[];
+ for(let y=0;y<bounds.height;y+=CHUNK_SIZE)for(let x=0;x<bounds.width;x+=CHUNK_SIZE){
+  const width=Math.min(CHUNK_SIZE,bounds.width-x),height=Math.min(CHUNK_SIZE,bounds.height-y);
+  const c=bounds.circle;
+  if(c&&Math.hypot(Math.max(x-c.center.x,0,c.center.x-x-width),Math.max(y-c.center.y,0,c.center.y-y-height))>c.radius)continue;
+  result.push({x,y,width,height,key:`terrain.chunk.${x/CHUNK_SIZE}.${y/CHUNK_SIZE}`});
+ }
+ return result;
+}

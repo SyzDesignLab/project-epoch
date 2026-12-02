@@ -46,7 +46,7 @@ export function VirtualJoystick({ disabled, onDirections, directions=[] }: {
       onPointerDown={(event) => {
         if (disabled || pointer.current !== null || event.button !== 0) return;
         event.preventDefault();
-        event.currentTarget.focus({ preventScroll: true });
+        if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true });
         pointer.current = event.pointerId;
         event.currentTarget.setPointerCapture(event.pointerId);
         move(event);

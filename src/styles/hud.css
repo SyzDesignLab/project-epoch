@@ -191,3 +191,23 @@
  .hud-era-copy{position:relative;inset:auto;transform:none}
  .hud-era-title{font-size:12px}.hud-era-terrain{font-size:10px}
 }
+
+/* Batch 042: larger action artwork and readable in-world text; withdraw frame stays the same. */
+.phaser-frame,.hud-touch .hud-button,.hud-joystick .virtual-joystick{touch-action:none}
+.hud-withdraw .hud-button-label{font-size:clamp(12px,1.4cqw,21px);font-weight:750;text-shadow:0 1px 3px #061018,0 0 4px #061018}
+.hud-quest-body{font-size:clamp(11px,1.35cqw,20px);line-height:1.35;background-color:#0b1d26a6}
+.hud-quest-content{padding:.45em .65em;gap:.35em}
+.hud-quest-row small,.hud-quest-body details button{font-size:.94em}
+.resource-info-world{width:min(24cqw,280px);font-size:clamp(11px,1.4cqw,20px);line-height:1.18;gap:.22em;padding:.85em}
+.resource-info-world[data-side=left]{--card-shift:min(24cqw,280px)}
+.resource-info-world strong{font-size:1.12em}
+.resource-info-world small{font-size:.91em}
+.resource-info-world strong,.resource-info-world small,.hud-quest-content{color:#f1fbff;text-shadow:0 1px 2px #07141c,0 0 4px #07141c}
+.resource-info-world .resource-info-action{color:#a3e5ff}
+.world-viewport-overlays>.hud-creature-world{width:min(24cqw,280px);font-size:clamp(11px,1.4cqw,20px)}
+.hud-creature small{font-size:.95em}
+@media (min-width:601px), (orientation:landscape){
+ .hud-attack{width:11.5%;right:5.65%;bottom:13.5%}
+ .hud-dodge{width:7.5%;right:11.2%;bottom:32.5%}
+ .hud-interact{width:7.3%;right:18%;bottom:17.5%}
+}
