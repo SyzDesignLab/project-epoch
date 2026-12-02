@@ -3,8 +3,10 @@ import { mapEra } from '../maps/eraMap';
 import { cameraTarget,followCamera } from '../systems/camera';
 import { CAMERA_ZOOM,VIEW_WIDTH,VIEW_HEIGHT } from '../config/renderResolution';
 import type { SceneBridge } from '../bridge/types';
-import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, toWorldPoint, type WorldPoint } from '../config/dimensions';
+import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, LEGACY_BOUNDS, toWorldPoint, type WorldPoint } from '../config/dimensions';
 
+import {EveCompanion,preloadEve} from '../entities/EveCompanion';
+import {EVE_SCAN_DURATION,EVE_REDUCED_SCAN_DURATION,eveScanProgress} from '../systems/eve';
 import { PlayerEntity } from '../entities/PlayerEntity';
 
 import { enemyOverlayVisible } from '../systems/hud';
@@ -29,6 +31,16 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   private rocks:{art:Phaser.GameObjects.Image;footY:number}[]=[];
   private vegetation?:VegetationLayer;
   private ready=false;
+  private eve?:EveCompanion;
+  private scanStarted=false;
+  private scanElapsed=0;
+  private lastScanReport=-1;
+  private beginScan(){
+    if(this.scanStarted)return;
+    this.scanStarted=true;this.scanElapsed=0;this.lastScanReport=-1;
+    this.game.canvas.dataset.eveScan='running';this.game.canvas.dataset.eveScanCount='1';
+    this.bridge.onEveScan?.(0);
+  }
   private enemyMode: EnemyMode = 'patrol';
   private resources: ResourceEntity[] = [];
   private lastHudUpdate=0;
@@ -42,7 +54,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     super('primitive-preview');
   }
 
-  preload() { preloadSceneArt(this); }
+  preload() { preloadSceneArt(this);preloadEve(this); }
 
   create() {
     this.cameraOrigin=cameraTarget(this.bridge.map.spawn,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
@@ -88,6 +100,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));
     else this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
+    this.eve=new EveCompanion(this,this.combat.position,this.combat.facing,this.bridge.map.bounds??LEGACY_BOUNDS);
     this.game.canvas.dataset.enemyPopulation=String(this.combat.population?.length??1);
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
@@ -101,16 +114,27 @@ export class PrimitivePreviewScene extends Phaser.Scene {
       const point = toWorldPoint(world.x,world.y,this.bridge.map.bounds);
       this.bridge.onInspect(point);
     });
-    if(!this.circularTerrain||this.circularTerrain.complete()){this.ready=true;this.bridge.onReady();}
+    if(!this.circularTerrain||this.circularTerrain.complete())this.beginScan();
   }
 
   update(_time: number, delta: number) {
-    if(!this.ready){this.circularTerrain?.update(this.cameraOrigin);if(this.circularTerrain?.complete()){this.ready=true;this.bridge.onReady();}return;}
+    if(!this.ready){
+      if(!this.scanStarted){this.circularTerrain?.update(this.cameraOrigin);if(!this.circularTerrain||this.circularTerrain.complete())this.beginScan();return;}
+      if(!this.combat||this.bridge.readPaused())return;
+      const duration=this.bridge.reducedMotion?EVE_REDUCED_SCAN_DURATION:EVE_SCAN_DURATION;
+      this.scanElapsed=this.bridge.readSkipEveScan?.()?duration:this.scanElapsed+Math.max(0,Math.min(delta,100));
+      const progress=eveScanProgress(this.scanElapsed,duration);
+      this.eve?.scan(this.combat.position,this.combat.facing,progress,delta);
+      if(progress===1||this.scanElapsed-this.lastScanReport>=80){this.lastScanReport=this.scanElapsed;this.bridge.onEveScan?.(progress);}
+      if(progress===1){this.game.canvas.dataset.eveScan='complete';this.ready=true;this.bridge.onReady();}
+      return;
+    }
     if (!this.player || !this.combat || this.bridge.readPaused()) return;
     const before = this.combat;
     this.combat = stepCombat(before, this.bridge.readCharacter(), this.bridge.readDirections(), this.bridge.readActions(), delta, this.bridge.map);
     this.player.render(this.combat);
     const position = this.combat.position;
+    this.eve?.update(position,this.combat.facing,delta);
     this.bridge.onPosition(position);
     const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft)??this.combat.enemy.mode;
     this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));

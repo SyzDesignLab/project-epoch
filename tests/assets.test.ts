@@ -1,5 +1,5 @@
 import { describe,it,expect } from 'vitest';
-import { assetUrl, assetVariant, fitImage, itemIcon, stoneIcon, stoneSprites, rockSprites, terrainAssets, sceneAssets } from '../src/data/assets';
+import { assetUrl, assetVariant, fitImage, itemIcon, stoneIcon, stoneSprites, rockSprites, terrainAssets, sceneAssets, eveWhiteAsset } from '../src/data/assets';
 describe('stone artwork registry',()=>{
   it('maps only stone to its icon and leaves unprovided items on fallback',()=>{
     expect(itemIcon('item.stone')).toEqual(stoneIcon);
@@ -21,6 +21,10 @@ describe('stone artwork registry',()=>{
     expect(assetVariant(stoneSprites,123,'resource.primitive_stone_1')).toEqual(assetVariant(stoneSprites,123,'resource.primitive_stone_1'));
     expect(new Set(Array.from({length:32},(_,i)=>assetVariant(stoneSprites,i,'stone')?.key)).size).toBe(4);
     expect(assetVariant([],0,'rock')).toBeUndefined();
+  });
+  it('has a separate companion asset without changing existing terrain texture registry',()=>{
+    expect(eveWhiteAsset.key).toBe('eve.white.00');
+    expect(assetUrl(eveWhiteAsset,'./')).toBe('./assets/sprites/companions/eve-white.webp');
   });
   it('preserves original image ratio inside bounding box',()=>{
     expect(fitImage(256,512,40,50)).toEqual({width:25,height:50});

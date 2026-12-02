@@ -20,6 +20,7 @@ import type { Character } from '../../../core/model/character';
 import { CreatureHeadInfo, ExplorationHud, type HudWindow } from './ExplorationHud';
 import { ItemIcon } from '../../../components/ui/ItemIcon';
 import { categoryIcons } from '../../inventory/logic/presentation';
+import {EveEntryScan} from './ScannerMap';
 import { TargetLocks } from './TargetLocks';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { ExpeditionPanel } from './ExpeditionPanel';
@@ -59,7 +60,9 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const landscape=useLandscape(clearInput);
   const position = useRef<WorldPoint>(SPAWN_POINT);
   const root = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [status, setStatus] = useState<'loading' | 'scanning' | 'ready' | 'error'>('loading');
+  const [eveProgress,setEveProgress]=useState(0);
+  const skipEveScan=useRef(false);
   const [error, setError] = useState('');
   const [terrainProgress,setTerrainProgress]=useState({done:0,total:0});
   const [modal,setModalState]=useState<HudWindow>(null);
@@ -119,6 +122,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
     host.className = 'phaser-host';
     container.appendChild(host);
     position.current = map.spawn;
+    skipEveScan.current=false;
     let active = true;
     let game: ReturnType<typeof import('../../../game/createGame').createGame> | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -172,7 +176,10 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
         readGathered: () => expeditionRef.current.gathered,
         onPosition: (next) => { if (active) position.current = next; },
         onNearby: (id) => { if (active) setNearbyId(id); },
-        onReady: () => { clearTimeout(timer); if (active) setStatus('ready'); },
+        onReady: () => { clearTimeout(timer); if (active) {clearInput();setStatus('ready');} },
+        reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        readSkipEveScan:()=>skipEveScan.current,
+        onEveScan:progress=>{clearTimeout(timer);if(active){setEveProgress(progress);setStatus('scanning');}},
         onTerrainProgress: (done,total)=>{if(active)setTerrainProgress({done,total});},
         onInspect: (next) => { if (active) setPoint(next); },
       });
@@ -269,6 +276,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       <div className="explore-map-wrap" ref={wheelArea}>
       <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true }); if (event.pointerType === 'mouse' && event.button === 0 && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) { if(event.ctrlKey&&soloCtrl.current)act('dodge'); if(!event.ctrlKey||soloCtrl.current)act('attack'); } soloCtrl.current = null; }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包，M 地圖'} />
       {status==='loading'&&<div className="explore-loading" role="status"><strong>正在生成探索副本</strong><span>{terrainProgress.total?'地形 '+terrainProgress.done+' / '+terrainProgress.total:'載入美術素材與地圖資料…'}</span><progress max={terrainProgress.total||1} value={terrainProgress.done}/></div>}
+      {status==='scanning'&&combat&&<EveEntryScan map={map} combat={combat} progress={eveProgress} onSkip={()=>{skipEveScan.current=true;}}/>}
       <div className="world-viewport-overlays">
       {!outcome&&combat&&status==='ready'&&!modal&&<TargetLocks cameraOrigin={cameraOrigin.current} combat={combat} map={map} gathered={gatheredIds} collectedByNode={expedition.collectedByNode} nearby={nearby} canGather={canGather}/>}
       {!outcome&&combat&&status==='ready'&&!modal&&<CreatureHeadInfo combat={combat} map={map}/>}

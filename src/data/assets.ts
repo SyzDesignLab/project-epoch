@@ -6,6 +6,7 @@ export const stoneIcon: ImageAsset = { key: 'item.stone.icon', path: 'assets/ico
 export const stoneSprites: readonly ImageAsset[] = ['a','b','c','d'].map(letter=>({key:'resource.stone.'+letter,path:'assets/sprites/resources/primitive/stone-'+letter+'.png'}));
 export const rockSprites: readonly ImageAsset[] = ['a','b'].map(letter=>({key:'obstacle.rock.'+letter,path:'assets/environments/primitive/rocks/rock-large-'+letter+'.png'}));
 export const terrainAssets = ['fern-ground','moss-ground','dirt-ground','needle-litter'].map(name=>({key:'terrain.'+name,path:'assets/terrain/cretaceous/'+name+'.png'}));
+export const eveWhiteAsset:ImageAsset={key:'eve.white.00',path:'assets/sprites/companions/eve-white.webp'};
 export const sceneAssets = [...stoneSprites,...rockSprites,...terrainAssets];
 export function itemIcon(id: ItemDefinitionId): ImageAsset | undefined {
   return id==='item.stone'?stoneIcon:undefined;
