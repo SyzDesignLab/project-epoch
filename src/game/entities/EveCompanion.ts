@@ -14,9 +14,11 @@ export class EveCompanion{
  private readonly canvas:HTMLCanvasElement;
  private elapsed=0;
  private lastPlayer:WorldPoint;
+ private lastFacing:WorldPoint;
+ private turnLeft=0;
  private idleSeconds=0;
  constructor(scene:Phaser.Scene,player:WorldPoint,facing:WorldPoint,private readonly bounds?:WorldBounds){
-  this.canvas=scene.game.canvas;this.lastPlayer=player;this.pose=initialEvePose(player,facing,bounds);
+  this.canvas=scene.game.canvas;this.lastPlayer=player;this.lastFacing=facing;this.pose=initialEvePose(player,facing,bounds);
   const key='eve-layered-render-'+scene.sys.settings.key;
   if(scene.textures.exists(key))scene.textures.remove(key);
   const texture=scene.textures.createCanvas(key,EVE_WHITE.resolution,EVE_WHITE.resolution);
@@ -33,8 +35,11 @@ export class EveCompanion{
   const speed=Math.min(1,Math.hypot(dx,dy)/Math.max(1,delta)*7);
   this.lastPlayer=player;this.pose=stepEve(this.pose,player,facing,delta,this.bounds);
   this.idleSeconds=speed>.03||danger?0:this.idleSeconds+Math.min(100,Math.max(0,delta))/1000;
+  if(Math.hypot(facing.x-this.lastFacing.x,facing.y-this.lastFacing.y)>.35)this.turnLeft=300;
+  this.lastFacing=facing;
+  this.turnLeft=Math.max(0,this.turnLeft-Math.max(0,Math.min(delta,100)));
   const direction=Math.abs(dx)>.02?Math.sign(dx):facing.x;
-  const input:EveInput={motion:boost?'boost':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',functionState:danger?'alert':'none',direction,speed,danger};
+  const input:EveInput={motion:boost?'boost':this.turnLeft>0?'turn':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',functionState:danger?'alert':'none',direction,speed,danger};
   this.animation=advanceEveAnimation(this.animation,input,delta);
   this.place(player,0);this.tickDraw(delta);
  }

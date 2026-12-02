@@ -370,6 +370,23 @@ try:
                 raise
             finally:
                 inventory.close()
+        for viewport in ({"width":1366,"height":900},{"width":430,"height":932}):
+            lab=browser.new_page(viewport=viewport)
+            lab.goto(url + "#/eve-lab")
+            expect(lab.get_by_role("heading",name="EVE 美術與動畫測試室")).to_be_visible()
+            art=lab.locator(".eve-lab-preview canvas")
+            expect(art).to_be_visible()
+            lab.wait_for_function('''() => { const c=document.querySelector('.eve-lab-preview canvas'); return !!c && c.getContext('2d').getImageData(256,240,1,1).data[3]>0; }''')
+            lab.get_by_label("視角").select_option("back")
+            lab.get_by_label("移動動畫").select_option("sleep")
+            lab.get_by_label("功能狀態").select_option("scan")
+            lab.get_by_label("電子眼").select_option("happy")
+            lab.get_by_label("背景").select_option("light")
+            lab.get_by_role("button",name="遊戲尺寸").click()
+            expect(art).to_be_visible()
+            lab.get_by_role("button",name="回到放大預覽").click()
+            lab.screenshot(path="hud-browser-results/eve-lab-"+str(viewport["width"])+".png")
+            lab.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
 finally:
