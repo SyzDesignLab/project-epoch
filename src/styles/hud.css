@@ -261,3 +261,9 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 }
 @media (max-width:600px) and (orientation:portrait){.hud-quests{max-height:150px}.hud-quests-collapsed{width:92px}}
 
+
+/* Keep quest interior genuinely translucent; the gradient is only the outline. */
+.hud-quests{background:rgb(13 35 40 / 58%)}
+.hud-quests::before{inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,#e56bb8,#486d7b 36%,#62dce4 85%,#b78ae2);clip-path:polygon(evenodd,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px,10px 0,11px 2px,2px 11px,2px calc(100% - 11px),11px calc(100% - 2px),calc(100% - 11px) calc(100% - 2px),calc(100% - 2px) calc(100% - 11px),calc(100% - 2px) 11px,calc(100% - 11px) 2px,11px 2px)}
+@media (min-width:701px){.hud-dodge,.hud-interact{bottom:20.5%}}
+

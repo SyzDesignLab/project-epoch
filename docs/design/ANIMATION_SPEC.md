@@ -6,3 +6,6 @@
 - 可由同一角色基準圖生成動作草稿，再人工校準比例、去背與腳底，不可靠AI自動保證角色一致。也可拆頭/軀幹/四肢/尾巴等有重疊接合的透明零件，用Spine建立骨架、關鍵影格，輸出PNG精靈表；若使用即時骨架runtime須核對授權和Phaser3版本。武器及裝備可分層處理，減少重畫。
 - 樹葉、藤蔓、粒子、微光可用程式tween；HUD按鍵、血條、彈窗保持CSS。先定鏡頭和比例再大量做素材。
 - Phaser官方動畫文件 https://docs.phaser.io/phaser/concepts/animations ；Spine runtime與授權 https://us.esotericsoftware.com/spine-using-runtimes 。本文件非正式素材上傳指令，收到可用素材後才確定檔名與分支。
+
+## Batch 044 更新
+植被接觸動畫安排Batch046（有限背包045之後）：玩家穿過非阻擋草叢/蕨葉時局部向移動方向彎曲、離開彈回，獨立於真正的岩石/樹幹物理碰撞，風動、踩踏、遮擋同批；正式角色受擊等sprite動畫另排。尚未實作或確認素材。
