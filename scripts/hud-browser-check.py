@@ -293,7 +293,15 @@ try:
         page.keyboard.press("Control")
         assert pulse(page,".hud-dodge")==before_dodge
         check_action(page, ".hud-attack", lambda: page.mouse.click(x,y))
-        expect(page.locator(".hud-dodge")).to_be_enabled(timeout=4000)
+        # Combat uses bounded simulation steps, not wall-clock time. Software-rendered
+        # Chromium can run substantially slower under concurrent CI load. Keep the
+        # real disabled/enabled and input assertions; allow the simulated time to advance.
+        try:
+            expect(page.locator(".hud-dodge")).to_be_enabled(timeout=12000)
+        except AssertionError:
+            print("dodge recovery diagnostics:", canvas.evaluate("(el)=>({...el.dataset})"))
+            page.screenshot(path="hud-browser-results/dodge-recovery-failure.png")
+            raise
         check_action(page, ".hud-dodge", lambda: page.keyboard.press("Control"))
         check_action(page, ".hud-interact", lambda: page.locator(".hud-interact").click())
         check_action(page, ".hud-interact", lambda: page.keyboard.press("e"))

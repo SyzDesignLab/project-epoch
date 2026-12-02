@@ -4,6 +4,7 @@ import {EVE_DEFAULT_SKIN,initialEvePose,stepEve,type EvePose} from '../systems/e
 import {advanceEveAnimation,initialEveAnimation,type EveInput,type EveAnimation} from '../eve/animation';
 import {EVE_WHITE} from '../eve/skin';
 import {EveRenderer} from '../eve/renderer';
+import {initialEveRenderCadence,stepEveRenderCadence} from '../eve/renderCadence';
 /** Render-only companion. Canvas texture is owned by this scene and removed on shutdown. */
 export class EveCompanion{
  private pose:EvePose;
@@ -12,7 +13,9 @@ export class EveCompanion{
  private readonly texture:Phaser.Textures.CanvasTexture;
  private readonly art:Phaser.GameObjects.Image;
  private readonly canvas:HTMLCanvasElement;
- private elapsed=0;
+ private cadence=initialEveRenderCadence();
+ private lastDrawTick=performance.now();
+ private drawCount=0;
  private lastPlayer:WorldPoint;
  private lastFacing:WorldPoint;
  private turnLeft=0;
@@ -41,11 +44,11 @@ export class EveCompanion{
   const direction=Math.abs(dx)>.02?Math.sign(dx):facing.x;
   const input:EveInput={motion:boost?'boost':this.turnLeft>0?'turn':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',functionState:danger?'alert':'none',direction,speed,danger};
   this.animation=advanceEveAnimation(this.animation,input,delta);
-  this.place(player,0);this.tickDraw(delta);
+  this.place(player,0);this.tickDraw();
  }
  scan(player:WorldPoint,facing:WorldPoint,progress:number,delta:number){
   this.animation=advanceEveAnimation(this.animation,{motion:'idle',functionState:progress<1?'scan':'none',direction:facing.x,speed:0,scanProgress:progress},delta);
-  this.place(player,progress);this.tickDraw(delta,true);
+  this.place(player,progress);this.tickDraw(progress===1);
  }
  private place(player:WorldPoint,progress:number){
   const mix=progress>0&&progress<1?Math.max(0,Math.min(1,progress/.18,(1-progress)/.14)):0;
@@ -53,13 +56,17 @@ export class EveCompanion{
   const distance=Math.hypot(x-player.x,y-player.y);
   this.art.setPosition(x,y+3).setAlpha(distance<19?.62:1);
  }
- private tickDraw(delta:number,force=false){
-  this.elapsed+=Math.max(0,Math.min(delta,100));
-  if(force||this.elapsed>=33){this.elapsed=0;this.draw();}
+ private tickDraw(force=false){
+  const now=performance.now();
+  const next=stepEveRenderCadence(this.cadence,now-this.lastDrawTick,force);
+  this.lastDrawTick=now;this.cadence=next.state;
+  if(next.draw)this.draw();
  }
  private draw(){
   this.renderer.draw(this.texture.getContext(),this.animation);
   this.texture.refresh();
+  this.canvas.dataset.eveDrawCount=String(++this.drawCount);
+  this.canvas.dataset.eveFrameAverage=String(Math.round(this.cadence.frameAverage));
   this.canvas.dataset.eveMotion=this.animation.motion;
   this.canvas.dataset.eveFunction=this.animation.functionState;
  }
