@@ -1,4 +1,6 @@
-import {expeditionStacks,shortcutStackQuantity} from '../src/game/systems/expedition';
+import {backpackCapacity} from '../src/core/model/backpack';
+import {encodeSave,decodeSave} from '../src/core/save/codec';
+import {expeditionStacks,shortcutStackQuantity,occupiedBackpackSlots,remainingBackpackQuantity,remainingNodeQuantity,recordPopulationVictories,lootDelta} from '../src/game/systems/expedition';
 import { describe,it,expect } from 'vitest';
 import { createInitialGameState } from '../src/core/model/gameState';
 import { gameCatalog } from '../src/data/catalog';
@@ -61,4 +63,37 @@ it('splits expedition stacks independently of warehouse capacity and never dupli
  expect(shortcutStackQuantity(null,loot,gameCatalog)).toBe(0);
  expect(expeditionStacks(loot,gameCatalog).reduce((n,x)=>n+x.quantity,0)).toBe(222);
  expect(loot.map(x=>x.quantity)).toEqual([201,21]);
+});
+
+describe('limited expedition backpack',()=>{
+ it('fills partial stacks before using new slots',()=>{
+  const loot=[{id:'item.stone' as const,quantity:99*23+98}];
+  expect(occupiedBackpackSlots(loot)).toBe(24);
+  expect(remainingBackpackQuantity(loot,'item.stone',24)).toBe(1);
+  expect(remainingBackpackQuantity(loot,'item.wood',24)).toBe(0);
+ });
+ it('leaves an uncollected part on the node and never duplicates it',()=>{
+  const max=gameCatalog.items.get(node.itemId)!.maxStack;
+  const s={...fresh(),loot:[{id:node.itemId,quantity:max*24-1}]};
+  const next=collectNode(s,node.id,node);
+  expect(lootDelta(s,next)).toEqual([{id:node.itemId,quantity:1}]);
+  expect(next.gathered).not.toContain(node.id);
+  expect(remainingNodeQuantity(next,node.id)).toBe(node.quantity-1);
+  expect(collectNode(next,node.id,node)).toBe(next);
+  expect(occupiedBackpackSlots(next.loot)).toBe(24);
+ });
+ it('does not credit overflow or reissue previously processed kills',()=>{
+  const s={...fresh(),loot:[{id:'item.stone' as const,quantity:99*24}]};
+  const next=recordPopulationVictories(s,2);
+  expect(next.loot).toEqual(s.loot);
+  expect(next.uncollectedLoot).toEqual([{id:'item.dinosaur_meat',quantity:8},{id:'item.bone',quantity:4}]);
+  expect(recordPopulationVictories(next,2)).toBe(next);
+  expect(settlementLines(next,'withdrawn')).toEqual([{id:'item.stone',quantity:99*24,kept:99*24,lost:0}]);
+ });
+ it('supports larger saved capacity presets without changing existing saves',()=>{
+  expect(backpackCapacity()).toBe(24);
+  const s={...base,character:{...base.character,backpackTier:'expanded' as const}};
+  expect(decodeSave(encodeSave(s,gameCatalog,'2026-01-01T00:00:00Z'),gameCatalog)).toMatchObject({ok:true,envelope:{state:s}});
+  expect(backpackCapacity(startExpedition(s.character.id,undefined,s.character.backpackTier).backpackTier)).toBe(36);
+ });
 });

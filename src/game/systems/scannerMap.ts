@@ -98,8 +98,8 @@ export function scannerGeometry(map:PrimitiveMap):ScannerGeometry{
  const result={bounds:map.bounds??LEGACY_BOUNDS,...scanContours(map),obstacles:map.obstacles};
  geometryCache.set(map,result);return result;
 }
-export function scannerHostiles(map:PrimitiveMap,combat:CombatState){
+export function scannerHostiles(map:PrimitiveMap,combat:CombatState,scope:'nearby'|'world'='nearby'){
  const enemies=combat.population?combat.population.filter(e=>e.state.health.current>0&&e.state.mode!=='defeated').map(e=>({id:e.definition.id,position:e.state.position})):combat.enemy.mode==='defeated'||combat.enemy.health.current<=0?[]:[{id:map.enemy.id,position:combat.enemy.position}];
- return enemies.filter(e=>Math.hypot(e.position.x-combat.position.x,e.position.y-combat.position.y)<=HUD_RANGE.minimap);
+ return scope==='world'?enemies:enemies.filter(e=>Math.hypot(e.position.x-combat.position.x,e.position.y-combat.position.y)<=HUD_RANGE.minimap);
 }
 export function scannerHeading(facing:WorldPoint){return Math.atan2(facing.x,-facing.y)*180/Math.PI;}

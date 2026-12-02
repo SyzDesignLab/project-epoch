@@ -77,6 +77,7 @@ export function decodeSave(raw: string, catalog: Catalog): DecodeResult {
       level: valid.character.level,
       experience: valid.character.experience,
       ...(valid.character.appearance === undefined ? {} : { appearance: { outfitId: valid.character.appearance.outfitId } }),
+      ...(valid.character.backpackTier === undefined ? {} : {backpackTier:valid.character.backpackTier}),
       ...(valid.character.mastery === undefined ? {} : { mastery: normalizeMastery(valid.character.mastery) }),
       ...(valid.character.masteryPractice === undefined ? {} : { masteryPractice: normalizeMastery(valid.character.masteryPractice) }),
       stats: {

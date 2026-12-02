@@ -6,6 +6,7 @@ import {validQuests} from '../quests/rules';
 import {validDialogue} from '../dialogue/rules';
 import {validLayout} from '../decoration/layout';
 import { npcStock } from '../../data/npcShop';
+import {validBackpackTier} from '../model/backpack';
 import { validMastery, validMasteryPractice } from '../progression/mastery';
 import type { Catalog } from '../model/catalog';
 import { isEraId } from '../model/civilization';
@@ -35,6 +36,7 @@ export function validateGameState(value: unknown, catalog: Catalog): ValidationI
     if (character.appearance !== undefined && (!isRecord(character.appearance) || !hasIdPrefix(character.appearance.outfitId, 'outfit'))) {
       add('character.appearance', 'Invalid outfit reference');
     }
+    if (character.backpackTier !== undefined && !validBackpackTier(character.backpackTier)) add('character.backpackTier','Invalid backpack tier');
     if (character.mastery !== undefined && !validMastery(character.mastery)) add('character.mastery', 'Invalid mastery');
     if (character.masteryPractice !== undefined && !validMasteryPractice(character.masteryPractice)) add('character.masteryPractice', 'Invalid mastery practice');
     const stats = character.stats;
