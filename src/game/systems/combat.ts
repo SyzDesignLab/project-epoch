@@ -10,6 +10,7 @@ import { directionVector, movePlayer, moveWithCollision, isWalkable, type Direct
 
 export const COMBAT = { attackRange: 65, enemyRange: 45, enemyInterval: 1200, windup: 500, dodgeDuration: DODGE_DURATION, dodgeCooldown: BASE_DODGE_COOLDOWN, dodgeSpeed: BASE_DODGE_SPEED, distancePerPoint: 100 } as const;
 export type CombatAction = 'attack' | 'dodge';
+export function dodgeReady(state:Pick<CombatState,'dodgeWait'|'dodgeLeft'>):boolean{return state.dodgeWait===0&&state.dodgeLeft===0;}
 export interface CombatState {
   readonly position: WorldPoint;
   readonly facing: WorldPoint;
@@ -66,7 +67,7 @@ export function stepCombat(previous: CombatState, character: Character, directio
   const practice=(key:MasteryKey,units:number)=>{const earned=earnPractice(s.mastery,s.masteryPractice,key,units);s.mastery=earned.mastery;s.masteryPractice=earned.practice;};
   const say = (event: string) => { s = { ...s, event, eventId: s.eventId+1 }; };
   if (input.x || input.y) s.facing = input;
-  if (actions.has('dodge') && s.dodgeWait === 0 && s.dodgeLeft === 0) {
+  if (actions.has('dodge') && dodgeReady(s)) {
     const dodge = effectiveDodge(s.mastery);
     s.dodgeLeft = COMBAT.dodgeDuration; s.dodgeWait = dodge.cooldown; s.dodgeDirection = s.facing;
     s.dodgeOrigin = s.position; s.dodgeSpeed = dodge.speed; say('閃避');

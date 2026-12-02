@@ -337,3 +337,19 @@ button.hud-radar:focus-visible{outline:2px solid #98ffff;outline-offset:2px}
 .eden-readout-transfer span{color:inherit}
 .eden-readout-action{padding-top:.3em;border-top:1px solid #32616d88;color:var(--eden-accent);font-size:.8em}
 .eden-bag-readout{max-width:420px;font-size:14px}
+
+/* Batch 050: original frame art, new content, and engine-driven dodge readiness. */
+.hud-dodge{transition:opacity .12s ease,filter .12s ease}
+.hud-dodge.hud-dodge-cooling{opacity:.36;filter:brightness(.55) saturate(.5)}
+.hud-dodge-cooling .hud-interaction-flash{visibility:hidden}
+.resource-info-world.eden-world-card,.world-viewport-overlays>.hud-creature-world.eden-world-card{isolation:isolate;aspect-ratio:768/398;display:grid;align-content:center;padding:.85em 1.1em 1em;font-size:clamp(5px,1.03cqw,13px);background:#0a202bb0}
+.eden-world-card>.eden-original-frame{object-fit:fill}
+.eden-world-card:has(>.hud-image-loaded){background:transparent}
+.eden-world-card>.eden-readout{position:relative;z-index:1;background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:.25em}
+.eden-world-card .eden-readout-header,.eden-world-card .eden-readout-transfer{padding-block:.18em}
+.eden-world-card .eden-readout-specimen{grid-template-columns:3em minmax(0,1fr);gap:.38em;padding:0}
+.eden-world-card .eden-readout-copy{gap:.04em}
+.eden-world-card .eden-readout-action{padding-top:.14em}
+.resource-info-world.eden-world-card:not(:has(.hud-image-loaded)){border:1px solid #48bfff;clip-path:polygon(7% 0,92% 0,100% 13%,100% 87%,93% 100%,0 100%,0 14%)}
+.world-viewport-overlays>.hud-creature-world.eden-world-card:not(:has(.hud-image-loaded)){border:1px solid #e9ca55}
+.world-viewport-overlays>.hud-creature-world.eden-world-card.hud-danger:not(:has(.hud-image-loaded)){border-color:#ff496a}

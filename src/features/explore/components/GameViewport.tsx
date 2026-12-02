@@ -14,7 +14,7 @@ import { generateEraMap, mapEra } from '../../../game/maps/eraMap';
 import type { PlayableEra } from '../../../core/civilization/operations';
 import { gameCatalog } from '../../../data/catalog';
 import type { useLocalSave } from '../../save/useLocalSave';
-import { startCombat, type CombatAction, type CombatState } from '../../../game/systems/combat';
+import { dodgeReady, startCombat, type CombatAction, type CombatState } from '../../../game/systems/combat';
 import { normalizeMastery, masteryKeys } from '../../../core/progression/mastery';
 import type { Character } from '../../../core/model/character';
 import { CreatureHeadInfo, ExplorationHud, type HudWindow } from './ExplorationHud';
@@ -191,8 +191,9 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
 
   function act(action: CombatAction) {
     if(status!=='ready'||!alive||outcomeRef.current||modalRef.current||landscape.blockedRef.current)return;
+    if(action==='dodge'&&(!combatRef.current||!dodgeReady(combatRef.current)||actionQueue.current.has('dodge')))return;
     actionQueue.current.add(action);
-    // Feedback acknowledges input, including attacks/dodges still on cooldown.
+    // A cooling dodge is not a usable action; attacks retain their existing input feedback.
     if(action==='attack')setAttackPulse(value=>value+1);
     else setDodgePulse(value=>value+1);
   }
