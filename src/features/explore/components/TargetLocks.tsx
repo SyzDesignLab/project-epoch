@@ -4,7 +4,7 @@ import type { CombatState } from '../../../game/systems/combat';
 import type { PrimitiveMap } from '../../../game/maps/primitiveMap';
 import type { ResourceNode } from '../../../data/resourceNodes';
 import type { WorldPoint } from '../../../game/config/dimensions';
-import { LOCK_COLORS, hostileLockStyle, hostileStateLabel, nearestHudTarget, resourceLockTarget, worldLockAnchor, type LockStyle } from '../../../game/systems/hud';
+import { LOCK_COLORS, hostileLockStyle, hostileStateLabel, nearestHudTarget, resourceLockTarget, resourceCardVisible, worldLockAnchor, type LockStyle } from '../../../game/systems/hud';
 
 /** Vector reconstruction of approved concept; no external PNG, lettering or opaque background. */
 export function LockArt({variant,compact=false}:{variant:LockStyle;compact?:boolean}){
@@ -33,7 +33,7 @@ export function TargetLocks({combat,map,gathered,collectedByNode,nearby,canGathe
   {enemy&&variant&&<WorldLock point={enemy.position} size={Math.max(58,map.enemy.radius*2+24)} variant={variant} label={map.enemy.name+' '+hostileStateLabel(combat.enemy)}/>}
   {resource&&<div key={resource.node.id} data-resource-lock={resource.node.id}>
    <WorldLock point={{x:resource.node.x,y:resource.node.y-(resource.node.kind==='stone'?8:0)}} size={resource.node.kind==='stone'?70:56} variant={resource.style} compact label={resource.node.label+' '+(resource.style==='gather'?'可採集':'不可操作')}/>
-   <ResourcePopup cameraOrigin={cameraOrigin} node={{...resource.node,quantity:resource.node.quantity-(collectedByNode?.[resource.node.id]??0)}} available={resource.style==='gather'}/>
+   {resourceCardVisible(combat)&&<ResourcePopup cameraOrigin={cameraOrigin} node={{...resource.node,quantity:resource.node.quantity-(collectedByNode?.[resource.node.id]??0)}} available={resource.style==='gather'}/>}
   </div>}
  </div>;
 }

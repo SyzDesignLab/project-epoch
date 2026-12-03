@@ -161,3 +161,16 @@ describe('automatic expedition quickbar allocation',()=>{
   expect(setSessionQuickbarSlot(next,0,null)).toEqual(quickbarSlots(base));
  });
 });
+
+
+import {resourceCardVisible} from '../src/game/systems/hud';
+describe('hostile scan card priority',()=>{
+ it('hides resource details for living nearby enemies in every mode and restores them outside range or on death',()=>{
+  const s=startCombat(base.character,fixedPrimitiveMap);
+  const near={...s,position:{x:100,y:100},enemy:{...s.enemy,position:{x:260,y:100}}};
+  for(const mode of ['patrol','chase','return'] as const)expect(resourceCardVisible({...near,enemy:{...near.enemy,mode}})).toBe(false);
+  expect(resourceCardVisible({...near,position:{x:99,y:100}})).toBe(true);
+  expect(resourceCardVisible({...near,enemy:{...near.enemy,mode:'defeated'}})).toBe(true);
+  expect(resourceCardVisible({...near,enemy:{...near.enemy,health:{...near.enemy.health,current:0}}})).toBe(true);
+ });
+});

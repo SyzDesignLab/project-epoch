@@ -73,3 +73,6 @@ export function hostileStateLabel(state:EnemyState):string{
  if(state.mode==='return')return (state.calmLeft??0)>0?'解除警戒':'返回領地';
  return '未警戒';
 }
+
+/** Hostile readout wins even during patrol; resource lock and gather eligibility are independent. */
+export function resourceCardVisible(state:CombatState):boolean{return !enemyOverlayVisible(state);}

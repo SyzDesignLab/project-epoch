@@ -4,12 +4,26 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch058／PR #66 已合併；main 413f8abe68599c0f6aae165276a2f7eb08d8fb02。Batch059分支 batch/059-raptor-combat（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch058d／PR68已合併；main 5310653201b2530c673c1c2a014c8ce35e7e6fcc。Batch059／PR67原分支同步補修，仍未合併。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 059 迅猛龍方向性戰鬥（最新，程式子批）
-Batch059（第三階段程式判定子批，版本0.0.61）：PR66已合併，main 413f8abe68599c0f6aae165276a2f7eb08d8fb02，CI 47080204952及Pages 47080204740成功。新增共用方向性戰鬥狀態：正面120°咬擊、側後甩尾，兩者45世界單位、500ms前搖；鎖定朝向及位置，命中僅一次，障礙物和閃避判定保留；咬擊後搖300ms、尾擊400ms、各自1200/1600ms冷卻及原1200ms共用間隔（新數值暫定），傷害仍4，玩家及其他既有數值不改。受傷180ms短暫色彩回饋，無永久僵直，死亡清除攻擊；單/多敵共用規則及新增五項測試。尾擊前搖條暫用紫色區別，既有HUD配色、EVE、存檔及地圖不變。上一批alert-sw.webp仍缺，正式A07炸毛追擊、A08咬擊、A09甩尾及A10受傷逐幀美術未完成；不以普通貼圖、警戒姿勢或色彩回饋冒充正式動畫。完整八向仍待補。本批未執行CI或實機，僅使用者Merge；須先驗證方向、閃避、傷害、效能並補美術，不宣稱第三階段完整驗收。
+## Batch059 最新同步與修正
+Batch059同步補修（PR67）：PR68已合併，main 5310653201b2530c673c1c2a014c8ce35e7e6fcc，CI47086813076與Pages47086813392成功，使用者實機確認已炸毛。PR67原head 8fadbce99d432b9fc8e1db064bf3851508346cc4 的CI47084572809成功但尚未合併。本次在原PR同步main（保留已驗收alert-sw.png及loader），修復玩家相對前景錯誤：草根、迅猛龍腳底、玩家腳底和岩石底點改為共用worldFootDepth排序；保留遮擋玩家的透明效果、碰撞及植被踩踏規則，EVE仍在上層。敵對生物資訊框在160範圍內優先，隱藏資源詳細資訊框但保留資源小鎖定框、採集及安全規則，離開範圍/死亡後恢復。新增深度與優先規則單測。AGENTS加入永久每批遊戲測試步驟，ROADMAP加入已找回P0–P3優先清單，守光祭及其他節慶移至最後；後續細分為提案。仍缺A07–A10正式逐幀戰鬥素材及完整八向，不宣稱美術完工。新CI、真機及視覺未驗證；僅使用者Merge。
 
-### 歷史批次狀態
+## 使用者實機測試（最新版本）
+1. 確認PR67最新CI全部成功、使用者合併、main Pages成功後，開啟 https://syzdesignlab.github.io/project-epoch/ 並Ctrl+F5；不需上傳任何素材。
+2. 進白堊紀探索，靠近迅猛龍：停步炸毛、威嚇、追擊仍正常。追擊移動的炸毛正式美術尚未完成。
+3. 引誘迅猛龍經過獨立草叢/蕨類：腳底在草根下方（南側/畫面較下）時整隻在草前；在草根上方則可能合理遮擋。玩家走到另一側不應改變龍與草的前後順序。岩石仍碰撞，遮擋玩家時淡化。
+4. 同時靠近敵對生物和資源：只顯示敵對大資訊框，資源小鎖框及E/採集功能仍可用（符合原規則）；遠離/擊敗敵人後資源詳細框恢復。
+5. 靠近龍正面看橘色咬擊前搖；在側後方測紫色尾擊前搖，500ms前搖期間離開範圍/扇區或Ctrl閃避應免傷；命中只一次，受傷短暫變色。動作暫用既有圖集，不能當正式咬擊/甩尾美術驗收。
+6. 手機橫向重試，留意HUD與EVE、草叢遮擋、採集、閃避、遊戲流暢度；若異常提供截圖、地圖種子、操作及預期。
+
+### 歷史狀態
+Batch058已合併；main 413f8abe68599c0f6aae165276a2f7eb08d8fb02。Batch058d素材修復獨立分支 batch/058d-restore-alert-art；PR67 Batch059仍開啟、先不合併。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+
+## Batch 058d 炸毛素材入庫修復（最新）
+Batch058d 素材修復：PR66已合併至main 413f8abe68599c0f6aae165276a2f7eb08d8fb02，CI47080204952/Pages47080204740成功；使用者事後上傳的alert-sw.png在已合併舊分支batch/058-raptor-alert的546b30b7dcc4e60b8cf53d15e3271f9cfa9b4d52，Git blob 16b461964b47518f2dc477c8738b08998c541e23、856201 bytes。main缺檔且原loader讀取WebP，因此不可能顯示。以原blob直接新增至新修復分支public/assets/sprites/creatures/raptor/alert-sw.png，不改圖、不重新上傳，loader改PNG且依實際正方形4×4格尺寸註冊16格，至少768px、保留既有腳底錨點及世界尺寸。瀏覽器CI改為必要PNG header、尺寸及實際載入16格驗收，不再容許missing通過；新增尺寸單測。PNG二進位內容無法透過文字connector直接檢視，尚未確認透明度、每格畫面、尺寸或CI成功；實際視覺及原始素材對齊待驗收。追擊移動仍用普通步態，炸毛奔跑非本修復範圍。保持v0.0.60，未改戰鬥、HUD、EVE；獨立修復PR由使用者Merge，PR67戰鬥子批保留不合併，修復合併後須同步其分支再驗證。
+
+### 歷史狀態
 Batch001–057c及PR #65已合併；main d67da88248f9177549f5964b7c61f0b29ae4d4f6。Batch058分支 batch/058-raptor-alert（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
 ## Batch 058 迅猛龍警戒與威嚇（最新，待素材入庫及驗收）

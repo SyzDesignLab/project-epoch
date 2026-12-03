@@ -34,9 +34,14 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
     atlas=Path("dist/assets/sprites/creatures/raptor/basic-sw.webp").is_file()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-art","atlas" if atlas else "missing")
-    alert_atlas=Path("dist/assets/sprites/creatures/raptor/alert-sw.webp").is_file()
-    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-alert-art","atlas" if alert_atlas else "missing")
-    if not alert_atlas: print("Raptor alert art pending binary upload; alert visual acceptance NOT completed",flush=True)
+    alert_png=Path("dist/assets/sprites/creatures/raptor/alert-sw.png")
+    assert alert_png.is_file(), "Required raptor alert PNG missing from deployment build"
+    header=alert_png.read_bytes()[:33]
+    assert len(header)==33 and header[:8]==b"\x89PNG\r\n\x1a\n" and header[12:16]==b"IHDR", "Invalid alert PNG header"
+    width,height=int.from_bytes(header[16:20],"big"),int.from_bytes(header[20:24],"big")
+    assert width==height and width>=768 and width%4==0, f"Invalid alert atlas dimensions: {width}x{height}"
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-alert-art","atlas")
+    print(f"Raptor alert atlas loaded: {width}x{height}, 16 registered frames",flush=True)
     if atlas:
         gait_canvas=page.locator(".phaser-host canvas")
         expect(gait_canvas).to_have_attribute("data-raptor-walk-art","full-body-32")
@@ -337,6 +342,8 @@ try:
         check_avatar(page)
         check_eve_tap(page)
         check_frame_follow(page)
+        # Hostile cards and resource readouts are mutually exclusive; locks may coexist.
+        assert not (page.locator(".hud-creature-world").count() and page.locator(".resource-info-world").count()), "Simultaneous hostile and resource detail cards"
         check_control_layout(page)
         check_camera_follow(page)
         check_scanner(page)

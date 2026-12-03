@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import {worldFootDepth} from '../systems/worldDepth';
 import { TEXT_RESOLUTION } from '../config/renderResolution';
 import type { EnemyDefinition } from '../../data/enemies';
 import { COMBAT } from '../systems/combat';
@@ -40,12 +41,12 @@ export class EnemyEntity {
     this.windupBackground = scene.add.rectangle(-28,windupY,56,5,0x483039).setOrigin(0,0.5).setVisible(false);
     this.windupBar = scene.add.rectangle(-28,windupY,56,5,0xffbf75).setOrigin(0,0.5).setVisible(false);
     this.caption = scene.add.text(0, 24, definition.name + ' Lv.' + definition.level, { resolution: TEXT_RESOLUTION, fontSize: '15px', color: '#ffd8d8', backgroundColor: '#142522' }).setOrigin(0.5, 0).setVisible(false);
-    this.body = scene.add.container(definition.spawn.x, definition.spawn.y, [this.circle, face,...(this.art?[this.art]:[]), background, this.bar, this.windupBackground, this.windupBar, this.caption]).setDepth(4);
+    this.body = scene.add.container(definition.spawn.x, definition.spawn.y, [this.circle, face,...(this.art?[this.art]:[]), background, this.bar, this.windupBackground, this.windupBar, this.caption]).setDepth(worldFootDepth(definition.spawn.y+definition.radius*.7));
     this.circle.setVisible(!this.art);face.setVisible(!this.art);
   }
 
   render(next: EnemyState, windupLeft: number,delta=0,target?:WorldPoint) {
-    this.body.setPosition(next.position.x, next.position.y);
+    this.body.setPosition(next.position.x, next.position.y).setDepth(worldFootDepth(next.position.y+this.definition.radius*.7));
     if(this.state.mode==='defeated'&&next.mode!=='defeated')this.visual=initialCreatureVisual();
     this.visual=advanceCreatureVisual(this.visual,this.state.mode==='defeated'?next.position:this.state.position,next.position,next.mode,delta,(next.observeLeft??0)>0);
     if(this.art&&next.mode!=='defeated'){
