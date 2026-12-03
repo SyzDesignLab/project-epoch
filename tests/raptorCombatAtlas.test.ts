@@ -58,13 +58,20 @@ describe('landscape combat atlas registration',()=>{
  });
 });
 
-import {TAIL_SWEEP_KEY,TAIL_SWEEP_ANGLES,tailSweepFrame,tailMask} from '../src/game/entities/raptorTailSweep';
+import {TAIL_SWEEP_KEY,TAIL_SWEEP_ANGLES,tailSweepFrame,tailMask,tailAimRow,tailAimMirror,directedTailFrame,TAIL_CANVAS_SIZE} from '../src/game/entities/raptorTailSweep';
 import {COMBAT_PACKED_CELL} from '../src/game/entities/raptorCombatLayout';
 describe('size and tail sweep regression',()=>{
- it('keeps a stable smaller world pixel scale regardless of transparent padding and tail frame size',()=>{
-  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY)/COMBAT_PACKED_CELL).toBeCloseTo(68/192*.6);
-  expect(combatWorldSize(TAIL_SWEEP_KEY)).toBe(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY));
-  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY)).toBeLessThan(68*COMBAT_PACKED_CELL/192);
+ it('preserves calibrated pixels through different canvas padding',()=>{
+  const calibrated=160;
+  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY,calibrated)/COMBAT_PACKED_CELL).toBeCloseTo(combatWorldSize(TAIL_SWEEP_KEY,calibrated)/TAIL_CANVAS_SIZE);
+ });
+ it('selects target direction rows and mirrors the left side',()=>{
+  expect(tailAimRow({x:1,y:0})).toBe(2);
+  expect(tailAimRow({x:0,y:-1})).toBe(0);
+  expect(tailAimRow({x:0,y:1})).toBe(4);
+  expect(tailAimMirror({x:-1,y:0})).toBe(true);
+  expect(directedTailFrame({x:1,y:0},0,500)).toBe(30);
+  expect(directedTailFrame({x:0,y:1},0,500)).toBe(54);
  });
  it('coils, sweeps at simulation impact, and returns without a second impact',()=>{
   const spec=RAPTOR_STRIKES.tail;

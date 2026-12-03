@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { primitiveEnemy as def } from '../src/data/enemies';
 import { createInitialGameState } from '../src/core/model/gameState';
 import { spawnEnemy, type EnemyState } from '../src/game/systems/enemyAI';
-import { RAPTOR_STRIKES, inStrikeSector, stepEnemyStrike, beginRaptorHurt, recoilTravel, RAPTOR_HURT_MS, RAPTOR_RECOIL_DISTANCE } from '../src/game/systems/raptorCombat';
+import { RAPTOR_STRIKES, inStrikeSector, inAimedTailSector, quantizedTailAim, stepEnemyStrike, beginRaptorHurt, recoilTravel, RAPTOR_HURT_MS, RAPTOR_RECOIL_DISTANCE } from '../src/game/systems/raptorCombat';
 import { startCombat, stepCombat, canHit, type CombatState } from '../src/game/systems/combat';
 import { fixedPrimitiveMap } from '../src/game/maps/primitiveMap';
 const origin = def.spawn, front = { x: origin.x + 38, y: origin.y }, back = { x: origin.x - 38, y: origin.y }, side = { x: origin.x, y: origin.y + 38 };
@@ -131,5 +131,24 @@ describe('raptor recoil',()=>{
   expect(s.state.strike?.kind).toBe('bite');
   const blocked=stepEnemyStrike(hurt,def,front,front,0,0,active.windup,100,[{x:origin.x-30,y:origin.y,radius:12}],undefined,()=>true);
   expect(blocked.state.position.x).toBeGreaterThanOrEqual(origin.x-12);
+ });
+});
+
+
+describe('targeted tail strikes',()=>{
+ it('locks the target side for all eight directions, and rejects the opposite side',()=>{
+  for(let i=0;i<8;i++){
+   const theta=i*Math.PI/4,p={x:origin.x+38*Math.cos(theta),y:origin.y+38*Math.sin(theta)};
+   let s=step({...initial,attackStep:3},p);
+   expect(s.outcome).toBe('start-tail');
+   const aim=s.state.strike!.tailAim!;
+   expect(aim).toEqual(quantizedTailAim(origin,p));
+   expect(inAimedTailSector(origin,aim,p)).toBe(true);
+   const opposite={x:2*origin.x-p.x,y:2*origin.y-p.y};
+   expect(inAimedTailSector(origin,aim,opposite)).toBe(false);
+   for(let j=0;j<8;j++)s=step(s.state,opposite,s.windup,s.wait);
+   expect(s.outcome).toBe('miss');
+   expect(s.state.strike?.tailAim).toEqual(aim);
+  }
  });
 });

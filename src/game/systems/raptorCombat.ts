@@ -5,7 +5,7 @@ import { enemyPreparing, tickEnemy, type EnemyState } from './enemyAI';
 import { moveWithCollision } from './movement';
 
 export type RaptorAttackKind = 'bite' | 'tail';
-export interface RaptorStrike { readonly kind: RaptorAttackKind; readonly facing: WorldPoint; readonly recoveryLeft: number }
+export interface RaptorStrike { readonly kind: RaptorAttackKind; readonly facing: WorldPoint; readonly recoveryLeft: number; readonly tailAim?: WorldPoint; readonly entryFacing?: WorldPoint }
 export const RAPTOR_STRIKES = {
   bite: { range: 45, windup: 500, recovery: 300, cooldown: 1200, multiplier: 1 },
   tail: { range: 45, windup: 800, recovery: 500, cooldown: 1600, multiplier: 2 },
@@ -40,6 +40,19 @@ export function inStrikeSector(kind: RaptorAttackKind, origin: WorldPoint, facin
   if (!dir) return kind === 'bite';
   const dot = dir.x * heading.x + dir.y * heading.y;
   return kind === 'bite' ? dot >= .5 - 1e-9 : dot <= .25;
+}
+/** One committed target direction drives the directional art and the hit sector.
+ * 8 screen-space directions, with 60 degrees to either side of the aim. */
+export function quantizedTailAim(origin:WorldPoint,target:WorldPoint):WorldPoint|undefined{
+ const direction=unit(origin,target);if(!direction)return undefined;
+ const angle=Math.round(Math.atan2(direction.y,direction.x)/(Math.PI/4))*Math.PI/4;
+ return {x:Math.abs(Math.cos(angle))<1e-9?0:Math.cos(angle),y:Math.abs(Math.sin(angle))<1e-9?0:Math.sin(angle)};
+}
+export function inAimedTailSector(origin:WorldPoint,aim:WorldPoint,target:WorldPoint):boolean{
+ const d=Math.hypot(target.x-origin.x,target.y-origin.y);
+ if(!Number.isFinite(d)||d>RAPTOR_STRIKES.tail.range)return false;
+ const heading=unit({x:0,y:0},aim),dir=unit(origin,target);
+ return !!heading&&(!dir||dir.x*heading.x+dir.y*heading.y>=.5-1e-9);
 }
 type Outcome = 'start-bite' | 'start-tail' | 'hit' | 'dodge' | 'miss' | 'none';
 export interface EnemyStrikeStep { state: EnemyState; wait: number; windup: number; outcome: Outcome }
@@ -81,7 +94,7 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
         biteWait: strike.kind === 'bite' ? spec.cooldown : biteWait,
         tailWait: strike.kind === 'tail' ? spec.cooldown : tailWait };
       wait = RAPTOR_SHARED_INTERVAL;
-      const eligible = (p: WorldPoint) => inStrikeSector(strike.kind, state.position, strike.facing, p) && canHit(state.position, p, spec.range);
+      const eligible = (p: WorldPoint) => (strike.kind==='tail'&&strike.tailAim?inAimedTailSector(state.position,strike.tailAim,p):inStrikeSector(strike.kind,state.position,strike.facing,p)) && canHit(state.position,p,spec.range);
       const hit = eligible(player), protectedAtImpact = dodgeTime > 0 && before <= dodgeTime;
       return result(protectedAtImpact && (hit || eligible(dodgeOrigin)) ? 'dodge' : hit && !protectedAtImpact ? 'hit' : 'miss');
     }
@@ -100,17 +113,18 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
   if((kind==='bite'?biteWait:tailWait)>0)return result();
   if(!canHit(state.position,player,spec.range))return result();
   const direction=unit(state.position,player);
-  // Before windup, select a side-on stance for a scheduled tail if the
-  // player is in front. The committed strike never tracks the player.
-  if(!inStrikeSector(kind,state.position,attackFacing,player)&&direction){
-    if(kind==='bite')attackFacing=direction;
-    else{
-      const left={x:-direction.y,y:direction.x},right={x:direction.y,y:-direction.x};
-      attackFacing=left.x*attackFacing.x+left.y*attackFacing.y>=right.x*attackFacing.x+right.y*attackFacing.y?left:right;
-    }
+  const entryFacing=attackFacing;
+  const tailAim=kind==='tail'?quantizedTailAim(state.position,player)??{x:-attackFacing.x,y:-attackFacing.y}:undefined;
+  if(tailAim){
+    // Head away, tail toward the committed target. Do not follow a moving
+    // target after this instant; it can leave the actual sweep sector.
+    attackFacing={x:tailAim.x===0?0:-tailAim.x,y:tailAim.y===0?0:-tailAim.y};
+    if(!inAimedTailSector(state.position,tailAim,player))return result();
+  }else{
+    if(direction)attackFacing=direction;
+    if(!inStrikeSector(kind,state.position,attackFacing,player))return result();
   }
-  if(!inStrikeSector(kind,state.position,attackFacing,player))return result();
-  state={...state,facing:attackFacing,strike:{kind,facing:attackFacing,recoveryLeft:0}};
+  state={...state,facing:attackFacing,strike:{kind,facing:attackFacing,recoveryLeft:0,...(tailAim?{tailAim,entryFacing}:{})}};
   windup=spec.windup;
   return result(kind==='bite'?'start-bite':'start-tail');
 }
