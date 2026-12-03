@@ -292,8 +292,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       </div>
 
       {status === 'error' && <div className="save-actions"><p role="alert">{error}</p><button onClick={() => { if (!window.confirm('重新載入將清除本次未結算成果，確定？')) return; const fresh=startExpedition(expeditionRef.current.playerId,map,expeditionRef.current.backpackTier); expeditionRef.current=fresh;setExpedition(fresh);if(state)setSessionSlots(quickbarSlots(state)); combatRef.current=null;setCombat(null);setStatus('loading');setError('');setPoint(null);setNearbyId(null);setAttempt(value=>value+1); }}>重新載入場景</button><a className="explore-return" href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索並返回據點？'))event.preventDefault();}}>放棄本次探索</a></div>}
-      {outcome && combat && <ExpeditionPanel expedition={expedition} outcome={outcome} committed={committed} busy={save.busy} mastery={combat.mastery} initial={initialMastery} settle={()=>void settle()} />}
-      {!committed && outcome && save.error && <button type="button" disabled={save.busy} onClick={()=>void save.reload()}>重新讀取存檔（保留待結算內容）</button>}
+      {outcome && combat && <ExpeditionPanel expedition={expedition} outcome={outcome} committed={committed} busy={save.busy} mastery={combat.mastery} initial={initialMastery} settle={()=>void settle()} error={save.error} retry={()=>void save.reload()} />}
       <LootNotifications notices={notices} />
       {save.error && <p role="alert" className="save-error">{save.error}</p>}
       {save.message && <p role="status">{save.message}</p>}

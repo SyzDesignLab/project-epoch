@@ -66,13 +66,17 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
     state = { ...state, strike: remaining ? { ...strike, recoveryLeft: remaining } : null };
     return result();
   }
-  state = { ...state, strike: null };
+  // At melee distance preserve the established heading and ground position.
+  // Otherwise turning/chasing every frame makes the rear sector unreachable.
+  const close = Math.hypot(player.x-previous.position.x,player.y-previous.position.y)<=Math.max(RAPTOR_STRIKES.bite.range,RAPTOR_STRIKES.tail.range);
+  const attackFacing = close ? previous.facing ?? facing : facing;
+  state = { ...state, strike: null, facing:attackFacing, ...(close?{position:previous.position}:{}) };
   if (wait > 0) return result();
   for (const kind of ['bite', 'tail'] as const) {
     if ((kind === 'bite' ? biteWait : tailWait) > 0) continue;
     const spec = RAPTOR_STRIKES[kind];
-    if (!inStrikeSector(kind, state.position, facing, player) || !canHit(state.position, player, spec.range)) continue;
-    state = { ...state, strike: { kind, facing, recoveryLeft: 0 } };
+    if (!inStrikeSector(kind, state.position, attackFacing, player) || !canHit(state.position, player, spec.range)) continue;
+    state = { ...state, strike: { kind, facing:attackFacing, recoveryLeft: 0 } };
     windup = spec.windup;
     return result(kind === 'bite' ? 'start-bite' : 'start-tail');
   }

@@ -61,3 +61,26 @@ describe('directional raptor strikes', () => {
     }
   });
 });
+
+
+describe('playable rear attack window',()=>{
+ it('retains orientation during shared cooldown even when a circling player is outside the stop radius',()=>{
+  const rear44={x:origin.x-44,y:origin.y};
+  let s=step(initial,front,0,1200);
+  for(let i=0;i<11;i++){
+   s=step(s.state,rear44,0,1100-i*100);
+   expect(s.state.position).toEqual(origin);
+   expect(s.state.facing).toEqual(east);
+   expect(s.outcome).toBe('none');
+  }
+  s=step(s.state,rear44,0,0);
+  expect(s.outcome).toBe('start-tail');
+  expect(s.state.strike?.facing).toEqual(east);
+ });
+ it('continues chasing outside the melee radius rather than freezing',()=>{
+  const far={x:origin.x-70,y:origin.y};
+  const s=step(initial,far,0,900);
+  expect(s.state.position.x).toBeLessThan(origin.x);
+  expect(s.state.facing).toEqual({x:-1,y:0});
+ });
+});
