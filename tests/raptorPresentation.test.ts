@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {creatureHudAnchors} from '../src/game/entities/creaturePresentation';
+import {enemyFramePosition} from '../src/game/systems/hud';
 import {gaitOffsets,gaitRegionWeights,gaitPixelChanges,raptorGaitFrame,RAPTOR_GAIT} from '../src/game/entities/raptorGait';
 describe('raptor anatomical overlays and gait',()=>{
  it('centers on the body above the simulation anchor, mirrors horizontal anatomy and places the card over the head',()=>{
@@ -11,6 +12,20 @@ describe('raptor anatomical overlays and gait',()=>{
   const shifted=creatureHudAnchors({x:401,y:228},17,true);
   expect(shifted.lock.x-a.lock.x).toBeCloseTo(1);expect(shifted.card.y-a.card.y).toBeCloseTo(3);
   expect(creatureHudAnchors(p,17,false).lock).toEqual(p);
+ });
+ it('projects both anatomical anchors when a creature walks or a stationary creature is viewed by a moving camera',()=>{
+  const p={x:400,y:225},origin={x:80,y:40};
+  const project=(point:typeof p,camera:typeof origin)=>{
+   const a=creatureHudAnchors(point,17,true);
+   return [enemyFramePosition(a.lock,camera),enemyFramePosition(a.card,camera)];
+  };
+  const a=project(p,origin),b=project({x:408,y:241},origin),c=project(p,{x:88,y:56});
+  for(let i=0;i<a.length;i++){
+   expect(parseFloat(b[i]!.x)-parseFloat(a[i]!.x)).toBeCloseTo(1);
+   expect(parseFloat(b[i]!.y)-parseFloat(a[i]!.y)).toBeCloseTo(2);
+   expect(parseFloat(c[i]!.x)-parseFloat(a[i]!.x)).toBeCloseTo(-1);
+   expect(parseFloat(c[i]!.y)-parseFloat(a[i]!.y)).toBeCloseTo(-2);
+  }
  });
  it('cycles 32 poses by actual distance and retains the previous chase stride',()=>{
   expect(raptorGaitFrame(0)).toBe(0);expect(raptorGaitFrame(18)).toBe(16);
