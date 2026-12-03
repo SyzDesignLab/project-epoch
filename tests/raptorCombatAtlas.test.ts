@@ -32,3 +32,28 @@ describe('A07–A10 battle atlas state timing',()=>{
   expect(raptorCombatPose({...base,hurtLeft:120,mode:'defeated'},0,idle)).toBeUndefined();
  });
 });
+
+
+import {combatComponents,packCombatComponent,LANDSCAPE_COMBAT_ORDER} from '../src/game/entities/raptorCombatLayout';
+describe('landscape combat atlas registration',()=>{
+ it('maps actual source rows and holds the single hurt pose without inventing frames',()=>{
+  expect(LANDSCAPE_COMBAT_ORDER.slice(0,4)).toEqual([4,5,6,7]);
+  expect(LANDSCAPE_COMBAT_ORDER.slice(4,8)).toEqual([8,9,10,11]);
+  expect(LANDSCAPE_COMBAT_ORDER.slice(8,12)).toEqual([12,13,14,3]);
+  expect(LANDSCAPE_COMBAT_ORDER.slice(12)).toEqual([15,15,15,15]);
+ });
+ it('separates sixteen components even when one crosses a nominal cell boundary',()=>{
+  const w=160,h=112,d=new Uint8ClampedArray(w*h*4);
+  for(let i=0;i<16;i++)for(let y=0;y<12;y++)for(let x=0;x<20;x++){
+   const px=i%4*40+(i===0?24:7)+x,py=Math.floor(i/4)*28+5+y;
+   d[(py*w+px)*4]=137;d[(py*w+px)*4+3]=255;
+  }
+  const r=combatComponents(d,w,h);expect(r?.parts.length).toBe(16);
+  const p=r!.parts[0]!;
+  expect(p.right).toBe(43);
+  const packed=packCombatComponent(d,w,h,r!.labels,p,64);
+  expect(packed).toBeDefined();
+  expect(packed!.filter((v,i)=>i%4===3&&v===255).length).toBe(240);
+  expect(packCombatComponent(d,w,h,r!.labels,p,16)).toBeUndefined();
+ });
+});

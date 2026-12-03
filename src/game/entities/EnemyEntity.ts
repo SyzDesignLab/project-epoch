@@ -8,7 +8,7 @@ import {RAPTOR_ATLAS,hasRaptorArt,isRaptor,raptorFrame,raptorMirror,raptorPhase}
 import {creatureHudAnchors} from './creaturePresentation';
 import {RAPTOR_GAIT,raptorGaitFrame} from './raptorGait';
 import {RAPTOR_ALERT_ATLAS,hasRaptorAlert,raptorAlertFrame} from './raptorAlertAtlas';
-import {RAPTOR_COMBAT_ATLAS,hasRaptorCombat,raptorCombatPose} from './raptorCombatAtlas';
+import {RAPTOR_COMBAT_ATLAS,hasRaptorCombat,raptorCombatPose,combatTextureKey,combatWorldSize} from './raptorCombatAtlas';
 import type {WorldPoint} from '../config/dimensions';
 import { spawnEnemy, enemyPreparing, type EnemyState } from '../systems/enemyAI';
 
@@ -27,6 +27,7 @@ export class EnemyEntity {
   private readonly enhancedWalk:boolean;
   private readonly alertArt:boolean;
   private readonly combatArt:boolean;
+  private readonly combatKey:string;
   hudAnchors(){return creatureHudAnchors(this.state.position,this.definition.radius,!!this.art,this.mirrored);}
 
   constructor(scene: Phaser.Scene, private readonly definition: EnemyDefinition) {
@@ -34,6 +35,7 @@ export class EnemyEntity {
     this.phase=raptorPhase(definition.id);
     this.alertArt=hasRaptorAlert(scene);
     this.combatArt=hasRaptorCombat(scene);
+    this.combatKey=combatTextureKey(scene);
     this.enhancedWalk=scene.textures.exists(RAPTOR_GAIT.key)&&scene.textures.get(RAPTOR_GAIT.key).has(String(RAPTOR_GAIT.frames-1));
     if(isRaptor(definition.id)&&hasRaptorArt(scene))this.art=scene.add.sprite(0,definition.radius*.7,RAPTOR_ATLAS.key,0).setOrigin(RAPTOR_ATLAS.leftFootX,RAPTOR_ATLAS.footY).setDisplaySize(RAPTOR_ATLAS.worldSize,RAPTOR_ATLAS.worldSize);
     const barY=this.art?-62:-33,windupY=this.art?-73:-44;
@@ -61,12 +63,12 @@ export class EnemyEntity {
       const alertFrame=!combatPose&&this.alertArt?raptorAlertFrame(next,moving,this.visual.elapsed):undefined;
       const alert=alertFrame!==undefined;
       const enhanced=!combatPose&&!alert&&moving&&this.enhancedWalk;
-      const key=combatPose?RAPTOR_COMBAT_ATLAS.key:alert?RAPTOR_ALERT_ATLAS.key:enhanced?RAPTOR_GAIT.key:RAPTOR_ATLAS.key;
+      const key=combatPose?this.combatKey:alert?RAPTOR_ALERT_ATLAS.key:enhanced?RAPTOR_GAIT.key:RAPTOR_ATLAS.key;
       const frame=combatPose?.frame??alertFrame??(enhanced?raptorGaitFrame(this.visual.distance,this.visual.motion==='chase'):raptorFrame(this.visual,this.phase));
       const registration=combatPose?RAPTOR_COMBAT_ATLAS:alert?RAPTOR_ALERT_ATLAS:undefined;
       if(this.art.texture.key!==key){
         this.art.setTexture(key,frame);
-        const size=registration?.worldSize??RAPTOR_ATLAS.worldSize;
+        const size=combatPose?combatWorldSize(key):registration?.worldSize??RAPTOR_ATLAS.worldSize;
         this.art.setDisplaySize(size,size);
       }else if(String(this.art.frame.name)!==String(frame))this.art.setFrame(frame,false,false);
       const footX=registration?.footX??RAPTOR_ATLAS.leftFootX;

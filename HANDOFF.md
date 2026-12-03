@@ -4,9 +4,11 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-PR69已合併；main d646e217e139985a8e4231403d0de0cc3de472bb。Batch059c 分支 batch/059c-raptor-combat-art，未合併，圖集待入庫。
+PR69已合併；main d646e217e139985a8e4231403d0de0cc3de472bb。Batch059c 分支 batch/059c-raptor-combat-art，未合併，圖集已入庫、尺寸補修待驗收。
 
 ## Batch059c 最新
+Batch059c CI226尺寸補修：CI 47114971638 的424項單測通過、combat-sw.png HTTP200，瀏覽器因1536×1024非原正方形失敗。保留原上傳blob，不重新上傳、不改色、不拉伸。新增針對1536×1024的透明輪廓連通主體分割及512格一次性CanvasTexture註冊，保留原像素尺度，腳底以最低區域水平中心對齊，拒絕非16主體或裁切；正方形原格式仍支援。按本對話生成圖可見順序暫配原第二列跑、第三列嘶咬、第四列前三格與第一列末格尾擊收回、末格單一受傷姿勢；不能冒充完整四格尾擊或受傷逐幀美術。GitHub上傳PNG與本地生成PNG雜湊不同，無法直接讀取遠端二進位，實際輪廓及動作仍須CI和使用者視覺驗收。新增分割、順序單測及瀏覽器實際載入layout檢查，保留透明度與來源16格差異檢查，不跳過CI。PR70未合併，下一批059d正式結算介面須待本批驗收。
+
 Batch059c 素材入庫更名修復：使用者已上傳水彩迅猛龍十六格動作圖_sheet.png至正確PR70分支，1954030 bytes、Git blob 062b602f0f474d067fbb20801ea75de0d7698718。CI #225 / 47114310163 的66個測試檔、424項單測通過，瀏覽器因找不到combat-sw.png（404）失敗。本次在原分支以同一Git blob更名為public/assets/sprites/creatures/raptor/combat-sw.png，移除原錯名路徑，不改任何圖像位元、不覆蓋basic-sw.webp或alert-sw.png。GitHub二進位讀取介面無法讀取該PNG，尚未驗證實際尺寸、透明度、16格動作內容及錨點；原本正方形4×4、透明及像素差異驗收保持，不將更名當成動畫完成。最新CI待確認；使用者Merge，若尺寸或動作不符仍須在PR70修正，下一批059d正式結算介面不變。
 
 Batch059c 接續驗收（2026-12-03）：PR70 CI47108280173已確認npm ci、typecheck、lint、66個測試檔424項測試、build、石頭/HUD/terrain素材驗證通過；Chromium因combat-sw.png不存在（404與必要圖集斷言）失敗。依使用者先前否決不符畫風的版本，不使用該版本。從既有Library水彩迅猛龍戰鬥動畫精靈表.webp（1254×1254）整理候選替代圖：以16個獨立alpha連通主體分離，統一縮放、腳底錨點128/248、透明1024×1024 PNG，四列依A07/A08/A09/A10，逐格檢查非空、透明及各列四格像素不同、外邊界無不透明裁切。候選SHA256 7e7f99a55a97eeeb4966d075577e2d1acf63868ffae757299f6e090729ab3b59。已檢視靜態預覽；與原角色的風格/比例一致性、動態步態及更高幀數尚未經使用者確認，不宣稱正式驗收。現有圖像只在本次對話提供，無可用直接本機二進位檔至GitHub的傳送方式，尚未入庫。若使用者接受候選，新增到原分支public/assets/sprites/creatures/raptor/combat-sw.png，提交說明 Add raptor combat animation atlas，勿覆蓋基本或警戒圖集。保持必要素材CI，不合併、不開059d，先驗收原PR70。

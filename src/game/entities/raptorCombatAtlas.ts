@@ -4,24 +4,56 @@ import {enemyPreparing,type EnemyState} from '../systems/enemyAI';
 import {RAPTOR_STRIKES,RAPTOR_HURT_MS} from '../systems/raptorCombat';
 import {RAPTOR_ALERT_ATLAS,raptorAlertCellSize} from './raptorAlertAtlas';
 import type {CreatureVisualState} from './creatureMotion';
+import {COMBAT_LANDSCAPE_WIDTH,COMBAT_LANDSCAPE_HEIGHT,COMBAT_PACKED_CELL,LANDSCAPE_COMBAT_ORDER,combatComponents,packCombatComponent} from './raptorCombatLayout';
 
 export const RAPTOR_COMBAT_ATLAS={key:'raptor.combat.sw.png.v1',path:'assets/sprites/creatures/raptor/combat-sw.png',frames:16,worldSize:RAPTOR_ALERT_ATLAS.worldSize,footX:.5,footY:248/256,stepDistance:48} as const;
+const SOURCE_KEY='raptor.combat.source.png.v2';
+export function combatWorldSize(textureKey:string):number{
+ return RAPTOR_COMBAT_ATLAS.worldSize*(textureKey===RAPTOR_COMBAT_PACKED_KEY?COMBAT_PACKED_CELL/256:1);
+}
+export const RAPTOR_COMBAT_PACKED_KEY='raptor.combat.packed.png.v2';
 export type RaptorCombatMotion='run'|'bite'|'tail'|'hurt';
 export interface CombatPose {motion:RaptorCombatMotion;frame:number}
 const clamp01=(n:number)=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 export function preloadRaptorCombat(scene:Phaser.Scene){
- if(!scene.textures.exists(RAPTOR_COMBAT_ATLAS.key))scene.load.image(RAPTOR_COMBAT_ATLAS.key,assetUrl(RAPTOR_COMBAT_ATLAS));
+ if(!scene.textures.exists(SOURCE_KEY)&&!hasRaptorCombat(scene))scene.load.image(SOURCE_KEY,assetUrl(RAPTOR_COMBAT_ATLAS));
+}
+export function combatTextureKey(scene:Phaser.Scene):string{
+ return scene.textures.exists(RAPTOR_COMBAT_PACKED_KEY)?RAPTOR_COMBAT_PACKED_KEY:SOURCE_KEY;
 }
 export function prepareRaptorCombat(scene:Phaser.Scene):boolean{
- if(!scene.textures.exists(RAPTOR_COMBAT_ATLAS.key))return false;
- const texture=scene.textures.get(RAPTOR_COMBAT_ATLAS.key),source=texture.getSourceImage();
+ if(hasRaptorCombat(scene))return true;
+ if(!scene.textures.exists(SOURCE_KEY))return false;
+ const texture=scene.textures.get(SOURCE_KEY),source=texture.getSourceImage();
  const cell=raptorAlertCellSize(source.width,source.height);
- if(cell===undefined)return false;
- for(let i=0;i<RAPTOR_COMBAT_ATLAS.frames;i++)if(!texture.has(String(i)))texture.add(String(i),0,(i%4)*cell,Math.floor(i/4)*cell,cell,cell);
+ if(cell!==undefined){
+  for(let i=0;i<16;i++)if(!texture.has(String(i)))texture.add(String(i),0,(i%4)*cell,Math.floor(i/4)*cell,cell,cell);
+  scene.game.canvas.dataset.raptorCombatLayout='square-16';
+  return hasRaptorCombat(scene);
+ }
+ if(source.width!==COMBAT_LANDSCAPE_WIDTH||source.height!==COMBAT_LANDSCAPE_HEIGHT)return false;
+ const input=document.createElement('canvas');input.width=source.width;input.height=source.height;
+ const ctx=input.getContext('2d',{willReadFrequently:true});if(!ctx)return false;
+ ctx.drawImage(source as CanvasImageSource,0,0);
+ const data=ctx.getImageData(0,0,input.width,input.height).data,components=combatComponents(data,input.width,input.height);
+ if(!components)return false;
+ const size=COMBAT_PACKED_CELL,packed=scene.textures.createCanvas(RAPTOR_COMBAT_PACKED_KEY,size*4,size*4);
+ if(!packed)return false;
+ const out=packed.getContext(),frame=out.createImageData(size,size);
+ for(let i=0;i<16;i++){
+  const part=components.parts[LANDSCAPE_COMBAT_ORDER[i]!]!;
+  const pixels=packCombatComponent(data,input.width,input.height,components.labels,part);
+  if(!pixels){scene.textures.remove(RAPTOR_COMBAT_PACKED_KEY);return false;}
+  frame.data.set(pixels);out.putImageData(frame,i%4*size,Math.floor(i/4)*size);
+  if(!packed.add(String(i),0,i%4*size,Math.floor(i/4)*size,size,size)){scene.textures.remove(RAPTOR_COMBAT_PACKED_KEY);return false;}
+ }
+ packed.refresh();
+ scene.game.canvas.dataset.raptorCombatLayout='landscape-16-packed';
  return hasRaptorCombat(scene);
 }
 export function hasRaptorCombat(scene:Phaser.Scene):boolean{
- return scene.textures.exists(RAPTOR_COMBAT_ATLAS.key)&&Array.from({length:16},(_,i)=>String(i)).every(f=>scene.textures.get(RAPTOR_COMBAT_ATLAS.key).has(f));
+ const key=combatTextureKey(scene);
+ return scene.textures.exists(key)&&Array.from({length:16},(_,i)=>String(i)).every(f=>scene.textures.get(key).has(f));
 }
 /** Simulation clock is authoritative. Never apply damage from visual frame callbacks.
  * A07 0–3 cycle with ground distance; A08/09 two anticipation cells, impact,

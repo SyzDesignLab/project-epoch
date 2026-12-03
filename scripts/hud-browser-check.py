@@ -47,15 +47,16 @@ def enter(page):
     header=combat_png.read_bytes()[:33]
     assert len(header)==33 and header[:8]==b"\x89PNG\r\n\x1a\n" and header[12:16]==b"IHDR", "Invalid combat PNG"
     w,h=int.from_bytes(header[16:20],"big"),int.from_bytes(header[20:24],"big")
-    assert w==h and w>=768 and w%4==0, f"Invalid combat atlas dimensions: {w}x{h}"
+    assert (w==h and w>=768 and w%4==0) or (w,h)==(1536,1024), f"Invalid combat atlas dimensions: {w}x{h}"
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-combat-art","atlas")
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-combat-layout","landscape-16-packed" if (w,h)==(1536,1024) else "square-16")
     # Decode all 16 frames and check transparency, content, and distinct poses.
     cells=page.evaluate("""async ()=>{
         const img=new Image();img.src='assets/sprites/creatures/raptor/combat-sw.png';await img.decode();
-        const n=img.width/4,canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
+        const cw=img.width/4,ch=img.height/4,canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
         const ctx=canvas.getContext('2d',{willReadFrequently:true}),out=[];
         for(let i=0;i<16;i++){
-          ctx.clearRect(0,0,64,64);ctx.drawImage(img,(i%4)*n,Math.floor(i/4)*n,n,n,0,0,64,64);
+          ctx.clearRect(0,0,64,64);ctx.drawImage(img,(i%4)*cw,Math.floor(i/4)*ch,cw,ch,0,0,64,64);
           const d=ctx.getImageData(0,0,64,64).data;let opaque=0,clear=0,hash=2166136261;
           for(let j=0;j<d.length;j+=4){
             if(d[j+3]>32)opaque++;if(d[j+3]===0)clear++;
