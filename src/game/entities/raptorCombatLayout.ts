@@ -2,7 +2,7 @@
  * The approved square layout remains unchanged. */
 export const COMBAT_LANDSCAPE_WIDTH=1536;
 export const COMBAT_LANDSCAPE_HEIGHT=1024;
-export const COMBAT_PACKED_CELL=512;
+export const COMBAT_PACKED_CELL=640;
 // Source rows: alert, run, bite, mixed tail/hurt. Logical slots remain
 // A07–A10. The one available hurt pose is intentionally held, not fabricated.
 export const LANDSCAPE_COMBAT_ORDER=[4,5,6,7,8,9,10,11,12,13,14,3,15,15,15,15] as const;

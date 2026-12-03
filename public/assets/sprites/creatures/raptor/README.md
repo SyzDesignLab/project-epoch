@@ -10,4 +10,6 @@ Add combat-sw.png, not a replacement for basic or alert. Transparent square 4×4
 0–3 A07 angry run loop: left contact, passing, right contact, passing. 4–7 A08 bite: crouch, jaws open and neck retract, impact jaws close and neck extend, return. 8–11 A09 tail: coil, opposite twist, tail sweeps out at impact, return. 12–15 A10 hurt: recoil, peak recoil, regain balance, settle. Each action has 4 original poses, not merely rotated/scaled copies. Impact cells 6 and 10 match actual simulation impact. Real eight-direction art is not included: same left view and existing mirror only. CI requires the actual PNG and all 16 cells. Do not merge before file upload and CI pass.
 
 
-Delivered landscape compatibility (1536×1024): separate 16 alpha components, pack at fixed pixel scale and foot anchor into 512 cells; run source row 2, bite row 3, tail source 12/13/14/3, hurt source 15 held. This is provisional art mapping, not four unique hurt or verified tail poses. Original square format remains supported. No change to original PNG.
+Delivered landscape compatibility (1536×1024): separate 16 alpha components, pack at fixed pixel scale and foot anchor into 640 cells; run source row 2, bite row 3, tail source 12/13/14/3, hurt source 15 held. This is provisional art mapping, not four unique hurt or verified tail poses. Original square format remains supported. No change to original PNG.
+
+原生成圖alpha輪廓本機檢查16個主體，最長尾羽相對最低腳底中心延伸311px；因此使用640px透明格（非縮放原畫），避免512格裁切。遠端PNG雜湊不同仍須實際CI確認。
