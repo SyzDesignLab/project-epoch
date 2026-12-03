@@ -34,7 +34,8 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
     atlas=Path("dist/assets/sprites/creatures/raptor/basic-sw.webp").is_file()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-art","atlas" if atlas else "missing")
-    if not atlas: print("Raptor atlas pending binary upload; sprite visual acceptance NOT completed",flush=True)
+    if atlas: expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-walk-art","baked-32")
+    else: print("Raptor atlas pending binary upload; sprite visual acceptance NOT completed",flush=True)
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan","complete")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan-count","1")
     expect(page.locator(".eve-entry-scan")).to_have_count(0)
@@ -75,6 +76,8 @@ def check_frame_follow(page):
         requestAnimationFrame(sample);
     })""")
     assert len(samples) >= 3 and all("cqw" in value for value in samples), samples
+    offsets=wrap.evaluate("""el=>{const s=el.style;return [parseFloat(s.getPropertyValue('--enemy-frame-y'))-parseFloat(s.getPropertyValue('--enemy-card-y')),parseFloat(s.getPropertyValue('--enemy-frame-x'))-parseFloat(s.getPropertyValue('--enemy-card-x'))]}""")
+    assert offsets[0]>1 and abs(offsets[1])<.01, offsets
     print("frame-follow coordinate samples:", len(samples), flush=True)
 
 def check_camera_follow(page):
