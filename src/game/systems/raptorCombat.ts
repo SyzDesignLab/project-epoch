@@ -2,6 +2,7 @@ import type { WorldPoint, WorldBounds } from '../config/dimensions';
 import type { Obstacle } from '../config/primitiveTerrain';
 import type { EnemyDefinition } from '../../data/enemies';
 import { enemyPreparing, tickEnemy, type EnemyState } from './enemyAI';
+import { moveWithCollision } from './movement';
 
 export type RaptorAttackKind = 'bite' | 'tail';
 export interface RaptorStrike { readonly kind: RaptorAttackKind; readonly facing: WorldPoint; readonly recoveryLeft: number }
@@ -10,7 +11,9 @@ export const RAPTOR_STRIKES = {
   tail: { range: 45, windup: 800, recovery: 500, cooldown: 1600, multiplier: 2 },
 } as const;
 export const RAPTOR_SHARED_INTERVAL = 1200;
-export const RAPTOR_HURT_MS = 180;
+export const RAPTOR_HURT_MS = 420;
+export const RAPTOR_RECOIL_MS=140;
+export const RAPTOR_RECOIL_DISTANCE=12;
 export const RAPTOR_ATTACK_CYCLE=['bite','bite','bite','tail'] as const;
 export function nextRaptorAttack(step:number|undefined):RaptorAttackKind{return RAPTOR_ATTACK_CYCLE[(step??0)%4]??'bite';}
 export function raptorAttackPower(base:number,kind:RaptorAttackKind){return base*RAPTOR_STRIKES[kind].multiplier;}
@@ -18,6 +21,16 @@ const unit = (a: WorldPoint, b: WorldPoint): WorldPoint | undefined => {
   const x = b.x - a.x, y = b.y - a.y, length = Math.hypot(x, y);
   return length > .001 && Number.isFinite(length) ? { x: x / length, y: y / length } : undefined;
 };
+/** Physical recoil away from the attacker. No damage or attack-cycle change. */
+export function beginRaptorHurt(state:EnemyState,attacker:WorldPoint):EnemyState{
+ const direction=unit(attacker,state.position)??(state.facing?{x:-state.facing.x,y:-state.facing.y}:{x:0,y:1});
+ return {...state,hurtLeft:RAPTOR_HURT_MS,hurtDirection:direction};
+}
+export function recoilTravel(before:number,after:number):number{
+ const progress=(left:number)=>Math.max(0,Math.min(1,(RAPTOR_HURT_MS-left)/RAPTOR_RECOIL_MS));
+ const ease=(t:number)=>1-(1-t)*(1-t);
+ return RAPTOR_RECOIL_DISTANCE*Math.max(0,ease(progress(after))-ease(progress(before)));
+}
 /** Bite is a forward 120-degree sector. Tail covers the sides and rear. */
 export function inStrikeSector(kind: RaptorAttackKind, origin: WorldPoint, facing: WorldPoint, target: WorldPoint): boolean {
   const d = Math.hypot(target.x - origin.x, target.y - origin.y);
@@ -37,8 +50,15 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
   obstacles: readonly Obstacle[], bounds: WorldBounds | undefined, canHit: CanHit): EnemyStrikeStep {
   const biteWait = Math.max(0, (previous.biteWait ?? 0) - dt);
   const tailWait = Math.max(0, (previous.tailWait ?? 0) - dt);
-  const hurtLeft = Math.max(0, (previous.hurtLeft ?? 0) - dt);
+  const hurtBefore=previous.hurtLeft??0,hurtLeft=Math.max(0,hurtBefore-dt);
+  const reacting=hurtBefore>0&&!!previous.hurtDirection&&previous.health.current>0;
+  if(reacting){
+    const position=moveWithCollision(previous.position,previous.hurtDirection!,recoilTravel(hurtBefore,hurtLeft),obstacles,bounds);
+    previous={...previous,position};
+  }
   let state: EnemyState = { ...tickEnemy(previous, definition, player, dt, obstacles, bounds), biteWait, tailWait, hurtLeft };
+  // Preserve the committed strike, but do not chase into the recoil.
+  if(reacting&&state.mode!=='defeated')state={...state,position:previous.position};
   const toward = unit(state.position, player), motion = unit(previous.position, state.position);
   const facing = motion ?? previous.facing ?? toward ?? { x: 0, y: 1 };
   state = { ...state, facing };
@@ -69,6 +89,7 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
     state = { ...state, strike: remaining ? { ...strike, recoveryLeft: remaining } : null };
     return result();
   }
+  if(reacting){state={...state,strike:null};return result();}
   // Each raptor owns its own 3-bite/1-tail cycle. Resolved attacks,
   // including misses and dodges, advance it; never substitute a bite.
   const close=Math.hypot(player.x-previous.position.x,player.y-previous.position.y)<=RAPTOR_STRIKES.bite.range;

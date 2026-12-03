@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { primitiveEnemy as def } from '../src/data/enemies';
 import { createInitialGameState } from '../src/core/model/gameState';
 import { spawnEnemy, type EnemyState } from '../src/game/systems/enemyAI';
-import { RAPTOR_STRIKES, inStrikeSector, stepEnemyStrike } from '../src/game/systems/raptorCombat';
+import { RAPTOR_STRIKES, inStrikeSector, stepEnemyStrike, beginRaptorHurt, recoilTravel, RAPTOR_HURT_MS, RAPTOR_RECOIL_DISTANCE } from '../src/game/systems/raptorCombat';
 import { startCombat, stepCombat, canHit, type CombatState } from '../src/game/systems/combat';
 import { fixedPrimitiveMap } from '../src/game/maps/primitiveMap';
 const origin = def.spawn, front = { x: origin.x + 38, y: origin.y }, back = { x: origin.x - 38, y: origin.y }, side = { x: origin.x, y: origin.y + 38 };
@@ -109,5 +109,27 @@ describe('fixed attack cadence',()=>{
   const start=step({...initial,attackStep:3},front);
   const escaped=step(start.state,{x:100,y:300},start.windup);
   expect(escaped.state.attackStep).toBe(0);expect(escaped.windup).toBe(0);
+ });
+});
+
+
+describe('raptor recoil',()=>{
+ it('moves away from the attacker smoothly, stays within 12 units, and holds reaction for 420 ms',()=>{
+  let s=beginRaptorHurt(initial,front);
+  expect(s.hurtDirection).toEqual({x:-1,y:0});
+  expect(s.hurtLeft).toBe(420);
+  for(let i=0;i<4;i++)s=step(s,front,0,0,100).state;
+  expect(s.position.x).toBeCloseTo(origin.x-RAPTOR_RECOIL_DISTANCE);
+  expect(s.hurtLeft).toBe(20);
+  expect(recoilTravel(RAPTOR_HURT_MS,0)).toBeCloseTo(12);
+ });
+ it('does not cancel a committed attack and is blocked by an obstacle',()=>{
+  const active=step(initial);
+  const hurt=beginRaptorHurt(active.state,front);
+  const s=step(hurt,front,active.windup,0,100);
+  expect(s.windup).toBe(400);
+  expect(s.state.strike?.kind).toBe('bite');
+  const blocked=stepEnemyStrike(hurt,def,front,front,0,0,active.windup,100,[{x:origin.x-30,y:origin.y,radius:12}],undefined,()=>true);
+  expect(blocked.state.position.x).toBeGreaterThanOrEqual(origin.x-12);
  });
 });

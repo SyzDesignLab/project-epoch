@@ -9,6 +9,7 @@ import {creatureHudAnchors} from './creaturePresentation';
 import {RAPTOR_GAIT,raptorGaitFrame} from './raptorGait';
 import {RAPTOR_ALERT_ATLAS,hasRaptorAlert,raptorAlertFrame} from './raptorAlertAtlas';
 import {RAPTOR_COMBAT_ATLAS,hasRaptorCombat,raptorCombatPose,combatTextureKey,combatWorldSize} from './raptorCombatAtlas';
+import {TAIL_SWEEP_KEY,tailSweepFrame} from './raptorTailSweep';
 import type {WorldPoint} from '../config/dimensions';
 import { spawnEnemy, enemyPreparing, type EnemyState } from '../systems/enemyAI';
 
@@ -28,6 +29,7 @@ export class EnemyEntity {
   private readonly alertArt:boolean;
   private readonly combatArt:boolean;
   private readonly combatKey:string;
+  private readonly tailSweep:boolean;
   hudAnchors(){return creatureHudAnchors(this.state.position,this.definition.radius,!!this.art,this.mirrored);}
 
   constructor(scene: Phaser.Scene, private readonly definition: EnemyDefinition) {
@@ -36,6 +38,7 @@ export class EnemyEntity {
     this.alertArt=hasRaptorAlert(scene);
     this.combatArt=hasRaptorCombat(scene);
     this.combatKey=combatTextureKey(scene);
+    this.tailSweep=scene.textures.exists(TAIL_SWEEP_KEY)&&scene.textures.get(TAIL_SWEEP_KEY).has('11');
     this.enhancedWalk=scene.textures.exists(RAPTOR_GAIT.key)&&scene.textures.get(RAPTOR_GAIT.key).has(String(RAPTOR_GAIT.frames-1));
     if(isRaptor(definition.id)&&hasRaptorArt(scene))this.art=scene.add.sprite(0,definition.radius*.7,RAPTOR_ATLAS.key,0).setOrigin(RAPTOR_ATLAS.leftFootX,RAPTOR_ATLAS.footY).setDisplaySize(RAPTOR_ATLAS.worldSize,RAPTOR_ATLAS.worldSize);
     const barY=this.art?-62:-33,windupY=this.art?-73:-44;
@@ -63,8 +66,9 @@ export class EnemyEntity {
       const alertFrame=!combatPose&&this.alertArt?raptorAlertFrame(next,moving,this.visual.elapsed):undefined;
       const alert=alertFrame!==undefined;
       const enhanced=!combatPose&&!alert&&moving&&this.enhancedWalk;
-      const key=combatPose?this.combatKey:alert?RAPTOR_ALERT_ATLAS.key:enhanced?RAPTOR_GAIT.key:RAPTOR_ATLAS.key;
-      const frame=combatPose?.frame??alertFrame??(enhanced?raptorGaitFrame(this.visual.distance,this.visual.motion==='chase'):raptorFrame(this.visual,this.phase));
+      const sweeping=combatPose?.motion==='tail'&&this.tailSweep;
+      const key=sweeping?TAIL_SWEEP_KEY:combatPose?this.combatKey:alert?RAPTOR_ALERT_ATLAS.key:enhanced?RAPTOR_GAIT.key:RAPTOR_ATLAS.key;
+      const frame=sweeping?tailSweepFrame(windupLeft,next.strike?.recoveryLeft??0):combatPose?.frame??alertFrame??(enhanced?raptorGaitFrame(this.visual.distance,this.visual.motion==='chase'):raptorFrame(this.visual,this.phase));
       const registration=combatPose?RAPTOR_COMBAT_ATLAS:alert?RAPTOR_ALERT_ATLAS:undefined;
       if(this.art.texture.key!==key){
         this.art.setTexture(key,frame);
@@ -72,7 +76,7 @@ export class EnemyEntity {
         this.art.setDisplaySize(size,size);
       }else if(String(this.art.frame.name)!==String(frame))this.art.setFrame(frame,false,false);
       const footX=registration?.footX??RAPTOR_ATLAS.leftFootX;
-      if((next.hurtLeft??0)>0&&combatPose?.motion!=='hurt')this.art.setTint(0xffb9b9);else this.art.clearTint();
+      if((next.hurtLeft??0)>300&&combatPose?.motion!=='hurt')this.art.setTint(0xffb9b9);else this.art.clearTint();
       this.art.setFlipX(this.mirrored).setOrigin(this.mirrored?1-footX:footX,registration?.footY??RAPTOR_ATLAS.footY);
     }
     if (next.mode !== this.state.mode) {
