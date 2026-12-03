@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.56 — Batch 056
+Batch056（部分第一批）：main 34ff41b6ea71eea8a0773f2722f678a2a9a7fa48，PR61已合併。使用者批准EVE點擊情緒與優先順序，其他事件暫緩。新增EVE點擊狀態及共用命中橢圓，PC/觸控點中EVE時不排入普通左鍵攻擊，保留修飾鍵、其他位置及HUD原操作；同場景短時間連點1–2開心、3–4疑惑、5+專注（暫用現有眼形作不滿反應），1.8秒反應、3.5秒連點窗口，危險優先於功能掃描、互動、自然情緒、待機，移動獨立。新增通用八方向視覺狀態及實際移動距離累積、停止保留方向、方向遲滯、死亡優先的純邏輯與測試；尚未連到EnemyEntity或替換紅色占位。迅猛龍正式透明素材與逐幀動畫未製作/入庫，不可宣稱第一批完成。維持原AI、碰撞、戰鬥、掉落、重生及HUD；新測試與CI尚未執行。依使用者完整規格重排後續第一批剩餘素材/實裝、第二批警戒、第三批戰鬥、第四批生態、第五批驗收。原EVE特效及精修待後續，不擴充其他情緒事件；線上服務暫緩。僅使用者Merge。
+
 ## 0.0.55 — Batch 055
 Batch055 CI補修：手動候選#2 46949223087同head fac2d6b384e1f1606e6d32a0fb0a70fbd4405fa0的full_ci成功，55測試檔381測試通過，Chromium成功；自動CI#193 46948790112與#194 46949472422均在hud-browser-check.py:296閃避按鍵等待4000ms未解除冷卻失敗，其他步驟通過。成敗不一致，可能與慢速軟體渲染及stepCombat既有100ms步長上限有關，未重現確切根因。EVE texture refresh改用獨立實際幀時間自適應節流，正常約30Hz、慢速至少隔兩幀，入場掃描不再每幀強制上傳，只在完成強制最後姿勢；保持256解析度與每幀跟隨、狀態更新，未改戰鬥、HUD、地圖或冷卻數值。新增cadence測試。Chromium閃避恢復等待上限由4秒調整為12秒以容納模擬時鐘受慢幀影響，保留冷卻變暗、禁用、冷卻期間不得觸發、恢復可用及再次閃避等所有原驗收；失敗時輸出EVE幀時間及截圖。此變更不證明真機效能改善或根因已解決，最新CI待確認。原PR61補修，僅使用者Merge。
 Batch055 CI備援：PR61未合併，原head c5c7c1e79e3e096a7de0ffbc72aeb08234289fad 查無Actions及check runs，關閉再開啟亦未觸發，確切原因未明。原分支增加CI workflow_dispatch及workflow_call；既有預設分支已註冊的Build release candidate (no deployment) 手動入口，在選擇本批分支執行時，先以同一ref的完整CI（含DEV build、石頭雜湊、Chromium及美術驗證）作為必要前置，再建置所選候選模式。使用者於Actions→Build release candidate (no deployment)→Run workflow，Branch選batch/055-eve-layered-renderer，channel選staging，確認本批最新commit及full_ci、candidate全部成功。不得選main測舊版，不部署、不修改遊戲內容、不放寬任何測試；待合併後CI本身亦可手動執行。手動結果未必滿足PR事件的必要狀態檢查，不得繞過保護規則。尚未執行新版workflow，僅使用者Merge。

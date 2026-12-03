@@ -1,0 +1,21 @@
+import {describe,it,expect} from 'vitest';
+import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveHit} from '../src/game/eve/interaction';
+describe('EVE interaction',()=>{
+ it('reacts to repeated taps and prioritizes danger and scanning',()=>{
+  let s=initialEveInteraction();s=tapEve(s);expect(eveEmotion(s)).toEqual({functionState:'interact',expression:'happy'});
+  s=tapEve(tapEve(s));expect(eveEmotion(s).expression).toBe('confused');
+  s=tapEve(tapEve(s));expect(eveEmotion(s).expression).toBe('focus');
+  expect(eveEmotion(s,'attack','scan')).toEqual({functionState:'alert'});
+  expect(eveEmotion(s,undefined,'scan')).toEqual({functionState:'scan'});
+  for(let i=0;i<19;i++)s=tickEveInteraction(s,100);
+  expect(eveEmotion(s).functionState).toBe('none');
+  for(let i=0;i<20;i++)s=tickEveInteraction(s,100);
+  expect(tapEve(s).count).toBe(1);
+ });
+ it('uses a bounded normalized hit ellipse',()=>{
+  expect(eveHit('.5,.4,.04,.05',.5,.4)).toBe(true);
+  expect(eveHit('.5,.4,.04,.05',.6,.4)).toBe(false);
+  expect(eveHit(undefined,.5,.4)).toBe(false);
+  expect(eveHit('0,0,0,0',0,0)).toBe(false);
+ });
+});
