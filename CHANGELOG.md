@@ -359,3 +359,7 @@ Batch044：前PR49已合併，main 71cf973a080e1600e36493f5320076d58787cf5e，CI
 
 ## Batch059b CI 補修
 原CI 47101349989：npm ci、typecheck通過；lint因tests/raptorCombat.test.ts的starts與impacts使用let而未重新賦值，兩個prefer-const錯誤失敗，後續測試與建置未執行。改為const，保留原測試斷言、戰鬥規則及HUD功能，不跳過任何檢查。新CI待確認；PR69仍由使用者合併，下一批059c正式戰鬥動畫不變。
+
+
+## Batch059c 候選圖集與CI驗收
+Batch059c 接續驗收（2026-12-03）：PR70 CI47108280173已確認npm ci、typecheck、lint、66個測試檔424項測試、build、石頭/HUD/terrain素材驗證通過；Chromium因combat-sw.png不存在（404與必要圖集斷言）失敗。依使用者先前否決不符畫風的版本，不使用該版本。從既有Library水彩迅猛龍戰鬥動畫精靈表.webp（1254×1254）整理候選替代圖：以16個獨立alpha連通主體分離，統一縮放、腳底錨點128/248、透明1024×1024 PNG，四列依A07/A08/A09/A10，逐格檢查非空、透明及各列四格像素不同、外邊界無不透明裁切。候選SHA256 7e7f99a55a97eeeb4966d075577e2d1acf63868ffae757299f6e090729ab3b59。已檢視靜態預覽；與原角色的風格/比例一致性、動態步態及更高幀數尚未經使用者確認，不宣稱正式驗收。現有圖像只在本次對話提供，無可用直接本機二進位檔至GitHub的傳送方式，尚未入庫。若使用者接受候選，新增到原分支public/assets/sprites/creatures/raptor/combat-sw.png，提交說明 Add raptor combat animation atlas，勿覆蓋基本或警戒圖集。保持必要素材CI，不合併、不開059d，先驗收原PR70。
