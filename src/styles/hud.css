@@ -148,7 +148,7 @@
 
 /* Phaser supplies both positions in the same frame; no delayed CSS interpolation. */
 .world-viewport-overlays>.hud-creature-world{
- transform:translate(var(--enemy-frame-x,0cqw),var(--enemy-frame-y,0cqw)) translate(-50%,-100%);
+ transform:translate(var(--enemy-card-x,0cqw),var(--enemy-card-y,0cqw)) translate(-50%,-100%);
  transition:none;
 }
 .world-lock-creature{left:0;top:0;transform:translate(var(--enemy-frame-x,0cqw),var(--enemy-frame-y,0cqw)) translate(-50%,-50%);transition:none}

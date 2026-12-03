@@ -4,9 +4,14 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–056及PR #62已合併；main f35a6b9616d5e3c4798db240f3edd912aedc2137。Batch057分支 batch/057-raptor-basic-art-eve-feedback（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–057及PR #63已合併；main dc26203add850afaec628230a8510d293b385b8f。Batch057b分支 batch/057b-raptor-walk-anchor-polish（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 057 迅猛龍逐幀播放與EVE明顯回饋（最新，素材已入庫，待驗收）
+## Batch 057b 迅猛龍鎖定錨點與步態補修（最新，待驗收）
+Batch057b（第一階段補修，非警戒新批）：PR63已合併，main dc26203add850afaec628230a8510d293b385b8f。使用者實機回報生物鎖定框偏到腳下、走路卡且只有後腿顯著活動。檢查原圖集後新增固定解剖錨點：鎖框置於頭頸/軀幹中心，與腳底、透明留白及尾羽分離；鏡像同步x偏移，頭頂資訊框獨立錨點，scene以同幀實際選中population entity發布，未改HUD顏色/戰鬥/碰撞。保留既有8張手繪腿部姿勢，預載後單次烘焙32格共用行走貼圖，以區域加權的頭頸、胸腹、前肢、尾羽各自局部變形和預乘alpha雙線性取樣，腳底區域固定；普通步態週期36世界單位（原48），追擊暫維持48，與實際距離同步，未修改移動速度。每幀僅選貼圖格，不重建圖片。這是既有原畫的局部動作增強，不是32張新手繪原畫；8張腿部關鍵姿勢的切換仍可能可見，品質需真機驗收。原圖檔保留，無需重新上傳。新增錨點/週期單測與Chromium貼圖載入/錨點檢查；本次尚未取得CI及實際畫面驗證。完整八方向及警戒動畫未開始，使用者驗收後再接續，僅使用者Merge。
+
+Batch057b CI補修：CI #205（47057275227）套件安裝成功，typecheck在raptorGait.ts:64 TS2345失敗，Phaser 3.90 addSpriteSheet不接受HTMLCanvasElement；改用既有EVE已採用的createCanvas建立CanvasTexture，複製已烘焙圖集，逐格註冊32個命名frame，單次refresh上傳，驗證全32格存在。未修改原美術、步態、HUD定位或戰鬥數值，未放寬測試。原CI未執行lint/單測/build/Chromium，最新CI與實機效果待驗證；原PR64補修，僅使用者Merge。
+
+## Batch 057 迅猛龍逐幀播放與EVE明顯回饋（已合併）
 Batch057：PR62已合併，main f35a6b9616d5e3c4798db240f3edd912aedc2137，CI199/200與Pages59成功。使用者實機點EVE感覺沒反應；原因未能遠端重現，原CI只驗證事件/表情狀態，且危險會優先遮蓋開心。保留機身/優先順序/原命中，反應由1.8延長至2.6秒、機身上方短暫♥/?/…（危險時!）及立即強制下一次繪製、淡出、scene清理；新增回歸驗證，不擴充其他情緒事件。迅猛龍：已實際生成16格日式水彩繪本普通狀態逐幀圖，整理768×768透明WebP、192格、同一縮放及y186腳底錨點，另有高解析母圖；生成結果須使用者美術驗收，非完全像素相同。素材已由使用者新增於public/assets/sprites/creatures/raptor/basic-sw.webp，檔案雜湊已確認；實際遊戲載入尚待驗證。圖集Git blob SHA應為23739be5b9652775c9dfd9fd5db33855123ef38a。新增共用sprite sheet預載與EnemyEntity接線，左三分之四及鏡像兩組視角（八向判定保留，N/S獨立素材未完成），實際位移距離同步8格行走（追擊暫用相同步態）、4格待機/眨眼、4格觀察；每3–5次巡邏到點暫停1.2秒觀察，發現玩家立即打斷、保留原速度/攻擊/碰撞/掉落/重生及HUD，待機相位分散。貼圖缺失保留舊紅色占位且dataset明確missing；實際有圖才隱藏占位並以固定腳底錨點顯示，內部血條抬高避免遮住角色。尚未實測遊戲素材載入、畫面和八向完整美術；第一階段仍未完成，不跳至警戒。原PR62補修已驗證，新PR測試待確認，僅使用者Merge。
 
 Batch057 素材入庫與CI補修：使用者於同一PR63分支提交bb82bbf2665de03d300cd14e8b6a7ebb4e22ca45（Add files via upload，提交說明有效，無需改寫歷史），實際新增public/assets/sprites/creatures/raptor/basic-sw.webp，186554 bytes，Git blob 23739be5b9652775c9dfd9fd5db33855123ef38a與原定圖集一致。CI #202（47040431699）在raptorAtlas.ts:11 TS2345失敗，Phaser Texture.has需要字串frame名稱；改用'15'，不改素材或動畫規則、不放寬測試。最新CI、瀏覽器載入及真機視覺待驗證，尚未Merge。

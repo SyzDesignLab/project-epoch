@@ -1,3 +1,4 @@
+import type {CreatureHudAnchors} from '../entities/creaturePresentation';
 import type { PrimitiveMap } from '../maps/primitiveMap';
 import type { WorldPoint } from '../config/dimensions';
 import type { Direction } from '../systems/movement';
@@ -14,7 +15,7 @@ export interface SceneBridge {
   readonly readActions: () => ReadonlySet<CombatAction>;
   readonly onCombat: (state: CombatState) => void;
   /** Render-only position channel; must not trigger a React tree update. */
-  readonly onFrame?: (state: CombatState, cameraOrigin: WorldPoint) => void;
+  readonly onFrame?: (state: CombatState, cameraOrigin: WorldPoint, enemyAnchors?:CreatureHudAnchors) => void;
   readonly playerName: string;
   readonly onEnemyMode: (mode: EnemyMode) => void;
   readonly onReady: () => void;

@@ -12,6 +12,8 @@ import { PlayerEntity } from '../entities/PlayerEntity';
 import { enemyOverlayVisible } from '../systems/hud';
 import { nearestResource } from '../systems/gathering';
 import { startCombat, stepCombat, dodgeReady, type CombatState } from '../systems/combat';
+import {bakeRaptorGait} from '../entities/raptorGait';
+import {creatureHudAnchors} from '../entities/creaturePresentation';
 import {preloadRaptorArt,hasRaptorArt} from '../entities/raptorAtlas';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import type { EnemyMode } from '../systems/enemyAI';
@@ -48,6 +50,12 @@ export class PrimitivePreviewScene extends Phaser.Scene {
   private circularTerrain?:ReturnType<typeof createCircularTerrain>;
   private cameraOrigin:WorldPoint={x:0,y:0};
   private syncCamera(){this.cameras.main.centerOn(this.cameraOrigin.x+VIEW_WIDTH/2,this.cameraOrigin.y+VIEW_HEIGHT/2);}
+  private targetAnchors(){
+    if(!this.combat)return undefined;
+    const index=this.combat.population?.findIndex(entry=>entry.state===this.combat?.enemy)??-1;
+    const entity=this.enemy??this.enemies[index<0?0:index];
+    return entity?.hudAnchors()??creatureHudAnchors(this.combat.enemy.position,this.bridge.map.enemy.radius,false);
+  }
   private previousNear: string | null = null;
   private previousGathered?: readonly string[];
 
@@ -98,6 +106,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.previousGathered = undefined;
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
+    const gait=bakeRaptorGait(this);
+    this.game.canvas.dataset.raptorWalkArt=gait?'baked-32':'original';
     if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));
     else this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
@@ -107,7 +117,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
     this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));
-    this.bridge.onFrame?.(this.combat,this.cameraOrigin);
+    this.bridge.onFrame?.(this.combat,this.cameraOrigin,this.targetAnchors());
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
@@ -151,7 +161,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.eve?.publishHitArea(this.cameraOrigin);
     this.circularTerrain?.update(this.cameraOrigin);
     this.vegetation?.update(position,before.position,this.cameraOrigin,delta);
-    this.bridge.onFrame?.(this.combat,this.cameraOrigin);
+    this.bridge.onFrame?.(this.combat,this.cameraOrigin,this.targetAnchors());
     if (dodgeReady(before)!==dodgeReady(this.combat) || before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.killCount!==this.combat.killCount || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();

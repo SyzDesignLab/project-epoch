@@ -8,6 +8,7 @@ import { directionFromKey, type Direction } from '../../../game/systems/movement
 import { combinedDirections } from '../../../game/systems/joystick';
 import { heldQuickbarItem, quickbarIndexFromKey, stepQuickbar, quickbarSlots, autoFillQuickbar, setSessionQuickbarSlot } from '../../../core/hud/preferences';
 import { cameraTarget } from '../../../game/systems/camera';
+import {creatureHudAnchors} from '../../../game/entities/creaturePresentation';
 import { enemyFramePosition } from '../../../game/systems/hud';
 import { nearestResource } from '../../../game/systems/gathering';
 import { newMapSeed } from '../../../game/maps/primitiveMap';
@@ -138,16 +139,20 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
         readPaused: () => outcomeRef.current !== null || modalRef.current !== null || landscape.blockedRef.current,
         readCharacter: () => { if (!characterRef.current) throw new Error('角色尚未載入'); return characterRef.current; },
         readActions: () => { const next = new Set(actionQueue.current); actionQueue.current.clear(); return next; },
-        onFrame: (next,origin) => {
+        onFrame: (next,origin,enemyAnchors) => {
           if(!active||outcomeRef.current)return;
           const element=wheelArea.current;
           if(!element)return;
           cameraOrigin.current=origin;
-          const anchor=enemyFramePosition(next.enemy.position,origin);
+          const anatomy=enemyAnchors??creatureHudAnchors(next.enemy.position,map.enemy.radius,false);
+          const anchor=enemyFramePosition(anatomy.lock,origin);
+          const card=enemyFramePosition(anatomy.card,origin);
           const player=enemyFramePosition(next.position,origin);
           const camera=enemyFramePosition(origin);
           element.style.setProperty('--enemy-frame-x',anchor.x);
           element.style.setProperty('--enemy-frame-y',anchor.y);
+          element.style.setProperty('--enemy-card-x',card.x);
+          element.style.setProperty('--enemy-card-y',card.y);
           element.style.setProperty('--player-frame-x',player.x);
           element.style.setProperty('--player-frame-y',player.y);
           element.style.setProperty('--camera-x',camera.x);
