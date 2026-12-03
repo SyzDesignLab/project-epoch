@@ -107,7 +107,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
     const gait=bakeRaptorGait(this);
-    this.game.canvas.dataset.raptorWalkArt=gait?'baked-32':'original';
+    this.game.canvas.dataset.raptorWalkArt=gait?'full-body-32':'original';
     if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));
     else this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);

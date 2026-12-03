@@ -34,7 +34,12 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
     atlas=Path("dist/assets/sprites/creatures/raptor/basic-sw.webp").is_file()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-art","atlas" if atlas else "missing")
-    if atlas: expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-walk-art","baked-32")
+    if atlas:
+        gait_canvas=page.locator(".phaser-host canvas")
+        expect(gait_canvas).to_have_attribute("data-raptor-walk-art","full-body-32")
+        motion=gait_canvas.evaluate("el=>JSON.parse(el.dataset.raptorGaitMotion || '{}')")
+        assert all(motion.get(k,0)>60 for k in ("head","nearFore","farFore","tail")), motion
+        print("raptor actual regional pixel changes:",motion,flush=True)
     else: print("Raptor atlas pending binary upload; sprite visual acceptance NOT completed",flush=True)
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan","complete")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan-count","1")
@@ -65,20 +70,46 @@ def enter(page):
 
 def check_frame_follow(page):
     wrap = page.locator(".explore-map-wrap")
-    # The frame channel runs even when the creature is outside the visible lock radius.
-    # Check continuous movement without assuming a particular random map seed.
-    samples = wrap.evaluate("""el => new Promise(resolve => {
-        const values = new Set(); const start = performance.now();
-        function sample(t) {
-          values.add(el.style.getPropertyValue('--enemy-frame-x') + '/' + el.style.getPropertyValue('--enemy-frame-y'));
-          if(t-start < 600) requestAnimationFrame(sample); else resolve([...values]);
-        }
-        requestAnimationFrame(sample);
-    })""")
-    assert len(samples) >= 3 and all("cqw" in value for value in samples), samples
-    offsets=wrap.evaluate("""el=>{const s=el.style;return [parseFloat(s.getPropertyValue('--enemy-frame-y'))-parseFloat(s.getPropertyValue('--enemy-card-y')),parseFloat(s.getPropertyValue('--enemy-frame-x'))-parseFloat(s.getPropertyValue('--enemy-card-x'))]}""")
-    assert offsets[0]>1 and abs(offsets[1])<.01, offsets
-    print("frame-follow coordinate samples:", len(samples), flush=True)
+    # Natural patrol can legitimately stop to observe or reach a chase stop range.
+    # Test passive movement first; if stationary, actively move the camera using
+    # the real player controls, without changing the simulation or enemy AI.
+    def collect(ms, require_camera=False):
+        return wrap.evaluate("""(el, opts) => new Promise(resolve => {
+            const values = new Map(), cameras = new Set();
+            const start = performance.now();
+            const get = name => el.style.getPropertyValue(name);
+            function sample(t) {
+                const lock = [get('--enemy-frame-x'),get('--enemy-frame-y')];
+                const card = [get('--enemy-card-x'),get('--enemy-card-y')];
+                const camera = [get('--camera-x'),get('--camera-y')];
+                if ([...lock,...card,...camera].every(v => v.endsWith('cqw') && Number.isFinite(parseFloat(v)))) {
+                    values.set(lock.join('/'), {lock,card,camera});
+                    cameras.add(camera.join('/'));
+                }
+                const enough = values.size >= 3 && (!opts.requireCamera || cameras.size >= 3);
+                if (enough || t-start >= opts.ms) resolve({samples:[...values.values()],cameras:cameras.size});
+                else requestAnimationFrame(sample);
+            }
+            requestAnimationFrame(sample);
+        })""", {"ms":ms,"requireCamera":require_camera})
+    result=collect(600)
+    if len(result["samples"])<3:
+        page.locator(".phaser-frame").focus()
+        page.keyboard.down("d")
+        try:
+            result=collect(12000,True)
+        finally:
+            page.keyboard.up("d")
+        assert result["cameras"]>=3, result
+    samples=result["samples"]
+    assert len(samples)>=3, result
+    for sample in samples:
+        lock,card=sample["lock"],sample["card"]
+        assert all(v.endswith("cqw") for v in lock+card),sample
+        dx=float(lock[0][:-3])-float(card[0][:-3])
+        dy=float(lock[1][:-3])-float(card[1][:-3])
+        assert dy>1 and abs(dx)<.01, sample
+    print("frame-follow coordinate samples:",len(samples),"camera samples:",result["cameras"],flush=True)
 
 def check_camera_follow(page):
     wrap = page.locator(".explore-map-wrap")
