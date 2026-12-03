@@ -241,6 +241,42 @@ def check_avatar(page):
 def pulse(page, selector):
     return int(page.locator(selector).get_attribute("data-pulse") or "0")
 
+def check_eve_tap(page, touch=False):
+    canvas=page.locator(".phaser-host canvas")
+    expect(canvas).to_have_attribute("data-eve-hit-area", re.compile(r"^[^,]+,[^,]+,[^,]+,[^,]+$"))
+    canvas.scroll_into_view_if_needed()
+    before={s:pulse(page,s) for s in (".hud-attack",".hud-dodge",".hud-interact")}
+    count=int(canvas.get_attribute("data-eve-tap-count") or "0")
+    point=canvas.evaluate("""el=>{
+        const [cx,cy]=el.dataset.eveHitArea.split(',').map(Number);
+        const r=el.getBoundingClientRect();
+        const x=r.left+cx*r.width,y=r.top+cy*r.height;
+        return {x,y,visible:document.elementFromPoint(x,y)===el};
+    }""")
+    assert point["visible"], point
+    if touch: page.touchscreen.tap(point["x"],point["y"])
+    else: page.mouse.click(point["x"],point["y"])
+    expect(canvas).to_have_attribute("data-eve-tap-count",str(count+1))
+    for selector,value in before.items():
+        assert pulse(page,selector)==value, f"EVE tap incorrectly triggered {selector}"
+    # A nearby enemy may take priority over the tap emotion; both are valid.
+    expect(canvas).to_have_attribute("data-eve-function",re.compile("^(interact|alert)$"),timeout=5000)
+
+def clear_attack_point(canvas):
+    # A random map and a recent dodge change EVE's location. Test a genuine
+    # unobstructed canvas click outside her body, not a hard-coded EVE overlap.
+    point=canvas.evaluate("""el=>{
+        const [cx,cy,rx,ry]=el.dataset.eveHitArea.split(',').map(Number);
+        const r=el.getBoundingClientRect();
+        for(const [nx,ny] of [[.65,.44],[.35,.44],[.62,.58],[.38,.58],[.5,.65]]){
+          const x=r.left+nx*r.width,y=r.top+ny*r.height;
+          if(((nx-cx)/rx)**2+((ny-cy)/ry)**2>16 && document.elementFromPoint(x,y)===el)return {x,y};
+        }
+        return null;
+    }""")
+    assert point, "no unobstructed attack point outside EVE"
+    return point["x"],point["y"]
+
 def check_action(page, selector, action):
     selectors = (".hud-attack", ".hud-dodge", ".hud-interact")
     before = {s: pulse(page, s) for s in selectors}
@@ -258,6 +294,7 @@ try:
         page = browser.new_page(viewport={"width": 1366, "height": 900})
         enter(page)
         check_avatar(page)
+        check_eve_tap(page)
         check_frame_follow(page)
         check_control_layout(page)
         check_camera_follow(page)
@@ -292,7 +329,10 @@ try:
         before_dodge=pulse(page,".hud-dodge")
         page.keyboard.press("Control")
         assert pulse(page,".hud-dodge")==before_dodge
-        check_action(page, ".hud-attack", lambda: page.mouse.click(x,y))
+        attack_x,attack_y=clear_attack_point(canvas)
+        before_eve=canvas.get_attribute("data-eve-tap-count")
+        check_action(page, ".hud-attack", lambda: page.mouse.click(attack_x,attack_y))
+        assert canvas.get_attribute("data-eve-tap-count")==before_eve
         # Combat uses bounded simulation steps, not wall-clock time. Software-rendered
         # Chromium can run substantially slower under concurrent CI load. Keep the
         # real disabled/enabled and input assertions; allow the simulated time to advance.
@@ -323,6 +363,7 @@ try:
         mobile = browser.new_page(viewport={"width": 932, "height": 430}, is_mobile=True, has_touch=True, device_scale_factor=1)
         enter(mobile)
         check_avatar(mobile)
+        check_eve_tap(mobile,True)
         check_control_layout(mobile)
         mobile.locator(".hud-slot").nth(4).tap()
         check_slot(mobile, 4)

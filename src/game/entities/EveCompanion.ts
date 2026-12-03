@@ -1,7 +1,8 @@
 import type Phaser from 'phaser';
 import type {WorldPoint,WorldBounds} from '../config/dimensions';
 import {EVE_DEFAULT_SKIN,initialEvePose,stepEve,type EvePose} from '../systems/eve';
-import {advanceEveAnimation,initialEveAnimation,type EveInput,type EveAnimation} from '../eve/animation';
+import {advanceEveAnimation,initialEveAnimation,eveBodyLift,type EveInput,type EveAnimation} from '../eve/animation';
+import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveBodyHitArea} from '../eve/interaction';
 import {EVE_WHITE} from '../eve/skin';
 import {EveRenderer} from '../eve/renderer';
 import {initialEveRenderCadence,stepEveRenderCadence} from '../eve/renderCadence';
@@ -20,6 +21,16 @@ export class EveCompanion{
  private lastFacing:WorldPoint;
  private turnLeft=0;
  private idleSeconds=0;
+ private interaction=initialEveInteraction();
+ private renderedLift=0;
+ private tapCount=0;
+ tap(){
+  this.interaction=tapEve(this.interaction);this.idleSeconds=0;
+  this.canvas.dataset.eveTapCount=String(++this.tapCount);
+ }
+ publishHitArea(origin:WorldPoint){
+  this.canvas.dataset.eveHitArea=eveBodyHitArea(this.art,origin,this.renderedLift);
+ }
  constructor(scene:Phaser.Scene,player:WorldPoint,facing:WorldPoint,private readonly bounds?:WorldBounds){
   this.canvas=scene.game.canvas;this.lastPlayer=player;this.lastFacing=facing;this.pose=initialEvePose(player,facing,bounds);
   const key='eve-layered-render-'+scene.sys.settings.key;
@@ -28,7 +39,7 @@ export class EveCompanion{
   if(!texture)throw Error('Cannot create EVE render texture');
   this.texture=texture;
   this.art=scene.add.image(0,0,key).setOrigin(.5,EVE_WHITE.groundAnchor).setDisplaySize(EVE_WHITE.worldSize,EVE_WHITE.worldSize).setDepth(8);
-  this.canvas.dataset.eveSkin=EVE_DEFAULT_SKIN;this.canvas.dataset.eveArt='layered';
+  this.canvas.dataset.eveTapCount='0';this.canvas.dataset.eveSkin=EVE_DEFAULT_SKIN;this.canvas.dataset.eveArt='layered';
   this.place(player,0);
   this.draw();
   scene.events.once('shutdown',()=>{this.art.destroy();if(scene.textures.exists(key))scene.textures.remove(key);});
@@ -42,7 +53,9 @@ export class EveCompanion{
   this.lastFacing=facing;
   this.turnLeft=Math.max(0,this.turnLeft-Math.max(0,Math.min(delta,100)));
   const direction=Math.abs(dx)>.02?Math.sign(dx):facing.x;
-  const input:EveInput={motion:boost?'boost':this.turnLeft>0?'turn':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',functionState:danger?'alert':'none',direction,speed,danger};
+  this.interaction=tickEveInteraction(this.interaction,delta);
+  const emotion=eveEmotion(this.interaction,danger);
+  const input:EveInput={motion:boost?'boost':this.turnLeft>0?'turn':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',...emotion,direction,speed,danger};
   this.animation=advanceEveAnimation(this.animation,input,delta);
   this.place(player,0);this.tickDraw();
  }
@@ -64,9 +77,11 @@ export class EveCompanion{
  }
  private draw(){
   this.renderer.draw(this.texture.getContext(),this.animation);
+  this.renderedLift=eveBodyLift(this.animation);
   this.texture.refresh();
   this.canvas.dataset.eveDrawCount=String(++this.drawCount);
   this.canvas.dataset.eveFrameAverage=String(Math.round(this.cadence.frameAverage));
+  this.canvas.dataset.eveExpression=this.animation.expression;
   this.canvas.dataset.eveMotion=this.animation.motion;
   this.canvas.dataset.eveFunction=this.animation.functionState;
  }

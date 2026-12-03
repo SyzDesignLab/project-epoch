@@ -109,6 +109,10 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.bridge.onCombat(this.combat);
     this.enemyMode = 'patrol';
     this.bridge.onEnemyMode('patrol');
+    const canvas=this.game.canvas;
+    const touchEve=()=>{if(this.ready&&!this.bridge.readPaused()&&this.combat&&this.combat.health.current>0)this.eve?.tap();};
+    canvas.addEventListener('epoch-eve-tap',touchEve);
+    this.events.once('shutdown',()=>{canvas.removeEventListener('epoch-eve-tap',touchEve);delete canvas.dataset.eveHitArea;delete canvas.dataset.eveTapCount;});
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       const world=this.cameras.main.getWorldPoint(pointer.x,pointer.y);
       const point = toWorldPoint(world.x,world.y,this.bridge.map.bounds);
@@ -126,7 +130,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
       const progress=eveScanProgress(this.scanElapsed,duration);
       this.eve?.scan(this.combat.position,this.combat.facing,progress,delta);
       if(progress===1||this.scanElapsed-this.lastScanReport>=80){this.lastScanReport=this.scanElapsed;this.bridge.onEveScan?.(progress);}
-      if(progress===1){this.game.canvas.dataset.eveScan='complete';this.ready=true;this.bridge.onReady();}
+      if(progress===1){this.game.canvas.dataset.eveScan='complete';this.eve?.publishHitArea(this.cameraOrigin);this.ready=true;this.bridge.onReady();}
       return;
     }
     if (!this.player || !this.combat || this.bridge.readPaused()) return;
@@ -142,6 +146,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setDepth(target<1?6:1);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
+    this.eve?.publishHitArea(this.cameraOrigin);
     this.circularTerrain?.update(this.cameraOrigin);
     this.vegetation?.update(position,before.position,this.cameraOrigin,delta);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);

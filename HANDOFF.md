@@ -4,9 +4,16 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–054及PR #60已合併；main b8748756baf404dbdffd7953585434753f8ef9aa。Batch055分支 batch/055-eve-layered-renderer（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–055及PR #61已合併；main 34ff41b6ea71eea8a0773f2722f678a2a9a7fa48。Batch056分支 batch/056-eve-interaction-raptor-foundation（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 055 EVE分層渲染與動畫測試室（最新）
+## Batch 056 EVE點擊與迅猛龍第一批基礎（最新，未完成美術）
+Batch056（部分第一批）：main 34ff41b6ea71eea8a0773f2722f678a2a9a7fa48，PR61已合併。使用者批准EVE點擊情緒與優先順序，其他事件暫緩。新增EVE點擊狀態及共用命中橢圓，PC/觸控點中EVE時不排入普通左鍵攻擊，保留修飾鍵、其他位置及HUD原操作；同場景短時間連點1–2開心、3–4疑惑、5+專注（暫用現有眼形作不滿反應），1.8秒反應、3.5秒連點窗口，危險優先於功能掃描、互動、自然情緒、待機，移動獨立。新增通用八方向視覺狀態及實際移動距離累積、停止保留方向、方向遲滯、死亡優先的純邏輯與測試；尚未連到EnemyEntity或替換紅色占位。迅猛龍正式透明素材與逐幀動畫未製作/入庫，不可宣稱第一批完成。維持原AI、碰撞、戰鬥、掉落、重生及HUD；新測試與CI尚未執行。依使用者完整規格重排後續第一批剩餘素材/實裝、第二批警戒、第三批戰鬥、第四批生態、第五批驗收。原EVE特效及精修待後續，不擴充其他情緒事件；線上服務暫緩。僅使用者Merge。
+
+Batch056 CI補修：CI #197（47033117543）套件安裝成功，typecheck於src/game/eve/interaction.ts:19因noUncheckedIndexedAccess觸發6處TS18048，後續lint/單元測試/build/Chromium均未執行。eveHit新增四欄非空檢查、明確undefined守衛，保留有限值及正半徑驗證；新增缺欄、多欄、空欄、NaN、Infinity、負半徑及非有限點擊座標回歸測試。不更改有效點擊範圍、情緒規則、戰鬥或美術，不放寬CI。最新CI尚未驗證；原PR62補修，僅使用者Merge。
+
+Batch056 CI #198（47034082139）型別、lint、單元、build、素材驗證全成功；Chromium在腳本295行固定畫面(.48,.4)的左鍵攻擊pulse未增加。固定座標可能命中EVE（缺少當時命中診斷，尚未證實），補修將點擊區限縮到可見陶瓷機身，使用共用渲染lift、實際最後繪製高度、世界相機origin投影，排除環、陰影及粒子；入場完成即發布座標，保留正常座標檢視、滑鼠焦點及Ctrl組合，阻止結算/旋轉暫停時互動。新增實際EVE tap計數及桌面/手機真實點擊回歸：點EVE只觸發情緒不觸發戰鬥，危險可優先；舊左鍵攻擊驗收改選真正未被HUD或EVE覆蓋的畫面座標，仍驗證pulse且無EVE tap，不取消任何攻擊驗收。新增投影單測。未改美術、戰鬥數值或CI等待上限。最新CI及實機尚未驗證，僅使用者Merge。
+
+## Batch 055 EVE分層渲染與動畫測試室（已合併）
 Batch055：PR60已合併，main b8748756baf404dbdffd7953585434753f8ef9aa。使用者要求重做EVE，拒絕96×65裁切貼圖及過度簡化線圈，依EVE白色設定與月季花水彩繪本參考建立程式分層美術。探索不再載入舊WebP（保留檔案作歷史參考），以256×256 CanvasTexture、共用EveRenderer及手工Path2D曲線/陶瓷色塊/接縫/乾刷顆粒/前後機械環遮擋替代；靜態機身依視角與圖層快取、動態眼睛與環獨立繪製。程式繪本風原型尚非人工高品質插畫，需實際驗收，可替換為分層美術；四視角目前為同一機殼加不同面板透視的近似圖，並非獨立精修三視圖。13層集中定義，trail預留未啟用；動畫狀態分離移動/功能/表情、時間平滑插值、眨眼及休眠、環慣性、光色與環展開。探索接入閒置/移動/閃避加速/轉向/休眠（安全且靜止18秒暫定）及既有入場scan與追擊attack色警戒；保留原跟隨/地圖掃描機制與2.2秒/低動態300ms/略過，取消舊世界巨型掃描線圈及舊拖尾，真實地圖揭露仍在原入場面板，新的細緻世界掃描波及軌跡拖尾下批實作。notice/analyze/interact、全部9種電子眼、5種基礎與6種功能狀態在共享預覽可選，非所有狀態已接入遊戲事件。機身直徑約19世界單位，對現有玩家34直徑約56%，參數集中，前後環較寬；畫布更新約30Hz、掃描沿原scene循環，場景shutdown移除texture。DEV設定頁新增EVE測試室#/eve-lab，正式版不開放路由，預覽與實機共用renderer/animation、四視角/背景/縮放/尺寸/暫停/圖層/高度環速光強粒子品質/透明PNG匯出，拖尾開關暫禁用，後續實際移速控制、SVG輸出（Canvas非SVG）及特效獨立測試尚未完成。新增狀態單元與桌面/手機瀏覽器預覽回歸測試；本批尚未實際執行完整CI、實機視覺與效能驗收。不修改HUD、物品、戰鬥、地圖生成、採集、掃描規則或數值，不製作其他皮膚、不啟用帳號/交易/付費。僅使用者Merge。
 
 Batch055 CI備援：PR61未合併，原head c5c7c1e79e3e096a7de0ffbc72aeb08234289fad 查無Actions及check runs，關閉再開啟亦未觸發，確切原因未明。原分支增加CI workflow_dispatch及workflow_call；既有預設分支已註冊的Build release candidate (no deployment) 手動入口，在選擇本批分支執行時，先以同一ref的完整CI（含DEV build、石頭雜湊、Chromium及美術驗證）作為必要前置，再建置所選候選模式。使用者於Actions→Build release candidate (no deployment)→Run workflow，Branch選batch/055-eve-layered-renderer，channel選staging，確認本批最新commit及full_ci、candidate全部成功。不得選main測舊版，不部署、不修改遊戲內容、不放寬任何測試；待合併後CI本身亦可手動執行。手動結果未必滿足PR事件的必要狀態檢查，不得繞過保護規則。尚未執行新版workflow，僅使用者Merge。
