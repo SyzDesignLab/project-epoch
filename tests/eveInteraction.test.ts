@@ -17,5 +17,7 @@ describe('EVE interaction',()=>{
   expect(eveHit('.5,.4,.04,.05',.6,.4)).toBe(false);
   expect(eveHit(undefined,.5,.4)).toBe(false);
   expect(eveHit('0,0,0,0',0,0)).toBe(false);
+  for(const malformed of ['.5,.4,.04','.5,.4,.04,.05,1',',.4,.04,.05','NaN,.4,.04,.05','.5,.4,-.04,.05','.5,.4,Infinity,.05'])expect(eveHit(malformed,.5,.4)).toBe(false);
+  expect(eveHit('.5,.4,.04,.05',NaN,.4)).toBe(false);
  });
 });

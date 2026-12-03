@@ -15,6 +15,9 @@ export function eveEmotion(s:EveInteraction,danger?:'alert'|'attack',functional:
 /** Published normalized canvas hit area; DOM input and scene inspection share one boundary. */
 export function eveHit(area:string|undefined,x:number,y:number):boolean{
  if(!area)return false;
- const [cx,cy,rx,ry]=area.split(',').map(Number);
+ const parts=area.split(',');
+ if(parts.length!==4||parts.some(part=>part.trim()===''))return false;
+ const [cx,cy,rx,ry]=parts.map(Number);
+ if(cx===undefined||cy===undefined||rx===undefined||ry===undefined)return false;
  return [cx,cy,rx,ry,x,y].every(Number.isFinite)&&rx>0&&ry>0&&((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
 }
