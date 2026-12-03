@@ -12,6 +12,7 @@ import { PlayerEntity } from '../entities/PlayerEntity';
 import { enemyOverlayVisible } from '../systems/hud';
 import { nearestResource } from '../systems/gathering';
 import { startCombat, stepCombat, dodgeReady, type CombatState } from '../systems/combat';
+import {preloadRaptorArt,hasRaptorArt} from '../entities/raptorAtlas';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import type { EnemyMode } from '../systems/enemyAI';
 import { assetVariant, rockSprites } from '../../data/assets';
@@ -54,7 +55,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     super('primitive-preview');
   }
 
-  preload() { preloadSceneArt(this); }
+  preload() { preloadSceneArt(this);preloadRaptorArt(this); }
 
   create() {
     this.cameraOrigin=cameraTarget(this.bridge.map.spawn,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
@@ -101,6 +102,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     else this.enemy = new EnemyEntity(this, this.bridge.map.enemy);
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
     this.eve=new EveCompanion(this,this.combat.position,this.combat.facing,this.bridge.map.bounds??LEGACY_BOUNDS);
+    this.game.canvas.dataset.raptorArt=hasRaptorArt(this)?'atlas':'missing';
     this.game.canvas.dataset.enemyPopulation=String(this.combat.population?.length??1);
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
@@ -141,8 +143,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     const chasing=this.combat.enemy.mode==='chase'||this.combat.population?.some(entry=>entry.state.mode==='chase');
     this.eve?.update(position,this.combat.facing,delta,this.combat.dodgeLeft>0,chasing?'attack':undefined);
     this.bridge.onPosition(position);
-    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft)??this.combat.enemy.mode;
-    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));
+    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft,delta)??this.combat.enemy.mode;
+    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup,delta));
     for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setDepth(target<1?6:1);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();

@@ -11,10 +11,10 @@ export function creatureDirection(previous:CreatureDirection,dx:number,dy:number
  if(Math.abs(diff)<Math.PI/8+.10)return previous;
  return CREATURE_DIRECTIONS[(Math.round(angle/(Math.PI/4))+8)%8]!;
 }
-export function advanceCreatureVisual(s:CreatureVisualState,from:WorldPoint,to:WorldPoint,mode:'patrol'|'chase'|'return'|'defeated',delta:number):CreatureVisualState{
+export function advanceCreatureVisual(s:CreatureVisualState,from:WorldPoint,to:WorldPoint,mode:'patrol'|'chase'|'return'|'defeated',delta:number,observing=false):CreatureVisualState{
  const dt=Number.isFinite(delta)?Math.max(0,Math.min(100,delta)):0;
  const dx=to.x-from.x,dy=to.y-from.y,dist=Math.hypot(dx,dy);
  const still=dist>.01?0:s.still+dt;
- const motion=mode==='defeated'?'defeated':mode==='chase'?'chase':dist>.01?'walk':still%7000>5600?'look':'idle';
+ const motion=mode==='defeated'?'defeated':mode==='chase'&&dist>.01?'chase':dist>.01?'walk':observing||still%7000>5600?'look':'idle';
  return {direction:creatureDirection(s.direction,dx,dy),motion,elapsed:motion===s.motion?s.elapsed+dt:0,distance:s.distance+dist,still};
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { primitiveEnemy as def } from '../src/data/enemies';
-import { spawnEnemy, tickEnemy } from '../src/game/systems/enemyAI';
+import { spawnEnemy, tickEnemy, PATROL_OBSERVE_MS, patrolObserveEvery } from '../src/game/systems/enemyAI';
 import { isWalkable } from '../src/game/systems/movement';
 import { createHealth, applyDamage, isDefeated } from '../src/game/systems/health';
 
@@ -21,6 +21,16 @@ describe('enemy AI', () => {
   it('advances waypoint at arrival', () => {
     const state = tickEnemy({ ...spawnEnemy(def), position: def.patrol[0]! }, def, far, 16);
     expect(state.waypoint).toBe(1);
+  });
+  it('occasionally stops at a patrol waypoint to observe, and immediately chases when detected',()=>{
+    const before={...spawnEnemy(def),position:def.patrol[0]!,patrolVisits:patrolObserveEvery(def.id)-1};
+    const observing=tickEnemy(before,def,far,16);
+    expect(observing.observeLeft).toBe(PATROL_OBSERVE_MS);
+    expect(tickEnemy(observing,def,far,100).position).toEqual(observing.position);
+    const chase=tickEnemy(observing,def,{x:observing.position.x,y:observing.position.y+80},100);
+    expect(chase.mode).toBe('chase');expect(chase.observeLeft).toBe(0);
+    let after=observing;for(let n=0;n<12;n++)after=tickEnemy(after,def,far,100);
+    expect(after.observeLeft).toBe(0);
   });
   it('detects nearby players and chases without mutating input', () => {
     const before = spawnEnemy(def);

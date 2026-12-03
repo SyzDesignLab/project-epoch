@@ -10,7 +10,13 @@ export interface EnemyState {
   readonly mode: EnemyMode;
   readonly waypoint: number;
   readonly health: Health;
+  readonly patrolVisits?:number;
+  readonly observeLeft?:number;
 }
+
+export const PATROL_OBSERVE_MS=1200;
+/** Deterministic per-creature cadence avoids synchronized patrol stops. */
+export function patrolObserveEvery(id:string):number{return 3+([...id].reduce((n,c)=>n+c.charCodeAt(0),0)%3);}
 
 const distance = (a: WorldPoint, b: WorldPoint) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -34,14 +40,19 @@ export function tickEnemy(state: EnemyState, definition: EnemyDefinition, player
   if (mode === 'defeated') mode = 'return';
   if (mode === 'chase' && (playerDistance > definition.loseRange || distance(player, definition.spawn) > definition.leashRange)) mode = 'return';
   if (mode === 'patrol' && playerDistance <= definition.detectRange && distance(player, definition.spawn) <= definition.leashRange) mode = 'chase';
-  if (mode === 'chase') return { ...state, mode, position: toward(state.position, player, definition.chaseSpeed, delta, definition.stopRange, obstacles,bounds) };
+  if (mode === 'chase') return { ...state, mode, observeLeft:0, position: toward(state.position, player, definition.chaseSpeed, delta, definition.stopRange, obstacles,bounds) };
   if (mode === 'return') {
     const position = toward(state.position, definition.spawn, definition.chaseSpeed, delta, 0, obstacles,bounds);
     return distance(position, definition.spawn) < 0.01
-      ? { ...state, position: definition.spawn, mode: 'patrol', waypoint: 0 }
-      : { ...state, position, mode };
+      ? { ...state, position: definition.spawn, mode: 'patrol', waypoint: 0, observeLeft:0 }
+      : { ...state, position, mode, observeLeft:0 };
   }
+  if((state.observeLeft??0)>0)return {...state,mode:'patrol',observeLeft:Math.max(0,(state.observeLeft??0)-Math.min(delta,100))};
   const target = definition.patrol[state.waypoint] ?? definition.spawn;
   const position = toward(state.position, target, definition.patrolSpeed, delta, 0, obstacles,bounds);
-  return { ...state, position, mode: 'patrol', waypoint: distance(position, target) < 0.01 ? (state.waypoint + 1) % Math.max(1, definition.patrol.length) : state.waypoint };
+  const arrived=distance(position,target)<.01;
+  const visits=(state.patrolVisits??0)+(arrived?1:0);
+  return { ...state, position, mode:'patrol', waypoint:arrived?(state.waypoint+1)%Math.max(1,definition.patrol.length):state.waypoint,
+    patrolVisits:visits,observeLeft:arrived&&visits%patrolObserveEvery(definition.id)===0?PATROL_OBSERVE_MS:0 };
+
 }
