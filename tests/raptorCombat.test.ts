@@ -32,12 +32,13 @@ describe('directional raptor strikes', () => {
     expect(after.state.position).toEqual(origin);
   });
   it('starts tail against rear targets, hits only once, and uses the tail cooldown', () => {
-    let s=step(initial,back);
+    let s=step({...initial,attackStep:3},back);
     expect(s.outcome).toBe('start-tail');
-    for(let i=0;i<5;i++)s=step(s.state,back,s.windup,s.wait);
+    for(let i=0;i<8;i++)s=step(s.state,back,s.windup,s.wait);
     expect(s.outcome).toBe('hit');
     expect(s.state.tailWait).toBe(RAPTOR_STRIKES.tail.cooldown);
     expect(s.state.biteWait).toBe(0);
+    expect(s.state.attackStep).toBe(0);
     expect(step(s.state,back,0,s.wait-100).outcome).toBe('none');
   });
   it('allows dodge at impact and rejects blocked impacts and death', () => {
@@ -51,12 +52,13 @@ describe('directional raptor strikes', () => {
     const character=createInitialGameState('player.test','旅人').character;
     for(const map of [{...fixedPrimitiveMap,obstacles:[]},{...fixedPrimitiveMap,obstacles:[],enemies:[def]}]){
       const start=startCombat(character,map);
-      let s:CombatState={...start,position:back,enemy:initial,population:start.population?.map(e=>({...e,state:initial}))};
+      const tailReady={...initial,attackStep:3};
+      let s:CombatState={...start,position:back,enemy:tailReady,population:start.population?.map(e=>({...e,state:tailReady}))};
       const run=()=>stepCombat(s,character,new Set(),new Set(),100,map);
       s=run();
       expect(s.enemy.strike?.kind).toBe('tail');
-      for(let i=0;i<5;i++)s=run();
-      expect(s.health.current).toBe(character.stats.health-Math.max(1,def.attack-character.stats.defense));
+      for(let i=0;i<8;i++)s=run();
+      expect(s.health.current).toBe(character.stats.health-Math.max(1,2*def.attack-character.stats.defense));
       expect(run().health.current).toBe(s.health.current);
     }
   });
@@ -66,7 +68,7 @@ describe('directional raptor strikes', () => {
 describe('playable rear attack window',()=>{
  it('retains orientation during shared cooldown even when a circling player is outside the stop radius',()=>{
   const rear44={x:origin.x-44,y:origin.y};
-  let s=step(initial,front,0,1200);
+  let s=step({...initial,attackStep:3},front,0,1200);
   for(let i=0;i<11;i++){
    s=step(s.state,rear44,0,1100-i*100);
    expect(s.state.position).toEqual(origin);
@@ -82,5 +84,30 @@ describe('playable rear attack window',()=>{
   const s=step(initial,far,0,900);
   expect(s.state.position.x).toBeLessThan(origin.x);
   expect(s.state.facing).toEqual({x:-1,y:0});
+ });
+});
+
+
+describe('fixed attack cadence',()=>{
+ it('performs three bites and one slower double-power tail even for a stationary frontal player',()=>{
+  let s=step(initial);
+  const starts:string[]=[],impacts:string[]=[];
+  for(let i=0;i<160&&starts.length<5;i++){
+   if(s.outcome==='start-bite'||s.outcome==='start-tail')starts.push(s.outcome);
+   if(s.outcome==='hit')impacts.push(s.state.strike!.kind);
+   s=step(s.state,front,s.windup,Math.max(0,s.wait-100));
+  }
+  expect(starts).toEqual(['start-bite','start-bite','start-bite','start-tail','start-bite']);
+  expect(impacts.slice(0,4)).toEqual(['bite','bite','bite','tail']);
+  expect(RAPTOR_STRIKES.tail.windup).toBeGreaterThan(RAPTOR_STRIKES.bite.windup);
+  expect(RAPTOR_STRIKES.tail.multiplier).toBe(2);
+ });
+ it('counts a missed resolved bite but resets on disengagement',()=>{
+  let s=step(initial);
+  for(let i=0;i<5;i++)s=step(s.state,back,s.windup,s.wait);
+  expect(s.outcome).toBe('miss');expect(s.state.attackStep).toBe(1);
+  const start=step({...initial,attackStep:3},front);
+  const escaped=step(start.state,{x:100,y:300},start.windup);
+  expect(escaped.state.attackStep).toBe(0);expect(escaped.windup).toBe(0);
  });
 });

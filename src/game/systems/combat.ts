@@ -5,7 +5,7 @@ import { primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
 import { LEGACY_BOUNDS,type WorldBounds,type WorldPoint } from '../config/dimensions';
 import {populationEntry,respawnDelay,respawnPopulation,nearestPopulation,type PopulationEnemy} from './population';
 import { spawnEnemy, type EnemyState } from './enemyAI';
-import { stepEnemyStrike, RAPTOR_HURT_MS, RAPTOR_STRIKES, RAPTOR_SHARED_INTERVAL } from './raptorCombat';
+import { stepEnemyStrike, raptorAttackPower, RAPTOR_HURT_MS, RAPTOR_STRIKES, RAPTOR_SHARED_INTERVAL } from './raptorCombat';
 import { applyDamage, createHealth, isDefeated, type Health } from './health';
 import { directionVector, movePlayer, moveWithCollision, isWalkable, type Direction } from './movement';
 
@@ -115,10 +115,9 @@ export function stepCombat(previous: CombatState, character: Character, directio
       if(outcome==='dodge'&&!isDefeated(s.health)){
         practice('dodge',1);say('成功閃避 · 閃避練習進度 +1');
       }else if(outcome==='hit'&&!isDefeated(s.health)){
-        const damage=damageAmount(e.definition.attack,character.stats.defense);
+        const damage=damageAmount(raptorAttackPower(e.definition.attack,state.strike?.kind??'bite'),character.stats.defense);
         s.health=applyDamage(s.health,damage);say(isDefeated(s.health)?'探索戰敗':'受到傷害 −'+damage);
-      }else if(outcome==='start-bite')say('迅猛龍準備咬擊！');
-      else if(outcome==='start-tail')say('迅猛龍準備甩尾！');
+      }
       enemies[i]={...e,state,wait,windup};
     }
     s.population=enemies;
@@ -143,10 +142,8 @@ export function stepCombat(previous: CombatState, character: Character, directio
   if(strike.outcome==='dodge'){
     practice('dodge',1);say('成功閃避 · 閃避練習進度 +1');
   }else if(strike.outcome==='hit'){
-    const damage=damageAmount(map.enemy.attack,character.stats.defense);
+    const damage=damageAmount(raptorAttackPower(map.enemy.attack,strike.state.strike?.kind??'bite'),character.stats.defense);
     s.health=applyDamage(s.health,damage);say(isDefeated(s.health)?'探索戰敗':'受到傷害 −'+damage);
   }else if(strike.outcome==='miss')say('避開敵人攻擊');
-  else if(strike.outcome==='start-bite')say('迅猛龍準備咬擊！');
-  else if(strike.outcome==='start-tail')say('迅猛龍準備甩尾！');
   return s;
 }

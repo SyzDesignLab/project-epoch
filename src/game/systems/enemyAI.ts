@@ -17,6 +17,7 @@ export interface EnemyState {
   readonly calmLeft?:number;
   readonly facing?: WorldPoint;
   readonly strike?: RaptorStrike | null;
+  readonly attackStep?: number;
   readonly biteWait?: number;
   readonly tailWait?: number;
   readonly hurtLeft?: number;

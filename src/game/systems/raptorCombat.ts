@@ -6,11 +6,14 @@ import { enemyPreparing, tickEnemy, type EnemyState } from './enemyAI';
 export type RaptorAttackKind = 'bite' | 'tail';
 export interface RaptorStrike { readonly kind: RaptorAttackKind; readonly facing: WorldPoint; readonly recoveryLeft: number }
 export const RAPTOR_STRIKES = {
-  bite: { range: 45, windup: 500, recovery: 300, cooldown: 1200 },
-  tail: { range: 45, windup: 500, recovery: 400, cooldown: 1600 },
+  bite: { range: 45, windup: 500, recovery: 300, cooldown: 1200, multiplier: 1 },
+  tail: { range: 45, windup: 800, recovery: 500, cooldown: 1600, multiplier: 2 },
 } as const;
 export const RAPTOR_SHARED_INTERVAL = 1200;
 export const RAPTOR_HURT_MS = 180;
+export const RAPTOR_ATTACK_CYCLE=['bite','bite','bite','tail'] as const;
+export function nextRaptorAttack(step:number|undefined):RaptorAttackKind{return RAPTOR_ATTACK_CYCLE[(step??0)%4]??'bite';}
+export function raptorAttackPower(base:number,kind:RaptorAttackKind){return base*RAPTOR_STRIKES[kind].multiplier;}
 const unit = (a: WorldPoint, b: WorldPoint): WorldPoint | undefined => {
   const x = b.x - a.x, y = b.y - a.y, length = Math.hypot(x, y);
   return length > .001 && Number.isFinite(length) ? { x: x / length, y: y / length } : undefined;
@@ -41,7 +44,7 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
   state = { ...state, facing };
   const result = (outcome: Outcome = 'none'): EnemyStrikeStep => ({ state, wait, windup, outcome });
   if (state.mode !== 'chase' || enemyPreparing(state) || enemyPreparing(previous)) {
-    state = { ...state, strike: null, hurtLeft:state.mode==='defeated'?0:hurtLeft, facing: state.mode === 'chase' ? toward ?? facing : facing };
+    state = { ...state, strike: null, attackStep:state.mode==='chase'?previous.attackStep??0:0, hurtLeft:state.mode==='defeated'?0:hurtLeft, facing: state.mode === 'chase' ? toward ?? facing : facing };
     windup = 0;
     return result();
   }
@@ -54,7 +57,7 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
       windup = Math.max(0, windup - dt);
       if (windup > 0) return result();
       const spec = RAPTOR_STRIKES[strike.kind];
-      state = { ...state, strike: { ...strike, recoveryLeft: spec.recovery },
+      state = { ...state, attackStep:((previous.attackStep??0)+1)%4, strike: { ...strike, recoveryLeft: spec.recovery },
         biteWait: strike.kind === 'bite' ? spec.cooldown : biteWait,
         tailWait: strike.kind === 'tail' ? spec.cooldown : tailWait };
       wait = RAPTOR_SHARED_INTERVAL;
@@ -66,20 +69,27 @@ export function stepEnemyStrike(previous: EnemyState, definition: EnemyDefinitio
     state = { ...state, strike: remaining ? { ...strike, recoveryLeft: remaining } : null };
     return result();
   }
-  // At melee distance preserve the established heading and ground position.
-  // Otherwise turning/chasing every frame makes the rear sector unreachable.
-  const close = Math.hypot(player.x-previous.position.x,player.y-previous.position.y)<=Math.max(RAPTOR_STRIKES.bite.range,RAPTOR_STRIKES.tail.range);
-  const attackFacing = close ? previous.facing ?? facing : facing;
-  state = { ...state, strike: null, facing:attackFacing, ...(close?{position:previous.position}:{}) };
-  if (wait > 0) return result();
-  for (const kind of ['bite', 'tail'] as const) {
-    if ((kind === 'bite' ? biteWait : tailWait) > 0) continue;
-    const spec = RAPTOR_STRIKES[kind];
-    if (!inStrikeSector(kind, state.position, attackFacing, player) || !canHit(state.position, player, spec.range)) continue;
-    state = { ...state, strike: { kind, facing:attackFacing, recoveryLeft: 0 } };
-    windup = spec.windup;
-    return result(kind === 'bite' ? 'start-bite' : 'start-tail');
+  // Each raptor owns its own 3-bite/1-tail cycle. Resolved attacks,
+  // including misses and dodges, advance it; never substitute a bite.
+  const close=Math.hypot(player.x-previous.position.x,player.y-previous.position.y)<=RAPTOR_STRIKES.bite.range;
+  let attackFacing=close?previous.facing??facing:facing;
+  state={...state,strike:null,facing:attackFacing,...(close?{position:previous.position}:{})};
+  if(wait>0)return result();
+  const kind=nextRaptorAttack(previous.attackStep),spec=RAPTOR_STRIKES[kind];
+  if((kind==='bite'?biteWait:tailWait)>0)return result();
+  if(!canHit(state.position,player,spec.range))return result();
+  const direction=unit(state.position,player);
+  // Before windup, select a side-on stance for a scheduled tail if the
+  // player is in front. The committed strike never tracks the player.
+  if(!inStrikeSector(kind,state.position,attackFacing,player)&&direction){
+    if(kind==='bite')attackFacing=direction;
+    else{
+      const left={x:-direction.y,y:direction.x},right={x:direction.y,y:-direction.x};
+      attackFacing=left.x*attackFacing.x+left.y*attackFacing.y>=right.x*attackFacing.x+right.y*attackFacing.y?left:right;
+    }
   }
-  if (toward) state = { ...state, facing: toward };
-  return result();
+  if(!inStrikeSector(kind,state.position,attackFacing,player))return result();
+  state={...state,facing:attackFacing,strike:{kind,facing:attackFacing,recoveryLeft:0}};
+  windup=spec.windup;
+  return result(kind==='bite'?'start-bite':'start-tail');
 }

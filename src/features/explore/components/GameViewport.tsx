@@ -24,6 +24,7 @@ import { ItemIcon } from '../../../components/ui/ItemIcon';
 import { categoryIcons } from '../../inventory/logic/presentation';
 import {EveEntryScan} from './ScannerMap';
 import { TargetLocks } from './TargetLocks';
+import {placeWorldCards} from './placeWorldCards';
 import { LootNotifications, useLootNotifications } from './LootNotifications';
 import { ExpeditionPanel } from './ExpeditionPanel';
 import {backpackCapacity} from '../../../core/model/backpack';
@@ -157,6 +158,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
           element.style.setProperty('--player-frame-y',player.y);
           element.style.setProperty('--camera-x',camera.x);
           element.style.setProperty('--camera-y',camera.y);
+          placeWorldCards(element,next,origin,anatomy.card);
         },
         onCombat: (next) => {
           if (!active || outcomeRef.current) return;
