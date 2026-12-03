@@ -61,6 +61,16 @@ export function bakeRaptorGait(scene:Phaser.Scene):boolean{
   }
   out.putImageData(result,f%RAPTOR_GAIT.columns*size,Math.floor(f/RAPTOR_GAIT.columns)*size);
  }
- const texture=scene.textures.addSpriteSheet(RAPTOR_GAIT.key,sheet,{frameWidth:size,frameHeight:size,endFrame:RAPTOR_GAIT.frames-1});
- return !!texture&&texture.has(String(RAPTOR_GAIT.frames-1));
+ // Phaser 3.90 addSpriteSheet accepts an image or Texture, not a canvas.
+ // Use the same supported CanvasTexture creation API as EVE, register each
+ // cell as a named frame, then upload the shared atlas once.
+ const texture=scene.textures.createCanvas(RAPTOR_GAIT.key,sheet.width,sheet.height);
+ if(!texture)return false;
+ texture.getContext().drawImage(sheet,0,0);
+ for(let f=0;f<RAPTOR_GAIT.frames;f++){
+  const frame=texture.add(String(f),0,f%RAPTOR_GAIT.columns*size,Math.floor(f/RAPTOR_GAIT.columns)*size,size,size);
+  if(!frame){scene.textures.remove(RAPTOR_GAIT.key);return false;}
+ }
+ texture.refresh();
+ return Array.from({length:RAPTOR_GAIT.frames},(_,i)=>String(i)).every(name=>texture.has(name));
 }
