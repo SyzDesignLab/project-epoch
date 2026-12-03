@@ -34,7 +34,12 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
     atlas=Path("dist/assets/sprites/creatures/raptor/basic-sw.webp").is_file()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-art","atlas" if atlas else "missing")
-    if atlas: expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-walk-art","baked-32")
+    if atlas:
+        gait_canvas=page.locator(".phaser-host canvas")
+        expect(gait_canvas).to_have_attribute("data-raptor-walk-art","full-body-32")
+        motion=gait_canvas.evaluate("el=>JSON.parse(el.dataset.raptorGaitMotion || '{}')")
+        assert all(motion.get(k,0)>60 for k in ("head","nearFore","farFore","tail")), motion
+        print("raptor actual regional pixel changes:",motion,flush=True)
     else: print("Raptor atlas pending binary upload; sprite visual acceptance NOT completed",flush=True)
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan","complete")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan-count","1")
