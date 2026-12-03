@@ -5,7 +5,6 @@ import { CAMERA_ZOOM,VIEW_WIDTH,VIEW_HEIGHT } from '../config/renderResolution';
 import type { SceneBridge } from '../bridge/types';
 import { GRID_SIZE, WORLD_HEIGHT, WORLD_WIDTH, LEGACY_BOUNDS, toWorldPoint, type WorldPoint } from '../config/dimensions';
 
-import {eveHit} from '../eve/interaction';
 import {EveCompanion} from '../entities/EveCompanion';
 import {EVE_SCAN_DURATION,EVE_REDUCED_SCAN_DURATION,eveScanProgress} from '../systems/eve';
 import { PlayerEntity } from '../entities/PlayerEntity';
@@ -113,9 +112,8 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     const canvas=this.game.canvas;
     const touchEve=()=>{if(this.ready&&!this.bridge.readPaused()&&this.combat&&this.combat.health.current>0)this.eve?.tap();};
     canvas.addEventListener('epoch-eve-tap',touchEve);
-    this.events.once('shutdown',()=>{canvas.removeEventListener('epoch-eve-tap',touchEve);delete canvas.dataset.eveHitArea;});
+    this.events.once('shutdown',()=>{canvas.removeEventListener('epoch-eve-tap',touchEve);delete canvas.dataset.eveHitArea;delete canvas.dataset.eveTapCount;});
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      if(eveHit(canvas.dataset.eveHitArea,pointer.x/canvas.width,pointer.y/canvas.height))return;
       const world=this.cameras.main.getWorldPoint(pointer.x,pointer.y);
       const point = toWorldPoint(world.x,world.y,this.bridge.map.bounds);
       this.bridge.onInspect(point);
@@ -132,7 +130,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
       const progress=eveScanProgress(this.scanElapsed,duration);
       this.eve?.scan(this.combat.position,this.combat.facing,progress,delta);
       if(progress===1||this.scanElapsed-this.lastScanReport>=80){this.lastScanReport=this.scanElapsed;this.bridge.onEveScan?.(progress);}
-      if(progress===1){this.game.canvas.dataset.eveScan='complete';this.ready=true;this.bridge.onReady();}
+      if(progress===1){this.game.canvas.dataset.eveScan='complete';this.eve?.publishHitArea(this.cameraOrigin);this.ready=true;this.bridge.onReady();}
       return;
     }
     if (!this.player || !this.combat || this.bridge.readPaused()) return;
@@ -148,7 +146,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setDepth(target<1?6:1);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
-    this.eve?.publishHitArea(this.cameras.main);
+    this.eve?.publishHitArea(this.cameraOrigin);
     this.circularTerrain?.update(this.cameraOrigin);
     this.vegetation?.update(position,before.position,this.cameraOrigin,delta);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);

@@ -1,5 +1,5 @@
 import {EVE_WHITE,allEveLayers,type EveLayers} from './skin';
-import {EVE_TUNING,type EveAnimation,type EveExpression,type EveTuning,type EveView} from './animation';
+import {EVE_TUNING,eveBodyLift,type EveAnimation,type EveExpression,type EveTuning,type EveView} from './animation';
 const paths=new Map<string,Path2D>();
 function shape(c:CanvasRenderingContext2D,d:string,fill:string,stroke?:string,width=1.1){
  let p=paths.get(d);if(!p){p=new Path2D(d);paths.set(d,p);}
@@ -117,7 +117,7 @@ export class EveRenderer{
  draw(c:CanvasRenderingContext2D,a:EveAnimation,view:EveView='three-quarter',l:EveLayers=this.layers,t:EveTuning=EVE_TUNING){
   const w=c.canvas.width,h=c.canvas.height;c.clearRect(0,0,w,h);c.save();c.scale(w/256,h/256);
   const color=a.functionState==='alert'?(a.danger==='alert'?EVE_WHITE.palette.alert:EVE_WHITE.palette.attack):EVE_WHITE.palette.core;
-  const lift=(Math.sin(a.time*2.8)*4-6*a.speed)*t.height+22*a.sleep;
+  const lift=eveBodyLift(a,t);
   if(l.shadow){const alpha=.22+.12*a.sleep;oval(c,128,213,22+9*a.sleep-Math.sin(a.time*2.8)*2,5+2*a.sleep,'rgba(8,23,29,'+alpha+')');}
   c.translate(0,lift);c.translate(128,120);c.rotate(a.tilt);c.translate(-128,-120);
   this.ring(c,a,l,false,color,t);

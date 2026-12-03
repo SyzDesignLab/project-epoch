@@ -35,3 +35,6 @@ export function advanceEveAnimation(a:EveAnimation,input:EveInput,deltaMs:number
  const energy=approach(a.energy,(input.motion==='boost'?1.35:1)*(1-sleep*.82)*(input.functionState==='alert'?1.2:1),dt,6);
  return {time,phase:(a.phase+dt*angularSpeed)%(Math.PI*2),tilt,ringTilt,gaze,deploy,sleep,energy,motion:input.motion,functionState:input.functionState,expression,previous:changed?a.expression:a.previous,transition:changed?0:clamp01(a.transition+dt*7),blink,speed,danger:input.danger};
 }
+
+/** Vertical offset in the shared 256px art coordinate system. */
+export function eveBodyLift(a:EveAnimation,t:EveTuning=EVE_TUNING):number{return (Math.sin(a.time*2.8)*4-6*a.speed)*t.height+22*a.sleep;}

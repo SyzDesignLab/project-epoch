@@ -1,3 +1,6 @@
+import {EVE_WHITE} from './skin';
+import {VIEW_WIDTH,VIEW_HEIGHT} from '../config/renderResolution';
+import type {WorldPoint} from '../config/dimensions';
 import type {EveExpression,EveFunction} from './animation';
 export interface EveInteraction {readonly count:number;readonly remaining:number;readonly chain:number}
 export const initialEveInteraction=():EveInteraction=>({count:0,remaining:0,chain:0});
@@ -20,4 +23,12 @@ export function eveHit(area:string|undefined,x:number,y:number):boolean{
  const [cx,cy,rx,ry]=parts.map(Number);
  if(cx===undefined||cy===undefined||rx===undefined||ry===undefined)return false;
  return [cx,cy,rx,ry,x,y].every(Number.isFinite)&&rx>0&&ry>0&&((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
+}
+
+/** Only the visible ceramic body is tappable; rings, particles and shadow are not. */
+export function eveBodyHitArea(anchor:WorldPoint,origin:WorldPoint,lift:number):string{
+ const scale=EVE_WHITE.worldSize/EVE_WHITE.resolution;
+ const x=(anchor.x-origin.x)/VIEW_WIDTH;
+ const y=(anchor.y-origin.y+(120+lift-EVE_WHITE.groundAnchor*EVE_WHITE.resolution)*scale)/VIEW_HEIGHT;
+ return [x,y,59*scale/VIEW_WIDTH,59*scale/VIEW_HEIGHT].join(',');
 }

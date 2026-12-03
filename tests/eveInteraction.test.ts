@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveHit} from '../src/game/eve/interaction';
+import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveHit,eveBodyHitArea} from '../src/game/eve/interaction';
 describe('EVE interaction',()=>{
  it('reacts to repeated taps and prioritizes danger and scanning',()=>{
   let s=initialEveInteraction();s=tapEve(s);expect(eveEmotion(s)).toEqual({functionState:'interact',expression:'happy'});
@@ -11,6 +11,16 @@ describe('EVE interaction',()=>{
   expect(eveEmotion(s).functionState).toBe('none');
   for(let i=0;i<20;i++)s=tickEveInteraction(s,100);
   expect(tapEve(s).count).toBe(1);
+ });
+ it('projects the visible body using the camera origin and rendered lift, excluding shadow and ring',()=>{
+  const anchor={x:400,y:225},origin={x:0,y:0};
+  const area=eveBodyHitArea(anchor,origin,0);
+  const centerY=(225+(120-213)*42/256)/450;
+  expect(eveHit(area,.5,centerY)).toBe(true);
+  expect(eveHit(area,.5,225/450)).toBe(false);
+  expect(eveHit(area,.5+14/800,centerY)).toBe(false);
+  const shifted=eveBodyHitArea(anchor,{x:80,y:45},22);
+  expect(eveHit(shifted,.4,centerY-.1+22*42/256/450)).toBe(true);
  });
  it('uses a bounded normalized hit ellipse',()=>{
   expect(eveHit('.5,.4,.04,.05',.5,.4)).toBe(true);

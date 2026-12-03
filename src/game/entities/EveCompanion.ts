@@ -1,8 +1,8 @@
 import type Phaser from 'phaser';
 import type {WorldPoint,WorldBounds} from '../config/dimensions';
 import {EVE_DEFAULT_SKIN,initialEvePose,stepEve,type EvePose} from '../systems/eve';
-import {advanceEveAnimation,initialEveAnimation,type EveInput,type EveAnimation} from '../eve/animation';
-import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion} from '../eve/interaction';
+import {advanceEveAnimation,initialEveAnimation,eveBodyLift,type EveInput,type EveAnimation} from '../eve/animation';
+import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveBodyHitArea} from '../eve/interaction';
 import {EVE_WHITE} from '../eve/skin';
 import {EveRenderer} from '../eve/renderer';
 import {initialEveRenderCadence,stepEveRenderCadence} from '../eve/renderCadence';
@@ -22,11 +22,14 @@ export class EveCompanion{
  private turnLeft=0;
  private idleSeconds=0;
  private interaction=initialEveInteraction();
- tap(){this.interaction=tapEve(this.interaction);this.idleSeconds=0;}
- publishHitArea(camera:Phaser.Cameras.Scene2D.Camera){
-  const w=this.canvas.width,h=this.canvas.height,z=camera.zoom;
-  const x=(this.art.x-camera.midPoint.x)*z+w/2,y=(this.art.y-EVE_WHITE.worldSize*.36-camera.midPoint.y)*z+h/2;
-  this.canvas.dataset.eveHitArea=[x/w,y/h,EVE_WHITE.worldSize*.33*z/w,EVE_WHITE.worldSize*.28*z/h].join(',');
+ private renderedLift=0;
+ private tapCount=0;
+ tap(){
+  this.interaction=tapEve(this.interaction);this.idleSeconds=0;
+  this.canvas.dataset.eveTapCount=String(++this.tapCount);
+ }
+ publishHitArea(origin:WorldPoint){
+  this.canvas.dataset.eveHitArea=eveBodyHitArea(this.art,origin,this.renderedLift);
  }
  constructor(scene:Phaser.Scene,player:WorldPoint,facing:WorldPoint,private readonly bounds?:WorldBounds){
   this.canvas=scene.game.canvas;this.lastPlayer=player;this.lastFacing=facing;this.pose=initialEvePose(player,facing,bounds);
@@ -36,7 +39,7 @@ export class EveCompanion{
   if(!texture)throw Error('Cannot create EVE render texture');
   this.texture=texture;
   this.art=scene.add.image(0,0,key).setOrigin(.5,EVE_WHITE.groundAnchor).setDisplaySize(EVE_WHITE.worldSize,EVE_WHITE.worldSize).setDepth(8);
-  this.canvas.dataset.eveSkin=EVE_DEFAULT_SKIN;this.canvas.dataset.eveArt='layered';
+  this.canvas.dataset.eveTapCount='0';this.canvas.dataset.eveSkin=EVE_DEFAULT_SKIN;this.canvas.dataset.eveArt='layered';
   this.place(player,0);
   this.draw();
   scene.events.once('shutdown',()=>{this.art.destroy();if(scene.textures.exists(key))scene.textures.remove(key);});
@@ -74,6 +77,7 @@ export class EveCompanion{
  }
  private draw(){
   this.renderer.draw(this.texture.getContext(),this.animation);
+  this.renderedLift=eveBodyLift(this.animation);
   this.texture.refresh();
   this.canvas.dataset.eveDrawCount=String(++this.drawCount);
   this.canvas.dataset.eveFrameAverage=String(Math.round(this.cadence.frameAverage));
