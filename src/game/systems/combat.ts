@@ -4,7 +4,7 @@ import { fixedPrimitiveMap, type PrimitiveMap } from '../maps/primitiveMap';
 import { primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
 import { LEGACY_BOUNDS,type WorldBounds,type WorldPoint } from '../config/dimensions';
 import {populationEntry,respawnDelay,respawnPopulation,nearestPopulation,type PopulationEnemy} from './population';
-import { spawnEnemy, tickEnemy, type EnemyState } from './enemyAI';
+import { spawnEnemy, tickEnemy, enemyPreparing, type EnemyState } from './enemyAI';
 import { applyDamage, createHealth, isDefeated, type Health } from './health';
 import { directionVector, movePlayer, moveWithCollision, isWalkable, type Direction } from './movement';
 
@@ -112,7 +112,7 @@ export function stepCombat(previous: CombatState, character: Character, directio
       }
       const state=tickEnemy(e.state,e.definition,s.position,dt,map.obstacles,map.bounds);
       let wait=Math.max(0,e.wait-dt),windup=e.windup;
-      if(state.mode!=='chase')windup=0;
+      if(state.mode!=='chase'||enemyPreparing(state)||enemyPreparing(e.state))windup=0;
       else if(windup>0){
         windup=Math.max(0,windup-dt);
         if(windup===0){
@@ -147,7 +147,7 @@ export function stepCombat(previous: CombatState, character: Character, directio
     } else say('攻擊未命中');
   }
   s.enemy = tickEnemy(s.enemy,map.enemy,s.position,dt,map.obstacles,map.bounds);
-  if (s.enemy.mode !== 'chase') s.windupLeft = 0;
+  if (s.enemy.mode !== 'chase'||enemyPreparing(s.enemy)||enemyPreparing(previous.enemy)) s.windupLeft = 0;
   else if (s.windupLeft > 0) {
     s.windupLeft = Math.max(0,s.windupLeft-dt);
     if (s.windupLeft === 0) {

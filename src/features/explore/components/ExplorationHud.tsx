@@ -1,3 +1,4 @@
+import {enemyPreparing} from '../../../game/systems/enemyAI';
 import {useMemo,useState} from 'react';
 import {terrainLayout,terrainLabelAt,expeditionTerrainLayout} from '../../../game/maps/terrainLayout';
 import type {GameState} from '../../../core/model/gameState';
@@ -8,7 +9,7 @@ import type {Expedition} from '../../../game/systems/expedition';
 import {backpackCapacity} from '../../../core/model/backpack';
 import {expeditionLoot,shortcutStackQuantity,occupiedBackpackSlots} from '../../../game/systems/expedition';
 import type {Direction} from '../../../game/systems/movement';
-import {nearestHudTarget,hostileLockStyle} from '../../../game/systems/hud';
+import {nearestHudTarget,hostileLockStyle,hostileStateLabel} from '../../../game/systems/hud';
 import {gameCatalog} from '../../../data/catalog';
 import {findQuest} from '../../../data/quests';
 import {questView} from '../../../core/quests/rules';
@@ -85,7 +86,7 @@ export function ExplorationHud({state,save,combat,map,expedition,ready,canGather
 /** World overlay is outside the responsive HUD panel, including on portrait devices. */
 export function CreatureHeadInfo({combat,map}:{combat:CombatState;map:PrimitiveMap}){
  const target=nearestHudTarget(combat.position,[{id:map.enemy.id,kind:'hostile' as const,position:combat.enemy.position,visible:combat.enemy.mode!=='defeated'}]);
- const mode=combat.enemy.mode,style=hostileLockStyle(mode);
+ const mode=combat.enemy.mode,style=hostileLockStyle(mode,enemyPreparing(combat.enemy));
  if(!target||!style||combat.enemy.health.current<=0)return null;
- return <section className={'hud-creature hud-creature-world eden-world-card '+(style==='attack'?'hud-danger':'hud-alert')} style={{left:0,top:0}} aria-label="附近生物資訊"><HudArt key={style} name={style==='attack'?'creature-danger':'creature-alert'} className="eden-original-frame"/><EdenScanReadout compact sampleId={map.enemy.id} name={map.enemy.name} meta={'Lv. '+map.enemy.level+' · 敵對生物'} icon={<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor"/><path d="M16 4v6m0 12v6M4 16h6m12 0h6M12 16l4-5 4 5-4 5Z" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>} action={style==='attack'?'攻擊中':mode==='return'?'返回領地':'警戒中'}/></section>;
+ return <section className={'hud-creature hud-creature-world eden-world-card '+(style==='attack'?'hud-danger':'hud-alert')} style={{left:0,top:0}} aria-label="附近生物資訊"><HudArt key={style} name={style==='attack'?'creature-danger':'creature-alert'} className="eden-original-frame"/><EdenScanReadout compact sampleId={map.enemy.id} name={map.enemy.name} meta={'Lv. '+map.enemy.level+' · 敵對生物'} icon={<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor"/><path d="M16 4v6m0 12v6M4 16h6m12 0h6M12 16l4-5 4 5-4 5Z" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>} action={hostileStateLabel(combat.enemy)}/></section>;
 }

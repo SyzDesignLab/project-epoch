@@ -1,9 +1,10 @@
+import {enemyPreparing} from '../../../game/systems/enemyAI';
 import { ResourcePopup } from './ResourcePopup';
 import type { CombatState } from '../../../game/systems/combat';
 import type { PrimitiveMap } from '../../../game/maps/primitiveMap';
 import type { ResourceNode } from '../../../data/resourceNodes';
 import type { WorldPoint } from '../../../game/config/dimensions';
-import { LOCK_COLORS, hostileLockStyle, nearestHudTarget, resourceLockTarget, worldLockAnchor, type LockStyle } from '../../../game/systems/hud';
+import { LOCK_COLORS, hostileLockStyle, hostileStateLabel, nearestHudTarget, resourceLockTarget, worldLockAnchor, type LockStyle } from '../../../game/systems/hud';
 
 /** Vector reconstruction of approved concept; no external PNG, lettering or opaque background. */
 export function LockArt({variant,compact=false}:{variant:LockStyle;compact?:boolean}){
@@ -25,11 +26,11 @@ function WorldLock({point,size,variant,compact=false,label}:{point:WorldPoint;si
  </div>;
 }
 export function TargetLocks({combat,map,gathered,collectedByNode,nearby,canGather,cameraOrigin}:{cameraOrigin:WorldPoint;combat:CombatState;map:PrimitiveMap;gathered:readonly string[];collectedByNode?:Readonly<Record<string,number>>;nearby:ResourceNode|undefined;canGather:boolean}){
- const variant=hostileLockStyle(combat.enemy.mode);
+ const variant=hostileLockStyle(combat.enemy.mode,enemyPreparing(combat.enemy));
  const enemy=nearestHudTarget(combat.position,[{id:map.enemy.id,kind:'hostile' as const,position:combat.enemy.position,visible:variant!==undefined&&combat.enemy.health.current>0}]);
  const resource=resourceLockTarget(combat.position,map.resources,gathered,nearby,canGather);
  return <div className="world-lock-layer">
-  {enemy&&variant&&<WorldLock point={enemy.position} size={Math.max(58,map.enemy.radius*2+24)} variant={variant} label={map.enemy.name+' '+(variant==='attack'?'攻擊狀態':'警戒中')}/>}
+  {enemy&&variant&&<WorldLock point={enemy.position} size={Math.max(58,map.enemy.radius*2+24)} variant={variant} label={map.enemy.name+' '+hostileStateLabel(combat.enemy)}/>}
   {resource&&<div key={resource.node.id} data-resource-lock={resource.node.id}>
    <WorldLock point={{x:resource.node.x,y:resource.node.y-(resource.node.kind==='stone'?8:0)}} size={resource.node.kind==='stone'?70:56} variant={resource.style} compact label={resource.node.label+' '+(resource.style==='gather'?'可採集':'不可操作')}/>
    <ResourcePopup cameraOrigin={cameraOrigin} node={{...resource.node,quantity:resource.node.quantity-(collectedByNode?.[resource.node.id]??0)}} available={resource.style==='gather'}/>

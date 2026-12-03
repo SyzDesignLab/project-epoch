@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { primitiveEnemy as def } from '../src/data/enemies';
-import { spawnEnemy, tickEnemy, PATROL_OBSERVE_MS, patrolObserveEvery } from '../src/game/systems/enemyAI';
+import { spawnEnemy, tickEnemy, PATROL_OBSERVE_MS, patrolObserveEvery, ALERT_TOTAL, RAPTOR_ALERT, enemyPreparing } from '../src/game/systems/enemyAI';
 import { isWalkable } from '../src/game/systems/movement';
 import { createHealth, applyDamage, isDefeated } from '../src/game/systems/health';
 
@@ -36,12 +36,16 @@ describe('enemy AI', () => {
     const before = spawnEnemy(def);
     const state = tickEnemy(before, def, { x: 575, y: 180 }, 100);
     expect(state.mode).toBe('chase');
-    expect(state.position.y).toBeCloseTo(93.5);
+    expect(state.position).toEqual(before.position);
+    expect(enemyPreparing(state)).toBe(true);
+    let ready=state;for(let i=0;i<ALERT_TOTAL/100;i++)ready=tickEnemy(ready,def,{x:575,y:180},100);
+    expect(enemyPreparing(ready)).toBe(false);
+    expect(tickEnemy(ready,def,{x:575,y:180},100).position.y).toBeCloseTo(93.5);
     expect(before.position).toEqual(def.spawn);
   });
   it('stops within contact range instead of walking into player', () => {
     const player = { x: 575, y: 120 };
-    const state = tickEnemy(spawnEnemy(def), def, player, 100);
+    const state = tickEnemy({...spawnEnemy(def),mode:'chase'}, def, player, 100);
     expect(state.position.y).toBeCloseTo(82);
     expect(tickEnemy(state, def, player, 100).position).toEqual(state.position);
   });
@@ -49,7 +53,10 @@ describe('enemy AI', () => {
     const chasing = { ...spawnEnemy(def), mode: 'chase' as const, position: { x: 575, y: 180 } };
     const state = tickEnemy(chasing, def, far, 100);
     expect(state.mode).toBe('return');
-    expect(state.position.y).toBeLessThan(180);
+    expect(state.position).toEqual(chasing.position);
+    expect(state.calmLeft).toBe(RAPTOR_ALERT.calm);
+    let calm=state;for(let i=0;i<RAPTOR_ALERT.calm/100;i++)calm=tickEnemy(calm,def,far,100);
+    expect(tickEnemy(calm,def,far,100).position.y).toBeLessThan(180);
     expect(tickEnemy(state, def, { x: 575, y: 180 }, 100).mode).toBe('return');
   });
   it('resumes patrol upon returning home', () => {

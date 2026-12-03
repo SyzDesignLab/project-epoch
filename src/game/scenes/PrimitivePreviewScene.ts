@@ -14,6 +14,8 @@ import { nearestResource } from '../systems/gathering';
 import { startCombat, stepCombat, dodgeReady, type CombatState } from '../systems/combat';
 import {bakeRaptorGait} from '../entities/raptorGait';
 import {creatureHudAnchors} from '../entities/creaturePresentation';
+import {preloadRaptorAlert,hasRaptorAlert} from '../entities/raptorAlertAtlas';
+import {enemyPreparing,enemyPhase} from '../systems/enemyAI';
 import {preloadRaptorArt,hasRaptorArt} from '../entities/raptorAtlas';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import type { EnemyMode } from '../systems/enemyAI';
@@ -63,7 +65,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     super('primitive-preview');
   }
 
-  preload() { preloadSceneArt(this);preloadRaptorArt(this); }
+  preload() { preloadSceneArt(this);preloadRaptorArt(this);preloadRaptorAlert(this); }
 
   create() {
     this.cameraOrigin=cameraTarget(this.bridge.map.spawn,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
@@ -113,6 +115,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
     this.eve=new EveCompanion(this,this.combat.position,this.combat.facing,this.bridge.map.bounds??LEGACY_BOUNDS);
     this.game.canvas.dataset.raptorArt=hasRaptorArt(this)?'atlas':'missing';
+    this.game.canvas.dataset.raptorAlertArt=hasRaptorAlert(this)?'atlas':'missing';
     this.game.canvas.dataset.enemyPopulation=String(this.combat.population?.length??1);
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
@@ -150,11 +153,12 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.combat = stepCombat(before, this.bridge.readCharacter(), this.bridge.readDirections(), this.bridge.readActions(), delta, this.bridge.map);
     this.player.render(this.combat);
     const position = this.combat.position;
-    const chasing=this.combat.enemy.mode==='chase'||this.combat.population?.some(entry=>entry.state.mode==='chase');
-    this.eve?.update(position,this.combat.facing,delta,this.combat.dodgeLeft>0,chasing?'attack':undefined);
+    const threats=this.combat.population?.map(e=>e.state)??[this.combat.enemy];
+    const danger=threats.some(e=>enemyPhase(e)==='attack')?'attack':threats.some(enemyPreparing)?'alert':undefined;
+    this.eve?.update(position,this.combat.facing,delta,this.combat.dodgeLeft>0,danger);
     this.bridge.onPosition(position);
-    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft,delta)??this.combat.enemy.mode;
-    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup,delta));
+    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft,delta,position)??this.combat.enemy.mode;
+    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup,delta,position));
     for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setDepth(target<1?6:1);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
@@ -162,7 +166,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.circularTerrain?.update(this.cameraOrigin);
     this.vegetation?.update(position,before.position,this.cameraOrigin,delta);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin,this.targetAnchors());
-    if (dodgeReady(before)!==dodgeReady(this.combat) || before.enemy.mode!==this.combat.enemy.mode || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.killCount!==this.combat.killCount || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
+    if (dodgeReady(before)!==dodgeReady(this.combat) || before.enemy.mode!==this.combat.enemy.mode || enemyPhase(before.enemy)!==enemyPhase(this.combat.enemy) || enemyOverlayVisible(before)!==enemyOverlayVisible(this.combat) || _time-this.lastHudUpdate>=100 || before.killCount!==this.combat.killCount || before.eventId !== this.combat.eventId || before.mastery !== this.combat.mastery || before.health !== this.combat.health || before.enemy.health !== this.combat.enemy.health) {this.lastHudUpdate=_time;this.bridge.onCombat(this.combat);}
     if (mode && mode !== this.enemyMode) { this.enemyMode = mode; this.bridge.onEnemyMode(mode); }
     const gathered = this.bridge.readGathered();
     const near = nearestResource(position, gathered, this.bridge.map.resources, this.bridge.map.obstacles,this.bridge.map.bounds)?.id ?? null;

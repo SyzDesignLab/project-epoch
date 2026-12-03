@@ -1,4 +1,4 @@
-import type {EnemyMode} from './enemyAI';
+import type {EnemyMode,EnemyState} from './enemyAI';
 import type {ResourceNode} from '../../data/resourceNodes';
 import type {CombatState} from './combat';
 import type {WorldPoint} from '../config/dimensions';
@@ -34,9 +34,9 @@ export const LOCK_COLORS:Record<LockStyle,string>={
  idle:'#a9bac9',neutral:'#35f1ef',alert:'#ffe451',attack:'#ff398d',npc:'#c17cff',
  gather:'#39f4c2',pickup:'#42d8ff',interact:'#c17cff',unavailable:'#a9bac9',
 };
-export function hostileLockStyle(mode:EnemyMode):'alert'|'attack'|undefined{
+export function hostileLockStyle(mode:EnemyMode,preparing=false):'alert'|'attack'|undefined{
  if(mode==='defeated')return undefined;
- return mode==='chase'?'attack':'alert';
+ return mode==='chase'&&!preparing?'attack':'alert';
 }
 export function worldLockAnchor(point:WorldPoint,size:number){
  return {x:point.x/VIEW_WIDTH*100,y:point.y/VIEW_WIDTH*100,size:size/VIEW_WIDTH*100};
@@ -66,4 +66,10 @@ export function enemyFramePosition(point:WorldPoint,origin:WorldPoint={x:0,y:0})
 export function resourceInfoAnchor(node:WorldPoint,origin:WorldPoint={x:0,y:0}){
  const right=node.x-origin.x<=VIEW_WIDTH/2;
  return {side:right?'right' as const:'left' as const,x:(node.x+(right?44:-44))/VIEW_WIDTH*100,y:node.y/VIEW_WIDTH*100};
+}
+
+export function hostileStateLabel(state:EnemyState):string{
+ if(state.mode==='chase')return (state.alertLeft??0)>0?'警戒中':'攻擊中';
+ if(state.mode==='return')return (state.calmLeft??0)>0?'解除警戒':'返回領地';
+ return '未警戒';
 }
