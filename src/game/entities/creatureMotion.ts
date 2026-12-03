@@ -15,6 +15,6 @@ export function advanceCreatureVisual(s:CreatureVisualState,from:WorldPoint,to:W
  const dt=Number.isFinite(delta)?Math.max(0,Math.min(100,delta)):0;
  const dx=to.x-from.x,dy=to.y-from.y,dist=Math.hypot(dx,dy);
  const still=dist>.01?0:s.still+dt;
- const motion=mode==='defeated'?'defeated':mode==='chase'&&dist>.01?'chase':dist>.01?'walk':observing||still%7000>5600?'look':'idle';
+ const motion=mode==='defeated'?'defeated':mode==='chase'?(dist>.01?'chase':'idle'):dist>.01?'walk':observing||still%7000>5600?'look':'idle';
  return {direction:creatureDirection(s.direction,dx,dy),motion,elapsed:motion===s.motion?s.elapsed+dt:0,distance:s.distance+dist,still};
 }
