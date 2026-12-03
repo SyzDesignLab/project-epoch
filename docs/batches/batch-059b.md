@@ -4,3 +4,7 @@ Batch059b（0.0.62）：PR67已合併，main 3fbf82cbfd026d2b0c93592f2355642b429
 
 ## 驗收
 實機：CI全綠、合併、Pages成功、Ctrl+F5 https://syzdesignlab.github.io/project-epoch/ 。1. 走近遠古木與各類資源，名稱完整不被草蓋。2. 引龍至左上、下方及右側，資訊框避開血條、快捷欄、搖桿及按鍵，空間不足隱藏，敵對優先。3. 同一龍近距不撤退，橘前搖三次後紫前搖一次；初始無防禦承受4/4/4/8，尾擊較慢；閃避或走出扇區應免傷且循環繼續。不要找攻擊文字提示；現有圖集並非正式尾擊動畫。4. 手機橫向及撤離結算回歸。下一批059c正式A07–A10美術，前置本批規則及HUD驗收。
+
+
+## Batch059b CI 補修
+原CI 47101349989：npm ci、typecheck通過；lint因tests/raptorCombat.test.ts的starts與impacts使用let而未重新賦值，兩個prefer-const錯誤失敗，後續測試與建置未執行。改為const，保留原測試斷言、戰鬥規則及HUD功能，不跳過任何檢查。新CI待確認；PR69仍由使用者合併，下一批059c正式戰鬥動畫不變。

@@ -90,7 +90,8 @@ describe('playable rear attack window',()=>{
 
 describe('fixed attack cadence',()=>{
  it('performs three bites and one slower double-power tail even for a stationary frontal player',()=>{
-  let s=step(initial),starts:string[]=[],impacts:string[]=[];
+  let s=step(initial);
+  const starts:string[]=[],impacts:string[]=[];
   for(let i=0;i<160&&starts.length<5;i++){
    if(s.outcome==='start-bite'||s.outcome==='start-tail')starts.push(s.outcome);
    if(s.outcome==='hit')impacts.push(s.state.strike!.kind);

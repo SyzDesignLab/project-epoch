@@ -352,3 +352,7 @@ Batch044：前PR49已合併，main 71cf973a080e1600e36493f5320076d58787cf5e，CI
 - ESLint、Prettier、Vitest、GitHub Actions CI 設定。
 - 永久交接、開發規則、企劃、架構與路線文件。
 - PR #1 已合併，CI 成功。
+
+
+## Batch059b CI 補修
+原CI 47101349989：npm ci、typecheck通過；lint因tests/raptorCombat.test.ts的starts與impacts使用let而未重新賦值，兩個prefer-const錯誤失敗，後續測試與建置未執行。改為const，保留原測試斷言、戰鬥規則及HUD功能，不跳過任何檢查。新CI待確認；PR69仍由使用者合併，下一批059c正式戰鬥動畫不變。
