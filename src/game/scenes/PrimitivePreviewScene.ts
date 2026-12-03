@@ -14,7 +14,7 @@ import { nearestResource } from '../systems/gathering';
 import { startCombat, stepCombat, dodgeReady, type CombatState } from '../systems/combat';
 import {bakeRaptorGait} from '../entities/raptorGait';
 import {creatureHudAnchors} from '../entities/creaturePresentation';
-import {preloadRaptorAlert,hasRaptorAlert} from '../entities/raptorAlertAtlas';
+import {preloadRaptorAlert,prepareRaptorAlert,hasRaptorAlert} from '../entities/raptorAlertAtlas';
 import {enemyPreparing,enemyPhase} from '../systems/enemyAI';
 import {preloadRaptorArt,hasRaptorArt} from '../entities/raptorAtlas';
 import { EnemyEntity } from '../entities/EnemyEntity';
@@ -108,6 +108,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.previousGathered = undefined;
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
+    prepareRaptorAlert(this);
     const gait=bakeRaptorGait(this);
     this.game.canvas.dataset.raptorWalkArt=gait?'full-body-32':'original';
     if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));

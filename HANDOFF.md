@@ -4,6 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
+Batch058已合併；main 413f8abe68599c0f6aae165276a2f7eb08d8fb02。Batch058d素材修復獨立分支 batch/058d-restore-alert-art；PR67 Batch059仍開啟、先不合併。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+
+## Batch 058d 炸毛素材入庫修復（最新）
+Batch058d 素材修復：PR66已合併至main 413f8abe68599c0f6aae165276a2f7eb08d8fb02，CI47080204952/Pages47080204740成功；使用者事後上傳的alert-sw.png在已合併舊分支batch/058-raptor-alert的546b30b7dcc4e60b8cf53d15e3271f9cfa9b4d52，Git blob 16b461964b47518f2dc477c8738b08998c541e23、856201 bytes。main缺檔且原loader讀取WebP，因此不可能顯示。以原blob直接新增至新修復分支public/assets/sprites/creatures/raptor/alert-sw.png，不改圖、不重新上傳，loader改PNG且依實際正方形4×4格尺寸註冊16格，至少768px、保留既有腳底錨點及世界尺寸。瀏覽器CI改為必要PNG header、尺寸及實際載入16格驗收，不再容許missing通過；新增尺寸單測。PNG二進位內容無法透過文字connector直接檢視，尚未確認透明度、每格畫面、尺寸或CI成功；實際視覺及原始素材對齊待驗收。追擊移動仍用普通步態，炸毛奔跑非本修復範圍。保持v0.0.60，未改戰鬥、HUD、EVE；獨立修復PR由使用者Merge，PR67戰鬥子批保留不合併，修復合併後須同步其分支再驗證。
+
+### 歷史狀態
 Batch001–057c及PR #65已合併；main d67da88248f9177549f5964b7c61f0b29ae4d4f6。Batch058分支 batch/058-raptor-alert（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
 ## Batch 058 迅猛龍警戒與威嚇（最新，待素材入庫及驗收）
