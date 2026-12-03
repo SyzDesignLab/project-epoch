@@ -49,7 +49,8 @@ export class EnemyEntity {
     if(this.state.mode==='defeated'&&next.mode!=='defeated')this.visual=initialCreatureVisual();
     this.visual=advanceCreatureVisual(this.visual,this.state.mode==='defeated'?next.position:this.state.position,next.position,next.mode,delta,(next.observeLeft??0)>0);
     if(this.art&&next.mode!=='defeated'){
-      if(target&&next.mode==='chase'&&(enemyPreparing(next)||this.visual.motion==='idle'))this.visual={...this.visual,direction:creatureDirection(this.visual.direction,target.x-next.position.x,target.y-next.position.y)};
+      if(next.mode==='chase'&&next.facing)this.visual={...this.visual,direction:creatureDirection(this.visual.direction,next.facing.x,next.facing.y)};
+      else if(target&&next.mode==='chase'&&(enemyPreparing(next)||this.visual.motion==='idle'))this.visual={...this.visual,direction:creatureDirection(this.visual.direction,target.x-next.position.x,target.y-next.position.y)};
       this.mirrored=raptorMirror(this.visual.direction,this.mirrored);
       const moving=this.visual.motion==='walk'||this.visual.motion==='chase';
       const alertFrame=this.alertArt?raptorAlertFrame(next,moving,this.visual.elapsed):undefined;
@@ -63,6 +64,7 @@ export class EnemyEntity {
         this.art.setDisplaySize(size,size);
       }else if(String(this.art.frame.name)!==String(frame))this.art.setFrame(frame,false,false);
       const footX=alert?RAPTOR_ALERT_ATLAS.footX:RAPTOR_ATLAS.leftFootX;
+      if((next.hurtLeft??0)>0)this.art.setTint(0xffb9b9);else this.art.clearTint();
       this.art.setFlipX(this.mirrored).setOrigin(this.mirrored?1-footX:footX,alert?RAPTOR_ALERT_ATLAS.footY:RAPTOR_ATLAS.footY);
     }
     if (next.mode !== this.state.mode) {
@@ -70,6 +72,7 @@ export class EnemyEntity {
       this.caption.setText(this.definition.name + ' Lv.' + this.definition.level + (next.mode === 'chase' ? ' !' : ''));
     }
     this.windupBackground.setVisible(windupLeft>0);
+    this.windupBar.setFillStyle(next.strike?.kind==='tail'?0xd2a5f6:0xffbf75);
     this.windupBar.setVisible(windupLeft>0).setScale(Math.max(0,1-windupLeft/COMBAT.windup),1);
     this.circle.setFillStyle(windupLeft>0 ? 0xffbf75 : next.mode === 'chase' ? 0xe47780 : 0xa46168);
     this.bar.setScale(next.health.current / next.health.max, 1);

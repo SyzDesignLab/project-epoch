@@ -4,6 +4,12 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
+Batch058／PR #66 已合併；main 413f8abe68599c0f6aae165276a2f7eb08d8fb02。Batch059分支 batch/059-raptor-combat（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+
+## Batch 059 迅猛龍方向性戰鬥（最新，程式子批）
+Batch059（第三階段程式判定子批，版本0.0.61）：PR66已合併，main 413f8abe68599c0f6aae165276a2f7eb08d8fb02，CI 47080204952及Pages 47080204740成功。新增共用方向性戰鬥狀態：正面120°咬擊、側後甩尾，兩者45世界單位、500ms前搖；鎖定朝向及位置，命中僅一次，障礙物和閃避判定保留；咬擊後搖300ms、尾擊400ms、各自1200/1600ms冷卻及原1200ms共用間隔（新數值暫定），傷害仍4，玩家及其他既有數值不改。受傷180ms短暫色彩回饋，無永久僵直，死亡清除攻擊；單/多敵共用規則及新增五項測試。尾擊前搖條暫用紫色區別，既有HUD配色、EVE、存檔及地圖不變。上一批alert-sw.webp仍缺，正式A07炸毛追擊、A08咬擊、A09甩尾及A10受傷逐幀美術未完成；不以普通貼圖、警戒姿勢或色彩回饋冒充正式動畫。完整八向仍待補。本批未執行CI或實機，僅使用者Merge；須先驗證方向、閃避、傷害、效能並補美術，不宣稱第三階段完整驗收。
+
+### 歷史批次狀態
 Batch001–057c及PR #65已合併；main d67da88248f9177549f5964b7c61f0b29ae4d4f6。Batch058分支 batch/058-raptor-alert（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
 ## Batch 058 迅猛龍警戒與威嚇（最新，待素材入庫及驗收）

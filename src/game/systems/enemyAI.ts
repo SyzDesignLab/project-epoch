@@ -1,3 +1,4 @@
+import type { RaptorStrike } from './raptorCombat';
 import type { EnemyDefinition } from '../../data/enemies';
 import { LEGACY_BOUNDS,type WorldBounds,type WorldPoint } from '../config/dimensions';
 import { primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
@@ -14,6 +15,11 @@ export interface EnemyState {
   readonly observeLeft?:number;
   readonly alertLeft?:number;
   readonly calmLeft?:number;
+  readonly facing?: WorldPoint;
+  readonly strike?: RaptorStrike | null;
+  readonly biteWait?: number;
+  readonly tailWait?: number;
+  readonly hurtLeft?: number;
 }
 
 export const PATROL_OBSERVE_MS=1200;
@@ -45,7 +51,7 @@ function toward(position: WorldPoint, target: WorldPoint, speed: number, delta: 
 
 /** No attacks or rewards in Batch 011. Returning enemies do not reacquire until home. */
 export function tickEnemy(state: EnemyState, definition: EnemyDefinition, player: WorldPoint, delta: number, obstacles: readonly Obstacle[] = primitiveObstacles,bounds:WorldBounds=LEGACY_BOUNDS): EnemyState {
-  if (isDefeated(state.health)) return { ...state, mode: 'defeated',alertLeft:0,calmLeft:0 };
+  if (isDefeated(state.health)) return { ...state, mode: 'defeated',alertLeft:0,calmLeft:0,strike:null,hurtLeft:0 };
   if (!Number.isFinite(delta) || delta <= 0) return state;
   const playerDistance = distance(state.position, player);
   let mode = state.mode;

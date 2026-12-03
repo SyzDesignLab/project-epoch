@@ -4,11 +4,12 @@ import { fixedPrimitiveMap, type PrimitiveMap } from '../maps/primitiveMap';
 import { primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
 import { LEGACY_BOUNDS,type WorldBounds,type WorldPoint } from '../config/dimensions';
 import {populationEntry,respawnDelay,respawnPopulation,nearestPopulation,type PopulationEnemy} from './population';
-import { spawnEnemy, tickEnemy, enemyPreparing, type EnemyState } from './enemyAI';
+import { spawnEnemy, type EnemyState } from './enemyAI';
+import { stepEnemyStrike, RAPTOR_HURT_MS, RAPTOR_STRIKES, RAPTOR_SHARED_INTERVAL } from './raptorCombat';
 import { applyDamage, createHealth, isDefeated, type Health } from './health';
 import { directionVector, movePlayer, moveWithCollision, isWalkable, type Direction } from './movement';
 
-export const COMBAT = { attackRange: 65, enemyRange: 45, enemyInterval: 1200, windup: 500, dodgeDuration: DODGE_DURATION, dodgeCooldown: BASE_DODGE_COOLDOWN, dodgeSpeed: BASE_DODGE_SPEED, distancePerPoint: 100 } as const;
+export const COMBAT = { attackRange: 65, enemyRange: RAPTOR_STRIKES.bite.range, enemyInterval: RAPTOR_SHARED_INTERVAL, windup: RAPTOR_STRIKES.bite.windup, dodgeDuration: DODGE_DURATION, dodgeCooldown: BASE_DODGE_COOLDOWN, dodgeSpeed: BASE_DODGE_SPEED, distancePerPoint: 100 } as const;
 export type CombatAction = 'attack' | 'dodge';
 export function dodgeReady(state:Pick<CombatState,'dodgeWait'|'dodgeLeft'>):boolean{return state.dodgeWait===0&&state.dodgeLeft===0;}
 export interface CombatState {
@@ -98,7 +99,7 @@ export function stepCombat(previous: CombatState, character: Character, directio
         const e=enemies[target.index]!,dx=target.position.x-s.position.x,dy=target.position.y-s.position.y,len=Math.hypot(dx,dy);
         if(len>0)s.facing={x:dx/len,y:dy/len};
         const damage=damageAmount(stats.attack,e.definition.defense),health=applyDamage(e.state.health,damage),dead=isDefeated(health);
-        enemies[target.index]={...e,state:{...e.state,health,mode:dead?'defeated':e.state.mode},windup:dead?0:e.windup,respawn:dead?respawnDelay(map.seed,e.definition.id,e.generation):0};
+        enemies[target.index]={...e,state:{...e.state,health,mode:dead?'defeated':e.state.mode,hurtLeft:dead?0:RAPTOR_HURT_MS,strike:dead?null:e.state.strike??null},windup:dead?0:e.windup,respawn:dead?respawnDelay(map.seed,e.definition.id,e.generation):0};
         practice('attackSpeed',1);practice('attackPower',dead?4:1);
         if(dead)s.killCount=(s.killCount??0)+1;
         say(dead?'擊敗'+e.definition.name:'命中敵人 −'+damage);
@@ -110,23 +111,14 @@ export function stepCombat(previous: CombatState, character: Character, directio
         enemies[i]=respawnPopulation(e,map,s.position,enemies.filter((other,j)=>j!==i&&other.state.health.current>0).map(other=>other.definition.spawn),dt);
         continue;
       }
-      const state=tickEnemy(e.state,e.definition,s.position,dt,map.obstacles,map.bounds);
-      let wait=Math.max(0,e.wait-dt),windup=e.windup;
-      if(state.mode!=='chase'||enemyPreparing(state)||enemyPreparing(e.state))windup=0;
-      else if(windup>0){
-        windup=Math.max(0,windup-dt);
-        if(windup===0){
-          wait=COMBAT.enemyInterval;
-          const protectedAtImpact=dodging&&e.windup<=dodgeTime;
-          const hit=canHit(state.position,s.position,COMBAT.enemyRange,map.obstacles,map.bounds);
-          if(protectedAtImpact&&(hit||canHit(state.position,s.dodgeOrigin,COMBAT.enemyRange,map.obstacles,map.bounds))){
-            practice('dodge',1);say('成功閃避 · 閃避練習進度 +1');
-          }else if(hit&&!protectedAtImpact&&!isDefeated(s.health)){
-            const damage=damageAmount(e.definition.attack,character.stats.defense);
-            s.health=applyDamage(s.health,damage);say(isDefeated(s.health)?'探索戰敗':'受到傷害 −'+damage);
-          }
-        }
-      }else if(wait===0&&canHit(state.position,s.position,COMBAT.enemyRange,map.obstacles,map.bounds)){windup=COMBAT.windup;say('敵人準備攻擊！');}
+      const {state,wait,windup,outcome}=stepEnemyStrike(e.state,e.definition,s.position,s.dodgeOrigin,dodgeTime,Math.max(0,e.wait-dt),e.windup,dt,map.obstacles,map.bounds,(a,b,r)=>canHit(a,b,r,map.obstacles,map.bounds));
+      if(outcome==='dodge'&&!isDefeated(s.health)){
+        practice('dodge',1);say('成功閃避 · 閃避練習進度 +1');
+      }else if(outcome==='hit'&&!isDefeated(s.health)){
+        const damage=damageAmount(e.definition.attack,character.stats.defense);
+        s.health=applyDamage(s.health,damage);say(isDefeated(s.health)?'探索戰敗':'受到傷害 −'+damage);
+      }else if(outcome==='start-bite')say('迅猛龍準備咬擊！');
+      else if(outcome==='start-tail')say('迅猛龍準備甩尾！');
       enemies[i]={...e,state,wait,windup};
     }
     s.population=enemies;
@@ -141,31 +133,20 @@ export function stepCombat(previous: CombatState, character: Character, directio
       const dx=target.position.x-s.position.x,dy=target.position.y-s.position.y,length=Math.hypot(dx,dy);
       if(length>0)s.facing={x:dx/length,y:dy/length};
       const damage = damageAmount(stats.attack,map.enemy.defense);
-      s.enemy = { ...s.enemy, health: applyDamage(s.enemy.health,damage) };
+      s.enemy = { ...s.enemy, health: applyDamage(s.enemy.health,damage), hurtLeft:RAPTOR_HURT_MS };
       practice('attackSpeed',1);practice('attackPower',isDefeated(s.enemy.health)?4:1);
       say(isDefeated(s.enemy.health)?'擊敗'+map.enemy.name:'命中敵人 −'+damage);
     } else say('攻擊未命中');
   }
-  s.enemy = tickEnemy(s.enemy,map.enemy,s.position,dt,map.obstacles,map.bounds);
-  if (s.enemy.mode !== 'chase'||enemyPreparing(s.enemy)||enemyPreparing(previous.enemy)) s.windupLeft = 0;
-  else if (s.windupLeft > 0) {
-    s.windupLeft = Math.max(0,s.windupLeft-dt);
-    if (s.windupLeft === 0) {
-      s.enemyWait = COMBAT.enemyInterval;
-      const protectedAtImpact = dodging && previous.windupLeft <= dodgeTime;
-      const wouldHit = canHit(s.enemy.position,s.position,COMBAT.enemyRange,map.obstacles,map.bounds);
-      const dodgedFromRange = protectedAtImpact && canHit(s.enemy.position,s.dodgeOrigin,COMBAT.enemyRange,map.obstacles,map.bounds);
-      if (protectedAtImpact && (wouldHit || dodgedFromRange)) {
-        practice('dodge',1);
-        say('成功閃避 · 閃避練習進度 +1');
-      } else if (wouldHit && !protectedAtImpact) {
-        const damage = damageAmount(map.enemy.attack,character.stats.defense);
-        s.health = applyDamage(s.health,damage);
-        say(isDefeated(s.health)?'探索戰敗':'受到傷害 −'+damage);
-      } else say('避開敵人攻擊');
-    }
-  } else if (s.enemyWait === 0 && canHit(s.enemy.position,s.position,COMBAT.enemyRange,map.obstacles,map.bounds)) {
-    s.windupLeft = COMBAT.windup; say('敵人準備攻擊！');
-  }
+  const strike=stepEnemyStrike(s.enemy,map.enemy,s.position,s.dodgeOrigin,dodgeTime,s.enemyWait,s.windupLeft,dt,map.obstacles,map.bounds,(a,b,r)=>canHit(a,b,r,map.obstacles,map.bounds));
+  s.enemy=strike.state;s.enemyWait=strike.wait;s.windupLeft=strike.windup;
+  if(strike.outcome==='dodge'){
+    practice('dodge',1);say('成功閃避 · 閃避練習進度 +1');
+  }else if(strike.outcome==='hit'){
+    const damage=damageAmount(map.enemy.attack,character.stats.defense);
+    s.health=applyDamage(s.health,damage);say(isDefeated(s.health)?'探索戰敗':'受到傷害 −'+damage);
+  }else if(strike.outcome==='miss')say('避開敵人攻擊');
+  else if(strike.outcome==='start-bite')say('迅猛龍準備咬擊！');
+  else if(strike.outcome==='start-tail')say('迅猛龍準備甩尾！');
   return s;
 }
