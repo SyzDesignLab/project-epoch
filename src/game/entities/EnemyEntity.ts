@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import {worldFootDepth} from '../systems/worldDepth';
 import { TEXT_RESOLUTION } from '../config/renderResolution';
 import type { EnemyDefinition } from '../../data/enemies';
-import { COMBAT } from '../systems/combat';
+import { RAPTOR_STRIKES } from '../systems/raptorCombat';
 import {creatureDirection,advanceCreatureVisual,initialCreatureVisual,type CreatureVisualState} from './creatureMotion';
 import {RAPTOR_ATLAS,hasRaptorArt,isRaptor,raptorFrame,raptorMirror,raptorPhase} from './raptorAtlas';
 import {creatureHudAnchors} from './creaturePresentation';
@@ -74,7 +74,7 @@ export class EnemyEntity {
     }
     this.windupBackground.setVisible(windupLeft>0);
     this.windupBar.setFillStyle(next.strike?.kind==='tail'?0xd2a5f6:0xffbf75);
-    this.windupBar.setVisible(windupLeft>0).setScale(Math.max(0,1-windupLeft/COMBAT.windup),1);
+    this.windupBar.setVisible(windupLeft>0).setScale(Math.max(0,1-windupLeft/RAPTOR_STRIKES[next.strike?.kind??'bite'].windup),1);
     this.circle.setFillStyle(windupLeft>0 ? 0xffbf75 : next.mode === 'chase' ? 0xe47780 : 0xa46168);
     this.bar.setScale(next.health.current / next.health.max, 1);
     this.body.setVisible(next.mode !== 'defeated');

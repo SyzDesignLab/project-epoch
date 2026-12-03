@@ -69,11 +69,7 @@ export function resourceInfoAnchor(node:WorldPoint,origin:WorldPoint={x:0,y:0}){
 }
 
 export function hostileStateLabel(state:EnemyState):string{
- if(state.mode==='chase'){
-  if((state.alertLeft??0)>0)return '警戒中';
-  if(state.strike)return state.strike.recoveryLeft>0?'攻擊後搖':state.strike.kind==='tail'?'準備甩尾':'準備咬擊';
-  return '攻擊中';
- }
+ if(state.mode==='chase')return (state.alertLeft??0)>0?'警戒中':'攻擊中';
  if(state.mode==='return')return (state.calmLeft??0)>0?'解除警戒':'返回領地';
  return '未警戒';
 }
