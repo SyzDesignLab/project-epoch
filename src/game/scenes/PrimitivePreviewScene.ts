@@ -102,6 +102,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.combat = startCombat(this.bridge.readCharacter(), this.bridge.map);
     this.eve=new EveCompanion(this,this.combat.position,this.combat.facing,this.bridge.map.bounds??LEGACY_BOUNDS);
     this.game.canvas.dataset.enemyPopulation=String(this.combat.population?.length??1);
+    this.game.canvas.dataset.raptorArtCount=String(this.enemies.filter(e=>e.hasRaptorArt).length+Number(this.enemy?.hasRaptorArt??false));
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);
     this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));
@@ -135,13 +136,14 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.player.render(this.combat);
     const position = this.combat.position;
     const chasing=this.combat.enemy.mode==='chase'||this.combat.population?.some(entry=>entry.state.mode==='chase');
-    this.eve?.update(position,this.combat.facing,delta,this.combat.dodgeLeft>0,chasing?'attack':undefined);
+    this.eve?.update(position,this.combat.facing,delta,this.combat.dodgeLeft>0,chasing?'attack':undefined,this.bridge.readEveTaps?.()??0);
     this.bridge.onPosition(position);
-    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft)??this.combat.enemy.mode;
-    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup));
+    const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft,delta)??this.combat.enemy.mode;
+    this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup,delta));
     for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setDepth(target<1?6:1);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
+    this.eve?.publishHitRegion(this.cameraOrigin);
     this.circularTerrain?.update(this.cameraOrigin);
     this.vegetation?.update(position,before.position,this.cameraOrigin,delta);
     this.bridge.onFrame?.(this.combat,this.cameraOrigin);

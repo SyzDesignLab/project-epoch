@@ -1,3 +1,4 @@
+import {eveTapHit} from '../../../game/eve/reaction';
 import {useLandscape} from './useLandscape';
 import type {ItemDefinitionId} from '../../../core/model/ids';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -42,6 +43,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const combatRef = useRef<CombatState | null>(null);
   const soloCtrl = useRef<string | null>(null);
   const actionQueue = useRef(new Set<CombatAction>());
+  const eveTapQueue=useRef(0);
   const characterRef = useRef<Character | undefined>(undefined);
   const [combat, setCombat] = useState<CombatState | null>(null);
   const held = useRef(new Map<string, Direction>());
@@ -56,7 +58,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
   const wheelArea=useRef<HTMLDivElement>(null);
   const cameraOrigin=useRef<WorldPoint>(cameraTarget(SPAWN_POINT));
   const syncDirections=useCallback(()=>{const next=combinedDirections(held.current.values(),stick.current);setInputDirections(old=>old.length===next.length&&old.every((d,i)=>d===next[i])?old:next);},[]);
-  const clearInput=useCallback(()=>{held.current.clear();stick.current=[];actionQueue.current.clear();soloCtrl.current=null;syncDirections();},[syncDirections]);
+  const clearInput=useCallback(()=>{held.current.clear();stick.current=[];actionQueue.current.clear();eveTapQueue.current=0;soloCtrl.current=null;syncDirections();},[syncDirections]);
   const landscape=useLandscape(clearInput);
   const position = useRef<WorldPoint>(SPAWN_POINT);
   const root = useRef<HTMLDivElement>(null);
@@ -136,6 +138,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
         map,
         readPaused: () => outcomeRef.current !== null || modalRef.current !== null || landscape.blockedRef.current,
         readCharacter: () => { if (!characterRef.current) throw new Error('角色尚未載入'); return characterRef.current; },
+        readEveTaps:()=>{const n=eveTapQueue.current;eveTapQueue.current=0;return n;},
         readActions: () => { const next = new Set(actionQueue.current); actionQueue.current.clear(); return next; },
         onFrame: (next,origin) => {
           if(!active||outcomeRef.current)return;
@@ -274,7 +277,7 @@ export function GameViewport({ playerName, save, era }: { playerName: string; er
       {landscape.blocked&&!outcome&&<div className="explore-landscape-gate" role="dialog" aria-modal="true" aria-label="請旋轉手機"><strong>請將手機轉為橫向</strong><p>探索已暫停，轉成橫向後即可繼續。</p><button type="button" onClick={()=>void landscape.landscape()}>切換橫向全螢幕</button><a href={routeHref('home')} onClick={event=>{if(!window.confirm('放棄尚未結算的探索？'))event.preventDefault();}}>返回據點</a></div>}
       <small className="muted">地圖種子：{map.seed.toString(16).padStart(8,'0')}</small>
       <div className="explore-map-wrap" ref={wheelArea}>
-      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true }); if (event.pointerType === 'mouse' && event.button === 0 && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) { if(event.ctrlKey&&soloCtrl.current)act('dodge'); if(!event.ctrlKey||soloCtrl.current)act('attack'); } soloCtrl.current = null; }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包，M 地圖'} />
+      <div className="phaser-frame" ref={root} tabIndex={0} onPointerDown={(event) => { if(event.pointerType==='mouse')event.currentTarget.focus({ preventScroll: true }); if(status==='ready'&&alive&&!modalRef.current&&!outcomeRef.current&&!landscape.blockedRef.current&&event.button===0&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.shiftKey&&event.target instanceof HTMLCanvasElement){const canvas=event.target,rect=canvas.getBoundingClientRect();if(rect.width>0&&rect.height>0&&eveTapHit({x:canvas.dataset.eveHitX,y:canvas.dataset.eveHitY,r:canvas.dataset.eveHitR},{x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height},rect.height/rect.width)){eveTapQueue.current=Math.min(5,eveTapQueue.current+1);soloCtrl.current=null;return;}} if (event.pointerType === 'mouse' && event.button === 0 && !event.altKey && !event.metaKey && !event.shiftKey && event.target instanceof HTMLCanvasElement) { if(event.ctrlKey&&soloCtrl.current)act('dodge'); if(!event.ctrlKey||soloCtrl.current)act('attack'); } soloCtrl.current = null; }} aria-label={(gameCatalog.eras.get(era)?.name??era)+'探索場景，方向鍵或 WASD 移動，左鍵攻擊，單按 Ctrl 閃避，E 採集，B 背包，M 地圖'} />
       {status==='loading'&&<div className="explore-loading" role="status"><strong>正在生成探索副本</strong><span>{terrainProgress.total?'地形 '+terrainProgress.done+' / '+terrainProgress.total:'載入美術素材與地圖資料…'}</span><progress max={terrainProgress.total||1} value={terrainProgress.done}/></div>}
       {status==='scanning'&&combat&&<EveEntryScan map={map} combat={combat} progress={eveProgress} onSkip={()=>{skipEveScan.current=true;}}/>}
       <div className="world-viewport-overlays">

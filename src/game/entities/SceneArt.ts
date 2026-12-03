@@ -1,7 +1,9 @@
 import type Phaser from 'phaser';
+import {RAPTOR_ART} from '../creatures/raptorArt';
 import { assetUrl, fitImage, sceneAssets, type ImageAsset } from '../../data/assets';
 
 export function preloadSceneArt(scene:Phaser.Scene) {
+  if(!scene.textures.exists(RAPTOR_ART.key))scene.load.spritesheet(RAPTOR_ART.key,assetUrl(RAPTOR_ART),{frameWidth:RAPTOR_ART.frameWidth,frameHeight:RAPTOR_ART.frameHeight});
   for(const asset of sceneAssets) if(!scene.textures.exists(asset.key)) scene.load.image(asset.key,assetUrl(asset));
 }
 /** Return undefined for missing files; callers draw the original geometry instead. */

@@ -2,6 +2,7 @@ import type { WorldPoint } from '../game/config/dimensions';
 
 export interface EnemyDefinition {
   readonly id: string;
+  readonly species?: 'raptor' | 'guardian';
   readonly name: string;
   readonly level: number;
   readonly maxHealth: number;
@@ -20,6 +21,7 @@ export interface EnemyDefinition {
 
 export const primitiveEnemy: EnemyDefinition = {
   id: 'enemy.primitive_raptor',
+  species: 'raptor',
   name: '幼年迅猛龍',
   level: 1, maxHealth: 30, attack: 4, defense: 1,
   radius: 17, patrolSpeed: 35, chaseSpeed: 135,

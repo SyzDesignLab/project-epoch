@@ -21,6 +21,6 @@ export function generateEraMap(era: PlayableEra, seed: number): PrimitiveMap {
   const base=generatePrimitiveMap((seed ^ 0xa4c19327)>>>0);
   return { ...base, seed, era,
     resources:base.resources.slice(0,ancientResources.length).map((node,index)=>({...node,...ancientResources[index]!,id:`resource.ancient_${index+1}` as const,quantity:resourceYield(seed,index,ancientResources[index]!.quantity)})),
-    enemy:{...base.enemy,id:'enemy.ancient_guardian',name:'遺跡守衛',level:2,maxHealth:40,attack:5,defense:1,patrolSpeed:55,chaseSpeed:100},
+    enemy:{...base.enemy,id:'enemy.ancient_guardian',species:'guardian',name:'遺跡守衛',level:2,maxHealth:40,attack:5,defense:1,patrolSpeed:55,chaseSpeed:100},
   };
 }

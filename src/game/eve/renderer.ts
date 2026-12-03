@@ -103,6 +103,7 @@ export class EveRenderer{
   if(glow)oval(c,0,0,m==='surprised'?22:17,14,rgb(color,.075*light));
   c.strokeStyle=stroke;c.fillStyle=stroke;c.lineWidth=2.5;c.lineCap='round';
   if(m==='happy'){c.beginPath();c.moveTo(-11,3);c.quadraticCurveTo(0,-15,11,3);c.stroke();}
+  else if(m==='annoyed'){c.beginPath();c.moveTo(-12,-4);c.quadraticCurveTo(0,5,12,-4);c.stroke();c.beginPath();c.moveTo(-8,6);c.lineTo(8,6);c.stroke();}
   else if(m==='blink'||m==='sleep'){c.beginPath();c.moveTo(-10,0);c.lineTo(10,0);c.stroke();}
   else if(m==='alert'){c.beginPath();c.moveTo(0,-13);c.lineTo(12,9);c.lineTo(-12,9);c.closePath();c.stroke();c.fillRect(-1,-5,2,8);oval(c,0,5,1.3,1.3,stroke);}
   else{

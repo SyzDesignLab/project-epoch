@@ -20,6 +20,7 @@ export interface SceneBridge {
   readonly onReady: () => void;
   readonly onEveScan?: (progress:number)=>void;
   readonly readSkipEveScan?: ()=>boolean;
+  readonly readEveTaps?: ()=>number;
   readonly reducedMotion?:boolean;
   readonly onTerrainProgress?: (done:number,total:number)=>void;
   readonly onInspect: (point: WorldPoint) => void;

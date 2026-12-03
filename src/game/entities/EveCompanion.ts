@@ -4,6 +4,8 @@ import {EVE_DEFAULT_SKIN,initialEvePose,stepEve,type EvePose} from '../systems/e
 import {advanceEveAnimation,initialEveAnimation,type EveInput,type EveAnimation} from '../eve/animation';
 import {EVE_WHITE} from '../eve/skin';
 import {EveRenderer} from '../eve/renderer';
+import {initialEveReaction,stepEveReaction,eveEmotionPriority} from '../eve/reaction';
+import {VIEW_WIDTH,VIEW_HEIGHT} from '../config/renderResolution';
 import {initialEveRenderCadence,stepEveRenderCadence} from '../eve/renderCadence';
 /** Render-only companion. Canvas texture is owned by this scene and removed on shutdown. */
 export class EveCompanion{
@@ -20,6 +22,7 @@ export class EveCompanion{
  private lastFacing:WorldPoint;
  private turnLeft=0;
  private idleSeconds=0;
+ private reaction=initialEveReaction();
  constructor(scene:Phaser.Scene,player:WorldPoint,facing:WorldPoint,private readonly bounds?:WorldBounds){
   this.canvas=scene.game.canvas;this.lastPlayer=player;this.lastFacing=facing;this.pose=initialEvePose(player,facing,bounds);
   const key='eve-layered-render-'+scene.sys.settings.key;
@@ -33,16 +36,18 @@ export class EveCompanion{
   this.draw();
   scene.events.once('shutdown',()=>{this.art.destroy();if(scene.textures.exists(key))scene.textures.remove(key);});
  }
- update(player:WorldPoint,facing:WorldPoint,delta:number,boost=false,danger?:'alert'|'attack'){
+ update(player:WorldPoint,facing:WorldPoint,delta:number,boost=false,danger?:'alert'|'attack',taps=0){
   const dx=player.x-this.lastPlayer.x,dy=player.y-this.lastPlayer.y;
   const speed=Math.min(1,Math.hypot(dx,dy)/Math.max(1,delta)*7);
   this.lastPlayer=player;this.pose=stepEve(this.pose,player,facing,delta,this.bounds);
-  this.idleSeconds=speed>.03||danger?0:this.idleSeconds+Math.min(100,Math.max(0,delta))/1000;
+  this.reaction=stepEveReaction(this.reaction,delta,taps,Boolean(danger));
+  const mood=eveEmotionPriority(Boolean(danger),'none',this.reaction);
+  this.idleSeconds=speed>.03||danger||mood.functionState==='interact'?0:this.idleSeconds+Math.min(100,Math.max(0,delta))/1000;
   if(Math.hypot(facing.x-this.lastFacing.x,facing.y-this.lastFacing.y)>.35)this.turnLeft=300;
   this.lastFacing=facing;
   this.turnLeft=Math.max(0,this.turnLeft-Math.max(0,Math.min(delta,100)));
   const direction=Math.abs(dx)>.02?Math.sign(dx):facing.x;
-  const input:EveInput={motion:boost?'boost':this.turnLeft>0?'turn':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',functionState:danger?'alert':'none',direction,speed,danger};
+  const input:EveInput={motion:boost?'boost':this.turnLeft>0?'turn':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',...mood,direction,speed,danger};
   this.animation=advanceEveAnimation(this.animation,input,delta);
   this.place(player,0);this.tickDraw();
  }
@@ -55,6 +60,13 @@ export class EveCompanion{
   const p=this.pose.position,x=p.x+(player.x-p.x)*mix,y=p.y+(player.y-24-p.y)*mix;
   const distance=Math.hypot(x-player.x,y-player.y);
   this.art.setPosition(x,y+3).setAlpha(distance<19?.62:1);
+ }
+ publishHitRegion(origin:WorldPoint){
+  const lift=(Math.sin(this.animation.time*2.8)*4-6*this.animation.speed)+22*this.animation.sleep;
+  const y=this.art.y+(120-213+lift)*EVE_WHITE.worldSize/256;
+  this.canvas.dataset.eveHitX=((this.art.x-origin.x)/VIEW_WIDTH).toFixed(6);
+  this.canvas.dataset.eveHitY=((y-origin.y)/VIEW_HEIGHT).toFixed(6);
+  this.canvas.dataset.eveHitR=(13/VIEW_WIDTH).toFixed(6);
  }
  private tickDraw(force=false){
   const now=performance.now();
@@ -69,5 +81,6 @@ export class EveCompanion{
   this.canvas.dataset.eveFrameAverage=String(Math.round(this.cadence.frameAverage));
   this.canvas.dataset.eveMotion=this.animation.motion;
   this.canvas.dataset.eveFunction=this.animation.functionState;
+  this.canvas.dataset.eveExpression=this.animation.expression;
  }
 }

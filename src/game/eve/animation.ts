@@ -2,7 +2,7 @@
 export const EVE_VIEWS=['front','side','back','three-quarter'] as const;
 export const EVE_MOTIONS=['idle','move','boost','turn','sleep'] as const;
 export const EVE_FUNCTIONS=['none','notice','scan','analyze','alert','interact'] as const;
-export const EVE_EXPRESSIONS=['normal','happy','focus','scan','confused','alert','surprised','blink','sleep'] as const;
+export const EVE_EXPRESSIONS=['normal','happy','focus','scan','confused','alert','surprised','blink','sleep','annoyed'] as const;
 export type EveView=typeof EVE_VIEWS[number];
 export type EveMotion=typeof EVE_MOTIONS[number];
 export type EveFunction=typeof EVE_FUNCTIONS[number];
