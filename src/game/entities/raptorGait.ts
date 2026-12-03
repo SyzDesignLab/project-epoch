@@ -18,7 +18,7 @@ export function gaitOffsets(phase:number){
 }
 const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 const smooth=(n:number)=>{const v=clamp(n);return v*v*(3-2*v);};
-const weight=(x:number,y:number,cx:number,cy:number,rx:number,ry:number)=>Math.exp(-((x-cx)/rx)**2-((y-cy)/ry)**2);
+const weight=(x:number,y:number,cx:number,cy:number,rx:number,ry:number)=>Math.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2));
 /** Anatomical weights measured against the existing 192px painted SW cell.
  * Broad smooth envelopes avoid pinching the claws; feet and tail root stay planted. */
 export function gaitRegionWeights(x:number,y:number){
