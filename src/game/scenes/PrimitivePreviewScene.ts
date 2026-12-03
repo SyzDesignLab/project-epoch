@@ -16,6 +16,7 @@ import {bakeRaptorGait} from '../entities/raptorGait';
 import {creatureHudAnchors} from '../entities/creaturePresentation';
 import {preloadRaptorAlert,prepareRaptorAlert,hasRaptorAlert} from '../entities/raptorAlertAtlas';
 import {enemyPreparing,enemyPhase} from '../systems/enemyAI';
+import {preloadRaptorCombat,prepareRaptorCombat,hasRaptorCombat} from '../entities/raptorCombatAtlas';
 import {preloadRaptorArt,hasRaptorArt} from '../entities/raptorAtlas';
 import { EnemyEntity } from '../entities/EnemyEntity';
 import type { EnemyMode } from '../systems/enemyAI';
@@ -66,7 +67,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     super('primitive-preview');
   }
 
-  preload() { preloadSceneArt(this);preloadRaptorArt(this);preloadRaptorAlert(this); }
+  preload() { preloadSceneArt(this);preloadRaptorArt(this);preloadRaptorAlert(this);preloadRaptorCombat(this); }
 
   create() {
     this.cameraOrigin=cameraTarget(this.bridge.map.spawn,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
@@ -110,6 +111,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.previousNear = null;
     this.player = new PlayerEntity(this, this.bridge.playerName);
     prepareRaptorAlert(this);
+    prepareRaptorCombat(this);
     const gait=bakeRaptorGait(this);
     this.game.canvas.dataset.raptorWalkArt=gait?'full-body-32':'original';
     if(this.bridge.map.enemies)this.enemies=this.bridge.map.enemies.map(e=>new EnemyEntity(this,e));
@@ -118,6 +120,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.eve=new EveCompanion(this,this.combat.position,this.combat.facing,this.bridge.map.bounds??LEGACY_BOUNDS);
     this.game.canvas.dataset.raptorArt=hasRaptorArt(this)?'atlas':'missing';
     this.game.canvas.dataset.raptorAlertArt=hasRaptorAlert(this)?'atlas':'missing';
+    this.game.canvas.dataset.raptorCombatArt=hasRaptorCombat(this)?'atlas':'missing';
     this.game.canvas.dataset.enemyPopulation=String(this.combat.population?.length??1);
     this.player.render(this.combat);
     this.enemy?.render(this.combat.enemy,this.combat.windupLeft);

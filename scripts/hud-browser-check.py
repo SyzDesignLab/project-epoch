@@ -42,6 +42,32 @@ def enter(page):
     assert width==height and width>=768 and width%4==0, f"Invalid alert atlas dimensions: {width}x{height}"
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-alert-art","atlas")
     print(f"Raptor alert atlas loaded: {width}x{height}, 16 registered frames",flush=True)
+    combat_png=Path("dist/assets/sprites/creatures/raptor/combat-sw.png")
+    assert combat_png.is_file(), "Required A07–A10 combat atlas missing; do not merge before adding combat-sw.png"
+    header=combat_png.read_bytes()[:33]
+    assert len(header)==33 and header[:8]==b"\x89PNG\r\n\x1a\n" and header[12:16]==b"IHDR", "Invalid combat PNG"
+    w,h=int.from_bytes(header[16:20],"big"),int.from_bytes(header[20:24],"big")
+    assert w==h and w>=768 and w%4==0, f"Invalid combat atlas dimensions: {w}x{h}"
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-combat-art","atlas")
+    # Decode all 16 frames and check transparency, content, and distinct poses.
+    cells=page.evaluate("""async ()=>{
+        const img=new Image();img.src='assets/sprites/creatures/raptor/combat-sw.png';await img.decode();
+        const n=img.width/4,canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
+        const ctx=canvas.getContext('2d',{willReadFrequently:true}),out=[];
+        for(let i=0;i<16;i++){
+          ctx.clearRect(0,0,64,64);ctx.drawImage(img,(i%4)*n,Math.floor(i/4)*n,n,n,0,0,64,64);
+          const d=ctx.getImageData(0,0,64,64).data;let opaque=0,clear=0,hash=2166136261;
+          for(let j=0;j<d.length;j+=4){
+            if(d[j+3]>32)opaque++;if(d[j+3]===0)clear++;
+            for(let k=0;k<4;k++)hash=Math.imul(hash^d[j+k],16777619)>>>0;
+          }
+          out.push({opaque,clear,hash});
+        }return out;
+    }""")
+    assert all(cell["opaque"]>100 and cell["clear"]>100 for cell in cells), cells
+    for start in (0,4,8,12):
+        assert len({cell["hash"] for cell in cells[start:start+4]})>=3, cells[start:start+4]
+    print("Raptor combat atlas loaded and all 16 cells decoded; visual acceptance still required",flush=True)
     if atlas:
         gait_canvas=page.locator(".phaser-host canvas")
         expect(gait_canvas).to_have_attribute("data-raptor-walk-art","full-body-32")
