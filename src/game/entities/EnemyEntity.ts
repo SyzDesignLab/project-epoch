@@ -2,11 +2,13 @@ import Phaser from 'phaser';
 import { TEXT_RESOLUTION } from '../config/renderResolution';
 import type { EnemyDefinition } from '../../data/enemies';
 import { COMBAT } from '../systems/combat';
-import {advanceCreatureVisual,initialCreatureVisual,type CreatureVisualState} from './creatureMotion';
+import {creatureDirection,advanceCreatureVisual,initialCreatureVisual,type CreatureVisualState} from './creatureMotion';
 import {RAPTOR_ATLAS,hasRaptorArt,isRaptor,raptorFrame,raptorMirror,raptorPhase} from './raptorAtlas';
 import {creatureHudAnchors} from './creaturePresentation';
 import {RAPTOR_GAIT,raptorGaitFrame} from './raptorGait';
-import { spawnEnemy, type EnemyState } from '../systems/enemyAI';
+import {RAPTOR_ALERT_ATLAS,hasRaptorAlert,raptorAlertFrame} from './raptorAlertAtlas';
+import type {WorldPoint} from '../config/dimensions';
+import { spawnEnemy, enemyPreparing, type EnemyState } from '../systems/enemyAI';
 
 export class EnemyEntity {
   private state: EnemyState;
@@ -21,11 +23,13 @@ export class EnemyEntity {
   private mirrored=false;
   private readonly phase:number;
   private readonly enhancedWalk:boolean;
+  private readonly alertArt:boolean;
   hudAnchors(){return creatureHudAnchors(this.state.position,this.definition.radius,!!this.art,this.mirrored);}
 
   constructor(scene: Phaser.Scene, private readonly definition: EnemyDefinition) {
     this.state = spawnEnemy(definition);
     this.phase=raptorPhase(definition.id);
+    this.alertArt=hasRaptorAlert(scene);
     this.enhancedWalk=scene.textures.exists(RAPTOR_GAIT.key)&&scene.textures.get(RAPTOR_GAIT.key).has(String(RAPTOR_GAIT.frames-1));
     if(isRaptor(definition.id)&&hasRaptorArt(scene))this.art=scene.add.sprite(0,definition.radius*.7,RAPTOR_ATLAS.key,0).setOrigin(RAPTOR_ATLAS.leftFootX,RAPTOR_ATLAS.footY).setDisplaySize(RAPTOR_ATLAS.worldSize,RAPTOR_ATLAS.worldSize);
     const barY=this.art?-62:-33,windupY=this.art?-73:-44;
@@ -40,19 +44,26 @@ export class EnemyEntity {
     this.circle.setVisible(!this.art);face.setVisible(!this.art);
   }
 
-  render(next: EnemyState, windupLeft: number,delta=0) {
+  render(next: EnemyState, windupLeft: number,delta=0,target?:WorldPoint) {
     this.body.setPosition(next.position.x, next.position.y);
     if(this.state.mode==='defeated'&&next.mode!=='defeated')this.visual=initialCreatureVisual();
     this.visual=advanceCreatureVisual(this.visual,this.state.mode==='defeated'?next.position:this.state.position,next.position,next.mode,delta,(next.observeLeft??0)>0);
     if(this.art&&next.mode!=='defeated'){
+      if(target&&next.mode==='chase'&&(enemyPreparing(next)||this.visual.motion==='idle'))this.visual={...this.visual,direction:creatureDirection(this.visual.direction,target.x-next.position.x,target.y-next.position.y)};
       this.mirrored=raptorMirror(this.visual.direction,this.mirrored);
       const moving=this.visual.motion==='walk'||this.visual.motion==='chase';
-      const enhanced=moving&&this.enhancedWalk;
-      const key=enhanced?RAPTOR_GAIT.key:RAPTOR_ATLAS.key;
-      const frame=enhanced?raptorGaitFrame(this.visual.distance,this.visual.motion==='chase'):raptorFrame(this.visual,this.phase);
-      if(this.art.texture.key!==key)this.art.setTexture(key,frame);
-      else if(String(this.art.frame.name)!==String(frame))this.art.setFrame(frame,false,false);
-      this.art.setFlipX(this.mirrored).setOrigin(this.mirrored?1-RAPTOR_ATLAS.leftFootX:RAPTOR_ATLAS.leftFootX,RAPTOR_ATLAS.footY);
+      const alertFrame=this.alertArt?raptorAlertFrame(next,moving,this.visual.elapsed):undefined;
+      const alert=alertFrame!==undefined;
+      const enhanced=!alert&&moving&&this.enhancedWalk;
+      const key=alert?RAPTOR_ALERT_ATLAS.key:enhanced?RAPTOR_GAIT.key:RAPTOR_ATLAS.key;
+      const frame=alertFrame??(enhanced?raptorGaitFrame(this.visual.distance,this.visual.motion==='chase'):raptorFrame(this.visual,this.phase));
+      if(this.art.texture.key!==key){
+        this.art.setTexture(key,frame);
+        const size=alert?RAPTOR_ALERT_ATLAS.worldSize:RAPTOR_ATLAS.worldSize;
+        this.art.setDisplaySize(size,size);
+      }else if(String(this.art.frame.name)!==String(frame))this.art.setFrame(frame,false,false);
+      const footX=alert?RAPTOR_ALERT_ATLAS.footX:RAPTOR_ATLAS.leftFootX;
+      this.art.setFlipX(this.mirrored).setOrigin(this.mirrored?1-footX:footX,alert?RAPTOR_ALERT_ATLAS.footY:RAPTOR_ATLAS.footY);
     }
     if (next.mode !== this.state.mode) {
 

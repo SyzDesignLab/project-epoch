@@ -34,6 +34,9 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
     atlas=Path("dist/assets/sprites/creatures/raptor/basic-sw.webp").is_file()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-art","atlas" if atlas else "missing")
+    alert_atlas=Path("dist/assets/sprites/creatures/raptor/alert-sw.webp").is_file()
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-alert-art","atlas" if alert_atlas else "missing")
+    if not alert_atlas: print("Raptor alert art pending binary upload; alert visual acceptance NOT completed",flush=True)
     if atlas:
         gait_canvas=page.locator(".phaser-host canvas")
         expect(gait_canvas).to_have_attribute("data-raptor-walk-art","full-body-32")
