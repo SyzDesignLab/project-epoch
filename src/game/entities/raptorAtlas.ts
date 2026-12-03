@@ -8,7 +8,7 @@ export function preloadRaptorArt(scene:Phaser.Scene){
  if(!scene.textures.exists(RAPTOR_ATLAS.key))scene.load.spritesheet(RAPTOR_ATLAS.key,assetUrl(RAPTOR_ATLAS),{frameWidth:RAPTOR_ATLAS.frameSize,frameHeight:RAPTOR_ATLAS.frameSize,endFrame:RAPTOR_ATLAS.frames-1});
 }
 export function hasRaptorArt(scene:Phaser.Scene){
- return scene.textures.exists(RAPTOR_ATLAS.key)&&scene.textures.get(RAPTOR_ATLAS.key).has(15);
+ return scene.textures.exists(RAPTOR_ATLAS.key)&&scene.textures.get(RAPTOR_ATLAS.key).has('15');
 }
 /** Keep the last side through vertical headings until distinct N/S art is available. */
 export function raptorMirror(direction:CreatureDirection,previous:boolean){
