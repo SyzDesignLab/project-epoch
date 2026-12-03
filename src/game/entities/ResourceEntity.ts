@@ -39,12 +39,13 @@ export class ResourceEntity {
     }
     const art = node.kind === 'stone' ? sceneImage(scene,assetVariant(stoneSprites,seed,node.id),0,12,42,52) : undefined;
     if (art) { symbol.setVisible(false); this.ring.setFillStyle(0x182a26,0.18); }
-    this.label = scene.add.text(0, 26, node.label, { resolution: TEXT_RESOLUTION, fontSize: '15px', color: '#f5efff' }).setOrigin(0.5, 0);
-    this.marker = scene.add.container(node.x, node.y, [this.ring, symbol, ...(art ? [art] : []), this.label]).setDepth(2);
+    this.label = scene.add.text(node.x,node.y+26,node.label,{resolution:TEXT_RESOLUTION,fontFamily:'sans-serif',fontSize:'15px',color:'#f5efff',stroke:'#142522',strokeThickness:2,padding:{x:4,y:4},align:'center'}).setOrigin(.5,0).setDepth(7.5);
+    this.marker = scene.add.container(node.x, node.y, [this.ring, symbol, ...(art ? [art] : [])]).setDepth(2);
   }
 
   refresh(depleted: boolean, near: boolean) {
     this.marker.setAlpha(depleted ? 0.24 : 1);
+    this.label.setAlpha(depleted ? 0.24 : 1);
     this.ring.setStrokeStyle(near && !depleted ? 4 : 2, near && !depleted ? 0xffffff : colors[this.node.kind]);
     this.label.setText(depleted ? this.node.label + ' · 已採集' : this.node.label);
   }

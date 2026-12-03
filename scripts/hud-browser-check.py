@@ -233,6 +233,27 @@ def check_scanner(page, touch=False):
         dialog.locator(".dialog-close").click()
         expect(dialog).to_have_count(0)
 
+def check_world_card_safety(page):
+    # Sample live DOM in a single evaluation, with measured HUD rectangles.
+    # No simulated entity is injected; pure geometry tests cover blocked cases.
+    result=page.locator(".explore-map-wrap").evaluate("""root=>{
+      const layer=root.querySelector('.world-viewport-overlays');
+      const cards=[...layer.querySelectorAll('.eden-world-card')].filter(el=>getComputedStyle(el).visibility==='visible');
+      const controls=[...root.querySelectorAll('.hud-player-heading,.hud-era,.hud-stat,.hud-settings,.hud-radar,.hud-quests,.hud-drawer,.hud-quickbar-summary,.hud-backpack,.hud-backpack-count,.hud-withdraw,.hud-attack,.hud-dodge,.hud-interact,.hud-joystick')].filter(el=>el.getClientRects().length);
+      const bad=[];
+      for(const card of cards){
+        const a=card.getBoundingClientRect(),v=layer.getBoundingClientRect();
+        if(a.left<v.left-1||a.right>v.right+1||a.top<v.top-1||a.bottom>v.bottom+1)bad.push('viewport');
+        for(const control of controls){
+          const b=control.getBoundingClientRect();
+          if(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1)bad.push(control.className);
+        }
+      }
+      return {visible:cards.length,bad};
+    }""")
+    assert not result["bad"],result
+    print("visible safe world cards:",result["visible"],flush=True)
+
 def check_overlay_resize(page):
     # Desktop narrow viewport reproduces the reported portrait fallback, without touch orientation gating.
     for width,height in ((489,894),(375,812),(650,850)):
@@ -248,6 +269,7 @@ def check_overlay_resize(page):
         assert page.locator(".hud-player-backdrop").is_visible()
         assert page.locator(".hud-decor-bottom").is_visible()
         check_control_layout(page)
+        check_world_card_safety(page)
         if width==489: page.screenshot(path="hud-browser-results/narrow-overlay.png")
     page.set_viewport_size({"width":1366,"height":900})
 
@@ -342,6 +364,7 @@ try:
         check_avatar(page)
         check_eve_tap(page)
         check_frame_follow(page)
+        check_world_card_safety(page)
         # Hostile cards and resource readouts are mutually exclusive; locks may coexist.
         assert not (page.locator(".hud-creature-world").count() and page.locator(".resource-info-world").count()), "Simultaneous hostile and resource detail cards"
         check_control_layout(page)
@@ -413,6 +436,7 @@ try:
         check_avatar(mobile)
         check_eve_tap(mobile,True)
         check_control_layout(mobile)
+        check_world_card_safety(mobile)
         mobile.locator(".hud-slot").nth(4).tap()
         check_slot(mobile, 4)
         check_action(mobile, ".hud-attack", lambda: mobile.locator(".hud-attack").tap())
