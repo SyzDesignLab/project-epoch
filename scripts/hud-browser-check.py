@@ -52,6 +52,9 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-combat-layout","landscape-16-packed" if (w,h)==(1536,1024) else "square-16")
     if (w,h)==(1536,1024):
         count=int(page.locator(".phaser-host canvas").get_attribute("data-raptor-tail-sweep") or "0")
+        direction_counts=page.locator(".phaser-host canvas").evaluate("(el)=>JSON.parse(el.dataset.raptorTailDirections||'[]')")
+        assert len(direction_counts)==5 and min(direction_counts)>=8, direction_counts
+        assert float(page.locator(".phaser-host canvas").get_attribute("data-raptor-combat-scale") or "0")>0
         assert count>=8, f"Missing distinct articulated tail poses: {count}"
     # Decode all 16 frames and check transparency, content, and distinct poses.
     cells=page.evaluate("""async ()=>{
