@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveHit,eveBodyHitArea} from '../src/game/eve/interaction';
+import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveHit,eveBodyHitArea,eveFeedbackGlyph,EVE_TAP_DURATION} from '../src/game/eve/interaction';
 describe('EVE interaction',()=>{
  it('reacts to repeated taps and prioritizes danger and scanning',()=>{
   let s=initialEveInteraction();s=tapEve(s);expect(eveEmotion(s)).toEqual({functionState:'interact',expression:'happy'});
@@ -7,10 +7,19 @@ describe('EVE interaction',()=>{
   s=tapEve(tapEve(s));expect(eveEmotion(s).expression).toBe('focus');
   expect(eveEmotion(s,'attack','scan')).toEqual({functionState:'alert'});
   expect(eveEmotion(s,undefined,'scan')).toEqual({functionState:'scan'});
-  for(let i=0;i<19;i++)s=tickEveInteraction(s,100);
+  for(let i=0;i<27;i++)s=tickEveInteraction(s,100);
   expect(eveEmotion(s).functionState).toBe('none');
   for(let i=0;i<20;i++)s=tickEveInteraction(s,100);
   expect(tapEve(s).count).toBe(1);
+ });
+ it('acknowledges taps while preserving danger priority and clears the marker on expiry',()=>{
+  let s=tapEve(initialEveInteraction());
+  expect(s.remaining).toBe(EVE_TAP_DURATION);expect(eveFeedbackGlyph(s)).toBe('♥');
+  expect(eveFeedbackGlyph(s,'attack')).toBe('!');
+  s=tapEve(tapEve(s));expect(eveFeedbackGlyph(s)).toBe('?');
+  s=tapEve(tapEve(s));expect(eveFeedbackGlyph(s)).toBe('…');
+  for(let i=0;i<27;i++)s=tickEveInteraction(s,100);
+  expect(eveFeedbackGlyph(s,'attack')).toBe('');
  });
  it('projects the visible body using the camera origin and rendered lift, excluding shadow and ring',()=>{
   const anchor={x:400,y:225},origin={x:0,y:0};

@@ -4,9 +4,14 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
-Batch001–055及PR #61已合併；main 34ff41b6ea71eea8a0773f2722f678a2a9a7fa48。Batch056分支 batch/056-eve-interaction-raptor-foundation（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
+Batch001–056及PR #62已合併；main f35a6b9616d5e3c4798db240f3edd912aedc2137。Batch057分支 batch/057-raptor-basic-art-eve-feedback（僅使用者Merge）。預覽 https://syzdesignlab.github.io/project-epoch/ 。
 
-## Batch 056 EVE點擊與迅猛龍第一批基礎（最新，未完成美術）
+## Batch 057 迅猛龍逐幀播放與EVE明顯回饋（最新，素材已入庫，待驗收）
+Batch057：PR62已合併，main f35a6b9616d5e3c4798db240f3edd912aedc2137，CI199/200與Pages59成功。使用者實機點EVE感覺沒反應；原因未能遠端重現，原CI只驗證事件/表情狀態，且危險會優先遮蓋開心。保留機身/優先順序/原命中，反應由1.8延長至2.6秒、機身上方短暫♥/?/…（危險時!）及立即強制下一次繪製、淡出、scene清理；新增回歸驗證，不擴充其他情緒事件。迅猛龍：已實際生成16格日式水彩繪本普通狀態逐幀圖，整理768×768透明WebP、192格、同一縮放及y186腳底錨點，另有高解析母圖；生成結果須使用者美術驗收，非完全像素相同。素材已由使用者新增於public/assets/sprites/creatures/raptor/basic-sw.webp，檔案雜湊已確認；實際遊戲載入尚待驗證。圖集Git blob SHA應為23739be5b9652775c9dfd9fd5db33855123ef38a。新增共用sprite sheet預載與EnemyEntity接線，左三分之四及鏡像兩組視角（八向判定保留，N/S獨立素材未完成），實際位移距離同步8格行走（追擊暫用相同步態）、4格待機/眨眼、4格觀察；每3–5次巡邏到點暫停1.2秒觀察，發現玩家立即打斷、保留原速度/攻擊/碰撞/掉落/重生及HUD，待機相位分散。貼圖缺失保留舊紅色占位且dataset明確missing；實際有圖才隱藏占位並以固定腳底錨點顯示，內部血條抬高避免遮住角色。尚未實測遊戲素材載入、畫面和八向完整美術；第一階段仍未完成，不跳至警戒。原PR62補修已驗證，新PR測試待確認，僅使用者Merge。
+
+Batch057 素材入庫與CI補修：使用者於同一PR63分支提交bb82bbf2665de03d300cd14e8b6a7ebb4e22ca45（Add files via upload，提交說明有效，無需改寫歷史），實際新增public/assets/sprites/creatures/raptor/basic-sw.webp，186554 bytes，Git blob 23739be5b9652775c9dfd9fd5db33855123ef38a與原定圖集一致。CI #202（47040431699）在raptorAtlas.ts:11 TS2345失敗，Phaser Texture.has需要字串frame名稱；改用'15'，不改素材或動畫規則、不放寬測試。最新CI、瀏覽器載入及真機視覺待驗證，尚未Merge。
+
+## Batch 056 EVE點擊與迅猛龍第一批基礎（已合併）
 Batch056（部分第一批）：main 34ff41b6ea71eea8a0773f2722f678a2a9a7fa48，PR61已合併。使用者批准EVE點擊情緒與優先順序，其他事件暫緩。新增EVE點擊狀態及共用命中橢圓，PC/觸控點中EVE時不排入普通左鍵攻擊，保留修飾鍵、其他位置及HUD原操作；同場景短時間連點1–2開心、3–4疑惑、5+專注（暫用現有眼形作不滿反應），1.8秒反應、3.5秒連點窗口，危險優先於功能掃描、互動、自然情緒、待機，移動獨立。新增通用八方向視覺狀態及實際移動距離累積、停止保留方向、方向遲滯、死亡優先的純邏輯與測試；尚未連到EnemyEntity或替換紅色占位。迅猛龍正式透明素材與逐幀動畫未製作/入庫，不可宣稱第一批完成。維持原AI、碰撞、戰鬥、掉落、重生及HUD；新測試與CI尚未執行。依使用者完整規格重排後續第一批剩餘素材/實裝、第二批警戒、第三批戰鬥、第四批生態、第五批驗收。原EVE特效及精修待後續，不擴充其他情緒事件；線上服務暫緩。僅使用者Merge。
 
 Batch056 CI補修：CI #197（47033117543）套件安裝成功，typecheck於src/game/eve/interaction.ts:19因noUncheckedIndexedAccess觸發6處TS18048，後續lint/單元測試/build/Chromium均未執行。eveHit新增四欄非空檢查、明確undefined守衛，保留有限值及正半徑驗證；新增缺欄、多欄、空欄、NaN、Infinity、負半徑及非有限點擊座標回歸測試。不更改有效點擊範圍、情緒規則、戰鬥或美術，不放寬CI。最新CI尚未驗證；原PR62補修，僅使用者Merge。

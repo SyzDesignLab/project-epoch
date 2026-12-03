@@ -32,6 +32,9 @@ def enter(page):
     expect(page.locator(".phaser-host canvas")).to_be_visible()
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-skin","eve.white.00")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-art","layered")
+    atlas=Path("dist/assets/sprites/creatures/raptor/basic-sw.webp").is_file()
+    expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-art","atlas" if atlas else "missing")
+    if not atlas: print("Raptor atlas pending binary upload; sprite visual acceptance NOT completed",flush=True)
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan","complete")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-eve-scan-count","1")
     expect(page.locator(".eve-entry-scan")).to_have_count(0)
@@ -257,6 +260,7 @@ def check_eve_tap(page, touch=False):
     if touch: page.touchscreen.tap(point["x"],point["y"])
     else: page.mouse.click(point["x"],point["y"])
     expect(canvas).to_have_attribute("data-eve-tap-count",str(count+1))
+    expect(canvas).to_have_attribute("data-eve-feedback",re.compile(r"^[♥?!…]$"))
     for selector,value in before.items():
         assert pulse(page,selector)==value, f"EVE tap incorrectly triggered {selector}"
     # A nearby enemy may take priority over the tap emotion; both are valid.

@@ -2,7 +2,7 @@ import type Phaser from 'phaser';
 import type {WorldPoint,WorldBounds} from '../config/dimensions';
 import {EVE_DEFAULT_SKIN,initialEvePose,stepEve,type EvePose} from '../systems/eve';
 import {advanceEveAnimation,initialEveAnimation,eveBodyLift,type EveInput,type EveAnimation} from '../eve/animation';
-import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveBodyHitArea} from '../eve/interaction';
+import {initialEveInteraction,tapEve,tickEveInteraction,eveEmotion,eveBodyHitArea,eveFeedbackGlyph} from '../eve/interaction';
 import {EVE_WHITE} from '../eve/skin';
 import {EveRenderer} from '../eve/renderer';
 import {initialEveRenderCadence,stepEveRenderCadence} from '../eve/renderCadence';
@@ -24,9 +24,13 @@ export class EveCompanion{
  private interaction=initialEveInteraction();
  private renderedLift=0;
  private tapCount=0;
+ private readonly feedback:Phaser.GameObjects.Text;
+ private danger:'alert'|'attack'|undefined;
+ private tapPending=false;
  tap(){
-  this.interaction=tapEve(this.interaction);this.idleSeconds=0;
+  this.interaction=tapEve(this.interaction);this.idleSeconds=0;this.tapPending=true;
   this.canvas.dataset.eveTapCount=String(++this.tapCount);
+  this.renderFeedback();
  }
  publishHitArea(origin:WorldPoint){
   this.canvas.dataset.eveHitArea=eveBodyHitArea(this.art,origin,this.renderedLift);
@@ -39,12 +43,14 @@ export class EveCompanion{
   if(!texture)throw Error('Cannot create EVE render texture');
   this.texture=texture;
   this.art=scene.add.image(0,0,key).setOrigin(.5,EVE_WHITE.groundAnchor).setDisplaySize(EVE_WHITE.worldSize,EVE_WHITE.worldSize).setDepth(8);
-  this.canvas.dataset.eveTapCount='0';this.canvas.dataset.eveSkin=EVE_DEFAULT_SKIN;this.canvas.dataset.eveArt='layered';
+  this.feedback=scene.add.text(0,0,'',{fontSize:'16px',fontFamily:'sans-serif',resolution:2,color:'#a8ffff',stroke:'#102630',strokeThickness:2}).setOrigin(.5,1).setDepth(9).setVisible(false);
+  this.canvas.dataset.eveTapCount='0';this.canvas.dataset.eveFeedback='';this.canvas.dataset.eveSkin=EVE_DEFAULT_SKIN;this.canvas.dataset.eveArt='layered';
   this.place(player,0);
   this.draw();
-  scene.events.once('shutdown',()=>{this.art.destroy();if(scene.textures.exists(key))scene.textures.remove(key);});
+  scene.events.once('shutdown',()=>{this.feedback.destroy();delete this.canvas.dataset.eveFeedback;this.art.destroy();if(scene.textures.exists(key))scene.textures.remove(key);});
  }
  update(player:WorldPoint,facing:WorldPoint,delta:number,boost=false,danger?:'alert'|'attack'){
+  this.danger=danger;
   const dx=player.x-this.lastPlayer.x,dy=player.y-this.lastPlayer.y;
   const speed=Math.min(1,Math.hypot(dx,dy)/Math.max(1,delta)*7);
   this.lastPlayer=player;this.pose=stepEve(this.pose,player,facing,delta,this.bounds);
@@ -57,7 +63,7 @@ export class EveCompanion{
   const emotion=eveEmotion(this.interaction,danger);
   const input:EveInput={motion:boost?'boost':this.turnLeft>0?'turn':speed>.03?'move':this.idleSeconds>18?'sleep':'idle',...emotion,direction,speed,danger};
   this.animation=advanceEveAnimation(this.animation,input,delta);
-  this.place(player,0);this.tickDraw();
+  this.place(player,0);this.tickDraw(this.tapPending);this.tapPending=false;this.renderFeedback();
  }
  scan(player:WorldPoint,facing:WorldPoint,progress:number,delta:number){
   this.animation=advanceEveAnimation(this.animation,{motion:'idle',functionState:progress<1?'scan':'none',direction:facing.x,speed:0,scanProgress:progress},delta);
@@ -68,6 +74,16 @@ export class EveCompanion{
   const p=this.pose.position,x=p.x+(player.x-p.x)*mix,y=p.y+(player.y-24-p.y)*mix;
   const distance=Math.hypot(x-player.x,y-player.y);
   this.art.setPosition(x,y+3).setAlpha(distance<19?.62:1);
+ }
+ private renderFeedback(){
+  const glyph=eveFeedbackGlyph(this.interaction,this.danger);
+  if(this.feedback.text!==glyph)this.feedback.setText(glyph);
+  this.feedback.setVisible(!!glyph);
+  this.canvas.dataset.eveFeedback=glyph;
+  if(!glyph)return;
+  this.feedback.setPosition(this.art.x,this.art.y+(this.renderedLift-213+58)*EVE_WHITE.worldSize/256-3)
+   .setColor(this.danger?(this.danger==='alert'?'#ffe451':'#ff6b9e'):'#a8ffff')
+   .setAlpha(Math.min(1,this.interaction.remaining/450));
  }
  private tickDraw(force=false){
   const now=performance.now();
