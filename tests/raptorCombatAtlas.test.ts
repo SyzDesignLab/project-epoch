@@ -58,7 +58,7 @@ describe('landscape combat atlas registration',()=>{
  });
 });
 
-import {TAIL_SWEEP_KEY,TAIL_SWEEP_ANGLES,tailSweepFrame,tailMask,tailAimRow,tailAimMirror,directedTailFrame,TAIL_CANVAS_SIZE} from '../src/game/entities/raptorTailSweep';
+import {TAIL_SWEEP_KEY,TAIL_SWEEP_ANGLES,tailSweepFrame,tailMask,tailAimRow,tailAimMirror,directedTailFrame,TAIL_CANVAS_SIZE,tailImpactAngle} from '../src/game/entities/raptorTailSweep';
 import {COMBAT_PACKED_CELL} from '../src/game/entities/raptorCombatLayout';
 describe('size and tail sweep regression',()=>{
  it('preserves calibrated pixels through different canvas padding',()=>{
@@ -84,5 +84,18 @@ describe('size and tail sweep regression',()=>{
   expect(tailMask(50,80,{x:100,y:100})).toBe(0);
   expect(tailMask(150,50,{x:100,y:100})).toBe(1);
   expect(tailMask(150,140,{x:100,y:100})).toBe(0);
+ });
+});
+
+
+describe('tail tip aiming geometry',()=>{
+ it('aims at the same ray from the actor center despite an offset tail root',()=>{
+  const root={x:12,y:-20},reach=100;
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4,aim={x:Math.cos(a),y:Math.sin(a)},angle=tailImpactAngle(root,reach,aim);
+   const x=root.x+Math.cos(angle)*reach,y=root.y+Math.sin(angle)*reach;
+   expect(x*aim.y-y*aim.x).toBeCloseTo(0,6);
+   expect(x*aim.x+y*aim.y).toBeGreaterThan(0);
+  }
  });
 });

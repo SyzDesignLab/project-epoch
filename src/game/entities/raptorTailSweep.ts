@@ -3,7 +3,7 @@ import type {WorldPoint} from '../config/dimensions';
 import {RAPTOR_STRIKES} from '../systems/raptorCombat';
 import {COMBAT_PACKED_CELL,type CombatComponent} from './raptorCombatLayout';
 export const TAIL_SWEEP_KEY='raptor.tail.directional.v2';
-export const TAIL_SWEEP_CELL=256;
+export const TAIL_SWEEP_CELL=320;
 export const TAIL_CANVAS_SIZE=960;
 export const TAIL_FOOT_Y=.62;
 // Local right-facing tail directions. Left targets use the mirrored art.
@@ -28,7 +28,15 @@ export function tailMask(x:number,y:number,root:{x:number;y:number}):number{
  const upper=Math.max(0,Math.min(1,(root.y+14-y)/12));
  return side*upper;
 }
-export function bakeTailSweep(scene:Phaser.Scene,pixels:Uint8ClampedArray,part:CombatComponent):boolean{
+/** Intersect the locked direction ray with the feather tip's rotation circle.
+ * root is relative to the actor's actual ground-plane center. */
+export function tailImpactAngle(root:WorldPoint,reach:number,aim:WorldPoint):number{
+ const dot=root.x*aim.x+root.y*aim.y;
+ const cross=root.x*aim.y-root.y*aim.x;
+ const distance=Math.max(0,dot+Math.sqrt(Math.max(0,reach*reach-cross*cross)));
+ return Math.atan2(aim.y*distance-root.y,aim.x*distance-root.x);
+}
+export function bakeTailSweep(scene:Phaser.Scene,pixels:Uint8ClampedArray,part:CombatComponent,centerAboveFoot:number):boolean{
  if(scene.textures.exists(TAIL_SWEEP_KEY))return scene.textures.get(TAIL_SWEEP_KEY).has('59');
  const size=COMBAT_PACKED_CELL,root=tailRoot(part,size);
  const layer=()=>{const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;return canvas;};
@@ -71,8 +79,9 @@ export function bakeTailSweep(scene:Phaser.Scene,pixels:Uint8ClampedArray,part:C
   const rowHashes=new Set<number>();
   for(let i=0;i<TAIL_SWEEP_ANGLES.length;i++){
    const bodyAngle=BODY_ANGLES[i]!*Math.PI/180;
-   const dx=Math.cos(target)*reach-(root.x-foot.x),dy=Math.sin(target)*reach-(root.y-foot.y);
-   const aim=Math.atan2(dy,dx)-native-bodyAngle;
+   const rx=root.x-foot.x,ry=root.y-foot.y;
+   const rotatedRoot={x:rx*Math.cos(bodyAngle)-ry*Math.sin(bodyAngle),y:rx*Math.sin(bodyAngle)+ry*Math.cos(bodyAngle)+centerAboveFoot};
+   const aim=tailImpactAngle(rotatedRoot,reach,{x:Math.cos(target),y:Math.sin(target)})-native-bodyAngle;
    // Shortest rotation to aim; impact (6) aligns the tail tip. Anticipation
    // winds opposite the swing, then follow-through and return.
    const shortest=Math.atan2(Math.sin(aim),Math.cos(aim));

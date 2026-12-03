@@ -71,7 +71,10 @@ export class EnemyEntity {
       const sweeping=combatPose?.motion==='tail'&&this.tailSweep;
       const key=sweeping?TAIL_SWEEP_KEY:combatPose?this.combatKey:alert?RAPTOR_ALERT_ATLAS.key:enhanced?RAPTOR_GAIT.key:RAPTOR_ATLAS.key;
       const aim=next.strike?.tailAim??{x:-(next.facing?.x??-1),y:-(next.facing?.y??0)};
-      if(sweeping)this.mirrored=tailAimMirror(aim);
+      if(sweeping){
+        const entry=next.strike?.entryFacing;
+        this.mirrored=windupLeft>RAPTOR_STRIKES.tail.windup-100&&entry&&Math.abs(entry.x)>.01?entry.x>0:tailAimMirror(aim);
+      }
       const frame=sweeping?directedTailFrame(aim,windupLeft,next.strike?.recoveryLeft??0):combatPose?.frame??alertFrame??(enhanced?raptorGaitFrame(this.visual.distance,this.visual.motion==='chase'):raptorFrame(this.visual,this.phase));
       const registration=combatPose?RAPTOR_COMBAT_ATLAS:alert?RAPTOR_ALERT_ATLAS:undefined;
       if(this.art.texture.key!==key){

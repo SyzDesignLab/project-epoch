@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import {assetUrl} from '../../data/assets';
+import {primitiveEnemy} from '../../data/enemies';
 import {enemyPreparing,type EnemyState} from '../systems/enemyAI';
 import {RAPTOR_STRIKES,RAPTOR_HURT_MS} from '../systems/raptorCombat';
 import {RAPTOR_ALERT_ATLAS,raptorAlertCellSize} from './raptorAlertAtlas';
@@ -83,7 +84,7 @@ export function prepareRaptorCombat(scene:Phaser.Scene):boolean{
  packed.refresh();
  const tailPart=components.parts[12]!;
  const tailPixels=packCombatComponent(data,input.width,input.height,components.labels,tailPart);
- if(!tailPixels||!bakeTailSweep(scene,tailPixels,tailPart)){scene.textures.remove(RAPTOR_COMBAT_PACKED_KEY);return false;}
+ if(!tailPixels||!bakeTailSweep(scene,tailPixels,tailPart,primitiveEnemy.radius*.7*size/calibratedCombatSize(scene))){scene.textures.remove(RAPTOR_COMBAT_PACKED_KEY);return false;}
  scene.game.canvas.dataset.raptorCombatLayout='landscape-16-packed';
  return hasRaptorCombat(scene);
 }
