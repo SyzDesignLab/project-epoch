@@ -2,9 +2,26 @@ import type Phaser from 'phaser';
 import {assetUrl} from '../../data/assets';
 import {ALERT_TOTAL,RAPTOR_ALERT,enemyPreparing,type EnemyState} from '../systems/enemyAI';
 import {RAPTOR_ATLAS} from './raptorAtlas';
-export const RAPTOR_ALERT_ATLAS={key:'raptor.alert.sw.v1',path:'assets/sprites/creatures/raptor/alert-sw.webp',frameSize:256,frames:16,worldSize:RAPTOR_ATLAS.worldSize*256/192,footY:248/256,footX:.5} as const;
+export const RAPTOR_ALERT_ATLAS={key:'raptor.alert.sw.png.v2',path:'assets/sprites/creatures/raptor/alert-sw.png',frameSize:256,frames:16,worldSize:RAPTOR_ATLAS.worldSize*256/192,footY:248/256,footX:.5} as const;
 export function preloadRaptorAlert(scene:Phaser.Scene){
- if(!scene.textures.exists(RAPTOR_ALERT_ATLAS.key))scene.load.spritesheet(RAPTOR_ALERT_ATLAS.key,assetUrl(RAPTOR_ALERT_ATLAS),{frameWidth:256,frameHeight:256,endFrame:15});
+ if(!scene.textures.exists(RAPTOR_ALERT_ATLAS.key))scene.load.image(RAPTOR_ALERT_ATLAS.key,assetUrl(RAPTOR_ALERT_ATLAS));
+}
+/** Accept a square 4×4 PNG at the delivered resolution; use normalized foot anchors. */
+export function raptorAlertCellSize(width:number,height:number):number|undefined{
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width!==height||width<768||width%4!==0)return undefined;
+ return width/4;
+}
+export function prepareRaptorAlert(scene:Phaser.Scene):boolean{
+ if(!scene.textures.exists(RAPTOR_ALERT_ATLAS.key))return false;
+ const texture=scene.textures.get(RAPTOR_ALERT_ATLAS.key);
+ const source=texture.getSourceImage();
+ const cell=raptorAlertCellSize(source.width,source.height);
+ if(cell===undefined)return false;
+ for(let i=0;i<RAPTOR_ALERT_ATLAS.frames;i++){
+  const name=String(i);
+  if(!texture.has(name))texture.add(name,0,(i%4)*cell,Math.floor(i/4)*cell,cell,cell);
+ }
+ return hasRaptorAlert(scene);
 }
 export function hasRaptorAlert(scene:Phaser.Scene){
  return scene.textures.exists(RAPTOR_ALERT_ATLAS.key)&&Array.from({length:16},(_,i)=>String(i)).every(f=>scene.textures.get(RAPTOR_ALERT_ATLAS.key).has(f));

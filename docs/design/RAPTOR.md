@@ -22,3 +22,7 @@ Batch057c（第一階段再次補修，版本0.0.59）：PR64已合併，main 70
 
 ## Batch 058
 Batch058（第二階段警戒，版本0.0.60）：PR65已合併，main d67da88248f9177549f5964b7c61f0b29ae4d4f6，CI210/211與Pages62成功；使用者要求繼續下一批，第一階段八向獨立素材與自然度仍未全數驗收。現有數值：敵攻擊45、玩家65、detect140、lose210、leash240（出生點）、stop38、半徑17、windup500ms、interval1200ms、attack4；目前圓形距離+障礙物及閃避，方向性咬/尾擊留第三階段。本批在既有chase模式增加alertLeft與calmLeft，保留公開mode相容：察覺立即停步，800ms八格炸毛、400ms一次威嚇，結束後追擊；逃離時反向收毛最多800ms，再回領地，提前逃離按已炸毛比例還原；死亡取消階段。戰鬥單/多敵路徑均在警戒期間禁止開始或完成攻擊前搖；未改原距離、速度、傷害、冷卻、玩家操作或重生。頭部朝向玩家（現有左右鏡像），黃色警戒框及EVE alert同步，追擊攻擊沿用粉紅色；普通仍沿用原黃色敵對辨識框，但文字未警戒。實際製作16格手繪風警戒圖集，去背並對齊256格腳底x128/y248，1024x1024 WebP 245136 bytes，SHA256 1e739214f1b167ba1f8422108e9901bfbfb85bf7fc3e12fac89e72e66ad2eb30。圖集尚未入Repo（本機二進位無連線檔案輸入介面），需上傳public/assets/sprites/creatures/raptor/alert-sw.webp；預載/幀註冊檢查/渲染接線已提交，缺圖時沿用普通素材且canvas明確missing。A04逐幀、A05四格待機、A06一次威嚇、A12反向逐幀；追擊移動暫用既有普通步態（尚非炸毛奔跑），完整八向、真正戰鬥姿勢及實機美術一致性待後續。新增階段、HUD配色、單/多敵攻擊阻止及素材載入驗收；新CI未確認，僅使用者Merge。
+
+
+## Batch058d 素材修復
+Batch058d 素材修復：PR66已合併至main 413f8abe68599c0f6aae165276a2f7eb08d8fb02，CI47080204952/Pages47080204740成功；使用者事後上傳的alert-sw.png在已合併舊分支batch/058-raptor-alert的546b30b7dcc4e60b8cf53d15e3271f9cfa9b4d52，Git blob 16b461964b47518f2dc477c8738b08998c541e23、856201 bytes。main缺檔且原loader讀取WebP，因此不可能顯示。以原blob直接新增至新修復分支public/assets/sprites/creatures/raptor/alert-sw.png，不改圖、不重新上傳，loader改PNG且依實際正方形4×4格尺寸註冊16格，至少768px、保留既有腳底錨點及世界尺寸。瀏覽器CI改為必要PNG header、尺寸及實際載入16格驗收，不再容許missing通過；新增尺寸單測。PNG二進位內容無法透過文字connector直接檢視，尚未確認透明度、每格畫面、尺寸或CI成功；實際視覺及原始素材對齊待驗收。追擊移動仍用普通步態，炸毛奔跑非本修復範圍。保持v0.0.60，未改戰鬥、HUD、EVE；獨立修復PR由使用者Merge，PR67戰鬥子批保留不合併，修復合併後須同步其分支再驗證。
