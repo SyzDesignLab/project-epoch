@@ -50,6 +50,9 @@ def enter(page):
     assert (w==h and w>=768 and w%4==0) or (w,h)==(1536,1024), f"Invalid combat atlas dimensions: {w}x{h}"
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-combat-art","atlas")
     expect(page.locator(".phaser-host canvas")).to_have_attribute("data-raptor-combat-layout","landscape-16-packed" if (w,h)==(1536,1024) else "square-16")
+    if (w,h)==(1536,1024):
+        count=int(page.locator(".phaser-host canvas").get_attribute("data-raptor-tail-sweep") or "0")
+        assert count>=8, f"Missing distinct articulated tail poses: {count}"
     # Decode all 16 frames and check transparency, content, and distinct poses.
     cells=page.evaluate("""async ()=>{
         const img=new Image();img.src='assets/sprites/creatures/raptor/combat-sw.png';await img.decode();

@@ -1,9 +1,9 @@
 import {describe,it,expect} from 'vitest';
-import {raptorCombatPose} from '../src/game/entities/raptorCombatAtlas';
+import {raptorCombatPose,combatWorldSize,RAPTOR_COMBAT_PACKED_KEY} from '../src/game/entities/raptorCombatAtlas';
 import {initialCreatureVisual} from '../src/game/entities/creatureMotion';
 import {spawnEnemy} from '../src/game/systems/enemyAI';
 import {primitiveEnemy} from '../src/data/enemies';
-import {RAPTOR_STRIKES} from '../src/game/systems/raptorCombat';
+import {RAPTOR_STRIKES,RAPTOR_HURT_MS} from '../src/game/systems/raptorCombat';
 import type {RaptorAttackKind} from '../src/game/systems/raptorCombat';
 
 const base={...spawnEnemy(primitiveEnemy),mode:'chase' as const};
@@ -25,7 +25,7 @@ describe('A07–A10 battle atlas state timing',()=>{
   }
  });
  it('shows brief hurt poses but never overrides a committed attack, warning or death',()=>{
-  expect(raptorCombatPose({...base,hurtLeft:180},0,idle)?.frame).toBe(12);
+  expect(raptorCombatPose({...base,hurtLeft:RAPTOR_HURT_MS},0,idle)?.frame).toBe(12);
   expect(raptorCombatPose({...base,hurtLeft:1},0,idle)?.frame).toBe(15);
   expect(raptorCombatPose({...base,hurtLeft:120,strike:strike('tail')},400,idle)?.motion).toBe('tail');
   expect(raptorCombatPose({...base,hurtLeft:120,alertLeft:800},0,idle)).toBeUndefined();
@@ -55,5 +55,27 @@ describe('landscape combat atlas registration',()=>{
   expect(packed).toBeDefined();
   expect(packed!.filter((v,i)=>i%4===3&&v===255).length).toBe(240);
   expect(packCombatComponent(d,w,h,r!.labels,p,16)).toBeUndefined();
+ });
+});
+
+import {TAIL_SWEEP_KEY,TAIL_SWEEP_ANGLES,tailSweepFrame,tailMask} from '../src/game/entities/raptorTailSweep';
+import {COMBAT_PACKED_CELL} from '../src/game/entities/raptorCombatLayout';
+describe('size and tail sweep regression',()=>{
+ it('keeps a stable smaller world pixel scale regardless of transparent padding and tail frame size',()=>{
+  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY)/COMBAT_PACKED_CELL).toBeCloseTo(68/192*.6);
+  expect(combatWorldSize(TAIL_SWEEP_KEY)).toBe(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY));
+  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY)).toBeLessThan(68*COMBAT_PACKED_CELL/192);
+ });
+ it('coils, sweeps at simulation impact, and returns without a second impact',()=>{
+  const spec=RAPTOR_STRIKES.tail;
+  expect(tailSweepFrame(spec.windup,0)).toBe(0);
+  expect(tailSweepFrame(1,0)).toBe(5);
+  expect(tailSweepFrame(0,spec.recovery)).toBe(6);
+  expect(tailSweepFrame(0,1)).toBe(11);
+  expect(TAIL_SWEEP_ANGLES[6]-TAIL_SWEEP_ANGLES[3]).toBeGreaterThan(80);
+  expect(TAIL_SWEEP_ANGLES[11]).toBe(0);
+  expect(tailMask(50,80,{x:100,y:100})).toBe(0);
+  expect(tailMask(150,50,{x:100,y:100})).toBe(1);
+  expect(tailMask(150,140,{x:100,y:100})).toBe(0);
  });
 });

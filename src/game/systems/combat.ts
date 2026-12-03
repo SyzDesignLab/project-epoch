@@ -5,7 +5,7 @@ import { primitiveObstacles, type Obstacle } from '../config/primitiveTerrain';
 import { LEGACY_BOUNDS,type WorldBounds,type WorldPoint } from '../config/dimensions';
 import {populationEntry,respawnDelay,respawnPopulation,nearestPopulation,type PopulationEnemy} from './population';
 import { spawnEnemy, type EnemyState } from './enemyAI';
-import { stepEnemyStrike, raptorAttackPower, RAPTOR_HURT_MS, RAPTOR_STRIKES, RAPTOR_SHARED_INTERVAL } from './raptorCombat';
+import { stepEnemyStrike, raptorAttackPower, beginRaptorHurt, RAPTOR_STRIKES, RAPTOR_SHARED_INTERVAL } from './raptorCombat';
 import { applyDamage, createHealth, isDefeated, type Health } from './health';
 import { directionVector, movePlayer, moveWithCollision, isWalkable, type Direction } from './movement';
 
@@ -99,7 +99,8 @@ export function stepCombat(previous: CombatState, character: Character, directio
         const e=enemies[target.index]!,dx=target.position.x-s.position.x,dy=target.position.y-s.position.y,len=Math.hypot(dx,dy);
         if(len>0)s.facing={x:dx/len,y:dy/len};
         const damage=damageAmount(stats.attack,e.definition.defense),health=applyDamage(e.state.health,damage),dead=isDefeated(health);
-        enemies[target.index]={...e,state:{...e.state,health,mode:dead?'defeated':e.state.mode,hurtLeft:dead?0:RAPTOR_HURT_MS,strike:dead?null:e.state.strike??null},windup:dead?0:e.windup,respawn:dead?respawnDelay(map.seed,e.definition.id,e.generation):0};
+        const damaged={...e.state,health,mode:dead?'defeated' as const:e.state.mode,strike:dead?null:e.state.strike??null};
+        enemies[target.index]={...e,state:dead?{...damaged,hurtLeft:0,hurtDirection:undefined}:beginRaptorHurt(damaged,s.position),windup:dead?0:e.windup,respawn:dead?respawnDelay(map.seed,e.definition.id,e.generation):0};
         practice('attackSpeed',1);practice('attackPower',dead?4:1);
         if(dead)s.killCount=(s.killCount??0)+1;
         say(dead?'擊敗'+e.definition.name:'命中敵人 −'+damage);
@@ -132,7 +133,8 @@ export function stepCombat(previous: CombatState, character: Character, directio
       const dx=target.position.x-s.position.x,dy=target.position.y-s.position.y,length=Math.hypot(dx,dy);
       if(length>0)s.facing={x:dx/length,y:dy/length};
       const damage = damageAmount(stats.attack,map.enemy.defense);
-      s.enemy = { ...s.enemy, health: applyDamage(s.enemy.health,damage), hurtLeft:RAPTOR_HURT_MS };
+      const damaged={...s.enemy,health:applyDamage(s.enemy.health,damage)};
+      s.enemy=isDefeated(damaged.health)?{...damaged,hurtLeft:0,hurtDirection:undefined}:beginRaptorHurt(damaged,s.position);
       practice('attackSpeed',1);practice('attackPower',isDefeated(s.enemy.health)?4:1);
       say(isDefeated(s.enemy.health)?'擊敗'+map.enemy.name:'命中敵人 −'+damage);
     } else say('攻擊未命中');

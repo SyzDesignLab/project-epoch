@@ -4,14 +4,21 @@ import {enemyPreparing,type EnemyState} from '../systems/enemyAI';
 import {RAPTOR_STRIKES,RAPTOR_HURT_MS} from '../systems/raptorCombat';
 import {RAPTOR_ALERT_ATLAS,raptorAlertCellSize} from './raptorAlertAtlas';
 import type {CreatureVisualState} from './creatureMotion';
+import {RAPTOR_ATLAS} from './raptorAtlas';
+import {bakeTailSweep,TAIL_SWEEP_KEY} from './raptorTailSweep';
 import {COMBAT_LANDSCAPE_WIDTH,COMBAT_LANDSCAPE_HEIGHT,COMBAT_PACKED_CELL,LANDSCAPE_COMBAT_ORDER,combatComponents,packCombatComponent} from './raptorCombatLayout';
 
 export const RAPTOR_COMBAT_ATLAS={key:'raptor.combat.sw.png.v1',path:'assets/sprites/creatures/raptor/combat-sw.png',frames:16,worldSize:RAPTOR_ALERT_ATLAS.worldSize,footX:.5,footY:248/256,stepDistance:48} as const;
 const SOURCE_KEY='raptor.combat.source.png.v2';
 export function combatWorldSize(textureKey:string):number{
- return RAPTOR_COMBAT_ATLAS.worldSize*(textureKey===RAPTOR_COMBAT_PACKED_KEY?COMBAT_PACKED_CELL/256:1);
+ // Source figures are larger than the basic 192px art. A fixed source
+ // pixel scale, calibrated to the ordinary silhouette, is independent of
+ // padding and frame bounds; do not scale each pose to its bounding box.
+ return textureKey===RAPTOR_COMBAT_PACKED_KEY||textureKey===TAIL_SWEEP_KEY
+  ? RAPTOR_ATLAS.worldSize*COMBAT_PACKED_CELL/RAPTOR_ATLAS.frameSize*.6
+  : RAPTOR_COMBAT_ATLAS.worldSize;
 }
-export const RAPTOR_COMBAT_PACKED_KEY='raptor.combat.packed.png.v2';
+export const RAPTOR_COMBAT_PACKED_KEY='raptor.combat.packed.png.v3';
 export type RaptorCombatMotion='run'|'bite'|'tail'|'hurt';
 export interface CombatPose {motion:RaptorCombatMotion;frame:number}
 const clamp01=(n:number)=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
@@ -48,6 +55,9 @@ export function prepareRaptorCombat(scene:Phaser.Scene):boolean{
   if(!packed.add(String(i),0,i%4*size,Math.floor(i/4)*size,size,size)){scene.textures.remove(RAPTOR_COMBAT_PACKED_KEY);return false;}
  }
  packed.refresh();
+ const tailPart=components.parts[12]!;
+ const tailPixels=packCombatComponent(data,input.width,input.height,components.labels,tailPart);
+ if(!tailPixels||!bakeTailSweep(scene,tailPixels,tailPart)){scene.textures.remove(RAPTOR_COMBAT_PACKED_KEY);return false;}
  scene.game.canvas.dataset.raptorCombatLayout='landscape-16-packed';
  return hasRaptorCombat(scene);
 }
