@@ -3,6 +3,7 @@ import type {PrimitiveMap} from '../maps/primitiveMap';
 import type {WorldPoint} from '../config/dimensions';
 import {VIEW_WIDTH,VIEW_HEIGHT} from '../config/renderResolution';
 import {vegetationLayout,plantPose,restingPose,type Plant,type PlantPose} from '../systems/vegetation';
+import {worldFootDepth} from '../systems/worldDepth';
 import {occlusionAlpha} from '../systems/occlusion';
 /** Procedural placeholder foliage; independent from baked terrain and collision. */
 export class VegetationLayer{
@@ -25,7 +26,7 @@ export class VegetationLayer{
      art.fillEllipse(x*f-4,y*f,9,4);art.fillEllipse(x*f+4,y*f-2,9,4);
     }
    }
-   art.setDepth(3).setVisible(false);
+   art.setDepth(worldFootDepth(plant.y)).setVisible(false);
    return {plant,art,pose:restingPose};
   });
   scene.game.canvas.dataset.vegetationCount=String(this.plants.length);
@@ -41,7 +42,7 @@ export class VegetationLayer{
    entry.pose=plantPose(plant,entry.pose,player,movement,this.seconds,delta);
    art.setRotation(entry.pose.bend).setScale(1,entry.pose.squash);
    const foreground=plant.y>player.y;
-   art.setDepth(foreground?6:3);
+   // Depth is fixed by the plant root, never by the player camera or another creature.
    const alpha=foreground&&plant.kind==='shrub'?occlusionAlpha(player,plant.y,{x:plant.x-plant.size,y:plant.y-plant.size,width:plant.size*2,height:plant.size}):1;
    art.setAlpha(art.alpha+(alpha-art.alpha)*Math.min(1,delta/95));
   }

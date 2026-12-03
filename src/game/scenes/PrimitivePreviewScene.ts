@@ -22,6 +22,7 @@ import type { EnemyMode } from '../systems/enemyAI';
 import { assetVariant, rockSprites } from '../../data/assets';
 import { preloadSceneArt, sceneImage } from '../entities/SceneArt';
 import { ResourceEntity } from '../entities/ResourceEntity';
+import {worldFootDepth} from '../systems/worldDepth';
 import {occlusionAlpha} from '../systems/occlusion';
 import {createCircularTerrain} from '../entities/CircularTerrain';
 import {VegetationLayer} from '../entities/VegetationLayer';
@@ -96,7 +97,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     terrain.fillStyle(ancient?0x66535a:0x294238, 1);
     for (const [index, { x, y, radius }] of this.bridge.map.obstacles.entries()) {
       const art=ancient?undefined:sceneImage(this,assetVariant(rockSprites,this.bridge.map.seed,'rock.'+index),x,y+radius*0.75,radius*2,radius*2);
-      if (art) { art.setDepth(1);this.rocks.push({art,footY:y+radius*.75}); continue; }
+      if (art) { art.setDepth(worldFootDepth(y+radius*.75));this.rocks.push({art,footY:y+radius*.75}); continue; }
       terrain.fillCircle(x, y, radius);
       terrain.lineStyle(2, ancient?0xc5a28b:0x5b8670, 1);
       terrain.strokeCircle(x, y, radius);
@@ -160,7 +161,7 @@ export class PrimitivePreviewScene extends Phaser.Scene {
     this.bridge.onPosition(position);
     const mode = this.enemy?.render(this.combat.enemy, this.combat.windupLeft,delta,position)??this.combat.enemy.mode;
     this.combat.population?.forEach((e,i)=>this.enemies[i]?.render(e.state,e.windup,delta,position));
-    for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setDepth(target<1?6:1);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
+    for(const rock of this.rocks){const b=rock.art.getBounds();const target=occlusionAlpha(position,rock.footY,b);rock.art.setAlpha(Math.abs(rock.art.alpha-target)<.02?target:rock.art.alpha+(target-rock.art.alpha)*Math.min(1,delta/95));}
     this.cameraOrigin=followCamera(this.cameraOrigin,position,delta,this.bridge.map.bounds?.width,this.bridge.map.bounds?.height);
     this.syncCamera();
     this.eve?.publishHitArea(this.cameraOrigin);
