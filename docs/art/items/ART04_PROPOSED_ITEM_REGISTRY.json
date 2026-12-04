@@ -66,9 +66,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -79,7 +79,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "局部疑似苔蘚色斑暖木色修正；Alpha與輪廓不變，v0.1封存；非重繪，待使用者檢視。"
     },
     {
@@ -138,9 +138,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -151,7 +151,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -210,9 +210,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -223,7 +223,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -282,9 +282,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -295,7 +295,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -354,9 +354,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -367,7 +367,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -426,9 +426,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -439,7 +439,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -498,9 +498,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -511,7 +511,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -570,9 +570,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -583,7 +583,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -642,9 +642,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -655,7 +655,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
@@ -714,9 +714,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -727,7 +727,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
@@ -786,9 +786,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -799,7 +799,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
@@ -858,9 +858,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -871,7 +871,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
@@ -930,9 +930,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -943,7 +943,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
@@ -1002,9 +1002,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -1015,7 +1015,7 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
@@ -1074,9 +1074,9 @@
       ],
       "qa_status": "pass",
       "art_user_approval": {
-        "status": "pending",
-        "date": null,
-        "evidence": null
+        "status": "approved",
+        "date": "2026-12-04",
+        "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
       },
       "official_design_approval": {
         "status": "not_confirmed",
@@ -1087,13 +1087,13 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "technical_qa_pass_candidate",
+      "production_progress": "user_approved",
       "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     }
   ],
   "counts": {
     "proposed": 15,
-    "art_approved": 0,
+    "art_approved": 15,
     "design_approved": 0,
     "integrated": 0
   },
@@ -1102,7 +1102,7 @@
     "package": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip",
     "sha256": "d92a1140424d734e6bd1d3190ede37e536504fda6e022a3da5df219ef11e0e53",
     "items_updated": 15,
-    "user_approved": 0,
+    "user_approved": 22,
     "integrated": 0
   }
 }
