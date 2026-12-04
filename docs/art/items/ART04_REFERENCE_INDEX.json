@@ -1,22 +1,7 @@
 {
   "version": "V4.1",
   "confirmed_style_policy": true,
-  "original_identity": "pending_user_confirmation",
-  "candidate": {
-    "filename": "幻想生存採集物品圖鑑.webp",
-    "width": 1536,
-    "height": 1024,
-    "format": "WebP RGBA",
-    "sha256": "6262bf01e13028b29b4d794d94c968581872d0abc429e3c73646a978ea5b089b",
-    "status": "retrieved_and_visually_compared_candidate_not_locked",
-    "private_library_path": "Project Epoch/ART-04/references/幻想生存採集物品圖鑑.webp"
-  },
-  "poster": {
-    "filename": "Project Epoch：V4.1 物品美術基準海報.webp",
-    "sha256": "50dda9776772bf1f0f2f24df6469ad4bb80443aecf2b11f761744130ebb554a0",
-    "status": "retrieved_supporting_style_guide_not_production_atlas",
-    "private_library_path": "Project Epoch/ART-04/references/Project Epoch：V4.1 物品美術基準海報.webp"
-  },
+  "original_identity": "confirmed_by_user_2026-12-04",
   "shared": {
     "branch": "art/ART-01-initialization",
     "index": "docs/art/MASTER_ART_REFERENCE_INDEX.json",
@@ -26,7 +11,92 @@
     "retrieval": "ZIP hash matches index; CRC passed; per-image verification and generator reference not tested this turn",
     "private_library_path": "Project Epoch/ART-01/ART01_Batch00_NPC_reference_V1.zip"
   },
-  "generator_input": "not_tested",
+  "generator_input": "not_tested_no_generation_requested; before each production verify actual original inputs available to image generator",
   "full_user_standard_private_path": "Project Epoch/ART-04/ART04_MASTER_STANDARD_V1.0.txt",
-  "legacy_manifest_private_path": "Project Epoch/ART-04/references/legacy_Vol01_manifest.json"
+  "legacy_manifest_private_path": "Project Epoch/ART-04/references/legacy_Vol01_manifest.json",
+  "originals": [
+    {
+      "id": "ART04-V41-ATLAS-01",
+      "filename": "自然資源手繪圖鑑 4×4 Icons(1).webp",
+      "role": "confirmed_style_master_atlas",
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP RGBA",
+      "bytes": 806708,
+      "sha256": "c9e41391cce08fb6b7b876962b680959ac531be37d017296d4af296b7271681f",
+      "grid": [
+        4,
+        4
+      ],
+      "note": "16格植物、木材、樹脂及礦物等技法參考；非正式物品清單",
+      "version": "V4.1",
+      "approved_by_user": true,
+      "approval_date": "2026-12-04",
+      "scope": "ART-04所有紀元物品及裝備；技法基準，不批准物品功能/回收/遊戲整合",
+      "private_library_path": "Project Epoch/ART-04/references/V4.1-confirmed/自然資源手繪圖鑑 4×4 Icons(1).webp",
+      "private_archive_verified": "retrieved from private library; byte-for-byte identical to current user upload; image decoded; SHA256 verified",
+      "runtime_asset_qa": "not_approved_as_runtime_asset",
+      "publication": "private_only"
+    },
+    {
+      "id": "ART04-V41-GUIDE-01",
+      "filename": "Project Epoch：V4.1 物品美術基準海報(2).webp",
+      "role": "confirmed_style_guide",
+      "width": 1536,
+      "height": 1024,
+      "format": "WebP RGBA",
+      "bytes": 740366,
+      "sha256": "8dc1991bf47f3472a0e1c6187d5c2a4713c3680c98f58da9c6f538cb7a0c3ede",
+      "note": "左側16格與ATLAS-02物品造型及順序相符；文字與排版不進正式圖示",
+      "version": "V4.1",
+      "approved_by_user": true,
+      "approval_date": "2026-12-04",
+      "scope": "ART-04所有紀元物品及裝備；技法基準，不批准物品功能/回收/遊戲整合",
+      "private_library_path": "Project Epoch/ART-04/references/V4.1-confirmed/Project Epoch：V4.1 物品美術基準海報(2).webp",
+      "private_archive_verified": "retrieved from private library; byte-for-byte identical to current user upload; image decoded; SHA256 verified",
+      "runtime_asset_qa": "not_approved_as_runtime_asset",
+      "publication": "private_only"
+    },
+    {
+      "id": "ART04-V41-ATLAS-02",
+      "filename": "自然工藝素材水彩圖鑑(2).webp",
+      "role": "confirmed_style_master_atlas",
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP RGBA",
+      "bytes": 605532,
+      "sha256": "c1858a6a67da5ba02e30312a2ae20e52b8e486e6baf8db2841991d63b5b39b49",
+      "grid": [
+        4,
+        4
+      ],
+      "note": "16格樹脂、纖維、燧石、植物、木石、羽毛與骨質等技法參考；與海報主母板對應",
+      "version": "V4.1",
+      "approved_by_user": true,
+      "approval_date": "2026-12-04",
+      "scope": "ART-04所有紀元物品及裝備；技法基準，不批准物品功能/回收/遊戲整合",
+      "private_library_path": "Project Epoch/ART-04/references/V4.1-confirmed/自然工藝素材水彩圖鑑(2).webp",
+      "private_archive_verified": "retrieved from private library; byte-for-byte identical to current user upload; image decoded; SHA256 verified",
+      "runtime_asset_qa": "not_approved_as_runtime_asset",
+      "publication": "private_only"
+    }
+  ],
+  "previous_candidate": {
+    "filename": "幻想生存採集物品圖鑑.webp",
+    "width": 1536,
+    "height": 1024,
+    "format": "WebP RGBA",
+    "sha256": "6262bf01e13028b29b4d794d94c968581872d0abc429e3c73646a978ea5b089b",
+    "status": "historical_candidate_not_authoritative",
+    "private_library_path": "Project Epoch/ART-04/references/幻想生存採集物品圖鑑.webp"
+  },
+  "previous_poster": {
+    "filename": "Project Epoch：V4.1 物品美術基準海報.webp",
+    "sha256": "50dda9776772bf1f0f2f24df6469ad4bb80443aecf2b11f761744130ebb554a0",
+    "status": "historical_supporting_copy_not_authoritative",
+    "private_library_path": "Project Epoch/ART-04/references/Project Epoch：V4.1 物品美術基準海報.webp"
+  },
+  "approval_scope": "both atlases approved as master style references; poster approved as guide; no new version declared; no approval of item roster or individual runtime assets",
+  "source_read_policy": "retrieve original bytes and decode/hash-check before each new batch; verify image generator can actually receive the references; do not use text, memory or previous batch alone; only request minimum missing original if retrieval/reference fails",
+  "technical_note": "Both atlas files have alpha 0–255; most visible pixels partially opaque, original artwork remains unchanged. Production assets require individual edge, alpha and dimension QA. No native 4K claim."
 }
