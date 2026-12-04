@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "deviceId": null,
+  "sockets": [],
+  "modules": [],
+  "socketTemplate": {
+    "socketId": null,
+    "parentPartId": null,
+    "position": null,
+    "orientation": null,
+    "size": null,
+    "lockingMethod": null,
+    "compatibleModuleIds": []
+  },
+  "moduleTemplate": {
+    "moduleId": null,
+    "socketId": null,
+    "parts": [],
+    "emissiveParts": [],
+    "states": [],
+    "animationEvents": [],
+    "functionApproval": "pending",
+    "assetApproval": "pending"
+  }
+}
+

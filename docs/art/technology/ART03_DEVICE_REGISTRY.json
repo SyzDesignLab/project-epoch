@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "department": "ART-03",
+  "updated": "2026-12-04",
+  "sharedArt": {
+    "branch": "art/ART-01-initialization",
+    "standard": "docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md",
+    "access": "docs/art/MASTER_ART_REFERENCE_ACCESS_STANDARD.md",
+    "index": "docs/art/MASTER_ART_REFERENCE_INDEX.json",
+    "artVersion": "1.0",
+    "accessVersion": "1.1",
+    "archive": "Project Epoch/ART-01/ART01_Batch00_NPC_reference_V1.zip",
+    "sha256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
+    "readVerified": "2026-12-04",
+    "decoded": 8,
+    "hashMatches": 8,
+    "generatorReference": "not_tested"
+  },
+  "devices": [
+    {
+      "deviceId": "eve.white.00",
+      "name": "EVE",
+      "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
+      "type": "floating_ai_companion",
+      "batch": "00",
+      "status": "awaiting_originals",
+      "referenceFiles": [],
+      "masterApproval": "pending_latest_original_verification",
+      "runtime": {
+        "status": "procedural_prototype",
+        "paths": [
+          "src/game/entities/EveCompanion.ts",
+          "src/game/eve/skin.ts",
+          "src/game/eve/animation.ts",
+          "src/game/eve/renderer.ts",
+          "src/game/systems/eve.ts",
+          "src/pages/EveLabPage.tsx"
+        ],
+        "historicalAsset": "public/assets/sprites/companions/eve-white.webp"
+      },
+      "directions": {
+        "N": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "NE": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "E": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "SE": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "S": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "SW": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "W": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "NW": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        }
+      },
+      "parts": [],
+      "modules": [],
+      "animations": []
+    },
+    {
+      "deviceId": "ark_base",
+      "idStatus": "provisional_from_user_naming_example",
+      "name": "ARK",
+      "type": "modular_epoch_gathering_device",
+      "batch": "00",
+      "status": "awaiting_originals",
+      "referenceFiles": [],
+      "masterApproval": "pending_latest_original_verification",
+      "runtime": {
+        "status": "roadmap_planned_not_verified_implemented",
+        "source": "ROADMAP.md P1-4, P2-9"
+      },
+      "directions": {
+        "N": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "NE": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "E": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "SE": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "S": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "SW": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "W": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        },
+        "NW": {
+          "status": "not_started",
+          "file": null,
+          "qa": null,
+          "approval": null
+        }
+      },
+      "parts": [],
+      "modules": [],
+      "animations": []
+    }
+  ]
+}
+

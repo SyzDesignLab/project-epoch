@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "deviceId": null,
+  "masterVersion": null,
+  "canvas": {
+    "width": null,
+    "height": null,
+    "origin": "top-left",
+    "units": "px"
+  },
+  "parts": [],
+  "partTemplate": {
+    "partId": null,
+    "parentId": null,
+    "direction": null,
+    "file": null,
+    "sha256": null,
+    "position": {
+      "x": null,
+      "y": null
+    },
+    "pivot": {
+      "x": null,
+      "y": null
+    },
+    "attachmentPoints": [],
+    "motion": {
+      "type": null,
+      "axis": null,
+      "min": null,
+      "max": null,
+      "units": null
+    },
+    "zOrder": null,
+    "emissiveMask": null,
+    "occlusionFill": null,
+    "sourceStatus": "pending",
+    "qa": "not_tested",
+    "approval": "pending"
+  },
+  "assemblyPreview": null
+}
+

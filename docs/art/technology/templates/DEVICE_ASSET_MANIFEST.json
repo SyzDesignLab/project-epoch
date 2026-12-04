@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "deviceId": null,
+  "masterVersion": null,
+  "assets": [],
+  "assetTemplate": {
+    "assetId": null,
+    "path": null,
+    "sourceReference": null,
+    "sourceSha256": null,
+    "sha256": null,
+    "kind": null,
+    "direction": null,
+    "state": null,
+    "width": null,
+    "height": null,
+    "alpha": null,
+    "anchor": null,
+    "approval": "pending",
+    "publicRedistribution": "not_confirmed",
+    "runtimeIntegrated": false,
+    "qa": "not_tested"
+  },
+  "directions": {
+    "N": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    },
+    "NE": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    },
+    "E": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    },
+    "SE": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    },
+    "S": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    },
+    "SW": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    },
+    "W": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    },
+    "NW": {
+      "status": "not_started",
+      "file": null,
+      "qa": null,
+      "approval": null
+    }
+  },
+  "animations": [],
+  "animationTemplate": {
+    "id": null,
+    "directions": [],
+    "method": null,
+    "frames": [],
+    "fps": null,
+    "durationMs": null,
+    "loop": null,
+    "events": [],
+    "spriteSheet": null,
+    "preview": null,
+    "qa": "not_tested",
+    "approval": "pending"
+  }
+}
+
