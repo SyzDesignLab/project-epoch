@@ -10,7 +10,7 @@
       "EVE-MASTER-V1.0",
       "ARK-MASTER-V1.0"
     ],
-    "generatorReference": "pending_direct_conversation_attachment_verification",
+    "generatorReference": "reference_binding_unverified",
     "npcReference": "optional_cross_department_character_wearable_scale_and_visual_alignment_not_required_for_device_generation"
   },
   "devices": [
@@ -20,7 +20,7 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "batch01a_authorized_new_style_reference_gate_pending",
+      "status": "batch01a_source_extract_candidate_pending_review",
       "referenceFiles": [
         {
           "referenceId": "EVE-MASTER-V1.0",
@@ -315,10 +315,31 @@
       "formalAnimations": 0,
       "intakeChecks": 34,
       "nextBatch": "01",
-      "generatorReference": "pending_direct_conversation_attachment_verification",
+      "generatorReference": "attempted_generated_wrong_format_reference_binding_unverified",
       "currentBatch": "01A",
       "styleReferenceIndex": "ART03_STYLE_REFERENCE_INDEX.json",
-      "styleMasterVersion": "1.0"
+      "styleMasterVersion": "1.0",
+      "latestCandidate": {
+        "assetId": "eve.b01a.source_extract.candidate",
+        "batch": "01A",
+        "status": "candidate_pending_user_approval",
+        "masterVersion": "1.0",
+        "fileName": "EVE_B01A_source_extract_candidate.png",
+        "privateLibraryPath": "Project Epoch/ART-03/EVE/Batch01A/EVE_B01A_source_extract_candidate.png",
+        "sha256": "87b00e3313e83b0c9afeed940df17b68d6dbf33bc1c954f6cd6466856ec9385c",
+        "width": 755,
+        "height": 755,
+        "contentWidth": 528,
+        "contentHeight": 369,
+        "format": "RGBA PNG",
+        "sourceReferenceId": "EVE-MASTER-V1.0",
+        "method": "original RGB manual alpha mask; no resizing",
+        "opaquePixelsMatchSource": true,
+        "runtimeApproved": false,
+        "qa": "Light/dark preview inspected; minor edge refinement may be needed; user approval pending",
+        "packagePath": "Project Epoch/ART-03/EVE/Batch01A/EVE_B01A_candidate_package.zip",
+        "packageSha256": "bea1cdfed629743961356a7eb262e47e69f812b2e76aeea32ab0d2139486678c"
+      }
     },
     {
       "deviceId": "ark_base",
