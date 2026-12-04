@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "temporary_item_id": null,
+  "game_item_id": null,
+  "asset_id": null,
+  "name_zh_tw": null,
+  "name_en": null,
+  "internal_name": null,
+  "aliases": [],
+  "era": null,
+  "art_category": null,
+  "resource_or_processed": null,
+  "description": null,
+  "primary_materials": [],
+  "suggested_acquisition": [],
+  "suggested_uses": [],
+  "suggested_recipes": [],
+  "suggested_rarity": null,
+  "related_items": [],
+  "resource_cycle": {
+    "inputs": [],
+    "outputs": [],
+    "consumption_or_use": []
+  },
+  "settings_status": "suggested_not_official",
+  "major_decision_required": false,
+  "major_decision_status": "not_reviewed",
+  "biosafety": {
+    "status": "not_reviewed",
+    "evidence": null,
+    "notes": null
+  },
+  "worldview": {
+    "status": "not_reviewed",
+    "evidence": null,
+    "notes": null
+  },
+  "duplicate_check": {
+    "status": "not_reviewed",
+    "compared_sources": [],
+    "notes": null
+  },
+  "art_master_version": "V4.1",
+  "art_asset_version": null,
+  "original_image_path": null,
+  "transparent_png_path": null,
+  "optimized_paths": [],
+  "qa_status": "not_tested",
+  "art_user_approval": {
+    "status": "not_started",
+    "date": null,
+    "evidence": null
+  },
+  "official_design_approval": {
+    "status": "not_confirmed",
+    "evidence": null
+  },
+  "integration": {
+    "status": "not_integrated",
+    "evidence": null
+  },
+  "batch": null
+}

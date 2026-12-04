@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "relations": [],
+  "relation_template": {
+    "from_id": null,
+    "to_id": null,
+    "type": null,
+    "description": null,
+    "suggested_quantity": null,
+    "settings_status": "suggested_not_official",
+    "approval_evidence": null
+  },
+  "allowed_types": [
+    "obtained_from",
+    "ingredient_of",
+    "processed_into",
+    "used_for",
+    "upgrade_material_for",
+    "quest_related",
+    "trade_related",
+    "collection_related"
+  ]
+}

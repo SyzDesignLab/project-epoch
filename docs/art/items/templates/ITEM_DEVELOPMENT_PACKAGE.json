@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch": null,
+  "package_version": null,
+  "source_commit": null,
+  "master_version": "V4.1",
+  "package_path": null,
+  "sha256": null,
+  "entries": [],
+  "required_artifacts": {
+    "transparent_png": [],
+    "original_atlases": [],
+    "optimized_assets": [],
+    "item_csv": null,
+    "item_data_json": null,
+    "asset_manifest": null,
+    "suggested_recipes": null,
+    "suggested_uses": null,
+    "item_relations": null,
+    "biosafety_review": null,
+    "qa_report": null,
+    "user_approval_records": null,
+    "integration_recommendations": null,
+    "development_handoff": null
+  },
+  "delivery": {
+    "status": "not_delivered",
+    "verified_access_location": null,
+    "access_verified": false,
+    "upload_instructions": null
+  },
+  "notes": []
+}

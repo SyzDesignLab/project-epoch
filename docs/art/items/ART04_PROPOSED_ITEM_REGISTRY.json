@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "scope": "ART-04自主企劃新物品；非正式遊戲資料",
+  "namespace": {
+    "temporary_id": "art04.proposal.<stable_internal_key>",
+    "asset_id": "ART04-NEW-<stable_internal_key>",
+    "existing_item": "preserve game_item_id and ART04-RM asset ID"
+  },
+  "source_registry": "ART04_REMAKE_ITEM_REGISTRY.json",
+  "exclusion_registry": "ART04_REJECTED_ITEMS.json",
+  "card_template": "templates/ITEM_DESIGN_CARD.json",
+  "items": [],
+  "counts": {
+    "proposed": 0,
+    "art_approved": 0,
+    "design_approved": 0,
+    "integrated": 0
+  }
+}

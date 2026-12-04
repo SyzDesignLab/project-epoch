@@ -1,3 +1,6 @@
+# 最新補充｜自主企劃及跨部門交接
+依 ART04_AUTONOMOUS_PLANNING_STANDARD.md 自主發想、建立資料卡及製作；普通新物品無須先由開發建立正式ID，建議與正式分開，重大未確認設定才先確認。讀新提案登錄與重製登錄/排除表，依既有V4.1母圖、批次及QA門檻執行。已驗收未整合項集中 ART04_DEVELOPMENT_HANDOFF.md / ART04_DEVELOPMENT_QUEUE.json。收到「交付開發」直接整理真實成果；不改runtime、不冒充傳遞或整合。
+
 # 最新指示｜重新指定V4.1為重製版畫風
 讀取 ART04_REMAKE_REFERENCE_INDEX.json 的三張已批准原圖，驗證檔案及生成器引用；不得因風格相同沿用舊成品或復活排除項。Batch00母圖已批准，下一步Batch01，未過門檻不量產。
 

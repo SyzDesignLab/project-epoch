@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "scope": "使用者已驗收美術、尚未正式整合之物品（新提案與既有重製）；不代表企劃已確認",
+  "eligibility": [
+    "art_user_approval approved with evidence",
+    "qa passed",
+    "actual source/transparent asset retrievable with version and manifest",
+    "not integrated according to verified development evidence"
+  ],
+  "items": [],
+  "history": [],
+  "counts": {
+    "awaiting_handoff": 0,
+    "handed_off_not_integrated": 0,
+    "integrated": 0
+  },
+  "last_delivery": null,
+  "item_template": {
+    "temporary_item_id": null,
+    "game_item_id": null,
+    "asset_id": null,
+    "asset_version": null,
+    "art_approval_evidence": null,
+    "official_design_status": "not_confirmed",
+    "qa_report": null,
+    "source_path": null,
+    "png_path": null,
+    "manifest_path": null,
+    "package_path": null,
+    "sha256": null,
+    "delivery_status": "not_delivered",
+    "integration_status": "not_integrated",
+    "integration_evidence": null
+  }
+}

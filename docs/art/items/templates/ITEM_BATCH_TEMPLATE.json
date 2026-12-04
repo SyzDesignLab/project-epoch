@@ -33,7 +33,10 @@
     "production_authorized": false,
     "new_master_user_approved": true,
     "batch01_roster_approved": false,
-    "art_id_namespace_verified": false
+    "art_id_namespace_verified": false,
+    "item_cards_complete": false,
+    "reasonable_use_and_resource_relations": false,
+    "major_decisions_resolved": false
   },
   "counts": {
     "planned": 0,
@@ -43,8 +46,14 @@
     "qa_passed": 0,
     "user_approved": 0,
     "stored": 0,
-    "integrated": 0
+    "integrated": 0,
+    "proposed": 0,
+    "official_design_approved": 0,
+    "handed_off": 0
   },
   "next_step": "Batch01: verify current game roster, exclusions, biosafety, categories and duplicates; generator reference remains untested",
-  "master_version": "V4.1"
+  "master_version": "V4.1",
+  "item_card_paths": [],
+  "proposal_ids": [],
+  "handoff_template": "templates/ITEM_DEVELOPMENT_PACKAGE.json"
 }
