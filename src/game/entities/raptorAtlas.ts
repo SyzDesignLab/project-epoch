@@ -1,8 +1,9 @@
 import type Phaser from 'phaser';
+import {RAPTOR_SIZE_STANDARD} from './raptorSizeStandard';
 import {assetUrl} from '../../data/assets';
 import type {CreatureVisualState,CreatureDirection} from './creatureMotion';
 /** One drawn 16-frame sheet. Only left three-quarter art and its mirror exist yet. */
-export const RAPTOR_ATLAS={key:'raptor.basic.sw.v1',path:'assets/sprites/creatures/raptor/basic-sw.webp',frameSize:192,frames:16,worldSize:68,footY:186/192,leftFootX:.42,stepDistance:48} as const;
+export const RAPTOR_ATLAS={key:'raptor.basic.sw.v1',path:'assets/sprites/creatures/raptor/basic-sw.webp',frameSize:192,frames:16,worldSize:RAPTOR_SIZE_STANDARD.basicWorld,footY:186/192,leftFootX:.42,stepDistance:48} as const;
 export function isRaptor(id:string){return id==='enemy.primitive_raptor'||id.startsWith('enemy.raptor_');}
 export function preloadRaptorArt(scene:Phaser.Scene){
  if(!scene.textures.exists(RAPTOR_ATLAS.key))scene.load.spritesheet(RAPTOR_ATLAS.key,assetUrl(RAPTOR_ATLAS),{frameWidth:RAPTOR_ATLAS.frameSize,frameHeight:RAPTOR_ATLAS.frameSize,endFrame:RAPTOR_ATLAS.frames-1});

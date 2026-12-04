@@ -8,8 +8,10 @@ import {RAPTOR_ATLAS,hasRaptorArt,isRaptor,raptorFrame,raptorMirror,raptorPhase}
 import {creatureHudAnchors} from './creaturePresentation';
 import {RAPTOR_GAIT,raptorGaitFrame} from './raptorGait';
 import {RAPTOR_ALERT_ATLAS,hasRaptorAlert,raptorAlertFrame} from './raptorAlertAtlas';
-import {RAPTOR_COMBAT_ATLAS,hasRaptorCombat,raptorCombatPose,combatTextureKey,combatWorldSize,calibratedCombatSize} from './raptorCombatAtlas';
-import {TAIL_SWEEP_KEY,directedTailFrame,tailAimMirror,TAIL_FOOT_Y} from './raptorTailSweep';
+import {RAPTOR_COMBAT_PACKED_KEY,hasRaptorCombat,raptorCombatPose,combatTextureKey} from './raptorCombatAtlas';
+import {TAIL_SWEEP_KEY,directedTailFrame,tailAimMirror} from './raptorTailSweep';
+import {RAPTOR_SIZE_STANDARD as SIZE,type RaptorSizeFamily} from './raptorSizeStandard';
+import {applyRaptorSprite} from './raptorSpriteRegistration';
 import type {WorldPoint} from '../config/dimensions';
 import { spawnEnemy, enemyPreparing, type EnemyState } from '../systems/enemyAI';
 
@@ -30,7 +32,6 @@ export class EnemyEntity {
   private readonly combatArt:boolean;
   private readonly combatKey:string;
   private readonly tailSweep:boolean;
-  private readonly combatSize:number;
   hudAnchors(){return creatureHudAnchors(this.state.position,this.definition.radius,!!this.art,this.mirrored);}
 
   constructor(scene: Phaser.Scene, private readonly definition: EnemyDefinition) {
@@ -39,11 +40,10 @@ export class EnemyEntity {
     this.alertArt=hasRaptorAlert(scene);
     this.combatArt=hasRaptorCombat(scene);
     this.combatKey=combatTextureKey(scene);
-    this.combatSize=calibratedCombatSize(scene);
     this.tailSweep=scene.textures.exists(TAIL_SWEEP_KEY)&&scene.textures.get(TAIL_SWEEP_KEY).has('59');
     this.enhancedWalk=scene.textures.exists(RAPTOR_GAIT.key)&&scene.textures.get(RAPTOR_GAIT.key).has(String(RAPTOR_GAIT.frames-1));
-    if(isRaptor(definition.id)&&hasRaptorArt(scene))this.art=scene.add.sprite(0,definition.radius*.7,RAPTOR_ATLAS.key,0).setOrigin(RAPTOR_ATLAS.leftFootX,RAPTOR_ATLAS.footY).setDisplaySize(RAPTOR_ATLAS.worldSize,RAPTOR_ATLAS.worldSize);
-    const barY=this.art?-62:-33,windupY=this.art?-73:-44;
+    if(isRaptor(definition.id)&&hasRaptorArt(scene))this.art=scene.add.sprite(0,definition.radius*SIZE.footGroundRadiusFactor,RAPTOR_ATLAS.key,0).setOrigin(RAPTOR_ATLAS.leftFootX,RAPTOR_ATLAS.footY).setDisplaySize(RAPTOR_ATLAS.worldSize,RAPTOR_ATLAS.worldSize);
+    const barY=this.art?SIZE.healthY:-33,windupY=this.art?SIZE.windupY:-44;
     this.circle = scene.add.circle(0, 0, definition.radius, 0xa46168).setStrokeStyle(2, 0xffafb0);
     const face = scene.add.triangle(0, 1, -7, -4, 7, -4, 0, 6, 0xf5d2d2);
     const background = scene.add.rectangle(-28, barY, 56, 6, 0x483039).setOrigin(0, 0.5);
@@ -76,15 +76,10 @@ export class EnemyEntity {
         this.mirrored=windupLeft>RAPTOR_STRIKES.tail.windup-100&&entry&&Math.abs(entry.x)>.01?entry.x>0:tailAimMirror(aim);
       }
       const frame=sweeping?directedTailFrame(aim,windupLeft,next.strike?.recoveryLeft??0):combatPose?.frame??alertFrame??(enhanced?raptorGaitFrame(this.visual.distance,this.visual.motion==='chase'):raptorFrame(this.visual,this.phase));
-      const registration=combatPose?RAPTOR_COMBAT_ATLAS:alert?RAPTOR_ALERT_ATLAS:undefined;
-      if(this.art.texture.key!==key){
-        this.art.setTexture(key,frame);
-        const size=combatPose?combatWorldSize(key,this.combatSize):registration?.worldSize??RAPTOR_ATLAS.worldSize;
-        this.art.setDisplaySize(size,size);
-      }else if(String(this.art.frame.name)!==String(frame))this.art.setFrame(frame,false,false);
-      const footX=registration?.footX??RAPTOR_ATLAS.leftFootX;
+      const family:RaptorSizeFamily=sweeping?'tail':combatPose?(this.combatKey===RAPTOR_COMBAT_PACKED_KEY?'combat-packed':'combat-square'):alert?'alert':'basic';
+      applyRaptorSprite(this.art,key,frame,family,this.mirrored);
       if((next.hurtLeft??0)>300&&combatPose?.motion!=='hurt')this.art.setTint(0xffb9b9);else this.art.clearTint();
-      this.art.setFlipX(this.mirrored).setOrigin(this.mirrored?1-footX:footX,sweeping?TAIL_FOOT_Y:registration?.footY??RAPTOR_ATLAS.footY);
+
     }
     if (next.mode !== this.state.mode) {
 
