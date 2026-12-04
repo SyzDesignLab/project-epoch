@@ -54,7 +54,7 @@ export function RaptorLabPage(){
     const mirrored=raptorMirror(v.direction,false);
     applyRaptorSprite(sprites[0]!,RAPTOR_ATLAS.key,Math.floor(elapsed/500)%4,'basic',mirrored);
     applyRaptorSprite(sprites[1]!,RAPTOR_ALERT_ATLAS.key,8+Math.floor(elapsed/250)%4,'alert',mirrored);
-    let key=RAPTOR_ATLAS.key, family:RaptorSizeFamily='basic',frame=i,flip=mirrored;
+    let key:string=RAPTOR_ATLAS.key, family:RaptorSizeFamily='basic',frame=i,flip=mirrored;
     if(v.motion==='walk')frame=i+4;
     else if(v.motion==='look')frame=i+12;
     else if(v.motion==='alert-start'||v.motion==='alert'||v.motion==='threat'){

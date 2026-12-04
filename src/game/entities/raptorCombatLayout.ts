@@ -40,7 +40,7 @@ export function combatComponents(data:Uint8ClampedArray,width:number,height:numb
  if(ordered.some(p=>!p))return undefined;
  return {labels,parts:ordered as CombatComponent[]};
 }
-export function packCombatComponent(data:Uint8ClampedArray,width:number,height:number,labels:Int32Array,part:CombatComponent,size=COMBAT_PACKED_CELL){
+export function packCombatComponent(data:Uint8ClampedArray,width:number,height:number,labels:Int32Array,part:CombatComponent,size:number=COMBAT_PACKED_CELL){
  const footY=Math.floor(size*248/256)-1,dx=Math.floor(size/2)-part.footX,dy=footY-part.bottom;
  // Refuse clipped figures, including a one-pixel antialias margin.
  if(part.left+dx<2||part.right+dx>=size-2||part.top+dy<2||part.bottom+dy>=size-2)return undefined;

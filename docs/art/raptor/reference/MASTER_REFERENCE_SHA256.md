@@ -1,4 +1,6 @@
-# Exact user-upload reference archive (pending upload)
+# Exact user-upload reference archive (present; contents verification pending)
+
+2026-12-04: ZIP present in commit 3aaae127, blob 9ed4fac319c780d308035a0be52405f5d5c7ac07, 1411514 bytes. No repeat upload required. Hash list below records expected originals; actual archive entries not yet hash-verified.
 
 The ZIP contains these exact original user files. No re-encoding. The planning overview is illustrative only; rejected example is not an art source.
 
