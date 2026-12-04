@@ -1,5 +1,13 @@
 # 永久專案交接
 
+## 最新交接快照｜2026-12-04｜Batch 00 已部署，待尺寸驗收
+2026-12-04 部署查核：PR73 已由使用者合併，main d8a60fb8b94ad85fba2d9c187d1f9a1987761edd（v0.0.66），原工作分支最後程式提交 32033d484cdfcd97145147073e6be21fa69fdbdf。PR CI [47251449525](https://github.com/SyzDesignLab/project-epoch/actions/runs/47251449525)、main CI [47252357574](https://github.com/SyzDesignLab/project-epoch/actions/runs/47252357574)、Pages [47252357610](https://github.com/SyzDesignLab/project-epoch/actions/runs/47252357610) 均 success。main CI 69 測試檔、440 測試通過，typecheck/lint/build/素材及 Chromium 全通過；實際測試室桌面1366×900、手機932×430模擬視窗，固定圖集顯示尺寸68/90.6667/144及尾擊216、方向選單、尾擊12格逐幀/首尾/倒退/非循環均通過。這是畫布尺寸及索引測試，不是解剖比例或八方向獨立原畫的視覺驗收。瀏覽器成果 artifact [15802081983](https://github.com/SyzDesignLab/project-epoch/actions/runs/47252357574/artifacts/15802081983) 已存在，未逐張檢視；實機及使用者尺寸確認仍待完成。沒有開啟 PR，無需重傳原始素材。Manifest size=pending-user-acceptance、newArtAllowed=false、Master 0/8、正式動畫0/288。使用者「繼續下一批」不是尺寸合格證據。禁止先生成八方向或開相依批次。這次僅在原批次分支追加部署驗收交接，不改 main 或 runtime，不開重複PR；下一個合法工作分支以最新 main 為基準時須同步此文件紀錄（讀原分支與已合併PR最新說明），不要求使用者額外合併文件。
+
+使用者下一步：開啟 https://syzdesignlab.github.io/project-epoch/#/raptor-lab ，PC Ctrl+F5／手機橫向重新整理，對照普通、警戒、run/bite/tail/hurt，核對身體比例不跳、警戒不變、腳底及鎖框；再進白堊紀探索同一龍巡邏→警戒→追擊→攻擊/受傷。異常附截圖/錄影、動作、方向、裝置/seed；明確確認尺寸合格才開八方向 Master。無新圖/新功能。下一批編號待原路線核定，059d繼續阻塞。
+
+以下為歷史紀錄，以最新部署查核優先。
+
+
 ## 最新交接快照｜2026-12-04｜Batch 00 CI 補修
 - 最新補修：原 HEAD 0384fe1141bd870fbcda2079903be35816a3d335；2026-12-04 CI #236/#237（47249953556、47250255997）均通過 npm ci/typecheck/lint/68個測試檔/build/stone/HUD/terrain，但 Chromium 於 lab 下一幀斷言失敗（NW 尾擊 frame 12→12）。根因：將整數預覽幀轉為浮點 windup/recovery 再 floor，i=1 可回到0；另舊播放累積時間使手動步進邊界不直觀。修正 lab 專用整數圖集索引（tailAimRow×12+i）與步進時鐘；循環首尾雙向回繞、非循環停於端點、可倒退，實際 sprite.frame.name 作瀏覽器斷言。新增單測及 PC/手機 Chromium 12幀順序、回繞、非循環、倒退驗證，保留原驗收且不變更戰鬥模擬、圖像、尺寸、HUD/EVE。新 HEAD CI 待查，尚未合併/部署/真機/尺寸驗收。
 - 舊 CI 紀錄如下，最新狀態以此補修及實際 GitHub HEAD 為準。
