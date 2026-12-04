@@ -24,7 +24,7 @@
       "byteMatch": true,
       "decoded": true,
       "lastVerified": "2026-12-04",
-      "generatorReference": "reference_binding_unverified_after_wrong_format_generation"
+      "generatorReference": "blocked_tool_cannot_see_retrieved_results"
     }
   ],
   "assets": [
@@ -390,5 +390,19 @@
         }
       ]
     }
-  ]
+  ],
+  "latestAttempt": {
+    "batch": "01C",
+    "status": "blocked_generator_input_not_started",
+    "sourceFilesVerified": 4,
+    "sourceImagesDecoded": 3,
+    "previousZipCrc": "pass",
+    "generatedImages": 0,
+    "newAssets": 0,
+    "formalBodyApproved": false,
+    "formalSixViews": 0,
+    "formalEightDirections": 0,
+    "reason": "Image generation did not start; tool reported inability to see tool results. Direct original-reference binding remains unverified.",
+    "next": "Retry high-resolution isolated body only with directly attached original EVE master; ARK style reference optional unless needed by actual tool. After body QA, complete missing opposite side, top, bottom as candidate views, not approved new structure."
+  }
 }

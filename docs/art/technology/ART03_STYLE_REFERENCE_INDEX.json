@@ -27,7 +27,7 @@
       "byteMatch": true,
       "decoded": true,
       "lastVerified": "2026-12-04",
-      "generatorReference": "reference_binding_unverified_after_wrong_format_generation",
+      "generatorReference": "direct_reference_binding_unverified_after_failed_start",
       "role": "department_style_master_and_own_device_design_master"
     },
     {
@@ -51,7 +51,7 @@
       "byteMatch": true,
       "decoded": true,
       "lastVerified": "2026-12-04",
-      "generatorReference": "reference_binding_unverified_after_wrong_format_generation",
+      "generatorReference": "direct_reference_binding_unverified_after_failed_start",
       "role": "department_style_master_and_own_device_design_master"
     }
   ],

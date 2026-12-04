@@ -10,7 +10,7 @@
       "EVE-MASTER-V1.0",
       "ARK-MASTER-V1.0"
     ],
-    "generatorReference": "reference_binding_unverified",
+    "generatorReference": "direct_reference_binding_unverified",
     "npcReference": "optional_cross_department_character_wearable_scale_and_visual_alignment_not_required_for_device_generation"
   },
   "devices": [
@@ -20,7 +20,7 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "batch01b_source_views_extracted_pending_review",
+      "status": "batch01c_blocked_generator_input",
       "referenceFiles": [
         {
           "referenceId": "EVE-MASTER-V1.0",
@@ -315,8 +315,8 @@
       "formalAnimations": 0,
       "intakeChecks": 34,
       "nextBatch": "01",
-      "generatorReference": "attempted_generated_wrong_format_reference_binding_unverified",
-      "currentBatch": "01B",
+      "generatorReference": "blocked_tool_cannot_see_retrieved_results",
+      "currentBatch": "01C",
       "styleReferenceIndex": "ART03_STYLE_REFERENCE_INDEX.json",
       "styleMasterVersion": "1.0",
       "latestCandidate": {
@@ -420,6 +420,20 @@
             "qa": "Manual alpha edges inspected; possible residual background at side and rear contours, not final QA."
           }
         ]
+      },
+      "latestAttempt": {
+        "batch": "01C",
+        "status": "blocked_generator_input_not_started",
+        "sourceFilesVerified": 4,
+        "sourceImagesDecoded": 3,
+        "previousZipCrc": "pass",
+        "generatedImages": 0,
+        "newAssets": 0,
+        "formalBodyApproved": false,
+        "formalSixViews": 0,
+        "formalEightDirections": 0,
+        "reason": "Image generation did not start; tool reported inability to see tool results. Direct original-reference binding remains unverified.",
+        "next": "Retry high-resolution isolated body only with directly attached original EVE master; ARK style reference optional unless needed by actual tool. After body QA, complete missing opposite side, top, bottom as candidate views, not approved new structure."
       }
     },
     {
