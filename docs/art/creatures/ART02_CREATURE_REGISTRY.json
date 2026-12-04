@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "batch01_four_transparent_review_views_pending_approval_and_qa",
+      "status": "batch01_back_long_tail_r3_pending_review",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -96,7 +96,7 @@
       },
       "batch01": {
         "document": "raptor/BATCH01_BASE_ART_PROGRESS.md",
-        "stage": "four_view_review_drafts_ready",
+        "stage": "back_revision3_review_pending",
         "originalIllustration": "reuse_approved_master",
         "fullbody": {
           "status": "technical_padding_complete",
@@ -124,7 +124,7 @@
         "generatedOutputs": 2,
         "rejectedComposite": 1,
         "referenceInput": "not_independently_verified",
-        "next": "review_four_views_and_resolve_identity_and_side_independence_before_batch02",
+        "next": "review_back_revision3_before_formal_four_view_qa",
         "revision2": {
           "archive": "Project Epoch/ART-02/ART02_RAPTOR_Batch01_R2_review.zip",
           "sha256": "cda2fb069d96d624168eea0aee12355b96970d7c967a4dfe55ae20326a72daf2",
@@ -152,6 +152,22 @@
             "RAPTOR_B01_RIGHT_DRAFT_V0.2.png",
             "RAPTOR_B01_BACK_DRAFT_V0.2.png"
           ]
+        },
+        "revision3": {
+          "scope": "back_only",
+          "userFeedback": "尾巴太短，背影像渡渡鳥",
+          "path": "Project Epoch/ART-02/RAPTOR_B01_BACK_DRAFT_V0.3.png",
+          "sha256": "451ba58a8294904701c6a97225380eb45cb21517d8a4b08b2d88d5af97bdc444",
+          "dimensions": [
+            920,
+            1300
+          ],
+          "approval": "pending",
+          "issues": [
+            "tail swings to screen right; neutral north pose not verified",
+            "proportion consistency pending"
+          ],
+          "otherViewsUnchanged": true
         }
       }
     }
