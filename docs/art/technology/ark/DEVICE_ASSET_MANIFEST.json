@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "ark_base",
+  "masterVersion": "1.0",
+  "references": [
+    {
+      "referenceId": "ARK-MASTER-V1.0",
+      "version": "1.0",
+      "kind": "approved_original_concept_board",
+      "originalFilename": "ARK紀元採集器設計概念板.webp",
+      "storage": "private_user_library",
+      "libraryPath": "Project Epoch/ART-03/ARK/references/ARK紀元採集器設計概念板.webp",
+      "width": 1536,
+      "height": 1024,
+      "format": "WEBP",
+      "colorMode": "RGB",
+      "alpha": false,
+      "sizeBytes": 441010,
+      "sha256": "bdf8914ff5bf16acdec9880d8af14fee03db8fd566d375d6b0bc94d32a8628eb",
+      "sourceApproval": "approved_by_user_2026-12-04",
+      "runtimeApproval": "not_approved",
+      "publicRedistribution": "not_confirmed",
+      "storedVerified": true,
+      "byteMatch": true,
+      "decoded": true,
+      "lastVerified": "2026-12-04",
+      "generatorReference": "not_tested_no_generation"
+    }
+  ],
+  "assets": [],
+  "formalRuntimeAssets": 0,
+  "directions": {
+    "N": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    },
+    "NE": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    },
+    "E": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    },
+    "SE": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    },
+    "S": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    },
+    "SW": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    },
+    "W": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    },
+    "NW": {
+      "status": "not_started",
+      "file": null,
+      "qa": "not_tested",
+      "approval": "pending"
+    }
+  },
+  "checks": [
+    {
+      "item": "完整設計圖",
+      "status": "approved_reference",
+      "evidence": "原圖完整、私庫已驗",
+      "formalAsset": null
+    },
+    {
+      "item": "獨立透明本體",
+      "status": "missing",
+      "evidence": "無獨立透明PNG",
+      "formalAsset": null
+    },
+    {
+      "item": "正面",
+      "status": "missing",
+      "evidence": "無完整獨立正視",
+      "formalAsset": null
+    },
+    {
+      "item": "背面",
+      "status": "missing",
+      "evidence": "無完整獨立背視",
+      "formalAsset": null
+    },
+    {
+      "item": "左側面",
+      "status": "partial",
+      "evidence": "原圖一個側視，左右身份未定",
+      "formalAsset": null
+    },
+    {
+      "item": "右側面",
+      "status": "partial",
+      "evidence": "對側未獨立確認",
+      "formalAsset": null
+    },
+    {
+      "item": "頂部",
+      "status": "concept_only",
+      "evidence": "原圖標俯視；非正式工程頂視",
+      "formalAsset": null
+    },
+    {
+      "item": "底部",
+      "status": "missing",
+      "evidence": "無獨立底視",
+      "formalAsset": null
+    },
+    {
+      "item": "立體斜視角",
+      "status": "concept_only",
+      "evidence": "原圖斜視與佩戴大圖",
+      "formalAsset": null
+    },
+    {
+      "item": "適用遊戲八方向",
+      "status": "missing",
+      "evidence": "0/8；是否獨立腕部sprite需ART01/開發確認，不要求所有靜態模組八向",
+      "formalAsset": null
+    },
+    {
+      "item": "手部或前臂穿戴參考",
+      "status": "concept_only",
+      "evidence": "大圖與四步手腕動作",
+      "formalAsset": null
+    },
+    {
+      "item": "穿戴固定點",
+      "status": "missing",
+      "evidence": "原圖環狀腕帶；精確錨點待ART01",
+      "formalAsset": null
+    },
+    {
+      "item": "角色比例參考",
+      "status": "concept_only",
+      "evidence": "莉瑟蕾造型佩戴示意；正式Q版尺寸待核",
+      "formalAsset": null
+    },
+    {
+      "item": "待機狀態",
+      "status": "concept_only",
+      "evidence": "收納日常待機",
+      "formalAsset": null
+    },
+    {
+      "item": "啟動狀態",
+      "status": "concept_only",
+      "evidence": "能量喚醒",
+      "formalAsset": null
+    },
+    {
+      "item": "採集狀態",
+      "status": "concept_only",
+      "evidence": "採集執行帶環光",
+      "formalAsset": null
+    },
+    {
+      "item": "展開狀態",
+      "status": "concept_only",
+      "evidence": "模組就緒",
+      "formalAsset": null
+    },
+    {
+      "item": "收合狀態",
+      "status": "concept_only",
+      "evidence": "收納示意；收合過渡未畫",
+      "formalAsset": null
+    },
+    {
+      "item": "機械爆炸圖",
+      "status": "concept_only",
+      "evidence": "4組部件構成示意，不是可動拆件",
+      "formalAsset": null
+    },
+    {
+      "item": "獨立機械拆件",
+      "status": "missing",
+      "evidence": "無獨立透明PNG",
+      "formalAsset": null
+    },
+    {
+      "item": "發光遮罩",
+      "status": "missing",
+      "evidence": "核心/接口/刃部光效皆嵌於圖板",
+      "formalAsset": null
+    },
+    {
+      "item": "模組接口",
+      "status": "concept_only",
+      "evidence": "圖板模組接口；無固定座標、尺寸、裝配驗證",
+      "formalAsset": null
+    },
+    {
+      "item": "可替換模組",
+      "status": "concept_only",
+      "evidence": "6種模組概念，未有獨立素材",
+      "formalAsset": null
+    },
+    {
+      "item": "採集關鍵姿勢",
+      "status": "concept_only",
+      "evidence": "4步姿勢；未與遊戲角色八向對齊",
+      "formalAsset": null
+    },
+    {
+      "item": "採集動畫素材",
+      "status": "missing",
+      "evidence": "未核實現行ARK專屬程序或正式動畫",
+      "formalAsset": null
+    },
+    {
+      "item": "部件Manifest",
+      "status": "index_only",
+      "evidence": "本輪建立設備清單，技術欄位待填",
+      "formalAsset": null
+    },
+    {
+      "item": "動畫Manifest",
+      "status": "index_only",
+      "evidence": "本輪建立需求索引，未有幀/播放",
+      "formalAsset": null
+    },
+    {
+      "item": "開發交接資料",
+      "status": "index_only",
+      "evidence": "本輪建立初步接口；完整交付待Batch11",
+      "formalAsset": null
+    }
+  ],
+  "formalAnimations": 0
+}
+

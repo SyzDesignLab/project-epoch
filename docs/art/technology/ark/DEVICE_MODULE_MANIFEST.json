@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "ark_base",
+  "masterVersion": "1.0",
+  "sockets": [
+    {
+      "socketId": "socket_pending_01",
+      "status": "concept_only",
+      "physicalCount": null,
+      "position": null,
+      "size": null,
+      "lockingMethod": null
+    }
+  ],
+  "modules": [
+    {
+      "moduleId": "ark_cutting",
+      "label": "切割模組",
+      "source": "ARK-MASTER-V1.0",
+      "conceptUse": "木材、植物、纖維",
+      "formalAsset": null,
+      "interface": null,
+      "functionApproval": "not_established_by_art",
+      "assetApproval": "concept_only"
+    },
+    {
+      "moduleId": "ark_crushing",
+      "label": "破碎模組",
+      "source": "ARK-MASTER-V1.0",
+      "conceptUse": "石頭、礦石、結晶",
+      "formalAsset": null,
+      "interface": null,
+      "functionApproval": "not_established_by_art",
+      "assetApproval": "concept_only"
+    },
+    {
+      "moduleId": "ark_digging",
+      "label": "挖掘模組",
+      "source": "ARK-MASTER-V1.0",
+      "conceptUse": "黏土、沙土、埋藏物",
+      "formalAsset": null,
+      "interface": null,
+      "functionApproval": "not_established_by_art",
+      "assetApproval": "concept_only"
+    },
+    {
+      "moduleId": "ark_sampling",
+      "label": "精密採樣模組",
+      "source": "ARK-MASTER-V1.0",
+      "conceptUse": "稀有植物、脆弱樣本",
+      "formalAsset": null,
+      "interface": null,
+      "functionApproval": "not_established_by_art",
+      "assetApproval": "concept_only"
+    },
+    {
+      "moduleId": "ark_stripping",
+      "label": "剝離模組",
+      "source": "ARK-MASTER-V1.0",
+      "conceptUse": "骨骼、爪牙、外皮",
+      "formalAsset": null,
+      "interface": null,
+      "functionApproval": "not_established_by_art",
+      "assetApproval": "concept_only"
+    },
+    {
+      "moduleId": "ark_sealing",
+      "label": "封存模組",
+      "source": "ARK-MASTER-V1.0",
+      "conceptUse": "活性材料、高風險樣本；原生物安全規則優先",
+      "formalAsset": null,
+      "interface": null,
+      "functionApproval": "not_established_by_art",
+      "assetApproval": "concept_only"
+    }
+  ],
+  "variants": [
+    {
+      "id": "ARK-00",
+      "label": "標準型",
+      "status": "concept_only",
+      "asset": null,
+      "unlock": null,
+      "stats": null
+    },
+    {
+      "id": "ARK-01",
+      "label": "強化型",
+      "status": "concept_only",
+      "asset": null,
+      "unlock": null,
+      "stats": null
+    },
+    {
+      "id": "ARK-02",
+      "label": "擴充型",
+      "status": "concept_only",
+      "asset": null,
+      "unlock": null,
+      "stats": null
+    },
+    {
+      "id": "ARK-03",
+      "label": "高階型",
+      "status": "concept_only",
+      "asset": null,
+      "unlock": null,
+      "stats": null
+    }
+  ]
+}
+

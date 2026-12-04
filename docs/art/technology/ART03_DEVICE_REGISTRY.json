@@ -14,7 +14,7 @@
     "readVerified": "2026-12-04",
     "decoded": 8,
     "hashMatches": 8,
-    "generatorReference": "not_tested"
+    "generatorReference": "not_tested_no_generation"
   },
   "devices": [
     {
@@ -23,9 +23,33 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "awaiting_originals",
-      "referenceFiles": [],
-      "masterApproval": "pending_latest_original_verification",
+      "status": "batch00_reference_intake_complete_formal_art_pending",
+      "referenceFiles": [
+        {
+          "referenceId": "EVE-MASTER-V1.0",
+          "version": "1.0",
+          "kind": "approved_original_concept_board",
+          "originalFilename": "EVE 伊甸之眼：水彩科幻設計稿(1).webp",
+          "storage": "private_user_library",
+          "libraryPath": "Project Epoch/ART-03/EVE/references/EVE 伊甸之眼：水彩科幻設計稿(1).webp",
+          "width": 1448,
+          "height": 1086,
+          "format": "WEBP",
+          "colorMode": "RGB",
+          "alpha": false,
+          "sizeBytes": 575104,
+          "sha256": "9a554ed6802db8da58d97578773306fe823857e157f6a20070f003d1f9dfd412",
+          "sourceApproval": "approved_by_user_2026-12-04",
+          "runtimeApproval": "not_approved",
+          "publicRedistribution": "not_confirmed",
+          "storedVerified": true,
+          "byteMatch": true,
+          "decoded": true,
+          "lastVerified": "2026-12-04",
+          "generatorReference": "not_tested_no_generation"
+        }
+      ],
+      "masterApproval": "approved_original_concept_board_only",
       "runtime": {
         "status": "procedural_prototype",
         "paths": [
@@ -36,7 +60,16 @@
           "src/game/systems/eve.ts",
           "src/pages/EveLabPage.tsx"
         ],
-        "historicalAsset": "public/assets/sprites/companions/eve-white.webp"
+        "historicalAsset": "public/assets/sprites/companions/eve-white.webp",
+        "canvas": 256,
+        "worldCanvas": 42,
+        "bodyWorldApprox": 19,
+        "groundAnchor": "213/256",
+        "renderLayers": 13,
+        "views": 4,
+        "expressions": 9,
+        "historicalAssetBlob": "bde28ae659e89973acc637069fddf723f65eb830",
+        "historicalAssetStatus": "preserved_not_used_by_current_exploration"
       },
       "directions": {
         "N": {
@@ -88,9 +121,204 @@
           "approval": null
         }
       },
-      "parts": [],
+      "parts": [
+        {
+          "partId": "body",
+          "status": "concept_reference_only",
+          "physicalCount": 1
+        },
+        {
+          "partId": "armor",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "seams",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "panel",
+          "status": "concept_reference_only",
+          "physicalCount": 1
+        },
+        {
+          "partId": "eye",
+          "status": "concept_reference_only",
+          "physicalCount": 1
+        },
+        {
+          "partId": "glow",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "rear_indicator",
+          "status": "concept_reference_only",
+          "physicalCount": 1
+        },
+        {
+          "partId": "ringBack",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "ringFront",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "ring_segments",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "ringEnergy",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "shadow",
+          "status": "interface_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "trail",
+          "status": "interface_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "particles",
+          "status": "interface_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "hologram",
+          "status": "interface_only",
+          "physicalCount": null
+        }
+      ],
       "modules": [],
-      "animations": []
+      "animations": [
+        {
+          "id": "idle",
+          "label": "待機懸浮",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "move",
+          "label": "跟隨移動",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "boost",
+          "label": "加速追隨",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "turn",
+          "label": "轉向",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "sleep",
+          "label": "休眠",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "wake",
+          "label": "喚醒",
+          "existing": "transition_only",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "notice",
+          "label": "察覺",
+          "existing": "preview_state",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "scan",
+          "label": "入場掃描",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "analyze",
+          "label": "分析",
+          "existing": "preview_state",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "alert",
+          "label": "警戒",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "interact",
+          "label": "點擊互動",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "ring_rotate",
+          "label": "環旋轉/傾斜",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "ring_deploy",
+          "label": "環展開/收合",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "eye_transition",
+          "label": "眼表情/眨眼",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "trail",
+          "label": "能量拖尾",
+          "existing": "reserved_not_enabled",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "scan_particles",
+          "label": "粒子/全息",
+          "existing": "partial_procedural",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "entry_scan",
+          "label": "地圖掃描開場",
+          "existing": "procedural",
+          "formalStatus": "not_started"
+        }
+      ],
+      "displayName": "EVE／伊甸之眼（圖稿名稱）",
+      "masterVersion": "1.0",
+      "documents": {
+        "master": "eve/DEVICE_MASTER_ART_STANDARD.md",
+        "parts": "eve/DEVICE_PARTS_MANIFEST.json",
+        "assets": "eve/DEVICE_ASSET_MANIFEST.json",
+        "animations": "eve/DEVICE_ANIMATION_MANIFEST.json",
+        "progress": "eve/DEVICE_DEVELOPMENT_PROGRESS.md",
+        "handoff": "eve/DEVICE_DEVELOPMENT_HANDOFF.md"
+      },
+      "formalDirectionsApproved": 0,
+      "formalAssets": 0,
+      "formalAnimations": 0,
+      "intakeChecks": 34,
+      "nextBatch": "01",
+      "generatorReference": "not_tested"
     },
     {
       "deviceId": "ark_base",
@@ -98,9 +326,33 @@
       "name": "ARK",
       "type": "modular_epoch_gathering_device",
       "batch": "00",
-      "status": "awaiting_originals",
-      "referenceFiles": [],
-      "masterApproval": "pending_latest_original_verification",
+      "status": "batch00_reference_intake_complete_formal_art_pending",
+      "referenceFiles": [
+        {
+          "referenceId": "ARK-MASTER-V1.0",
+          "version": "1.0",
+          "kind": "approved_original_concept_board",
+          "originalFilename": "ARK紀元採集器設計概念板.webp",
+          "storage": "private_user_library",
+          "libraryPath": "Project Epoch/ART-03/ARK/references/ARK紀元採集器設計概念板.webp",
+          "width": 1536,
+          "height": 1024,
+          "format": "WEBP",
+          "colorMode": "RGB",
+          "alpha": false,
+          "sizeBytes": 441010,
+          "sha256": "bdf8914ff5bf16acdec9880d8af14fee03db8fd566d375d6b0bc94d32a8628eb",
+          "sourceApproval": "approved_by_user_2026-12-04",
+          "runtimeApproval": "not_approved",
+          "publicRedistribution": "not_confirmed",
+          "storedVerified": true,
+          "byteMatch": true,
+          "decoded": true,
+          "lastVerified": "2026-12-04",
+          "generatorReference": "not_tested_no_generation"
+        }
+      ],
+      "masterApproval": "approved_original_concept_board_only",
       "runtime": {
         "status": "roadmap_planned_not_verified_implemented",
         "source": "ROADMAP.md P1-4, P2-9"
@@ -155,9 +407,199 @@
           "approval": null
         }
       },
-      "parts": [],
-      "modules": [],
-      "animations": []
+      "parts": [
+        {
+          "partId": "body",
+          "status": "concept_reference_only",
+          "physicalCount": 1
+        },
+        {
+          "partId": "armor",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "wrist_band",
+          "status": "concept_reference_only",
+          "physicalCount": 1
+        },
+        {
+          "partId": "core",
+          "status": "concept_reference_only",
+          "physicalCount": 1
+        },
+        {
+          "partId": "core_glow",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "socket",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "deploy_mechanism",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "emitter",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "module",
+          "status": "concept_reference_only",
+          "physicalCount": null
+        },
+        {
+          "partId": "effect_interface",
+          "status": "interface_only",
+          "physicalCount": null
+        }
+      ],
+      "modules": [
+        {
+          "id": "ark_cutting",
+          "label": "切割模組",
+          "use": "木材、植物、纖維",
+          "status": "concept_only"
+        },
+        {
+          "id": "ark_crushing",
+          "label": "破碎模組",
+          "use": "石頭、礦石、結晶",
+          "status": "concept_only"
+        },
+        {
+          "id": "ark_digging",
+          "label": "挖掘模組",
+          "use": "黏土、沙土、埋藏物",
+          "status": "concept_only"
+        },
+        {
+          "id": "ark_sampling",
+          "label": "精密採樣模組",
+          "use": "稀有植物、脆弱樣本",
+          "status": "concept_only"
+        },
+        {
+          "id": "ark_stripping",
+          "label": "剝離模組",
+          "use": "骨骼、爪牙、外皮",
+          "status": "concept_only"
+        },
+        {
+          "id": "ark_sealing",
+          "label": "封存模組",
+          "use": "活性材料、高風險樣本；原生物安全規則優先",
+          "status": "concept_only"
+        }
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "label": "收納/待機",
+          "existing": "concept",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "activate",
+          "label": "啟動/喚醒",
+          "existing": "concept",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "deploy",
+          "label": "展開/模組就緒",
+          "existing": "concept",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "gather",
+          "label": "採集運作",
+          "existing": "concept",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "complete",
+          "label": "採集完成",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "retract",
+          "label": "收合/復位",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "module_install",
+          "label": "模組裝卸",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "cutting",
+          "label": "切割",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "crushing",
+          "label": "破碎",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "digging",
+          "label": "挖掘",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "sampling",
+          "label": "精密採樣",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "stripping",
+          "label": "剝離",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        },
+        {
+          "id": "sealing",
+          "label": "封存",
+          "existing": "planned",
+          "formalStatus": "not_started"
+        }
+      ],
+      "displayName": "ARK／紀元採集器",
+      "masterVersion": "1.0",
+      "documents": {
+        "master": "ark/DEVICE_MASTER_ART_STANDARD.md",
+        "parts": "ark/DEVICE_PARTS_MANIFEST.json",
+        "assets": "ark/DEVICE_ASSET_MANIFEST.json",
+        "animations": "ark/DEVICE_ANIMATION_MANIFEST.json",
+        "progress": "ark/DEVICE_DEVELOPMENT_PROGRESS.md",
+        "handoff": "ark/DEVICE_DEVELOPMENT_HANDOFF.md"
+      },
+      "formalDirectionsApproved": 0,
+      "formalAssets": 0,
+      "formalAnimations": 0,
+      "intakeChecks": 28,
+      "nextBatch": "01",
+      "generatorReference": "not_tested",
+      "palette": {
+        "陶瓷白": "#E8EDF1",
+        "冷灰": "#B6C2CF",
+        "機械灰": "#627183",
+        "深灰黑": "#202D3A",
+        "冰藍光": "#65DFF5"
+      }
     }
   ]
 }
