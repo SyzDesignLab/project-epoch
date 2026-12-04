@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "batch00_candidate_design_authorized_pending_output",
+      "status": "batch00_blocked_image_generator_original_reference_input",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -72,14 +72,18 @@
         "plannedCandidates": 3,
         "generatedVerifiedCount": 0,
         "approvedCount": 0,
-        "stage": "candidate_planning_before_generation",
+        "stage": "blocked_reference_input",
         "originalsVerifiedCount": 8,
         "originalMainImagesOpened": 4,
-        "generatorActualInputAndOutput": "pending",
+        "generatorActualInputAndOutput": "not_started_tool_reports_cannot_see_tool_results",
         "candidateIds": [
           "RAPTOR_B00_A_V01",
           "RAPTOR_B00_B_V01",
           "RAPTOR_B00_C_V01"
+        ],
+        "requiredDirectAttachments": [
+          "HUM-0001-chibi-illustration",
+          "HUM-0002-chibi-illustration"
         ]
       }
     }
