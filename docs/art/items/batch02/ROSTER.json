@@ -29,8 +29,8 @@
       "suggested_use": "木作材料",
       "biosafety_design": "非活體木料",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-wood.png",
@@ -40,7 +40,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-wood.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-wood.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 2,
@@ -59,8 +60,8 @@
       "suggested_use": "黏結材料",
       "biosafety_design": "正式名稱仍為樹脂",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-resin.png",
@@ -70,7 +71,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-resin.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-resin.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 3,
@@ -89,8 +91,8 @@
       "suggested_use": "覆材、纖維研究",
       "biosafety_design": "非活體乾燥",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-ancient_bark.png",
@@ -100,7 +102,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-ancient_bark.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-ancient_bark.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 4,
@@ -119,8 +122,8 @@
       "suggested_use": "木作及燃料材料",
       "biosafety_design": "無活苔及真菌",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-deadwood.png",
@@ -130,7 +133,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-deadwood.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-deadwood.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 5,
@@ -149,8 +153,8 @@
       "suggested_use": "綁紮材料",
       "biosafety_design": "非活體不可繁殖",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-climbing_vine.png",
@@ -160,7 +164,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-climbing_vine.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-climbing_vine.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 6,
@@ -179,8 +184,8 @@
       "suggested_use": "填充與材料研究",
       "biosafety_design": "非活體",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dry_leaf.png",
@@ -190,7 +195,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dry_leaf.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dry_leaf.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 7,
@@ -209,8 +215,8 @@
       "suggested_use": "編織及製造材料",
       "biosafety_design": "沿用植物纖維ID，名稱候選",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-fiber.png",
@@ -220,7 +226,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-fiber.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-fiber.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 8,
@@ -239,8 +246,8 @@
       "suggested_use": "石材工藝",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-stone.png",
@@ -250,7 +257,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-stone.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-stone.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 9,
@@ -269,8 +277,8 @@
       "suggested_use": "陶土加工與研究",
       "biosafety_design": "無活體",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-clay.png",
@@ -280,7 +288,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-clay.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-clay.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 10,
@@ -299,8 +308,8 @@
       "suggested_use": "工藝材料",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-flint.png",
@@ -310,7 +319,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-flint.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-flint.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 11,
@@ -329,8 +339,8 @@
       "suggested_use": "精密材料與研究",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-quartz.png",
@@ -340,7 +350,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-quartz.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-quartz.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 12,
@@ -359,8 +370,8 @@
       "suggested_use": "礦物研究、加工材料",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-pyrite.png",
@@ -370,7 +381,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-pyrite.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-pyrite.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 13,
@@ -389,8 +401,8 @@
       "suggested_use": "金屬研究與加工",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-hematite.png",
@@ -400,7 +412,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-hematite.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-hematite.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 14,
@@ -419,8 +432,8 @@
       "suggested_use": "骨材工藝",
       "biosafety_design": "無軟組織；回收分級待定",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-bone.png",
@@ -430,7 +443,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-bone.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-bone.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 15,
@@ -449,8 +463,8 @@
       "suggested_use": "研究、工藝",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_tooth.png",
@@ -460,7 +474,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_tooth.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_tooth.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 16,
@@ -479,8 +494,8 @@
       "suggested_use": "工藝及研究",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_claw.png",
@@ -490,7 +505,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_claw.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_claw.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 17,
@@ -509,8 +525,8 @@
       "suggested_use": "研究、收藏",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_skull.png",
@@ -520,7 +536,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_skull.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_skull.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 18,
@@ -539,8 +556,8 @@
       "suggested_use": "纖維研究、裝飾",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_feather.png",
@@ -550,7 +567,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_feather.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_feather.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 19,
@@ -569,8 +587,8 @@
       "suggested_use": "鈣質材料研究",
       "biosafety_design": "無胚胎、蛋液或活組織",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-broken_eggshell.png",
@@ -580,7 +598,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-broken_eggshell.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-broken_eggshell.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 20,
@@ -599,8 +618,8 @@
       "suggested_use": "收藏、研究",
       "biosafety_design": "與現行樹脂區分為化石",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-natural_amber.png",
@@ -610,7 +629,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-natural_amber.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-natural_amber.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 21,
@@ -629,8 +649,8 @@
       "suggested_use": "收藏、研究",
       "biosafety_design": "封存化石非活昆蟲",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-insect_amber.png",
@@ -640,7 +660,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-insect_amber.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-insect_amber.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "index": 22,
@@ -659,8 +680,8 @@
       "suggested_use": "研究、收藏",
       "biosafety_design": "非活體無孢子",
       "canonical_safety_class": null,
-      "art_status": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "art_status": "user_approved",
+      "user_approval": "approved",
       "integration": "not_integrated",
       "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
       "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-fern_fossil.png",
@@ -670,7 +691,8 @@
       "optimized_paths": [
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-fern_fossil.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-fern_fossil.png"
-      ]
+      ],
+      "approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     }
   ],
   "notes": [
@@ -686,11 +708,11 @@
     "technical_qa_pass_candidates": 22,
     "visual_hold": 0,
     "not_generated_compliant": 0,
-    "user_approved": 0,
+    "user_approved": 22,
     "integrated": 0
   },
   "delivery": {
-    "status": "candidate_package_saved_verified",
+    "status": "user_approved_package_saved_verified",
     "version": "v0.2",
     "private_zip_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip",
     "sha256": "d92a1140424d734e6bd1d3190ede37e536504fda6e022a3da5df219ef11e0e53",
@@ -712,7 +734,7 @@
     "unchanged_a_files": 42
   },
   "generator_reference_note": "三原始母圖3/3實際取回、SHA256核對、目視；工具精確綁定無回執，B與母圖目視比較、細節略密；候選非使用者驗收。",
-  "next_step": "先請使用者驗收22種候選及01/03修正；僅修退件；已驗收項才進開發交付隊列，尚無正式生物安全或遊戲整合；本批不得額外新增28件。",
+  "next_step": "Batch03先製作其餘4個既有合格物品圖示；不補Batch02的28項。",
   "latest_attempt": {
     "date": "2026-12-04",
     "attempts": 2,
@@ -751,5 +773,11 @@
       "new_package": null,
       "progress_unchanged": true
     }
-  ]
+  ],
+  "approval": {
+    "date": "2026-12-04",
+    "evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。",
+    "scope": "22件v0.2候選；ZIP歷史快照不覆寫",
+    "verified_active_png": 66
+  }
 }
