@@ -33,9 +33,6 @@ jobs:
       - name: Run HUD browser regression checks
         run: |
           "$RUNNER_TEMP/hud-browser/bin/python" scripts/hud-browser-check.py
-      - name: Export verified public raptor candidate PNG transfer
-        if: github.event_name == 'pull_request' && github.head_ref == 'batch/00a-raptor-master-eight-directions'
-        run: python scripts/export-raptor-source-candidates.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

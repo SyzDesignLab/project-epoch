@@ -3,11 +3,12 @@
   "gate": {
     "size": "user-approved",
     "masterEightDirections": "not-approved",
-    "newArtAllowed": true,
+    "newArtAllowed": false,
     "sizeApprovedDate": "2026-12-04",
     "sizeApprovedChecks": 7,
-    "masterArtAllowed": true,
-    "animationArtAllowed": false
+    "masterArtAllowed": false,
+    "animationArtAllowed": false,
+    "styleTransition": "awaiting-user-npc-reference-and-approved-new-master"
   },
   "directions": [
     "N",
@@ -6553,7 +6554,7 @@
       "S",
       "SW"
     ],
-    "status": "dev-direction-picker-implemented-pending-ci; NW-SE-generation-prepared",
+    "status": "paused-for-npc-style-transition",
     "sourceFiles": [
       "docs/art/raptor/reference/original/master-multiview.webp",
       "docs/art/raptor/reference/original/master-basic-poses.webp"
@@ -6640,7 +6641,7 @@
       "artifactExpires": "2027-03-04",
       "indexPath": "docs/art/raptor/candidates/source-extraction-index.json",
       "binaryCommitted": false,
-      "persistenceTransfer": "ci-log-base64-sha256-verified-awaiting-run"
+      "persistenceTransfer": "paused-legacy-candidate-not-final-style"
     },
     "nextArtDirections": [
       "NW",
@@ -6650,7 +6651,8 @@
       "NE",
       "W",
       "SW"
-    ]
+    ],
+    "previousCi": 47265180098
   },
   "runtimeDirectionCoverage": {
     "displayCategories": 2,
@@ -6667,5 +6669,14 @@
       "SE"
     ],
     "independentMasterApproved": 0
+  },
+  "artTransition": {
+    "status": "awaiting-npc-reference",
+    "styleAuthority": "user-approved NPC style pair (not yet supplied)",
+    "dialogueArt": "full proportion portrait",
+    "mapArt": "chibi for characters and creatures; player also chibi",
+    "oldRaptorReference": "historical identity reference; not global style authority",
+    "sizeAcceptancePreserved": true,
+    "masterApproved": 0
   }
 }
