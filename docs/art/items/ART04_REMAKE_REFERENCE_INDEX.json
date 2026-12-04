@@ -1,0 +1,20 @@
+{
+  "status": "awaiting_user_reference_or_approved_candidate",
+  "active_master_version": null,
+  "originals": [],
+  "candidates": [],
+  "approved_by_user": false,
+  "reference_folder": "Project Epoch/ART-04/remake/references",
+  "candidate_folder": "Project Epoch/ART-04/remake/candidates",
+  "legacy_index": "ART04_REFERENCE_INDEX.json",
+  "legacy_use": "historical and existing runtime only; never automatic fallback",
+  "generator_reference": "not_tested_no_new_reference",
+  "gates": [
+    "retrieve and decode actual selected original; record filename dimensions format SHA256 and private location",
+    "confirm generator can reference original",
+    "analyze technique, linework, color, material, lighting, detail, angle, padding",
+    "produce limited candidates only when directed and necessary",
+    "user accepts candidate or specifies confirmed reference; record exact approved version",
+    "then Batch01 roster and eligibility QA; then Batch02 production"
+  ]
+}

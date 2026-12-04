@@ -1,7 +1,7 @@
 {
   "version": "V4.1",
-  "confirmed_style_policy": true,
-  "original_identity": "confirmed_by_user_2026-12-04",
+  "confirmed_style_policy": false,
+  "original_identity": "historically_confirmed_not_current_master",
   "shared": {
     "branch": "art/ART-01-initialization",
     "index": "docs/art/MASTER_ART_REFERENCE_INDEX.json",
@@ -11,14 +11,14 @@
     "retrieval": "ZIP hash matches index; CRC passed; per-image verification and generator reference not tested this turn",
     "private_library_path": "Project Epoch/ART-01/ART01_Batch00_NPC_reference_V1.zip"
   },
-  "generator_input": "not_tested_no_generation_requested; before each production verify actual original inputs available to image generator",
+  "generator_input": "not_applicable_retired",
   "full_user_standard_private_path": "Project Epoch/ART-04/ART04_MASTER_STANDARD_V1.0.txt",
   "legacy_manifest_private_path": "Project Epoch/ART-04/references/legacy_Vol01_manifest.json",
   "originals": [
     {
       "id": "ART04-V41-ATLAS-01",
       "filename": "自然資源手繪圖鑑 4×4 Icons(1).webp",
-      "role": "confirmed_style_master_atlas",
+      "role": "historical_only",
       "width": 1254,
       "height": 1254,
       "format": "WebP RGBA",
@@ -36,12 +36,14 @@
       "private_library_path": "Project Epoch/ART-04/references/V4.1-confirmed/自然資源手繪圖鑑 4×4 Icons(1).webp",
       "private_archive_verified": "retrieved from private library; byte-for-byte identical to current user upload; image decoded; SHA256 verified",
       "runtime_asset_qa": "not_approved_as_runtime_asset",
-      "publication": "private_only"
+      "publication": "private_only",
+      "historical_role": "confirmed_style_master_atlas",
+      "active_for_generation": false
     },
     {
       "id": "ART04-V41-GUIDE-01",
       "filename": "Project Epoch：V4.1 物品美術基準海報(2).webp",
-      "role": "confirmed_style_guide",
+      "role": "historical_only",
       "width": 1536,
       "height": 1024,
       "format": "WebP RGBA",
@@ -55,12 +57,14 @@
       "private_library_path": "Project Epoch/ART-04/references/V4.1-confirmed/Project Epoch：V4.1 物品美術基準海報(2).webp",
       "private_archive_verified": "retrieved from private library; byte-for-byte identical to current user upload; image decoded; SHA256 verified",
       "runtime_asset_qa": "not_approved_as_runtime_asset",
-      "publication": "private_only"
+      "publication": "private_only",
+      "historical_role": "confirmed_style_guide",
+      "active_for_generation": false
     },
     {
       "id": "ART04-V41-ATLAS-02",
       "filename": "自然工藝素材水彩圖鑑(2).webp",
-      "role": "confirmed_style_master_atlas",
+      "role": "historical_only",
       "width": 1254,
       "height": 1254,
       "format": "WebP RGBA",
@@ -78,7 +82,9 @@
       "private_library_path": "Project Epoch/ART-04/references/V4.1-confirmed/自然工藝素材水彩圖鑑(2).webp",
       "private_archive_verified": "retrieved from private library; byte-for-byte identical to current user upload; image decoded; SHA256 verified",
       "runtime_asset_qa": "not_approved_as_runtime_asset",
-      "publication": "private_only"
+      "publication": "private_only",
+      "historical_role": "confirmed_style_master_atlas",
+      "active_for_generation": false
     }
   ],
   "previous_candidate": {
@@ -96,7 +102,10 @@
     "status": "historical_supporting_copy_not_authoritative",
     "private_library_path": "Project Epoch/ART-04/references/Project Epoch：V4.1 物品美術基準海報.webp"
   },
-  "approval_scope": "both atlases approved as master style references; poster approved as guide; no new version declared; no approval of item roster or individual runtime assets",
-  "source_read_policy": "retrieve original bytes and decode/hash-check before each new batch; verify image generator can actually receive the references; do not use text, memory or previous batch alone; only request minimum missing original if retrieval/reference fails",
-  "technical_note": "Both atlas files have alpha 0–255; most visible pixels partially opaque, original artwork remains unchanged. Production assets require individual edge, alpha and dimension QA. No native 4K claim."
+  "approval_scope": "previous V4.1 user approval retained as historical record; latest user explicitly retired V4.1 as binding standard",
+  "source_read_policy": "do not use for new master or generation unless explicitly reauthorized; preserve originals and runtime compatibility",
+  "technical_note": "Both atlas files have alpha 0–255; most visible pixels partially opaque, original artwork remains unchanged. Production assets require individual edge, alpha and dimension QA. No native 4K claim.",
+  "status": "historical_retired_for_new_generation",
+  "active_master_version": null,
+  "active_index": "ART04_REMAKE_REFERENCE_INDEX.json"
 }

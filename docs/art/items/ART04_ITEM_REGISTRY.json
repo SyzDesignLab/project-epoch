@@ -900,5 +900,7 @@
       "version": null,
       "notes": "保留舊遊戲ID；停止新採集工具及其圖紙美術量產，遷移由開發處理"
     }
-  ]
+  ],
+  "status": "historical_initialization_snapshot_not_active_remake_registry",
+  "active_registry": "ART04_REMAKE_ITEM_REGISTRY.json"
 }

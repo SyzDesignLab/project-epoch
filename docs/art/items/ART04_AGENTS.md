@@ -1,3 +1,7 @@
+# ART-04 永久工作入口｜全面重製（最新有效）
+先讀 ART04_REMAKE_DECISION.md、ART04_REMAKE_REFERENCE_INDEX.json、ART04_REMAKE_ITEM_REGISTRY.json、ART04_HANDOFF.md。V4.1原圖僅歷史；新Master未批准不得量產，原有遊戲ID不變，舊圖不需重傳。新版獨立美術ID與舊序號不混用；已排除項不復活。其餘根AGENTS、分支、跨部門、QA、交付及即時交接仍有效。
+
+## 歷史工作入口（衝突時以前文為準）
 # ART-04 永久工作入口 V1.0
 2026-12-04。先讀根 AGENTS、HANDOFF、ROADMAP、GDD，核對 main、open PR、ART01–03 及本部門文件；本分支只做獨立美術文件，不提前開發相依批次，不改 main、不代 Merge、不改數值或程式。原始圖不擅自公開。先核實原圖與生成器引用，最新正式流水號未知時禁止分配。每批50、16/16/16/2；續作優先完成未完成子批。實際生成後必分離、去背、QA、索引、ZIP、更新交接；生成不等於驗收。快捷指令與八區交付遵循使用者 ART-04 完整 V1.0 原文（另保存私人文件）。
 
