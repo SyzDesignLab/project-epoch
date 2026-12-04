@@ -20,7 +20,7 @@
     {
       "game_item_id": "item.wood_table",
       "new_asset_id": "ART04-RM-wood_table",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "遠古木桌",
       "internal_name": "wood_table",
       "aliases": [
@@ -33,28 +33,35 @@
       "resource_or_processed": "processed",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": null,
-      "new_art_version": null,
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: processed_items/512/ART04-RM-wood_table.png",
+      "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "ready_for_next_batch_preflight",
-      "user_approval": "not_started",
-      "developer_replacement": "not_started",
-      "qa": "not_tested",
+      "production_progress": "technical_qa_pass_candidate",
+      "user_approval": "pending",
+      "developer_replacement": "not_integrated",
+      "qa": "pass",
       "source_game_id": "item.wood_table",
       "related_departments": [
         "ART-05"
       ],
       "notes": "",
       "batch01_review_note": "僅物品圖示；場景造型與尺寸另由ART05協調。",
-      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json"
+      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-wood_table.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-wood_table.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "batch": "ART04-Batch03",
+      "batch03_notes": "乾燥木板、木柱及纖維綁帶；背包圖示，場景模型另由ART05協調"
     },
     {
       "game_item_id": "item.stone_stool",
       "new_asset_id": "ART04-RM-stone_stool",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "石製矮凳",
       "internal_name": "stone_stool",
       "aliases": [],
@@ -65,23 +72,30 @@
       "resource_or_processed": "processed",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": null,
-      "new_art_version": null,
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: processed_items/512/ART04-RM-stone_stool.png",
+      "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "ready_for_next_batch_preflight",
-      "user_approval": "not_started",
-      "developer_replacement": "not_started",
-      "qa": "not_tested",
+      "production_progress": "technical_qa_pass_candidate",
+      "user_approval": "pending",
+      "developer_replacement": "not_integrated",
+      "qa": "pass",
       "source_game_id": "item.stone_stool",
       "related_departments": [
         "ART-05"
       ],
       "notes": "",
       "batch01_review_note": "僅物品圖示；場景造型與尺寸另由ART05協調。",
-      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json"
+      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-stone_stool.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-stone_stool.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "batch": "ART04-Batch03",
+      "batch03_notes": "厚實石材矮凳；場景模型另由ART05協調"
     },
     {
       "game_item_id": "item.fern_planter",
@@ -486,7 +500,7 @@
     {
       "game_item_id": "item.stone_blade",
       "new_asset_id": "ART04-RM-stone_blade",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "石刀",
       "internal_name": "stone_blade",
       "aliases": [],
@@ -497,16 +511,16 @@
       "resource_or_processed": "processed",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": null,
-      "new_art_version": null,
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: processed_items/512/ART04-RM-stone_blade.png",
+      "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "ready_for_next_batch_preflight",
-      "user_approval": "not_started",
-      "developer_replacement": "not_started",
-      "qa": "not_tested",
+      "production_progress": "technical_qa_pass_candidate",
+      "user_approval": "pending",
+      "developer_replacement": "not_integrated",
+      "qa": "pass",
       "source_game_id": "item.stone_blade",
       "related_departments": [
         "ART-01",
@@ -514,7 +528,14 @@
       ],
       "notes": "",
       "batch01_review_note": "現有武器非ARK替代採集工具；可先畫非活體成品，植物纖維的正式取得/回收待審，不改配方。",
-      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json"
+      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-stone_blade.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-stone_blade.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "batch": "ART04-Batch03",
+      "batch03_notes": "燧石刀身、木柄、纖維綁帶；背包圖示而非持握動畫或採集工具"
     },
     {
       "game_item_id": "item.stone_axe",
@@ -642,7 +663,7 @@
     {
       "game_item_id": "item.blueprint_blade",
       "new_asset_id": "ART04-RM-blueprint_blade",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "石刀圖紙",
       "internal_name": "blueprint_blade",
       "aliases": [],
@@ -653,21 +674,28 @@
       "resource_or_processed": "other",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": null,
-      "new_art_version": null,
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: other_items/512/ART04-RM-blueprint_blade.png",
+      "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "ready_for_next_batch_preflight",
-      "user_approval": "not_started",
-      "developer_replacement": "not_started",
-      "qa": "not_tested",
+      "production_progress": "technical_qa_pass_candidate",
+      "user_approval": "pending",
+      "developer_replacement": "not_integrated",
+      "qa": "pass",
       "source_game_id": "item.blueprint_blade",
       "related_departments": [],
       "notes": "",
       "batch01_review_note": "初步美術可行；不是正式世界觀安全分級或功能確認。",
-      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json"
+      "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-blueprint_blade.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-blueprint_blade.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "batch": "ART04-Batch03",
+      "batch03_notes": "紙張與刀具結構示意線、無文字；不修改稀有度"
     },
     {
       "game_item_id": "item.blueprint_axe",
@@ -864,6 +892,14 @@
     "sha256": "d92a1140424d734e6bd1d3190ede37e536504fda6e022a3da5df219ef11e0e53",
     "items_updated": 7,
     "user_approved": 22,
+    "integrated": 0
+  },
+  "batch03_candidate_snapshot": {
+    "version": "v0.1",
+    "package": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip",
+    "sha256": "2f99e750711be32e57d6fe8e1db68aa6645805d9c5130268771741227b858a83",
+    "items_updated": 4,
+    "user_approved": 0,
     "integrated": 0
   }
 }
