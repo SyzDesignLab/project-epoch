@@ -6553,16 +6553,21 @@
       "S",
       "SW"
     ],
-    "status": "pilot-rejected-proportion-drift; missing-directions-generation-prepared",
+    "status": "six-runtime-directions-missing; all-eight-independent-masters-unapproved",
     "sourceFiles": [
       "docs/art/raptor/reference/original/master-multiview.webp",
       "docs/art/raptor/reference/original/master-basic-poses.webp"
     ],
     "approved": 0,
     "remainingDirections": [
-      "E",
+      "N",
+      "S",
+      "NW",
+      "SW",
+      "NE",
       "SE",
-      "NW"
+      "E",
+      "W"
     ],
     "rejectPreviousPackage": true,
     "pilotReview": {
@@ -6581,6 +6586,40 @@
       "W": 2,
       "SW": 3,
       "S": 4
-    }
+    },
+    "priorityMissingDirections": [
+      "N",
+      "S",
+      "NW",
+      "SW",
+      "NE",
+      "SE"
+    ],
+    "legacySubstituteDirections": [
+      "E",
+      "W"
+    ],
+    "sourceDirectionReviewStatus": "reference-only-unverified",
+    "lastGeneratedCandidateDirections": [
+      "E",
+      "SE",
+      "NW"
+    ]
+  },
+  "runtimeDirectionCoverage": {
+    "displayCategories": 2,
+    "legacySubstituteDirections": [
+      "E",
+      "W"
+    ],
+    "missingDirections": [
+      "N",
+      "S",
+      "NW",
+      "SW",
+      "NE",
+      "SE"
+    ],
+    "independentMasterApproved": 0
   }
 }

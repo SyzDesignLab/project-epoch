@@ -16,16 +16,16 @@ export function RaptorOriginalReferencePanel(){
  },[]);
  return <section data-testid="raptor-original-reference" data-status={state} style={{marginTop:24}}>
   <h2>原始美術方向對照（不是正式 Master）</h2>
-  <p>直接呈現你提供的第一排原畫，無重繪、旋轉或鏡像。五個方向為暫定辨識，待確認視角及比例；其餘三個方向待補繪。</p>
+  <p>直接呈現你提供的第一排原畫，無重繪、旋轉或鏡像。五個裁切僅為原圖姿勢參考，並非已具備的遊戲方向。遊戲缺六方向（N、S、NW、SW、NE、SE），E/W僅為左右替代；正式獨立Master 0/8。</p>
   <label><input type="checkbox" checked={light} onChange={e=>setLight(e.target.checked)}/>原圖淺色背景</label>
   {state==='error'&&<p role="alert">原始美術參考載入或尺寸檢查失敗。</p>}
   {state==='ready'&&<div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:8}}>
    {directions.map(d=>{
     const index=cells[d];
-    return <div key={d} data-source-direction={d} data-source-kind={index===undefined?'missing':'original-crop'} style={{minWidth:0}}>
-     <strong>{d}</strong>
+    return <div key={d} data-source-direction={d} data-source-kind={index===undefined?'missing':'original-crop'} data-runtime-direction-status={d==='E'||d==='W'?'legacy-substitute':'missing'} data-master-approved="false" style={{minWidth:0}}>
+     <strong>{d}</strong><div style={{fontSize:12}}>{d==='E'||d==='W'?'遊戲：左右替代':'遊戲：缺失'}</div><div style={{fontSize:12}}>Master：未驗收</div>
      <div style={{aspectRatio:'1',display:'grid',placeItems:'center',background:light?'#efede4':'#192728'}}>
-      {index===undefined?<span style={{fontSize:12,color:light?'#444':'#ddd'}}>待補繪</span>:<svg role="img" aria-label={'原始裁切 '+d} viewBox={`${index*324} 0 ${index===4?323:324} 320`} style={{display:'block',width:'100%',height:'100%',overflow:'hidden'}}>
+      {index===undefined?<span style={{fontSize:12,color:light?'#444':'#ddd'}}>無對應原圖裁切</span>:<svg role="img" aria-label={'原始裁切 '+d} viewBox={`${index*324} 0 ${index===4?323:324} 320`} style={{display:'block',width:'100%',height:'100%',overflow:'hidden'}}>
        <image href={source} width={1619} height={971}/>
       </svg>}
      </div>

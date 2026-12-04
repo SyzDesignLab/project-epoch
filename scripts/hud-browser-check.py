@@ -618,6 +618,9 @@ try:
             assert original.locator('[data-source-kind="missing"]').evaluate_all("(els)=>els.map(e=>e.dataset.sourceDirection)")==["E","SE","NW"]
             boxes=original.locator("svg[role=img]").evaluate_all("(els)=>els.map(e=>e.getAttribute('viewBox'))")
             assert len(set(boxes))==5,boxes
+            assert set(original.locator('[data-runtime-direction-status="missing"]').evaluate_all("(els)=>els.map(e=>e.dataset.sourceDirection)"))=={"N","S","NW","SW","NE","SE"}
+            assert set(original.locator('[data-runtime-direction-status="legacy-substitute"]').evaluate_all("(els)=>els.map(e=>e.dataset.sourceDirection)"))=={"E","W"}
+            expect(original.locator('[data-master-approved="false"]')).to_have_count(8)
             lab.get_by_label("原圖淺色背景",exact=True).uncheck()
             original.screenshot(path="hud-browser-results/raptor-original-"+str(viewport["width"])+".png")
             lab.close()
