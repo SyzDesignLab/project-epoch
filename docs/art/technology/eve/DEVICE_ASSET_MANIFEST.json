@@ -459,5 +459,45 @@
     "packagePath": "Project Epoch/ART-03/EVE/Batch01D-2/EVE_B01D2_QA.zip",
     "packageSha256": "9ecf80ebed61e8702714fe4ce24ad372de7c3418f6c08e05b6b8814d54a2dcac",
     "auditSha256": "5209ed1dcd3e28e03790e376e865509227136efc6240f440350588f49ec7c1b1"
-  }
+  },
+  "technicalPreviews": [
+    {
+      "batch": "T01",
+      "status": "technical_preview_saved_not_formal_art",
+      "sourceAssetId": "eve.b01c.body.generated_candidate",
+      "sourceSha256": "bdcc3e27117bfa2d1446474cd4ea34eb7c8c597b32df4d88c22008dd3489ee94",
+      "packagePath": "Project Epoch/ART-03/EVE/BatchT01/EVE_T01_technical_preview.zip",
+      "packageSha256": "bc3a9f2fa56a779222d72bcaeb5f8dc49cbd593c3ffac84595ef3527da603a00",
+      "atlasSha256": "a01913c11b1821052274606bde7ad96f6320cd100bbc91b5b2852c5f03104de9",
+      "manifestSha256": "cb4d9f20c3eff311dd3f680929e8a5de32c6c41de6f2e1e6c5f10503c4afacad",
+      "previewSha256": "bd4bb51d19ee446e9aa67c0013f1acfc3ebebd9b719dc4518872a40e810a2e44",
+      "frameCount": 24,
+      "gifDecodedFrames": 16,
+      "fps": 12,
+      "durationMs": 2000,
+      "canvas": [
+        256,
+        256
+      ],
+      "atlas": [
+        1536,
+        1024
+      ],
+      "groundAnchor": [
+        128,
+        213
+      ],
+      "estimatedBodyPivot": [
+        128,
+        117
+      ],
+      "verticalAmplitudePx": 5,
+      "newGeneratedImages": 0,
+      "formalAssets": 0,
+      "formalSixViews": 0,
+      "formalEightDirections": 0,
+      "runtimeApproved": false,
+      "qa": "24 atlas cells match separate PNGs pixel-for-pixel, no clipping, translated sprite unchanged, loop boundary 1px, GIF decoded duration 2s with identical adjacent frames coalesced; archive CRC passed and saved copy byte-identical."
+    }
+  ]
 }
