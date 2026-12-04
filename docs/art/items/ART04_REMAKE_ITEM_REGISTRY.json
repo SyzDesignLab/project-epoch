@@ -135,8 +135,8 @@
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "production_progress": "user_approved",
+      "user_approval": "approved",
       "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.resin",
@@ -151,7 +151,8 @@
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-resin.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-resin.png"
       ],
-      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "art_approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "game_item_id": "item.stone",
@@ -173,8 +174,8 @@
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "production_progress": "user_approved",
+      "user_approval": "approved",
       "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.stone",
@@ -189,7 +190,8 @@
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-stone.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-stone.png"
       ],
-      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "art_approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "game_item_id": "item.wood",
@@ -214,8 +216,8 @@
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "production_progress": "user_approved",
+      "user_approval": "approved",
       "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.wood",
@@ -230,7 +232,8 @@
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-wood.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-wood.png"
       ],
-      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "art_approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "game_item_id": "item.bone",
@@ -252,8 +255,8 @@
       "biosafety": "pending_or_dependency_hold",
       "worldview": "pending_dependency_or_safety",
       "production_eligibility": "hold_review",
-      "production_progress": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "production_progress": "user_approved",
+      "user_approval": "approved",
       "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.bone",
@@ -268,7 +271,8 @@
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-bone.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-bone.png"
       ],
-      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "art_approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "game_item_id": "item.fiber",
@@ -290,8 +294,8 @@
       "biosafety": "pending_or_dependency_hold",
       "worldview": "pending_dependency_or_safety",
       "production_eligibility": "hold_review",
-      "production_progress": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "production_progress": "user_approved",
+      "user_approval": "approved",
       "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.fiber",
@@ -306,7 +310,8 @@
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-fiber.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-fiber.png"
       ],
-      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "art_approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "game_item_id": "item.dinosaur_meat",
@@ -358,8 +363,8 @@
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "production_progress": "user_approved",
+      "user_approval": "approved",
       "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.flint",
@@ -374,7 +379,8 @@
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-flint.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-flint.png"
       ],
-      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "art_approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "game_item_id": "item.clay",
@@ -396,8 +402,8 @@
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "technical_qa_pass_candidate",
-      "user_approval": "pending",
+      "production_progress": "user_approved",
+      "user_approval": "approved",
       "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.clay",
@@ -412,7 +418,8 @@
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-clay.png",
         "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-clay.png"
       ],
-      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "art_approval_evidence": "2026-12-04｜使用者對22種v0.2候選及01/03修正版的正式回覆：「可以喔~繼續下一批」；僅美術驗收，不代表正式企劃、生物安全、交付或整合。"
     },
     {
       "game_item_id": "item.berries",
@@ -856,7 +863,7 @@
     "package": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip",
     "sha256": "d92a1140424d734e6bd1d3190ede37e536504fda6e022a3da5df219ef11e0e53",
     "items_updated": 7,
-    "user_approved": 0,
+    "user_approved": 22,
     "integrated": 0
   }
 }
