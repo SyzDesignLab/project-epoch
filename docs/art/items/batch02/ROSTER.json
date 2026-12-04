@@ -615,5 +615,16 @@
     "zip_crc_verified": true
   },
   "generator_reference_note": "same conversation previously uploaded references and current re-read verified; generation output visually compared; no explicit tool receipt proving exact reference binding",
-  "next_step": "修正遠古木與遠古樹皮；生成B六格獨立透明圖集，分離QA打包；不增加其他物品"
+  "next_step": "新對話以單純圖示生成任務補B六件，必要時逐件；再修A兩件，完成真實QA與ZIP；每次回覆附交接指令",
+  "latest_attempt": {
+    "date": "2026-12-04",
+    "attempts": 2,
+    "accepted": 0,
+    "rejected_reason": "生成工具誤產出含文字/UI的交接宣傳海報；非透明圖集，不計成果；A待修項仍未修正",
+    "master_retrieval": "three original SHA256 verified, decoded",
+    "prior_zip_verified": true,
+    "reference_binding": "not confirmed",
+    "new_package": null,
+    "progress_unchanged": true
+  }
 }
