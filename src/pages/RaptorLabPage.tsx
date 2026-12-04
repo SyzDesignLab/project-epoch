@@ -3,13 +3,13 @@ import Phaser from 'phaser';
 import {RAPTOR_ATLAS,preloadRaptorArt,hasRaptorArt,raptorMirror} from '../game/entities/raptorAtlas';
 import {RAPTOR_ALERT_ATLAS,preloadRaptorAlert,prepareRaptorAlert,hasRaptorAlert} from '../game/entities/raptorAlertAtlas';
 import {RAPTOR_COMBAT_PACKED_KEY,preloadRaptorCombat,prepareRaptorCombat,hasRaptorCombat,combatTextureKey} from '../game/entities/raptorCombatAtlas';
-import {TAIL_SWEEP_KEY,directedTailFrame} from '../game/entities/raptorTailSweep';
+import {TAIL_SWEEP_KEY,tailAimMirror} from '../game/entities/raptorTailSweep';
+import {advanceLabElapsed,labFrameIndex,labTailFrame} from '../game/entities/raptorLabPlayback';
 import {applyRaptorSprite} from '../game/entities/raptorSpriteRegistration';
 import {RAPTOR_SIZE_STANDARD as SIZE,type RaptorSizeFamily} from '../game/entities/raptorSizeStandard';
 import {CREATURE_DIRECTIONS,type CreatureDirection} from '../game/entities/creatureMotion';
 import {creatureHudAnchors} from '../game/entities/creaturePresentation';
 import {primitiveEnemy} from '../data/enemies';
-import {RAPTOR_STRIKES} from '../game/systems/raptorCombat';
 import {assetUrl,terrainAssets} from '../data/assets';
 const motions=['idle','walk','look','alert-start','alert','threat','run','bite','tail','hurt'] as const;
 type Motion=typeof motions[number];
@@ -48,9 +48,9 @@ export function RaptorLabPage(){
     if(sprites.length!==3||!guides)return;
     const v=latest.current,count=counts[v.motion];
     if(lastMotion!==v.motion){elapsed=0;lastStep=v.step;lastMotion=v.motion;lastFrame=-1;}
-    if(v.playing)elapsed+=Math.min(delta,100)*v.speed;
-    if(v.step!==lastStep){elapsed=Math.max(0,elapsed+(v.step-lastStep)*125);lastStep=v.step;}
-    const tick=Math.floor(elapsed/125),i=v.loop?tick%count:Math.min(count-1,tick);
+    elapsed=advanceLabElapsed(elapsed,v.playing?Math.min(delta,100)*v.speed:0,v.step-lastStep,count,v.loop);
+    lastStep=v.step;
+    const i=labFrameIndex(elapsed,count,v.loop);
     const mirrored=raptorMirror(v.direction,false);
     applyRaptorSprite(sprites[0]!,RAPTOR_ATLAS.key,Math.floor(elapsed/500)%4,'basic',mirrored);
     applyRaptorSprite(sprites[1]!,RAPTOR_ALERT_ATLAS.key,8+Math.floor(elapsed/250)%4,'alert',mirrored);
@@ -64,8 +64,8 @@ export function RaptorLabPage(){
      frame=i+(v.motion==='run'?0:v.motion==='bite'?4:v.motion==='tail'?8:12);
      if(v.motion==='tail'){
       const angle=CREATURE_DIRECTIONS.indexOf(v.direction)*Math.PI/4,aim={x:Math.cos(angle),y:Math.sin(angle)};
-      if(this.textures.exists(TAIL_SWEEP_KEY)){key=TAIL_SWEEP_KEY;family='tail';flip=aim.x<-.01;
-       frame=directedTailFrame(aim,i<6?RAPTOR_STRIKES.tail.windup*(1-i/6):0,i>=6?RAPTOR_STRIKES.tail.recovery*(1-(i-6)/6):0);
+      if(this.textures.exists(TAIL_SWEEP_KEY)){key=TAIL_SWEEP_KEY;family='tail';flip=tailAimMirror(aim);
+       frame=labTailFrame(aim,i);
       }else frame=8+Math.min(3,Math.floor(i/3));
      }
     }
@@ -83,9 +83,10 @@ export function RaptorLabPage(){
      guides.lineStyle(2,0xee8b98,1).lineBetween(p.x-28,p.y+SIZE.healthY,p.x+28,p.y+SIZE.healthY);
     }
     const canvas=this.game.canvas;
-    canvas.dataset.raptorLabFrame=String(frame);canvas.dataset.raptorLabDirection=v.direction;
+    canvas.dataset.raptorLabFrame=String(sprites[2]!.frame.name);canvas.dataset.raptorLabDirection=v.direction;
+    canvas.dataset.raptorLabIndex=String(i);
     canvas.dataset.raptorLabSizes=JSON.stringify(sprites.map(s=>s.displayWidth/zoom));
-    if(frame!==lastFrame){lastFrame=frame;if(active)setFrameLabel(String(i+1)+' / '+count);}
+    if(i!==lastFrame){lastFrame=i;if(active)setFrameLabel(String(i+1)+' / '+count);}
    }
   };
   const game=new Phaser.Game({type:Phaser.CANVAS,parent,width:800,height:450,transparent:true,scene,scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH}});

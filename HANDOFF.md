@@ -1,6 +1,8 @@
 # 永久專案交接
 
 ## 最新交接快照｜2026-12-04｜Batch 00 CI 補修
+- 最新補修：原 HEAD 0384fe1141bd870fbcda2079903be35816a3d335；2026-12-04 CI #236/#237（47249953556、47250255997）均通過 npm ci/typecheck/lint/68個測試檔/build/stone/HUD/terrain，但 Chromium 於 lab 下一幀斷言失敗（NW 尾擊 frame 12→12）。根因：將整數預覽幀轉為浮點 windup/recovery 再 floor，i=1 可回到0；另舊播放累積時間使手動步進邊界不直觀。修正 lab 專用整數圖集索引（tailAimRow×12+i）與步進時鐘；循環首尾雙向回繞、非循環停於端點、可倒退，實際 sprite.frame.name 作瀏覽器斷言。新增單測及 PC/手機 Chromium 12幀順序、回繞、非循環、倒退驗證，保留原驗收且不變更戰鬥模擬、圖像、尺寸、HUD/EVE。新 HEAD CI 待查，尚未合併/部署/真機/尺寸驗收。
+- 舊 CI 紀錄如下，最新狀態以此補修及實際 GitHub HEAD 為準。
 - 版本：工作分支 0.0.66；已部署 main 為上一批 0.0.65（PR72）。
 - main：9387f980c15a66b4f5dc26e3b9757b1b4c9fd131；工作分支：batch/00-raptor-size-standard；唯一開啟 PR [#73](https://github.com/SyzDesignLab/project-epoch/pull/73)，未合併；不代 Merge。
 - 修正前 HEAD：3aaae1276fee971b9c4532309f2c06ed895e3fe8；[CI 47248541974](https://github.com/SyzDesignLab/project-epoch/actions/runs/47248541974) typecheck 6 錯（RaptorLabPage texture key 被推斷為單一字面型別；packCombatComponent 預設 size 被推斷為 640）；其餘檢查被跳過。此次將 key 明確宣告 string、size 明確宣告 number，保留原數值、渲染、測試與驗收門檻。程式修復 commit f228aa560fff7b40b7a54cf30dbfb22ace47e107 的 [CI 47249953556](https://github.com/SyzDesignLab/project-epoch/actions/runs/47249953556) 查詢時 in_progress；後續僅文件更新，仍須查最新 HEAD 對應 CI，不將舊失敗或新提交當新 CI 成功。
