@@ -62,8 +62,8 @@ import {TAIL_SWEEP_KEY,TAIL_SWEEP_ANGLES,tailSweepFrame,tailMask,tailAimRow,tail
 import {COMBAT_PACKED_CELL} from '../src/game/entities/raptorCombatLayout';
 describe('size and tail sweep regression',()=>{
  it('preserves calibrated pixels through different canvas padding',()=>{
-  const calibrated=160;
-  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY,calibrated)/COMBAT_PACKED_CELL).toBeCloseTo(combatWorldSize(TAIL_SWEEP_KEY,calibrated)/TAIL_CANVAS_SIZE);
+  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY)).toBe(144);
+  expect(combatWorldSize(RAPTOR_COMBAT_PACKED_KEY)/COMBAT_PACKED_CELL).toBeCloseTo(combatWorldSize(TAIL_SWEEP_KEY)/TAIL_CANVAS_SIZE);
  });
  it('selects target direction rows and mirrors the left side',()=>{
   expect(tailAimRow({x:1,y:0})).toBe(2);

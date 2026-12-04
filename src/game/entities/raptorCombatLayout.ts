@@ -2,7 +2,8 @@
  * The approved square layout remains unchanged. */
 export const COMBAT_LANDSCAPE_WIDTH=1536;
 export const COMBAT_LANDSCAPE_HEIGHT=1024;
-export const COMBAT_PACKED_CELL=640;
+import {RAPTOR_SIZE_STANDARD} from './raptorSizeStandard';
+export const COMBAT_PACKED_CELL=RAPTOR_SIZE_STANDARD.packedCell;
 // Source rows: alert, run, bite, mixed tail/hurt. Logical slots remain
 // A07–A10. The one available hurt pose is intentionally held, not fabricated.
 export const LANDSCAPE_COMBAT_ORDER=[4,5,6,7,8,9,10,11,12,13,14,3,15,15,15,15] as const;
@@ -39,7 +40,7 @@ export function combatComponents(data:Uint8ClampedArray,width:number,height:numb
  if(ordered.some(p=>!p))return undefined;
  return {labels,parts:ordered as CombatComponent[]};
 }
-export function packCombatComponent(data:Uint8ClampedArray,width:number,height:number,labels:Int32Array,part:CombatComponent,size=COMBAT_PACKED_CELL){
+export function packCombatComponent(data:Uint8ClampedArray,width:number,height:number,labels:Int32Array,part:CombatComponent,size:number=COMBAT_PACKED_CELL){
  const footY=Math.floor(size*248/256)-1,dx=Math.floor(size/2)-part.footX,dy=footY-part.bottom;
  // Refuse clipped figures, including a one-pixel antialias margin.
  if(part.left+dx<2||part.right+dx>=size-2||part.top+dy<2||part.bottom+dy>=size-2)return undefined;

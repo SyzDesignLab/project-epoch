@@ -12,9 +12,10 @@ export const navigation = [
 ] as const;
 
 import {releaseChannel} from '../core/release/channel';
-export type RouteId = (typeof navigation)[number]['id']|'eve-lab';
+export type RouteId = (typeof navigation)[number]['id']|'eve-lab'|'raptor-lab';
 
 export function routeFromHash(hash: string): RouteId {
+  if(hash==='#/raptor-lab'&&releaseChannel==='dev')return 'raptor-lab';
   if(hash==='#/eve-lab'&&releaseChannel==='dev')return 'eve-lab';
   return navigation.find((entry) => hash === '#/' + entry.id)?.id ?? 'home';
 }

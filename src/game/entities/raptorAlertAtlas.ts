@@ -1,8 +1,8 @@
 import type Phaser from 'phaser';
 import {assetUrl} from '../../data/assets';
 import {ALERT_TOTAL,RAPTOR_ALERT,enemyPreparing,type EnemyState} from '../systems/enemyAI';
-import {RAPTOR_ATLAS} from './raptorAtlas';
-export const RAPTOR_ALERT_ATLAS={key:'raptor.alert.sw.png.v2',path:'assets/sprites/creatures/raptor/alert-sw.png',frameSize:256,frames:16,worldSize:RAPTOR_ATLAS.worldSize*256/192,footY:248/256,footX:.5} as const;
+import {RAPTOR_SIZE_STANDARD} from './raptorSizeStandard';
+export const RAPTOR_ALERT_ATLAS={key:'raptor.alert.sw.png.v2',path:'assets/sprites/creatures/raptor/alert-sw.png',frameSize:256,frames:16,worldSize:RAPTOR_SIZE_STANDARD.alertWorld,footY:248/256,footX:.5} as const;
 export function preloadRaptorAlert(scene:Phaser.Scene){
  if(!scene.textures.exists(RAPTOR_ALERT_ATLAS.key))scene.load.image(RAPTOR_ALERT_ATLAS.key,assetUrl(RAPTOR_ALERT_ATLAS));
 }
