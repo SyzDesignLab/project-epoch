@@ -4,7 +4,8 @@ import {RAPTOR_STRIKES} from '../systems/raptorCombat';
 import {COMBAT_PACKED_CELL,type CombatComponent} from './raptorCombatLayout';
 export const TAIL_SWEEP_KEY='raptor.tail.directional.v2';
 export const TAIL_SWEEP_CELL=320;
-export const TAIL_CANVAS_SIZE=960;
+import {RAPTOR_SIZE_STANDARD} from './raptorSizeStandard';
+export const TAIL_CANVAS_SIZE=RAPTOR_SIZE_STANDARD.tailCanvas;
 export const TAIL_FOOT_Y=.62;
 // Local right-facing tail directions. Left targets use the mirrored art.
 export const TAIL_AIM_ANGLES=[-90,-45,0,45,90] as const;

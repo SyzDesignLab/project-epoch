@@ -4,6 +4,14 @@
 Project Epoch：React/Phaser 網頁遊戲，日式賽博龐克、多時代、暗黑霓虹、2D手繪、即時動作、探索、經營、製造、NPC隱藏劇情、未來玩家交易；學習開發，美術由使用者以 Flow 製作。
 
 ## 批次狀態
+Batch00／raptor size rebuild，基準main 9387f980c15a66b4f5dc26e3b9757b1b4c9fd131；分支 batch/00-raptor-size-standard；未合併。
+
+## Batch00 最新
+Batch00 — 依使用者2026-12-04強制修正，停止生成新圖。main 9387f980c15a66b4f5dc26e3b9757b1b4c9fd131，上一批PR72/main CI及Pages成功。現有圖集原始Git blob已直接讀取，警戒1024×1024/256格、90.6667世界單位保留。普通192格68，戰鬥640透明格144（固定來源倍率.225，人工近似解剖比對候選，尚未視覺驗收），尾擊960虛擬格216同倍率。移除動態輪廓校準，統一共享渲染函式，固定腳底及身體鎖定錨點，原碰撞、攻擊、HUD/EVE規則不變。DEV #/raptor-lab 使用實際貼圖並列普通、警戒、選定動作，可播放/暫停/逐幀/循環/速度/方向/背景/指南；方向缺件仍為舊鏡像替代，非八方向美術完成。新增單測及PC/手機Chromium比較與截圖。完整36動作、288方向欄位、五階段與QA門檻、尺寸及美術規範已寫入docs/art/raptor；現有原始遊戲圖三個blob永久快照，使用者原始參考ZIP已本地整理但因無跨容器二進位匯入工具尚未入庫，須一次上傳；不需再傳遊戲素材。未執行本批完整CI/實機，未取得真實新截圖。尺寸須使用者確認後才八方向標準圖，之後逐批A/B/C/D/E；禁止大量生成、假完成或提前059d。
+
+從 docs/art/raptor/RAPTOR_DEVELOPMENT_PROGRESS.md 接續，完整規範及manifest同目錄。測試室：https://syzdesignlab.github.io/project-epoch/#/raptor-lab （本批部署後）。下一批先等使用者尺寸驗收，再建立八方向Master，非059d。
+
+### 歷史狀態
 PR71已合併；main 7a9ff87a8ea894be5d9935a993fa21608494883f；Batch059c3 分支 batch/059c3-raptor-targeted-tail，未合併。
 
 ## Batch059c3 最新

@@ -563,7 +563,7 @@ try:
             expect(canvas).to_be_visible()
             lab.get_by_role("button",name="暫停").click()
             lab.get_by_label("動畫").select_option("run")
-            lab.wait_for_function("""()=>{const c=document.querySelector('.raptor-lab-preview canvas');return !!c&&JSON.parse(c.dataset.raptorLabSizes||'[]')[2]===144}""")
+            lab.wait_for_function("""()=>{const c=document.querySelector('.raptor-lab-preview canvas');return !!c&&Math.abs(JSON.parse(c.dataset.raptorLabSizes||'[]')[2]-144)<.001}""")
             sizes=canvas.evaluate("(el)=>JSON.parse(el.dataset.raptorLabSizes)")
             assert abs(sizes[0]-68)<0.001 and abs(sizes[1]-90.6666666667)<0.001 and abs(sizes[2]-144)<0.001,sizes
             lab.screenshot(path="hud-browser-results/raptor-size-"+str(viewport["width"])+".png")
@@ -571,7 +571,7 @@ try:
                 lab.get_by_label("方向",exact=True).select_option(direction)
                 expect(canvas).to_have_attribute("data-raptor-lab-direction",direction)
             lab.get_by_label("動畫").select_option("tail")
-            lab.wait_for_function("""()=>JSON.parse(document.querySelector('.raptor-lab-preview canvas').dataset.raptorLabSizes||'[]')[2]===216""")
+            lab.wait_for_function("""()=>Math.abs(JSON.parse(document.querySelector('.raptor-lab-preview canvas').dataset.raptorLabSizes||'[]')[2]-216)<.001""")
             before=canvas.get_attribute("data-raptor-lab-frame")
             lab.get_by_role("button",name="下一幀").click()
             expect(canvas).not_to_have_attribute("data-raptor-lab-frame",before)

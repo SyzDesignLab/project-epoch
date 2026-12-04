@@ -25,7 +25,8 @@ export function RaptorLabPage(){
  useEffect(()=>{
   if(!host.current)return;
   const parent=host.current;let active=true,elapsed=0,lastStep=0,lastMotion:Motion|undefined,lastFrame=-1;
-  let sprites:Phaser.GameObjects.Sprite[]=[],guides:Phaser.GameObjects.Graphics,forest:Phaser.GameObjects.Image|undefined;
+  let sprites:Phaser.GameObjects.Sprite[]=[];
+  let guides:Phaser.GameObjects.Graphics|undefined,forest:Phaser.GameObjects.Image|undefined;
   const positions=[{x:135,y:245},{x:400,y:245},{x:665,y:245}];
   const scene:Phaser.Types.Scenes.SettingsConfig&{preload:()=>void;create:()=>void;update:(time:number,delta:number)=>void}={
    key:'raptor-lab',
@@ -44,7 +45,7 @@ export function RaptorLabPage(){
     if(active)setStatus('已載入正式遊戲素材；八方向為邏輯方向預覽，未有獨立方向原畫者顯示既有鏡像替代。');
    },
    update:function(this:Phaser.Scene,_time:number,delta:number){
-    if(sprites.length!==3)return;
+    if(sprites.length!==3||!guides)return;
     const v=latest.current,count=counts[v.motion];
     if(lastMotion!==v.motion){elapsed=0;lastStep=v.step;lastMotion=v.motion;lastFrame=-1;}
     if(v.playing)elapsed+=Math.min(delta,100)*v.speed;

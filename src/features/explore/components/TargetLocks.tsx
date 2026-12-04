@@ -1,3 +1,4 @@
+import {RAPTOR_SIZE_STANDARD} from '../../../game/entities/raptorSizeStandard';
 import {enemyPreparing} from '../../../game/systems/enemyAI';
 import { ResourcePopup } from './ResourcePopup';
 import type { CombatState } from '../../../game/systems/combat';
@@ -30,7 +31,7 @@ export function TargetLocks({combat,map,gathered,collectedByNode,nearby,canGathe
  const enemy=nearestHudTarget(combat.position,[{id:map.enemy.id,kind:'hostile' as const,position:combat.enemy.position,visible:variant!==undefined&&combat.enemy.health.current>0}]);
  const resource=resourceLockTarget(combat.position,map.resources,gathered,nearby,canGather);
  return <div className="world-lock-layer">
-  {enemy&&variant&&<WorldLock point={enemy.position} size={Math.max(58,map.enemy.radius*2+24)} variant={variant} label={map.enemy.name+' '+hostileStateLabel(combat.enemy)}/>}
+  {enemy&&variant&&<WorldLock point={enemy.position} size={Math.max(RAPTOR_SIZE_STANDARD.lockSize,map.enemy.radius*2+24)} variant={variant} label={map.enemy.name+' '+hostileStateLabel(combat.enemy)}/>}
   {resource&&<div key={resource.node.id} data-resource-lock={resource.node.id}>
    <WorldLock point={{x:resource.node.x,y:resource.node.y-(resource.node.kind==='stone'?8:0)}} size={resource.node.kind==='stone'?70:56} variant={resource.style} compact label={resource.node.label+' '+(resource.style==='gather'?'可採集':'不可操作')}/>
    {resourceCardVisible(combat)&&<ResourcePopup cameraOrigin={cameraOrigin} node={{...resource.node,quantity:resource.node.quantity-(collectedByNode?.[resource.node.id]??0)}} available={resource.style==='gather'}/>}
