@@ -12,7 +12,13 @@ const directions=['N','NE','E','SE','S','SW','W','NW'];
 const files=directions.map(d=>'raptor_master_'+d.toLowerCase()+'.png');
 const sha=data=>createHash('sha256').update(data).digest('hex');
 mkdirSync(prefix,{recursive:true});
-if(!existsSync(archive)){
+const manifest=JSON.parse(readFileSync('docs/art/raptor/RAPTOR_ANIMATION_MANIFEST.json','utf8'));
+if(manifest.masterCandidatePackage?.status==='rejected-do-not-upload'){
+ for(const name of files)rmSync(join(prefix,name),{force:true});
+ writeFileSync(join(prefix,'candidate-status.json'),JSON.stringify({status:'rejected',directions:[]}));
+ if(process.argv.includes('--require'))throw new Error('Raptor Master candidate rejected: forelimb anatomy; redraw required.');
+ console.warn('DRAFT: Raptor Master candidate rejected; no rejected images available.');
+}else if(!existsSync(archive)){
  for(const name of files)rmSync(join(prefix,name),{force:true});
  writeFileSync(join(prefix,'candidate-status.json'),JSON.stringify({status:'missing',directions:[]}));
  if(process.argv.includes('--require'))throw new Error('Raptor Master candidate archive missing: '+archive);

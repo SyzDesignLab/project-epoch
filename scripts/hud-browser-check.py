@@ -1,4 +1,5 @@
 import re
+import json
 """Exercise the built game in Chromium with an isolated temporary browser save."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
@@ -593,7 +594,12 @@ try:
             lab.screenshot(path="hud-browser-results/raptor-tail-step-"+str(viewport["width"])+".png")
             candidate=lab.get_by_test_id("raptor-master-candidate")
             archive=Path("docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip")
-            if archive.is_file():
+            manifest=json.loads(Path("docs/art/raptor/RAPTOR_ANIMATION_MANIFEST.json").read_text(encoding="utf-8"))
+            if manifest.get("masterCandidatePackage",{}).get("status")=="rejected-do-not-upload":
+                expect(candidate).to_have_attribute("data-status","rejected")
+                expect(candidate.locator("img[data-master-direction]")).to_have_count(0)
+                print("DRAFT ONLY: Rejected candidate blocked from preview",flush=True)
+            elif archive.is_file():
                 expect(candidate).to_have_attribute("data-status","candidate-unapproved")
                 images=candidate.locator("img[data-master-direction]")
                 expect(images).to_have_count(8)

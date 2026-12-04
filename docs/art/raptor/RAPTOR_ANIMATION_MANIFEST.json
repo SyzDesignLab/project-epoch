@@ -21,7 +21,7 @@
   ],
   "masterDirections": {
     "N": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -34,10 +34,11 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "NE": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -50,10 +51,11 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "E": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -66,10 +68,11 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "SE": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -82,10 +85,11 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "S": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -98,10 +102,11 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "SW": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -114,10 +119,11 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "W": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -130,10 +136,11 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "NW": {
-      "status": "candidate-prepared-awaiting-upload",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
       "approved": false,
       "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
@@ -146,7 +153,8 @@
       "anatomyQA": false,
       "alphaAndSizeQA": false,
       "integrated": false,
-      "tested": false
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     }
   },
   "legacy": {
@@ -6515,12 +6523,18 @@
       "status": "open",
       "scope": "A02",
       "description": "Raised hind foot appears to kick backward; redraw natural weight-bearing, swing forward and full-body gait after Master approval."
+    },
+    {
+      "id": "master-forelimb-wings",
+      "status": "open",
+      "scope": "Master",
+      "description": "Candidate wing-like forelimbs replace original small hands and visible fingers/claws. Reject whole set and redraw from original references."
     }
   ],
   "masterCandidatePackage": {
     "path": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
     "sha256": "3f9b28af895522fc7b418116b803859fd90e12f06bade8058b32a8eabbb15918",
-    "status": "awaiting-upload",
+    "status": "rejected-do-not-upload",
     "directions": 8,
     "approved": 0,
     "canvas": [

@@ -3,7 +3,7 @@ import {assetUrl} from '../data/assets';
 const directions=['N','NE','E','SE','S','SW','W','NW'] as const;
 const path='assets/sprites/creatures/raptor/master/';
 const url=(name:string)=>assetUrl({key:'raptor.master.'+name,path:path+name});
-type Status='loading'|'missing'|'candidate-unapproved'|'error';
+type Status='loading'|'missing'|'rejected'|'candidate-unapproved'|'error';
 /** Candidate-only preview. No game texture registration or animation substitution. */
 export function RaptorMasterCandidatePanel(){
  const [status,setStatus]=useState<Status>('loading');
@@ -17,6 +17,7 @@ export function RaptorMasterCandidatePanel(){
    const data=await response.json();
    if(!active)return;
    if(data.status==='missing')setStatus('missing');
+   else if(data.status==='rejected')setStatus('rejected');
    else if(data.status==='candidate-unapproved'&&JSON.stringify(data.directions)===JSON.stringify(directions))setStatus('candidate-unapproved');
    else setStatus('error');
   }).catch(()=>{if(active)setStatus('error');});
@@ -27,6 +28,7 @@ export function RaptorMasterCandidatePanel(){
   <p>獨立靜止原畫預覽。不是八方向動畫，未更換遊戲內迅猛龍。尺寸與角色一致性仍須驗收。</p>
   {status==='loading'&&<p>載入候選素材狀態…</p>}
   {status==='missing'&&<p role="status">候選 ZIP 尚未入庫，目前無候選圖可預覽。</p>}
+  {status==='rejected'&&<p role="status">上一批候選原畫前肢結構不合格，已退件，等待重新繪製。</p>}
   {status==='error'&&<p role="alert">候選素材狀態讀取失敗。</p>}
   {status==='candidate-unapproved'&&<>
    <label><input type="checkbox" checked={light} onChange={e=>setLight(e.target.checked)}/>淺色背景</label>
