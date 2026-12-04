@@ -1,0 +1,47 @@
+{
+  "batch": null,
+  "era": null,
+  "category": null,
+  "expected_total": 50,
+  "sub_batches": [
+    {
+      "key": "A",
+      "target": 16
+    },
+    {
+      "key": "B",
+      "target": 16
+    },
+    {
+      "key": "C",
+      "target": 16
+    },
+    {
+      "key": "D",
+      "target": 2
+    }
+  ],
+  "reserved_ids": [],
+  "candidates": [],
+  "preflight": {
+    "original_master": false,
+    "generator_reference": false,
+    "registry_complete": false,
+    "serial_verified": false,
+    "duplicate_check": false,
+    "biosafety": false,
+    "worldview": false,
+    "production_authorized": false
+  },
+  "counts": {
+    "planned": 0,
+    "generated": 0,
+    "separated": 0,
+    "alpha_processed": 0,
+    "qa_passed": 0,
+    "user_approved": 0,
+    "stored": 0,
+    "integrated": 0
+  },
+  "next_step": null
+}

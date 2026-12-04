@@ -1,0 +1,32 @@
+{
+  "asset_id": null,
+  "checks": {
+    "identity": "not_tested",
+    "duplicate": "not_tested",
+    "worldview": "not_tested",
+    "biosafety": "not_tested",
+    "style": "not_tested",
+    "angle": "not_tested",
+    "light": "not_tested",
+    "material": "not_tested",
+    "silhouette": "not_tested",
+    "structure": "not_tested",
+    "no_extra": "not_tested",
+    "no_overlap": "not_tested",
+    "no_crop": "not_tested",
+    "no_text": "not_tested",
+    "no_ui": "not_tested",
+    "alpha": "not_tested",
+    "edge_cleanup": "not_tested",
+    "canvas": "not_tested",
+    "padding": "not_tested",
+    "small_size": "not_tested",
+    "filename_index": "not_tested",
+    "atlas_slots": "not_tested",
+    "grip": "not_tested",
+    "wear": "not_tested",
+    "parts": "not_tested"
+  },
+  "user_approval": "pending",
+  "issues": []
+}

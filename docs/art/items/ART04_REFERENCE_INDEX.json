@@ -1,0 +1,27 @@
+{
+  "version": "V4.1",
+  "confirmed_style_policy": true,
+  "original_identity": "pending_user_confirmation",
+  "candidate": {
+    "filename": "幻想生存採集物品圖鑑.webp",
+    "width": 1536,
+    "height": 1024,
+    "format": "WebP RGBA",
+    "sha256": "6262bf01e13028b29b4d794d94c968581872d0abc429e3c73646a978ea5b089b",
+    "status": "retrieved_and_visually_compared_candidate_not_locked"
+  },
+  "poster": {
+    "filename": "Project Epoch：V4.1 物品美術基準海報.webp",
+    "sha256": "50dda9776772bf1f0f2f24df6469ad4bb80443aecf2b11f761744130ebb554a0",
+    "status": "retrieved_supporting_style_guide_not_production_atlas"
+  },
+  "shared": {
+    "branch": "art/ART-01-initialization",
+    "index": "docs/art/MASTER_ART_REFERENCE_INDEX.json",
+    "access": "docs/art/MASTER_ART_REFERENCE_ACCESS_STANDARD.md",
+    "zip": "ART01_Batch00_NPC_reference_V1.zip",
+    "sha256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
+    "retrieval": "ZIP hash matches index; CRC passed; per-image verification and generator reference not tested this turn"
+  },
+  "generator_input": "not_tested"
+}

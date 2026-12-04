@@ -1,0 +1,101 @@
+{
+  "excluded_or_review": [
+    {
+      "name": "蕨類嫩芽",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "苔蘚",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "蘇鐵種子",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "蕨類孢子葉",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "恐龍蛋",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "蜂巢",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "野生塊根",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "森林蕈菇",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "銀杏種實",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "乾燥種莢",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "地衣樣本",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    },
+    {
+      "name": "石松孢子穗",
+      "status": "no_new_production_until_latest_approval",
+      "asset_id": null
+    }
+  ],
+  "legacy_tools": [
+    {
+      "id": "item.stone_axe",
+      "name": "石斧",
+      "status": "keep_runtime_history_no_new_gathering_art"
+    },
+    {
+      "id": "item.blueprint_axe",
+      "name": "石斧圖紙",
+      "status": "keep_runtime_history_no_new_gathering_art"
+    },
+    {
+      "id": "item.stone_shovel",
+      "name": "石鏟",
+      "status": "keep_runtime_history_no_new_gathering_art"
+    },
+    {
+      "id": "item.stone_pickaxe",
+      "name": "石鎬",
+      "status": "keep_runtime_history_no_new_gathering_art"
+    },
+    {
+      "id": "item.blueprint_shovel",
+      "name": "石鏟圖紙",
+      "status": "keep_runtime_history_no_new_gathering_art"
+    },
+    {
+      "id": "item.blueprint_pickaxe",
+      "name": "石鎬圖紙",
+      "status": "keep_runtime_history_no_new_gathering_art"
+    }
+  ],
+  "conflicts": [
+    "item.fern_shoot and other existing preview samples have provisional class 0; do not equate with canonical approval",
+    "item.fern_planter and biological materials require final review"
+  ],
+  "no_deletion": true
+}
