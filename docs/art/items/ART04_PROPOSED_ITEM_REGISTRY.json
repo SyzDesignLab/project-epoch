@@ -57,10 +57,13 @@
         "notes": "同名歷史圖不重用為新版素材"
       },
       "art_master_version": "V4.1",
-      "art_asset_version": "v0.1",
+      "art_asset_version": "v0.2",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: review_hold/512/ART04-NEW-ancient_bark.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-ancient_bark.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-ancient_bark.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-ancient_bark.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -76,8 +79,8 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "review_hold",
-      "batch02_notes": "疑似苔蘚色斑，需修正；不計初審合格"
+      "production_progress": "technical_qa_pass_candidate",
+      "batch02_notes": "局部疑似苔蘚色斑暖木色修正；Alpha與輪廓不變，v0.1封存；非重繪，待使用者檢視。"
     },
     {
       "schema_version": "1.0",
@@ -128,8 +131,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-deadwood.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-deadwood.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-deadwood.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-deadwood.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -146,7 +152,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -197,8 +203,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-climbing_vine.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-climbing_vine.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-climbing_vine.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-climbing_vine.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -215,7 +224,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -266,8 +275,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-dry_leaf.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dry_leaf.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dry_leaf.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dry_leaf.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -284,7 +296,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -335,8 +347,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-quartz.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-quartz.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-quartz.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-quartz.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -353,7 +368,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -404,8 +419,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-pyrite.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-pyrite.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-pyrite.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-pyrite.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -422,7 +440,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -473,8 +491,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-hematite.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-hematite.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-hematite.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-hematite.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -491,7 +512,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -542,8 +563,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-dinosaur_tooth.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_tooth.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_tooth.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_tooth.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -560,7 +584,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -611,8 +635,11 @@
       "art_master_version": "V4.1",
       "art_asset_version": "v0.1",
       "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-dinosaur_claw.png",
-      "optimized_paths": [],
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_claw.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_claw.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_claw.png"
+      ],
       "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
@@ -629,7 +656,7 @@
       },
       "batch": "ART04-Batch02",
       "production_progress": "technical_qa_pass_candidate",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -678,11 +705,14 @@
         "notes": "同名歷史圖不重用為新版素材"
       },
       "art_master_version": "V4.1",
-      "art_asset_version": null,
-      "original_image_path": null,
-      "transparent_png_path": null,
-      "optimized_paths": [],
-      "qa_status": "not_tested",
+      "art_asset_version": "v0.1",
+      "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_skull.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_skull.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_skull.png"
+      ],
+      "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
         "date": null,
@@ -697,8 +727,8 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "pending_generation",
-      "batch02_notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
+      "production_progress": "technical_qa_pass_candidate",
+      "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -747,11 +777,14 @@
         "notes": "同名歷史圖不重用為新版素材"
       },
       "art_master_version": "V4.1",
-      "art_asset_version": null,
-      "original_image_path": null,
-      "transparent_png_path": null,
-      "optimized_paths": [],
-      "qa_status": "not_tested",
+      "art_asset_version": "v0.1",
+      "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-dinosaur_feather.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-dinosaur_feather.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-dinosaur_feather.png"
+      ],
+      "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
         "date": null,
@@ -766,8 +799,8 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "pending_generation",
-      "batch02_notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
+      "production_progress": "technical_qa_pass_candidate",
+      "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -816,11 +849,14 @@
         "notes": "同名歷史圖不重用為新版素材"
       },
       "art_master_version": "V4.1",
-      "art_asset_version": null,
-      "original_image_path": null,
-      "transparent_png_path": null,
-      "optimized_paths": [],
-      "qa_status": "not_tested",
+      "art_asset_version": "v0.1",
+      "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-broken_eggshell.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-broken_eggshell.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-broken_eggshell.png"
+      ],
+      "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
         "date": null,
@@ -835,8 +871,8 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "pending_generation",
-      "batch02_notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
+      "production_progress": "technical_qa_pass_candidate",
+      "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -885,11 +921,14 @@
         "notes": "同名歷史圖不重用為新版素材"
       },
       "art_master_version": "V4.1",
-      "art_asset_version": null,
-      "original_image_path": null,
-      "transparent_png_path": null,
-      "optimized_paths": [],
-      "qa_status": "not_tested",
+      "art_asset_version": "v0.1",
+      "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-natural_amber.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-natural_amber.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-natural_amber.png"
+      ],
+      "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
         "date": null,
@@ -904,8 +943,8 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "pending_generation",
-      "batch02_notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
+      "production_progress": "technical_qa_pass_candidate",
+      "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -954,11 +993,14 @@
         "notes": "同名歷史圖不重用為新版素材"
       },
       "art_master_version": "V4.1",
-      "art_asset_version": null,
-      "original_image_path": null,
-      "transparent_png_path": null,
-      "optimized_paths": [],
-      "qa_status": "not_tested",
+      "art_asset_version": "v0.1",
+      "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-insect_amber.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-insect_amber.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-insect_amber.png"
+      ],
+      "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
         "date": null,
@@ -973,8 +1015,8 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "pending_generation",
-      "batch02_notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
+      "production_progress": "technical_qa_pass_candidate",
+      "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     },
     {
       "schema_version": "1.0",
@@ -1023,11 +1065,14 @@
         "notes": "同名歷史圖不重用為新版素材"
       },
       "art_master_version": "V4.1",
-      "art_asset_version": null,
-      "original_image_path": null,
-      "transparent_png_path": null,
-      "optimized_paths": [],
-      "qa_status": "not_tested",
+      "art_asset_version": "v0.1",
+      "original_image_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02B_source.png",
+      "transparent_png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-NEW-fern_fossil.png",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-NEW-fern_fossil.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-NEW-fern_fossil.png"
+      ],
+      "qa_status": "pass",
       "art_user_approval": {
         "status": "pending",
         "date": null,
@@ -1042,14 +1087,22 @@
         "evidence": null
       },
       "batch": "ART04-Batch02",
-      "production_progress": "pending_generation",
-      "batch02_notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
+      "production_progress": "technical_qa_pass_candidate",
+      "batch02_notes": "六格原圖實際分離、邊緣去色、透明尺寸技術QA與預覽初審完成；畫風密度較母圖略高，原圖精確綁定無回執，待使用者驗收。"
     }
   ],
   "counts": {
     "proposed": 15,
     "art_approved": 0,
     "design_approved": 0,
+    "integrated": 0
+  },
+  "batch02_candidate_snapshot": {
+    "version": "v0.2",
+    "package": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip",
+    "sha256": "d92a1140424d734e6bd1d3190ede37e536504fda6e022a3da5df219ef11e0e53",
+    "items_updated": 15,
+    "user_approved": 0,
     "integrated": 0
   }
 }
