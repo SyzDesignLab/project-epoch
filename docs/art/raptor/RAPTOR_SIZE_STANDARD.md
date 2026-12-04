@@ -1,5 +1,10 @@
 # Permanent size registration — Batch 00
 
+2026-12-04 使用者 Batch00 實機驗收：普通、警戒、奔跑追擊、嘶咬、甩尾、受傷尺寸、腳底定位及鎖定框七項全通過，明確指示「尺寸驗收通過，開始八方向 Master」。鎖定現有警戒顯示基準及全部已驗收登錄數值（basic68、alert90.6666666667、combat packed144、tail216）；是尺寸驗收，不是八向、行走連續性或整套動畫驗收。使用者回報：方向選單實際僅左/右顯示，缺真正上、下、左上、左下、右上、右下；walk 的抬腳看似向後踹。程式確認現有方向以 SW 原畫與鏡像代用，故 E/W 亦不計為新的獨立側面。walk 測試室播放舊圖集4–11格，舊姿勢問題在 A02 基礎行走重繪修正，禁止用額外位移/重複格假裝改善。先 Master 八向靜止姿勢，再 A02 以接觸→承重→抬腳前送→落地→蹬地的雙腿交替、全身連動及無後踹/滑步驗收。
+
+以下為歷史紀錄，以上方驗收為準。
+
+
 Base main 9387f980c15a66b4f5dc26e3b9757b1b4c9fd131; CI and Pages runs 47135911911/47135912104 success. Actual repository images inspected from base64 connector: basic 768×768, alert 1024×1024, combat 1536×1024. Current approved-by-user preference: alert appearance, not a new overall dimension. Its unchanged display size = 68×256/192 = 90.6666666667 world units per 256px cell, scale 0.3541666667 per source pixel; 0.5,248/256 foot origin. VIEW_WIDTH 800, VIEW_HEIGHT 450, backing1920×1080, camera zoom2.4. Screen px = world×viewport CSS width/800. No fixed screen pixel size independent of viewport.
 
 |family|source/logical canvas|world display canvas size|source mapping|foot x,y|

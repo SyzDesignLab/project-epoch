@@ -1,4 +1,7 @@
 import re
+import json
+import base64
+import hashlib
 """Exercise the built game in Chromium with an isolated temporary browser save."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
@@ -570,6 +573,8 @@ try:
             for direction in ("N","NE","E","SE","S","SW","W","NW"):
                 lab.get_by_label("方向",exact=True).select_option(direction)
                 expect(canvas).to_have_attribute("data-raptor-lab-direction",direction)
+                expect(lab.get_by_test_id("raptor-lab-source")).to_contain_text("SW 原畫")
+                expect(lab.get_by_test_id("raptor-lab-source")).to_contain_text("替代")
             lab.get_by_label("動畫").select_option("tail")
             lab.wait_for_function("""()=>Math.abs(JSON.parse(document.querySelector('.raptor-lab-preview canvas').dataset.raptorLabSizes||'[]')[2]-216)<.001""")
             expect(canvas).to_have_attribute("data-raptor-lab-index","0")
@@ -589,6 +594,78 @@ try:
             lab.get_by_role("button",name="上一幀").click()
             expect(canvas).to_have_attribute("data-raptor-lab-frame",str(base+10))
             lab.screenshot(path="hud-browser-results/raptor-tail-step-"+str(viewport["width"])+".png")
+            candidate=lab.get_by_test_id("raptor-master-candidate")
+            archive=Path("docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip")
+            manifest=json.loads(Path("docs/art/raptor/RAPTOR_ANIMATION_MANIFEST.json").read_text(encoding="utf-8"))
+            if manifest.get("masterCandidatePackage",{}).get("status")=="rejected-do-not-upload":
+                expect(candidate).to_have_attribute("data-status","rejected")
+                expect(candidate.locator("img[data-master-direction]")).to_have_count(0)
+                print("DRAFT ONLY: Rejected candidate blocked from preview",flush=True)
+            elif archive.is_file():
+                expect(candidate).to_have_attribute("data-status","candidate-unapproved")
+                images=candidate.locator("img[data-master-direction]")
+                expect(images).to_have_count(8)
+                lab.wait_for_function("""()=>Array.from(document.querySelectorAll('img[data-master-direction]')).length===8&&Array.from(document.querySelectorAll('img[data-master-direction]')).every(i=>i.complete&&i.naturalWidth===512&&i.naturalHeight===512)""")
+                assert len(set(images.evaluate_all("(imgs)=>imgs.map(i=>i.src)")))==8
+                lab.get_by_label("淺色背景",exact=True).check()
+                candidate.screenshot(path="hud-browser-results/raptor-master-"+str(viewport["width"])+".png")
+            else:
+                expect(candidate).to_have_attribute("data-status","missing")
+                expect(candidate.locator("img[data-master-direction]")).to_have_count(0)
+                print("DRAFT ONLY: Master image acceptance blocked by missing archive",flush=True)
+            original=lab.get_by_test_id("raptor-original-reference")
+            expect(original).to_have_attribute("data-status","ready")
+            expect(original.locator('[data-source-kind="original-crop"]')).to_have_count(5)
+            expect(original.locator('[data-source-kind="missing"]')).to_have_count(3)
+            assert original.locator('[data-source-kind="missing"]').evaluate_all("(els)=>els.map(e=>e.dataset.sourceDirection)")==["E","SE","NW"]
+            boxes=original.locator("svg[role=img]").evaluate_all("(els)=>els.map(e=>e.getAttribute('viewBox'))")
+            assert len(set(boxes))==5,boxes
+            assert set(original.locator('[data-runtime-direction-status="missing"]').evaluate_all("(els)=>els.map(e=>e.dataset.sourceDirection)"))=={"N","S","NW","SW","NE","SE"}
+            assert set(original.locator('[data-runtime-direction-status="legacy-substitute"]').evaluate_all("(els)=>els.map(e=>e.dataset.sourceDirection)"))=={"E","W"}
+            expect(original.locator('[data-master-approved="false"]')).to_have_count(8)
+            lab.get_by_label("原圖淺色背景",exact=True).uncheck()
+            original.screenshot(path="hud-browser-results/raptor-original-"+str(viewport["width"])+".png")
+            lab.get_by_label("處理後PNG候選",exact=True).check()
+            extracted=original.locator("img[data-source-png]")
+            expect(extracted).to_have_count(5)
+            lab.wait_for_function("""()=>Array.from(document.querySelectorAll('img[data-source-png]')).every(i=>i.complete&&i.naturalWidth===512&&i.naturalHeight===512)""")
+            png_rows=extracted.evaluate_all("""imgs=>imgs.map(img=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.drawImage(img,0,0);const p=x.getImageData(0,0,512,512).data;let count=0,edge=0,fringe=0;for(let k=0;k<p.length;k+=4){if(!p[k+3])continue;count++;const i=k/4,xx=i%512,yy=Math.floor(i/512);if(xx===0||xx===511||yy===0||yy===511)edge++;const r=p[k],g=p[k+1],b=p[k+2];if((r>=180&&r-g>=100&&r-b>=100)||(r>=180&&g>=160&&Math.min(r,g)-b>=120))fringe++;}return {direction:img.dataset.sourcePng,src:img.src,count,edge,fringe};})""")
+            assert len({row["src"] for row in png_rows})==5
+            artifact=Path("hud-browser-results/raptor-source-candidates")
+            artifact.mkdir(exist_ok=True)
+            records=[]
+            for row in png_rows:
+                assert row["count"]>1000 and row["edge"]==0 and row["fringe"]==0,{k:v for k,v in row.items() if k!="src"}
+                raw=base64.b64decode(row.pop("src").split(",",1)[1],validate=True)
+                assert raw[:8]==b"\x89PNG\r\n\x1a\n"
+                name="raptor_source_"+row["direction"].lower()+".png"
+                if viewport["width"]==1366:
+                    (artifact/name).write_bytes(raw)
+                else:
+                    assert (artifact/name).read_bytes()==raw,"Desktop/mobile candidate extraction differs"
+                records.append({**row,"file":name,"sha256":hashlib.sha256(raw).hexdigest(),"approved":False})
+            if viewport["width"]==1366:
+                (artifact/"candidate-index.json").write_text(json.dumps({"status":"unapproved-source-extraction","canvas":[512,512],"anchor":[256,384],"poses":records},indent=2),encoding="utf-8")
+            original.screenshot(path="hud-browser-results/raptor-source-extracted-"+str(viewport["width"])+".png")
+            directional=lab.get_by_test_id("raptor-source-direction-preview")
+            for direction in ["N","S","NW","SW","NE","SE","W","E"]:
+                directional.locator('[data-preview-direction="'+direction+'"]').click()
+                expect(directional).to_have_attribute("data-selected",direction)
+                expect(directional.locator('[data-preview-direction="'+direction+'"]')).to_have_attribute("aria-pressed","true")
+                if direction in {"N","NE","W","SW","S"}:
+                    expect(directional).to_have_attribute("data-candidate-state","available")
+                    expect(directional.locator("img[data-selected-png]")).to_have_attribute("data-selected-png",direction)
+                    assert directional.locator("img[data-selected-png]").get_attribute("src")==original.locator('img[data-source-png="'+direction+'"]').get_attribute("src")
+                    expect(directional.get_by_test_id("raptor-source-anchor")).to_be_visible()
+                else:
+                    expect(directional).to_have_attribute("data-candidate-state","missing")
+                    expect(directional.locator("img")).to_have_count(0)
+                    expect(directional.get_by_role("status")).to_contain_text("不使用其他方向替代")
+            directional.locator('[data-preview-direction="N"]').click()
+            directional.get_by_label("候選錨點輔助線",exact=True).uncheck()
+            expect(directional.get_by_test_id("raptor-source-anchor")).to_have_count(0)
+            directional.get_by_label("候選錨點輔助線",exact=True).check()
+            directional.screenshot(path="hud-browser-results/raptor-direction-preview-"+str(viewport["width"])+".png")
             lab.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)

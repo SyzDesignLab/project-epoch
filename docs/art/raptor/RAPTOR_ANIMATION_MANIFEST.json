@@ -1,9 +1,14 @@
 {
   "schemaVersion": 1,
   "gate": {
-    "size": "pending-user-acceptance",
+    "size": "user-approved",
     "masterEightDirections": "not-approved",
-    "newArtAllowed": false
+    "newArtAllowed": false,
+    "sizeApprovedDate": "2026-12-04",
+    "sizeApprovedChecks": 7,
+    "masterArtAllowed": false,
+    "animationArtAllowed": false,
+    "styleTransition": "awaiting-user-npc-reference-and-approved-new-master"
   },
   "directions": [
     "N",
@@ -17,44 +22,140 @@
   ],
   "masterDirections": {
     "N": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_n.png",
+      "candidateSHA256": "5475a8e39921aceaf1e5d206f5f4960e07ebe5305500e8d4616e9c4c2204e883",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "NE": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_ne.png",
+      "candidateSHA256": "fb4ccc853ac02bee0ef94d00d877d0f78ed5279338e291e22a6e3744f100563f",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "E": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_e.png",
+      "candidateSHA256": "f06d1e17bfeb7e4aff8f512ce8136f49ec7cb86f359bc6d4dd124aa4382115f8",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "SE": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_se.png",
+      "candidateSHA256": "afd078abf03be078e7a04f3ad42d6b123c71372f779f84e7414102f17bc87cf9",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "S": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_s.png",
+      "candidateSHA256": "e425e89541e080167fc735fff0ddd9982e86569434fff08ea8f0e4ce2c6e71e5",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "SW": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_sw.png",
+      "candidateSHA256": "a352e4cf63737f0113ae23ef74b0d056864f58a411411f3cd8b2c02409410909",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "W": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_w.png",
+      "candidateSHA256": "c8bb08deca682b256d2cfd9dbda6d83c7a6972f9d094afaa9ebf1968a5f4b150",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     },
     "NW": {
-      "status": "not-started",
+      "status": "candidate-rejected-redraw-required",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_nw.png",
+      "candidateSHA256": "6325eb338d0b82c458f24ab50814eaaf04b1c7e9f6b4a6d30cf335bbe06b066c",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false,
+      "rejectionReason": "Forelimbs rendered as wings; original hands/fingers/claws not preserved"
     }
   },
   "legacy": {
@@ -6410,5 +6511,172 @@
       "passed": false,
       "evidence": null
     }
-  ]
+  ],
+  "userReportedIssues": [
+    {
+      "id": "master-independent-directions",
+      "status": "open",
+      "scope": "Master",
+      "description": "Legacy SW source and mirror only; no true 8 independent directions."
+    },
+    {
+      "id": "walk-backward-kick",
+      "status": "open",
+      "scope": "A02",
+      "description": "Raised hind foot appears to kick backward; redraw natural weight-bearing, swing forward and full-body gait after Master approval."
+    },
+    {
+      "id": "master-forelimb-wings",
+      "status": "open",
+      "scope": "Master",
+      "description": "Candidate wing-like forelimbs replace original small hands and visible fingers/claws. Reject whole set and redraw from original references."
+    }
+  ],
+  "masterCandidatePackage": {
+    "path": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+    "sha256": "3f9b28af895522fc7b418116b803859fd90e12f06bade8058b32a8eabbb15918",
+    "status": "rejected-do-not-upload",
+    "directions": 8,
+    "approved": 0,
+    "canvas": [
+      512,
+      512
+    ],
+    "anchor": [
+      256,
+      384
+    ],
+    "commonScale": 0.8
+  },
+  "masterRedraw": {
+    "stage": "direction-candidate-inspection-and-persistence",
+    "directions": [
+      "S",
+      "SW"
+    ],
+    "status": "paused-for-npc-style-transition",
+    "sourceFiles": [
+      "docs/art/raptor/reference/original/master-multiview.webp",
+      "docs/art/raptor/reference/original/master-basic-poses.webp"
+    ],
+    "approved": 0,
+    "remainingDirections": [
+      "N",
+      "S",
+      "NW",
+      "SW",
+      "NE",
+      "SE",
+      "E",
+      "W"
+    ],
+    "rejectPreviousPackage": true,
+    "pilotReview": {
+      "sha256": "5055dd1f4747095846cfc13be9ef1d992b9537a37f843447145f0ec198872a61",
+      "directions": [
+        "S",
+        "SW"
+      ],
+      "handsRestored": true,
+      "approved": false,
+      "reason": "Feet, eyes, neck proportions and texture drift from original"
+    },
+    "sourceDirectionReview": {
+      "N": 0,
+      "NE": 1,
+      "W": 2,
+      "SW": 3,
+      "S": 4
+    },
+    "priorityMissingDirections": [
+      "N",
+      "S",
+      "NW",
+      "SW",
+      "NE",
+      "SE"
+    ],
+    "legacySubstituteDirections": [
+      "E",
+      "W"
+    ],
+    "sourceDirectionReviewStatus": "reference-only-unverified",
+    "lastGeneratedCandidateDirections": [
+      "E",
+      "SE",
+      "NW"
+    ],
+    "lastGeneratedCandidateReview": {
+      "directions": [
+        "E",
+        "SE",
+        "NW"
+      ],
+      "sha256": "ed9da0cf87813798e0acfa52694d426dee5e555ae35299117ed80651052e0e06",
+      "approved": false,
+      "reason": "Proportion and texture drift; visible red/yellow contamination"
+    },
+    "sourceExtraction": {
+      "status": "five-candidates-extracted-ci-verified-visual-review-pending-approval",
+      "directions": [
+        "N",
+        "NE",
+        "W",
+        "SW",
+        "S"
+      ],
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        384
+      ],
+      "scale": 1,
+      "artifactPath": "hud-browser-results/raptor-source-candidates/",
+      "approved": 0,
+      "verifiedRun": 47262182483,
+      "artifactId": 15807688544,
+      "artifactExpires": "2027-03-04",
+      "indexPath": "docs/art/raptor/candidates/source-extraction-index.json",
+      "binaryCommitted": false,
+      "persistenceTransfer": "paused-legacy-candidate-not-final-style"
+    },
+    "nextArtDirections": [
+      "NW",
+      "SE"
+    ],
+    "pendingPerspectiveReview": [
+      "NE",
+      "W",
+      "SW"
+    ],
+    "previousCi": 47265180098
+  },
+  "runtimeDirectionCoverage": {
+    "displayCategories": 2,
+    "legacySubstituteDirections": [
+      "E",
+      "W"
+    ],
+    "missingDirections": [
+      "N",
+      "S",
+      "NW",
+      "SW",
+      "NE",
+      "SE"
+    ],
+    "independentMasterApproved": 0
+  },
+  "artTransition": {
+    "status": "awaiting-npc-reference",
+    "styleAuthority": "user-approved NPC style pair (not yet supplied)",
+    "dialogueArt": "full proportion portrait",
+    "mapArt": "chibi for characters and creatures; player also chibi",
+    "oldRaptorReference": "historical identity reference; not global style authority",
+    "sizeAcceptancePreserved": true,
+    "masterApproved": 0
+  }
 }

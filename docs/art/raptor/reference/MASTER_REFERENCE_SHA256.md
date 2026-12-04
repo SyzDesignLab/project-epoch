@@ -12,3 +12,5 @@ The ZIP contains these exact original user files. No re-encoding. The planning o
 |rejected-double-tail-example.webp|b4edd7249e7360e79f1b89073dcfd981e3195cb924e114820286267aa69e4ea1|
 
 Archive target: docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip. Do not substitute the live basic WebP for user-uploaded source (different blob). Existing live source snapshots are separate.
+
+2026-12-04: exact extracted copies of the two original art sources, for direct review without unpacking the ZIP: [master-multiview.webp](original/master-multiview.webp) (blob bd525a568f68c38e1ceaeaa1aa9086e754b7451b, 502904 bytes) and [master-basic-poses.webp](original/master-basic-poses.webp) (blob 86e0929d2650b8771908bc52af013e4e03294647, 204428 bytes). Extracted from the same verified ZIP, no re-encoding; ZIP remains canonical.

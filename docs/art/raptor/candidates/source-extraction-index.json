@@ -1,0 +1,104 @@
+{
+  "status": "unapproved-source-extraction",
+  "sourceCommit": "bb7d5b01bf2383ded07c27fba27fcccde616768f",
+  "sourceBlob": "bd525a568f68c38e1ceaeaa1aa9086e754b7451b",
+  "ciRun": 47262182483,
+  "artifactId": 15807688544,
+  "artifactUrl": "https://github.com/SyzDesignLab/project-epoch/actions/runs/47262182483/artifacts/15807688544",
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    384
+  ],
+  "scale": 1,
+  "poses": [
+    {
+      "direction": "N",
+      "file": "raptor_source_n.png",
+      "sha256": "eccdb9235ccf5b499f5f00ff3841f93e897881dfa0b11db328926601a40fa889",
+      "bytes": 75571,
+      "bbox": [
+        194,
+        97,
+        314,
+        381
+      ],
+      "count": 21039,
+      "edge": 0,
+      "fringe": 0,
+      "approved": false,
+      "artifactPath": "raptor-source-candidates/raptor_source_n.png"
+    },
+    {
+      "direction": "NE",
+      "file": "raptor_source_ne.png",
+      "sha256": "24ac06d2dff35a5298188f179ad0218012c945cbd55c45a739bc461474df9fe3",
+      "bytes": 101584,
+      "bbox": [
+        106,
+        120,
+        346,
+        379
+      ],
+      "count": 28984,
+      "edge": 0,
+      "fringe": 0,
+      "approved": false,
+      "artifactPath": "raptor-source-candidates/raptor_source_ne.png"
+    },
+    {
+      "direction": "S",
+      "file": "raptor_source_s.png",
+      "sha256": "f73409415ea0e94c3b7f3566d9ba67776f34a3700865b38a9a24ea6c3016992b",
+      "bytes": 73516,
+      "bbox": [
+        199,
+        90,
+        314,
+        382
+      ],
+      "count": 20170,
+      "edge": 0,
+      "fringe": 0,
+      "approved": false,
+      "artifactPath": "raptor-source-candidates/raptor_source_s.png"
+    },
+    {
+      "direction": "SW",
+      "file": "raptor_source_sw.png",
+      "sha256": "1eeca85911088e3e1117fdfe2e4ed2ae7882e307468e9cdc92bb9f04cdc9765b",
+      "bytes": 104235,
+      "bbox": [
+        148,
+        96,
+        397,
+        382
+      ],
+      "count": 29956,
+      "edge": 0,
+      "fringe": 0,
+      "approved": false,
+      "artifactPath": "raptor-source-candidates/raptor_source_sw.png"
+    },
+    {
+      "direction": "W",
+      "file": "raptor_source_w.png",
+      "sha256": "37a253f64143095359d0a16c806f0cdbf3f2ac44e84d39039cb3d32942cc7b22",
+      "bytes": 104955,
+      "bbox": [
+        136,
+        105,
+        416,
+        381
+      ],
+      "count": 29718,
+      "edge": 0,
+      "fringe": 0,
+      "approved": false,
+      "artifactPath": "raptor-source-candidates/raptor_source_w.png"
+    }
+  ]
+}
