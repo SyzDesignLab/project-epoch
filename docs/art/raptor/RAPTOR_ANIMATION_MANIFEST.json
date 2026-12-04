@@ -6548,12 +6548,12 @@
     "commonScale": 0.8
   },
   "masterRedraw": {
-    "stage": "original-source-candidate-extraction",
+    "stage": "direction-candidate-inspection-and-persistence",
     "directions": [
       "S",
       "SW"
     ],
-    "status": "source-extraction-implemented-awaiting-ci-artifacts",
+    "status": "dev-direction-picker-implemented-pending-ci; NW-SE-generation-prepared",
     "sourceFiles": [
       "docs/art/raptor/reference/original/master-multiview.webp",
       "docs/art/raptor/reference/original/master-basic-poses.webp"
@@ -6639,8 +6639,18 @@
       "artifactId": 15807688544,
       "artifactExpires": "2027-03-04",
       "indexPath": "docs/art/raptor/candidates/source-extraction-index.json",
-      "binaryCommitted": false
-    }
+      "binaryCommitted": false,
+      "persistenceTransfer": "ci-log-base64-sha256-verified-awaiting-run"
+    },
+    "nextArtDirections": [
+      "NW",
+      "SE"
+    ],
+    "pendingPerspectiveReview": [
+      "NE",
+      "W",
+      "SW"
+    ]
   },
   "runtimeDirectionCoverage": {
     "displayCategories": 2,

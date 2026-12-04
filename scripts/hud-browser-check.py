@@ -647,6 +647,25 @@ try:
             if viewport["width"]==1366:
                 (artifact/"candidate-index.json").write_text(json.dumps({"status":"unapproved-source-extraction","canvas":[512,512],"anchor":[256,384],"poses":records},indent=2),encoding="utf-8")
             original.screenshot(path="hud-browser-results/raptor-source-extracted-"+str(viewport["width"])+".png")
+            directional=lab.get_by_test_id("raptor-source-direction-preview")
+            for direction in ["N","S","NW","SW","NE","SE","W","E"]:
+                directional.locator('[data-preview-direction="'+direction+'"]').click()
+                expect(directional).to_have_attribute("data-selected",direction)
+                expect(directional.locator('[data-preview-direction="'+direction+'"]')).to_have_attribute("aria-pressed","true")
+                if direction in {"N","NE","W","SW","S"}:
+                    expect(directional).to_have_attribute("data-candidate-state","available")
+                    expect(directional.locator("img[data-selected-png]")).to_have_attribute("data-selected-png",direction)
+                    assert directional.locator("img[data-selected-png]").get_attribute("src")==original.locator('img[data-source-png="'+direction+'"]').get_attribute("src")
+                    expect(directional.get_by_test_id("raptor-source-anchor")).to_be_visible()
+                else:
+                    expect(directional).to_have_attribute("data-candidate-state","missing")
+                    expect(directional.locator("img")).to_have_count(0)
+                    expect(directional.get_by_role("status")).to_contain_text("不使用其他方向替代")
+            directional.locator('[data-preview-direction="N"]').click()
+            directional.get_by_label("候選錨點輔助線",exact=True).uncheck()
+            expect(directional.get_by_test_id("raptor-source-anchor")).to_have_count(0)
+            directional.get_by_label("候選錨點輔助線",exact=True).check()
+            directional.screenshot(path="hud-browser-results/raptor-direction-preview-"+str(viewport["width"])+".png")
             lab.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
