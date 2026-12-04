@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "department": "ART-02",
+  "date": "2026-12-04",
+  "sharedStyle": {
+    "branch": "art/ART-01-initialization",
+    "version": "1.1",
+    "artworkVersion": "1.0",
+    "approval": "approved",
+    "archive": "ART01_Batch00_NPC_reference_V1.zip",
+    "archiveSHA256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
+    "verifiedFiles": 8,
+    "generatorReference": "not_tested"
+  },
+  "creatures": [
+    {
+      "creatureId": "raptor",
+      "displayName": "迅猛龍",
+      "idBasis": "existing repository asset directory; not new formal designation",
+      "status": "waiting_for_production_instruction_and_new_identity",
+      "existingSpecDirectory": "docs/art/raptor/",
+      "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
+      "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
+      "legacyRuntime": [
+        "public/assets/sprites/creatures/raptor/basic-sw.webp",
+        "public/assets/sprites/creatures/raptor/alert-sw.png",
+        "public/assets/sprites/creatures/raptor/combat-sw.png"
+      ],
+      "legacySizeGate": "approved_7_of_7_new_art_revalidate",
+      "newDesignApproved": false,
+      "masterApproved": 0,
+      "masterRequired": 8,
+      "animationApprovedSlots": 0,
+      "animationRequiredSlots": 288,
+      "animationStates": 36,
+      "legacyPR": 74,
+      "legacyPRDisposition": "draft_hold_do_not_merge",
+      "newArtCount": 0
+    }
+  ]
+}

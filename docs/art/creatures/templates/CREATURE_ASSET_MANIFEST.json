@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "creatureId": null,
+  "sharedStyleVersion": "1.1",
+  "identityVersion": null,
+  "identityApproved": false,
+  "referenceFiles": [],
+  "canvas": {
+    "width": null,
+    "height": null
+  },
+  "worldScale": null,
+  "anchor": {
+    "x": null,
+    "y": null
+  },
+  "camera": null,
+  "light": null,
+  "directions": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+  ],
+  "master": {
+    "neutral": {
+      "N": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      },
+      "NE": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      },
+      "E": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      },
+      "SE": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      },
+      "S": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      },
+      "SW": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      },
+      "W": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      },
+      "NW": {
+        "status": "not_started",
+        "file": null,
+        "sha256": null,
+        "artQA": null,
+        "anatomyQA": null,
+        "technicalQA": null,
+        "userApproval": false
+      }
+    },
+    "specialStates": {}
+  },
+  "assets": [],
+  "animations": [],
+  "animationEntryTemplate": {
+    "id": null,
+    "applicability": "pending",
+    "directionEntries": {
+      "N": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      },
+      "NE": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      },
+      "E": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      },
+      "SE": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      },
+      "S": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      },
+      "SW": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      },
+      "W": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      },
+      "NW": {
+        "status": "not_started",
+        "atlas": null,
+        "frameCount": null,
+        "frames": [],
+        "loop": null,
+        "anchor": null,
+        "events": [],
+        "preview": null,
+        "qa": null,
+        "userApproval": false
+      }
+    },
+    "frameTemplate": {
+      "index": null,
+      "file": null,
+      "sha256": null,
+      "rect": {
+        "x": null,
+        "y": null,
+        "w": null,
+        "h": null
+      },
+      "durationMs": null,
+      "anchor": null,
+      "event": null,
+      "qa": null
+    }
+  },
+  "approval": {
+    "master": false,
+    "animation": false,
+    "runtime": false
+  },
+  "handoff": {
+    "persistentPaths": [],
+    "unsaved": [],
+    "nextStep": "Batch00",
+    "generatorReference": "not_tested"
+  }
+}
