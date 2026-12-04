@@ -570,6 +570,8 @@ try:
             for direction in ("N","NE","E","SE","S","SW","W","NW"):
                 lab.get_by_label("方向",exact=True).select_option(direction)
                 expect(canvas).to_have_attribute("data-raptor-lab-direction",direction)
+                expect(lab.get_by_test_id("raptor-lab-source")).to_contain_text("SW 原畫")
+                expect(lab.get_by_test_id("raptor-lab-source")).to_contain_text("替代")
             lab.get_by_label("動畫").select_option("tail")
             lab.wait_for_function("""()=>Math.abs(JSON.parse(document.querySelector('.raptor-lab-preview canvas').dataset.raptorLabSizes||'[]')[2]-216)<.001""")
             expect(canvas).to_have_attribute("data-raptor-lab-index","0")

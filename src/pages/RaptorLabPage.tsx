@@ -42,7 +42,7 @@ export function RaptorLabPage(){
     sprites=positions.map(p=>this.add.sprite(p.x,p.y+primitiveEnemy.radius*SIZE.footGroundRadiusFactor,RAPTOR_ATLAS.key,0));
     guides.setDepth(5);
     this.game.canvas.dataset.raptorLab='ready';
-    if(active)setStatus('已載入正式遊戲素材；八方向為邏輯方向預覽，未有獨立方向原畫者顯示既有鏡像替代。');
+    if(active)setStatus('已載入既有遊戲素材；目前只有 SW 原畫與左右鏡像替代，尚無八方向獨立 Master。');
    },
    update:function(this:Phaser.Scene,_time:number,delta:number){
     if(sprites.length!==3||!guides)return;
@@ -94,7 +94,7 @@ export function RaptorLabPage(){
  },[]);
  const update=<K extends keyof Controls>(k:K,v:Controls[K])=>setControls(c=>({...c,[k]:v}));
  return <div className="page-stack" style={{maxWidth:1100,margin:'auto'}}>
-  <div className="page-heading"><span className="eyebrow">DEV / RAPTOR / BATCH 00</span><h1>迅猛龍尺寸與動畫測試室</h1><p>{status}</p><p>警戒基準 {SIZE.alertWorld.toFixed(2)} 世界單位／256px 格；其他舊素材固定登錄，尚待身形驗收。</p></div>
+  <div className="page-heading"><span className="eyebrow">DEV / RAPTOR / BATCH 00</span><h1>迅猛龍尺寸與動畫測試室</h1><p>{status}</p><p>警戒基準 {SIZE.alertWorld.toFixed(2)} 世界單位／256px 格；其他舊素材固定登錄，Batch 00 尺寸已驗收。</p></div>
   <div style={{display:'flex',flexWrap:'wrap',gap:12,alignItems:'center'}}>
    <label>方向 <select aria-label="方向" value={controls.direction} onChange={e=>update('direction',e.target.value as CreatureDirection)}>{CREATURE_DIRECTIONS.map(d=><option key={d}>{d}</option>)}</select></label>
    <label>動畫 <select aria-label="動畫" value={controls.motion} onChange={e=>update('motion',e.target.value as Motion)}>{motions.map(m=><option key={m}>{m}</option>)}</select></label>
@@ -107,6 +107,7 @@ export function RaptorLabPage(){
    <label><input type="checkbox" checked={controls.actual} onChange={e=>update('actual',e.target.checked)}/>遊戲尺寸</label>
    <output>幀 {frameLabel}</output>
   </div>
+  <p data-testid="raptor-lab-source">選定方向 {controls.direction}：{controls.motion==='tail'?'既有程序化尾擊（非獨立八向原畫）':raptorMirror(controls.direction,false)?'SW 原畫鏡像（替代）':'SW 原畫（替代）'}。{controls.motion==='walk'?' 舊行走圖抬腳後踹問題已記錄，待 A02 重繪。':''}</p>
   <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',textAlign:'center',gap:4}}><strong>普通（既有）</strong><strong>警戒（唯一基準）</strong><strong>選定動作（既有）</strong></div>
   <div className="raptor-lab-preview" ref={host} style={{width:'100%',aspectRatio:'16/9',overflow:'hidden',background:controls.background==='transparent'?'transparent':undefined}}/>
   <p>青線：腳底與碰撞半徑17；橘框：固定身體鎖定區；粉線：血條高度。預覽使用實際載入貼圖及共同渲染函式，不會修改存檔。完整八方向原畫與新動畫尚未通過驗收。</p>

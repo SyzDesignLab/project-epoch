@@ -1,9 +1,13 @@
 {
   "schemaVersion": 1,
   "gate": {
-    "size": "pending-user-acceptance",
+    "size": "user-approved",
     "masterEightDirections": "not-approved",
-    "newArtAllowed": false
+    "newArtAllowed": true,
+    "sizeApprovedDate": "2026-12-04",
+    "sizeApprovedChecks": 7,
+    "masterArtAllowed": true,
+    "animationArtAllowed": false
   },
   "directions": [
     "N",
@@ -6409,6 +6413,20 @@
       "task": "map preload",
       "passed": false,
       "evidence": null
+    }
+  ],
+  "userReportedIssues": [
+    {
+      "id": "master-independent-directions",
+      "status": "open",
+      "scope": "Master",
+      "description": "Legacy SW source and mirror only; no true 8 independent directions."
+    },
+    {
+      "id": "walk-backward-kick",
+      "status": "open",
+      "scope": "A02",
+      "description": "Raised hind foot appears to kick backward; redraw natural weight-bearing, swing forward and full-body gait after Master approval."
     }
   ]
 }
