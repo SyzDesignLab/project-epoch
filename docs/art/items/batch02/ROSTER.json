@@ -29,11 +29,14 @@
       "suggested_use": "木作材料",
       "biosafety_design": "非活體木料",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "review_hold",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: review_hold/512/ART04-RM-wood.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "疑似苔蘚色斑，需修正；不計初審合格"
     },
     {
       "index": 2,
@@ -52,11 +55,14 @@
       "suggested_use": "黏結材料",
       "biosafety_design": "正式名稱仍為樹脂",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-resin.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 3,
@@ -75,11 +81,14 @@
       "suggested_use": "覆材、纖維研究",
       "biosafety_design": "非活體乾燥",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "review_hold",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: review_hold/512/ART04-NEW-ancient_bark.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "疑似苔蘚色斑，需修正；不計初審合格"
     },
     {
       "index": 4,
@@ -98,11 +107,14 @@
       "suggested_use": "木作及燃料材料",
       "biosafety_design": "無活苔及真菌",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-deadwood.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 5,
@@ -121,11 +133,14 @@
       "suggested_use": "綁紮材料",
       "biosafety_design": "非活體不可繁殖",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-climbing_vine.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 6,
@@ -144,11 +159,14 @@
       "suggested_use": "填充與材料研究",
       "biosafety_design": "非活體",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-dry_leaf.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 7,
@@ -167,11 +185,14 @@
       "suggested_use": "編織及製造材料",
       "biosafety_design": "沿用植物纖維ID，名稱候選",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-fiber.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 8,
@@ -190,11 +211,14 @@
       "suggested_use": "石材工藝",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-stone.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 9,
@@ -213,11 +237,14 @@
       "suggested_use": "陶土加工與研究",
       "biosafety_design": "無活體",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-clay.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 10,
@@ -236,11 +263,14 @@
       "suggested_use": "工藝材料",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-flint.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 11,
@@ -259,11 +289,14 @@
       "suggested_use": "精密材料與研究",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-quartz.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 12,
@@ -282,11 +315,14 @@
       "suggested_use": "礦物研究、加工材料",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-pyrite.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 13,
@@ -305,11 +341,14 @@
       "suggested_use": "金屬研究與加工",
       "biosafety_design": "非生物",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-hematite.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 14,
@@ -328,11 +367,14 @@
       "suggested_use": "骨材工藝",
       "biosafety_design": "無軟組織；回收分級待定",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-bone.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 15,
@@ -351,11 +393,14 @@
       "suggested_use": "研究、工藝",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-dinosaur_tooth.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 16,
@@ -374,11 +419,14 @@
       "suggested_use": "工藝及研究",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "technical_qa_pass_candidate",
       "user_approval": "pending",
       "integration": "not_integrated",
-      "source_path": null,
-      "png_path": null
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-NEW-dinosaur_claw.png",
+      "art_version": "v0.1",
+      "technical_qa": "pass",
+      "notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
     },
     {
       "index": 17,
@@ -397,11 +445,14 @@
       "suggested_use": "研究、收藏",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "pending_generation",
       "user_approval": "pending",
       "integration": "not_integrated",
       "source_path": null,
-      "png_path": null
+      "png_path": null,
+      "art_version": null,
+      "technical_qa": "not_tested",
+      "notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
     },
     {
       "index": 18,
@@ -420,11 +471,14 @@
       "suggested_use": "纖維研究、裝飾",
       "biosafety_design": "無活組織",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "pending_generation",
       "user_approval": "pending",
       "integration": "not_integrated",
       "source_path": null,
-      "png_path": null
+      "png_path": null,
+      "art_version": null,
+      "technical_qa": "not_tested",
+      "notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
     },
     {
       "index": 19,
@@ -443,11 +497,14 @@
       "suggested_use": "鈣質材料研究",
       "biosafety_design": "無胚胎、蛋液或活組織",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "pending_generation",
       "user_approval": "pending",
       "integration": "not_integrated",
       "source_path": null,
-      "png_path": null
+      "png_path": null,
+      "art_version": null,
+      "technical_qa": "not_tested",
+      "notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
     },
     {
       "index": 20,
@@ -466,11 +523,14 @@
       "suggested_use": "收藏、研究",
       "biosafety_design": "與現行樹脂區分為化石",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "pending_generation",
       "user_approval": "pending",
       "integration": "not_integrated",
       "source_path": null,
-      "png_path": null
+      "png_path": null,
+      "art_version": null,
+      "technical_qa": "not_tested",
+      "notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
     },
     {
       "index": 21,
@@ -489,11 +549,14 @@
       "suggested_use": "收藏、研究",
       "biosafety_design": "封存化石非活昆蟲",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "pending_generation",
       "user_approval": "pending",
       "integration": "not_integrated",
       "source_path": null,
-      "png_path": null
+      "png_path": null,
+      "art_version": null,
+      "technical_qa": "not_tested",
+      "notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
     },
     {
       "index": 22,
@@ -512,11 +575,14 @@
       "suggested_use": "研究、收藏",
       "biosafety_design": "非活體無孢子",
       "canonical_safety_class": null,
-      "art_status": "planned",
+      "art_status": "pending_generation",
       "user_approval": "pending",
       "integration": "not_integrated",
       "source_path": null,
-      "png_path": null
+      "png_path": null,
+      "art_version": null,
+      "technical_qa": "not_tested",
+      "notes": "兩次生成為含UI文字的海報，均拒用；待重製2×3透明圖集"
     }
   ],
   "notes": [
@@ -524,5 +590,30 @@
     "植物纖維原料先沿用 item.fiber；正式改名/拆分需開發決策",
     "樹脂與化石琥珀區分",
     "所有回收分級待正式確認"
-  ]
+  ],
+  "progress": {
+    "target": 22,
+    "valid_atlas_items": 16,
+    "separated": 16,
+    "technical_qa_pass_candidates": 14,
+    "visual_hold": 2,
+    "not_generated_compliant": 6,
+    "user_approved": 0,
+    "integrated": 0
+  },
+  "delivery": {
+    "status": "partial_candidate_package_saved",
+    "version": "v0.1",
+    "private_zip_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip",
+    "sha256": "87a3ee2969c0bdea353f3330dc38d9fb56160d5b45dbbef799ecc156c5476e94",
+    "size_bytes": 7059976,
+    "original_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
+    "original_sha256": "943b89c89cbc3520ce85d06f2d4648bbe7618492ad83c4e6bc2c0d36f8da2ced",
+    "preview_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_dark_preview.png",
+    "manifest_inside_zip": "data/manifest.json",
+    "qa_inside_zip": "qa/QA_REPORT.md",
+    "zip_crc_verified": true
+  },
+  "generator_reference_note": "same conversation previously uploaded references and current re-read verified; generation output visually compared; no explicit tool receipt proving exact reference binding",
+  "next_step": "修正遠古木與遠古樹皮；生成B六格獨立透明圖集，分離QA打包；不增加其他物品"
 }
