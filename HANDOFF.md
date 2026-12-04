@@ -3,12 +3,12 @@
 ## 最新交接快照｜2026-12-04｜Batch 00 CI 補修
 - 版本：工作分支 0.0.66；已部署 main 為上一批 0.0.65（PR72）。
 - main：9387f980c15a66b4f5dc26e3b9757b1b4c9fd131；工作分支：batch/00-raptor-size-standard；唯一開啟 PR [#73](https://github.com/SyzDesignLab/project-epoch/pull/73)，未合併；不代 Merge。
-- 修正前 HEAD：3aaae1276fee971b9c4532309f2c06ed895e3fe8；[CI 47248541974](https://github.com/SyzDesignLab/project-epoch/actions/runs/47248541974) typecheck 6 錯（RaptorLabPage texture key 被推斷為單一字面型別；packCombatComponent 預設 size 被推斷為 640）；其餘檢查被跳過。此次將 key 明確宣告 string、size 明確宣告 number，保留原數值、渲染、測試與驗收門檻。此 commit 新 CI 尚待 GitHub 回報，下一次必查當前 HEAD/runs，不將舊失敗或新提交當新 CI 成功。
+- 修正前 HEAD：3aaae1276fee971b9c4532309f2c06ed895e3fe8；[CI 47248541974](https://github.com/SyzDesignLab/project-epoch/actions/runs/47248541974) typecheck 6 錯（RaptorLabPage texture key 被推斷為單一字面型別；packCombatComponent 預設 size 被推斷為 640）；其餘檢查被跳過。此次將 key 明確宣告 string、size 明確宣告 number，保留原數值、渲染、測試與驗收門檻。程式修復 commit f228aa560fff7b40b7a54cf30dbfb22ace47e107 的 [CI 47249953556](https://github.com/SyzDesignLab/project-epoch/actions/runs/47249953556) 查詢時 in_progress；後續僅文件更新，仍須查最新 HEAD 對應 CI，不將舊失敗或新提交當新 CI 成功。
 - main [CI 47135912104](https://github.com/SyzDesignLab/project-epoch/actions/runs/47135912104) 及 [Pages 47135911911](https://github.com/SyzDesignLab/project-epoch/actions/runs/47135911911) 均 success；Batch00 尚未部署。真機與視覺仍未驗收。
-- 已核對原始參考 ZIP 由 commit 3aaae127 入庫：docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip（1,411,514 bytes，Git blob 9ed4fac319c780d308035a0be52405f5d5c7ac07）；三份既有遊戲素材快照亦存在。ZIP 內項 SHA256 與實際視覺尚未驗證，不要求重傳。下方舊文「待上傳」已失效。無新素材生成或上傳。
+- 已核對原始參考 ZIP 由 commit 3aaae127 入庫：docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip（1,411,514 bytes，Git blob 9ed4fac319c780d308035a0be52405f5d5c7ac07）；三份既有遊戲素材快照亦存在。2026-12-04：直接讀取 Git blob 9ed4fac319c780d308035a0be52405f5d5c7ac07 的 ZIP 二進位並解壓，6個項目均成功解壓；4張原始 WebP 的 SHA256 全部符合 MASTER_REFERENCE_SHA256.md（4/4），ZIP SHA256 c0ce653dc100383c117172b8f3c51af72c5e6a2a806116648c0b1948aab98a4b。原始檔完整性已驗證，圖像畫風/結構及新動畫仍未實際視覺驗收。 不要求重傳。下方舊文「待上傳」已失效。無新素材生成或上傳。
 - 既有已提交：警戒原尺度、固定來源倍率、共享渲染/腳底/鎖框、DEV lab、單測及 browser 回歸；此次僅補編譯型別與永久 V2.0 工作規則（AGENTS）。尺寸仍是候選，保留 HUD/EVE/戰鬥與原畫。重建 manifest 36×8=288，completed 0，八方向Master 0/8；舊鏡像/尾掃與單受傷姿勢不算新原畫。
 - 待辦：查新 CI，若失敗先修原 PR；綠後本人合併，Pages 成功後實機驗收。測試 https://syzdesignlab.github.io/project-epoch/#/raptor-lab ：普通、警戒、run/bite/tail/hurt並列，暫停逐幀、背景/指南/方向；PC及手機橫向；再進探索對同龍巡邏→警戒→追擊→戰鬥/受傷，核對原警戒大小、身形不跳、腳底/鎖框/血條與 HUD。異常回報錄影/截圖、動作/方向/裝置與地圖seed。此版本沒有新八方向或完整手繪尾擊；不得標驗收。
-- 下一步優先完成本批修正，暫不進入新批次。必要前置：新 CI 綠、本人 Merge、Pages、尺寸使用者確認，且原始參考內容核對，之後八方向獨立 Master PNG、索引/QA/DEV，使用者批准後 A/B/C/D/E；059d 繼續阻塞。
+- 下一步優先完成本批修正，暫不進入新批次。必要前置：新 CI 綠、本人 Merge、Pages、尺寸使用者確認，且實際參考圖視覺核對（檔案雜湊已確認），之後八方向獨立 Master PNG、索引/QA/DEV，使用者批准後 A/B/C/D/E；059d 繼續阻塞。
 - 入口：AGENTS.md、ROADMAP.md、docs/batches/batch-00-raptor-size-standard.md、docs/art/raptor/RAPTOR_DEVELOPMENT_PROGRESS.md、RAPTOR_SIZE_STANDARD.md、RAPTOR_ANIMATION_MANIFEST.json。
 
 ---

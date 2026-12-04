@@ -7,7 +7,7 @@
 - 總覽的PR、FPS、完成數字不是實際證據。
 - 錯誤案例：雙尾紅框。僅供QA拒絕，不作角色設計參考。
 - 既有正式運行素材的不可變Git blob已保留在 reference/legacy-live-*，原始遊戲路徑不覆蓋。這些是實際畫面證據，不等於所有方向/動作美術驗收合格。
-- 使用者原始上傳檔案的ZIP已由 commit 3aaae127 加入 reference/Project_Epoch_Raptor_Master_References.zip（1,411,514 bytes；blob 9ed4fac319c780d308035a0be52405f5d5c7ac07）。不需重傳。SHA256清單見 reference/MASTER_REFERENCE_SHA256.md；ZIP內容及逐檔雜湊、視覺尚未核對，不把存在當作美術驗收。
+- 使用者原始上傳檔案的ZIP已由 commit 3aaae127 加入 reference/Project_Epoch_Raptor_Master_References.zip（1,411,514 bytes；blob 9ed4fac319c780d308035a0be52405f5d5c7ac07）。不需重傳。SHA256清單見 reference/MASTER_REFERENCE_SHA256.md；2026-12-04：直接讀取 Git blob 9ed4fac319c780d308035a0be52405f5d5c7ac07 的 ZIP 二進位並解壓，6個項目均成功解壓；4張原始 WebP 的 SHA256 全部符合 MASTER_REFERENCE_SHA256.md（4/4），ZIP SHA256 c0ce653dc100383c117172b8f3c51af72c5e6a2a806116648c0b1948aab98a4b。原始檔完整性已驗證，圖像畫風/結構及新動畫仍未實際視覺驗收。 不把雜湊一致當作美術驗收。
 
 ## 不變角色與畫風
 同一隻幼年羽毛迅猛龍。頭形/頭大小、黑眼位置、嘴鼻下顎、頭冠排列、頸長粗細、軀幹、前後肢關節及腳爪、唯一尾根與尾羽長度排列、棕色條紋位置/數量、原有灰綠身體、米白腹部羽毛、淺棕背紋、爪色及可愛程度鎖定。以原始參考為唯一上游，不以後續AI稿作唯一來源。日式手繪繪本、不規則深色線稿、不透明水彩/水粉色塊、細紙粒、柔和立體光影、統一光源、低飽和。禁止像素/3D/照片/向量/光滑動漫厚塗、過飽和/平滑漸層、重設身形、雙尾、多頭、多肢體、重複/融合關節。自然遮擋可行，不能消失或憑空新增部位。

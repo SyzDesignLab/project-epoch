@@ -1,6 +1,6 @@
 # Batch00 — 尺寸基準與美術測試室
 
-2026-12-04 CI 補修：PR73 原 HEAD 3aaae127，CI 47248541974 typecheck 失敗（6個錯誤），後續步驟跳過。RaptorLabPage key:string、packCombatComponent size:number，僅修字面型別推斷，保留既有數值及測試。已確認參考ZIP於原HEAD入庫（1,411,514 bytes；blob 9ed4fac319c780d308035a0be52405f5d5c7ac07），不需重傳；內部SHA256及圖像品質尚待核對。新CI/部署/實機/尺寸驗收尚未確認。AGENTS整合永久V2.0；仍待CI成功→本人合併→Pages→尺寸驗收→八方向Master。
+2026-12-04 CI 補修：PR73 原 HEAD 3aaae127，CI 47248541974 typecheck 失敗（6個錯誤），後續步驟跳過。RaptorLabPage key:string、packCombatComponent size:number，僅修字面型別推斷，保留既有數值及測試。已確認參考ZIP於原HEAD入庫（1,411,514 bytes；blob 9ed4fac319c780d308035a0be52405f5d5c7ac07），不需重傳；2026-12-04：直接讀取 Git blob 9ed4fac319c780d308035a0be52405f5d5c7ac07 的 ZIP 二進位並解壓，6個項目均成功解壓；4張原始 WebP 的 SHA256 全部符合 MASTER_REFERENCE_SHA256.md（4/4），ZIP SHA256 c0ce653dc100383c117172b8f3c51af72c5e6a2a806116648c0b1948aab98a4b。原始檔完整性已驗證，圖像畫風/結構及新動畫仍未實際視覺驗收。新CI/部署/實機/尺寸驗收尚未確認。AGENTS整合永久V2.0；仍待CI成功→本人合併→Pages→尺寸驗收→八方向Master。
 
 詳見 HANDOFF.md 最新快照及 AGENTS.md 八區交付。無新圖或數值修改。測試前置 CI 綠、本人 Merge、Pages；PC/手機橫向測試 #/raptor-lab 普通/警戒/run/bite/tail/hurt、逐幀、指南、實際探索尺寸及鎖框；錯誤回報截圖/錄影與方向、裝置、seed。下一步原批補修，無需再上傳ZIP。
 

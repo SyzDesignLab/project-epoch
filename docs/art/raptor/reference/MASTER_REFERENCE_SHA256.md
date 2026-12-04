@@ -1,6 +1,6 @@
-# Exact user-upload reference archive (present; contents verification pending)
+# Exact user-upload reference archive (SHA256 verified)
 
-2026-12-04: ZIP present in commit 3aaae127, blob 9ed4fac319c780d308035a0be52405f5d5c7ac07, 1411514 bytes. No repeat upload required. Hash list below records expected originals; actual archive entries not yet hash-verified.
+2026-12-04: ZIP present in commit 3aaae127, blob 9ed4fac319c780d308035a0be52405f5d5c7ac07, 1411514 bytes. No repeat upload required. 2026-12-04：直接讀取 Git blob 9ed4fac319c780d308035a0be52405f5d5c7ac07 的 ZIP 二進位並解壓，6個項目均成功解壓；4張原始 WebP 的 SHA256 全部符合 MASTER_REFERENCE_SHA256.md（4/4），ZIP SHA256 c0ce653dc100383c117172b8f3c51af72c5e6a2a806116648c0b1948aab98a4b。原始檔完整性已驗證，圖像畫風/結構及新動畫仍未實際視覺驗收。
 
 The ZIP contains these exact original user files. No re-encoding. The planning overview is illustrative only; rejected example is not an art source.
 
