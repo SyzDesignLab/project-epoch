@@ -20,7 +20,7 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "batch01d_review_board_saved_formal_views_pending",
+      "status": "batch01d2_rejected_wrong_output_format",
       "referenceFiles": [
         {
           "referenceId": "EVE-MASTER-V1.0",
@@ -422,28 +422,16 @@
         ]
       },
       "latestAttempt": {
-        "batch": "01D",
-        "status": "generated_board_rejected_as_production_asset",
+        "batch": "01D-2",
+        "status": "rejected_wrong_output_format",
         "generatedImages": 1,
+        "acceptedAssets": 0,
         "formalSixViews": 0,
         "sourceViews": 3,
-        "reviewCrops": 6,
-        "inferredViews": [
-          "top",
-          "bottom"
-        ],
-        "packagePath": "Project Epoch/ART-03/EVE/Batch01D/EVE_B01D_review_package.zip",
-        "packageSha256": "a094eed7cae22af946d43686739f4661ebb646e26575cd991e7314607120c867",
-        "sourceSha256": "9a554ed6802db8da58d97578773306fe823857e157f6a20070f003d1f9dfd412",
-        "generatedBoardSha256": "b1326bc11e7235333172474bfca0f0037f597f62b2dc5ed29fc44cfa7cf0cfad",
-        "runtimeApproved": false,
-        "limitations": [
-          "wrong format",
-          "both sides face left",
-          "top/bottom inferred",
-          "review crops not transparent",
-          "unapproved specifications"
-        ]
+        "rejectedImageSha256": "de418d2aa4b4d02ee0cb5141582f2c0c95ea4739f9caf225bba93ef84c5e37c4",
+        "packagePath": "Project Epoch/ART-03/EVE/Batch01D-2/EVE_B01D2_QA.zip",
+        "packageSha256": "9ecf80ebed61e8702714fe4ce24ad372de7c3418f6c08e05b6b8814d54a2dcac",
+        "auditSha256": "5209ed1dcd3e28e03790e376e865509227136efc6240f440350588f49ec7c1b1"
       }
     },
     {
