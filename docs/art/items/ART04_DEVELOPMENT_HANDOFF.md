@@ -1,3 +1,7 @@
+# 2026-12-04｜最新待交付總表
+22件Batch02美術驗收完成、22待交付、0已交付、0整合。7既有ID、15新提案；建議及正式企劃仍分開。權威隊列 ART04_DEVELOPMENT_QUEUE.json；私庫 Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip，SHA256 d92a1140424d734e6bd1d3190ede37e536504fda6e022a3da5df219ef11e0e53。原ZIP歷史驗收狀態不覆寫，批准證據見batch02/ROSTER.json。尚未執行「交付開發」或修改遊戲。
+
+--- 歷史 ---
 # ART-04｜開發交接總表（2026-12-04）
 權威規範 ART04_AUTONOMOUS_PLANNING_STANDARD.md；機器可讀待整合總表 ART04_DEVELOPMENT_QUEUE.json；交接包模板 templates/ITEM_DEVELOPMENT_PACKAGE.json。新提案與既有重製均納入；僅使用者美術驗收、QA及實物確認通過且未整合的項目入列。建議設定與正式企劃確認分開，未確認不得直接加入遊戲。已交付未整合仍保留，實際整合證據核對後轉歷史。
 | 狀態 | 數量 |
