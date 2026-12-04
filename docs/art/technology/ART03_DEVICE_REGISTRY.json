@@ -3,18 +3,15 @@
   "department": "ART-03",
   "updated": "2026-12-04",
   "sharedArt": {
-    "branch": "art/ART-01-initialization",
-    "standard": "docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md",
-    "access": "docs/art/MASTER_ART_REFERENCE_ACCESS_STANDARD.md",
-    "index": "docs/art/MASTER_ART_REFERENCE_INDEX.json",
-    "artVersion": "1.0",
-    "accessVersion": "1.1",
-    "archive": "Project Epoch/ART-01/ART01_Batch00_NPC_reference_V1.zip",
-    "sha256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
-    "readVerified": "2026-12-04",
-    "decoded": 8,
-    "hashMatches": 8,
-    "generatorReference": "not_tested_no_generation"
+    "scope": "ART-03",
+    "version": "1.0",
+    "index": "ART03_STYLE_REFERENCE_INDEX.json",
+    "referenceIds": [
+      "EVE-MASTER-V1.0",
+      "ARK-MASTER-V1.0"
+    ],
+    "generatorReference": "pending_direct_conversation_attachment_verification",
+    "npcReference": "optional_cross_department_character_wearable_scale_and_visual_alignment_not_required_for_device_generation"
   },
   "devices": [
     {
@@ -23,7 +20,7 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "batch01a_blocked_generator_reference",
+      "status": "batch01a_authorized_new_style_reference_gate_pending",
       "referenceFiles": [
         {
           "referenceId": "EVE-MASTER-V1.0",
@@ -318,8 +315,10 @@
       "formalAnimations": 0,
       "intakeChecks": 34,
       "nextBatch": "01",
-      "generatorReference": "blocked_tool_cannot_see_retrieved_reference_images",
-      "currentBatch": "01A"
+      "generatorReference": "pending_direct_conversation_attachment_verification",
+      "currentBatch": "01A",
+      "styleReferenceIndex": "ART03_STYLE_REFERENCE_INDEX.json",
+      "styleMasterVersion": "1.0"
     },
     {
       "deviceId": "ark_base",
@@ -600,7 +599,24 @@
         "機械灰": "#627183",
         "深灰黑": "#202D3A",
         "冰藍光": "#65DFF5"
-      }
+      },
+      "styleReferenceIndex": "ART03_STYLE_REFERENCE_INDEX.json",
+      "styleMasterVersion": "1.0"
     }
-  ]
+  ],
+  "previousSharedArt": {
+    "branch": "art/ART-01-initialization",
+    "standard": "docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md",
+    "access": "docs/art/MASTER_ART_REFERENCE_ACCESS_STANDARD.md",
+    "index": "docs/art/MASTER_ART_REFERENCE_INDEX.json",
+    "artVersion": "1.0",
+    "accessVersion": "1.1",
+    "archive": "Project Epoch/ART-01/ART01_Batch00_NPC_reference_V1.zip",
+    "sha256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
+    "readVerified": "2026-12-04",
+    "decoded": 8,
+    "hashMatches": 8,
+    "generatorReference": "not_tested_no_generation",
+    "status": "historical_optional_cross_department"
+  }
 }

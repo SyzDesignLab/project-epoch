@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "department": "ART-03",
+  "version": "1.0",
+  "approvedDate": "2026-12-04",
+  "scope": "technology_and_mechanical_art_only",
+  "priority": "EVE and ARK original art boards; own device reference primary for identity, other board shared technique only",
+  "references": [
+    {
+      "referenceId": "EVE-MASTER-V1.0",
+      "version": "1.0",
+      "kind": "approved_original_concept_board",
+      "originalFilename": "EVE 伊甸之眼：水彩科幻設計稿(1).webp",
+      "storage": "private_user_library",
+      "libraryPath": "Project Epoch/ART-03/EVE/references/EVE 伊甸之眼：水彩科幻設計稿(1).webp",
+      "width": 1448,
+      "height": 1086,
+      "format": "WEBP",
+      "colorMode": "RGB",
+      "alpha": false,
+      "sizeBytes": 575104,
+      "sha256": "9a554ed6802db8da58d97578773306fe823857e157f6a20070f003d1f9dfd412",
+      "sourceApproval": "approved_by_user_2026-12-04",
+      "runtimeApproval": "not_approved",
+      "publicRedistribution": "not_confirmed",
+      "storedVerified": true,
+      "byteMatch": true,
+      "decoded": true,
+      "lastVerified": "2026-12-04",
+      "generatorReference": "pending_direct_conversation_attachment_verification",
+      "role": "department_style_master_and_own_device_design_master"
+    },
+    {
+      "referenceId": "ARK-MASTER-V1.0",
+      "version": "1.0",
+      "kind": "approved_original_concept_board",
+      "originalFilename": "ARK紀元採集器設計概念板.webp",
+      "storage": "private_user_library",
+      "libraryPath": "Project Epoch/ART-03/ARK/references/ARK紀元採集器設計概念板.webp",
+      "width": 1536,
+      "height": 1024,
+      "format": "WEBP",
+      "colorMode": "RGB",
+      "alpha": false,
+      "sizeBytes": 441010,
+      "sha256": "bdf8914ff5bf16acdec9880d8af14fee03db8fd566d375d6b0bc94d32a8628eb",
+      "sourceApproval": "approved_by_user_2026-12-04",
+      "runtimeApproval": "not_approved",
+      "publicRedistribution": "not_confirmed",
+      "storedVerified": true,
+      "byteMatch": true,
+      "decoded": true,
+      "lastVerified": "2026-12-04",
+      "generatorReference": "pending_direct_conversation_attachment_verification",
+      "role": "department_style_master_and_own_device_design_master"
+    }
+  ],
+  "npcReference": "optional_cross_department_character_wearable_scale_and_visual_alignment_not_required_for_device_generation",
+  "styleTraits": [
+    "日式手繪水彩與水粉",
+    "自然紙張顆粒及深色細線",
+    "分段陶瓷與金屬結構",
+    "克制發光及明確立體光影"
+  ],
+  "prohibitions": [
+    "混用EVE與ARK造型及部件",
+    "用NPC畫風取代科技設備母圖",
+    "公開或修改原始母圖",
+    "以文字描述冒充實際原圖引用"
+  ]
+}

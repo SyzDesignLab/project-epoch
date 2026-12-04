@@ -7,6 +7,7 @@
 原圖鎖定陶瓷白（帶紙感暖灰）、機械灰、黑藍面板、冰藍核心與環光；原圖沒有正式HEX色票，未設定新色值；警戒紅三角為概念。現有runtime palette另列：outline #39434c deep #64666c shadow #a8a5ae middle #d0c9c2 ivory #eee7db light #fff8e8 panel #101e29 panelEdge #51616b core #8cf8ff alert #ffe451 attack #ff398d；不以程式值替換原圖。概念直徑25–35cm（視配置調整），非遊戲單位。現行256畫布、42 world units、機身約19、placeholder玩家34、約56%、groundAnchor 213/256；新Q版玩家比例及新錨點須開發確認，不改現有數值。
 ## 方向/狀態
 三視圖正、側（左右待核）、背；主圖斜視；頂底與另一側補齊。待機收合/展開啟動/掃描全展開；六情緒待機、開心、專注、搜尋、疑惑、警戒。休眠、驚訝、眨眼、其他既有runtime差分需補；開心弧形眼、警戒三角作圖板概念，不擅改黃色/粉紅狀態規則。動態示例輕繞巡航、傾斜觀察、翻轉迴轉、懸浮待命；拖尾、環餘量、掃描粒子屬特效概念，與ART07對接。保留可換皮膚接口，不做未批准皮膚或模組。
-共用技法：ART-01 分支 docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md、MASTER_ART_REFERENCE_ACCESS_STANDARD.md、MASTER_ART_REFERENCE_INDEX.json；V1.0/V1.1，原始ZIP與8張圖SHA256均重新核對、解碼並視覺檢視。原始概念板與共用NPC皆有日式手繪水彩/水粉、深色線稿與紙顆粒；設備原圖機械材質、硬邊、高亮青色、面板標註與科技反光較強，NPC偏布料、柔和筆觸；保留設備材質/身份，補繪時統一手繪線稿、顆粒、色塊、光影，不以NPC造型/比例替換。不得改原圖。生成工具引用本輪未測試（無生成），下次先實際確認原始圖能輸入。
+本設備畫風：依 ART03_STYLE_STANDARD.md 與 ART03_STYLE_REFERENCE_INDEX.json（部門畫風 V1.0）；本設備原圖優先，另一設備僅共同科技手繪技法輔助。NPC原圖非強制生成輸入。原始造型與部件保持不變。
 ## 前置
 本次只批准原圖；六面/獨立透明/八向/拆件/幀尚待製作。固定比例、光源、畫布、錨點、精確部件數及運動範圍須在Batch01/04確認；未顯示部分標推定、待使用者核可。
+
