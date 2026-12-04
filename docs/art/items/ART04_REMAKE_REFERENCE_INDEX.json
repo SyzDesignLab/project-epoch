@@ -1,20 +1,86 @@
 {
-  "status": "awaiting_user_reference_or_approved_candidate",
-  "active_master_version": null,
-  "originals": [],
+  "status": "approved_style_master",
+  "active_master_version": "V4.1",
+  "originals": [
+    {
+      "id": "ART04-RM-STYLE-GUIDE",
+      "filename": "Project Epoch：V4.1 物品美術基準海報.webp",
+      "role": "approved_style_guide",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 740366,
+      "sha256": "8dc1991bf47f3472a0e1c6187d5c2a4713c3680c98f58da9c6f538cb7a0c3ede",
+      "format": "WebP RGBA",
+      "style_version": "V4.1",
+      "approved_by_user": true,
+      "approval_date": "2026-12-04",
+      "private_library_path": "Project Epoch/ART-04/remake/references/Project Epoch：V4.1 物品美術基準海報.webp",
+      "sha256_verified": true,
+      "private_copy_verified_byte_identical": true,
+      "identical_to_previous_v4_1_archive": true,
+      "scope": "style_only_not_approved_item_design_or_runtime_asset",
+      "publication": "private_only"
+    },
+    {
+      "id": "ART04-RM-STYLE-ATLAS-01",
+      "filename": "自然工藝素材水彩圖鑑.webp",
+      "role": "approved_style_master_atlas",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 605532,
+      "sha256": "c1858a6a67da5ba02e30312a2ae20e52b8e486e6baf8db2841991d63b5b39b49",
+      "grid": [
+        4,
+        4
+      ],
+      "format": "WebP RGBA",
+      "style_version": "V4.1",
+      "approved_by_user": true,
+      "approval_date": "2026-12-04",
+      "private_library_path": "Project Epoch/ART-04/remake/references/自然工藝素材水彩圖鑑.webp",
+      "sha256_verified": true,
+      "private_copy_verified_byte_identical": true,
+      "identical_to_previous_v4_1_archive": true,
+      "scope": "style_only_not_approved_item_design_or_runtime_asset",
+      "publication": "private_only"
+    },
+    {
+      "id": "ART04-RM-STYLE-ATLAS-02",
+      "filename": "自然資源手繪圖鑑 4×4 Icons.webp",
+      "role": "approved_style_master_atlas",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 806708,
+      "sha256": "c9e41391cce08fb6b7b876962b680959ac531be37d017296d4af296b7271681f",
+      "grid": [
+        4,
+        4
+      ],
+      "format": "WebP RGBA",
+      "style_version": "V4.1",
+      "approved_by_user": true,
+      "approval_date": "2026-12-04",
+      "private_library_path": "Project Epoch/ART-04/remake/references/自然資源手繪圖鑑 4×4 Icons.webp",
+      "sha256_verified": true,
+      "private_copy_verified_byte_identical": true,
+      "identical_to_previous_v4_1_archive": true,
+      "scope": "style_only_not_approved_item_design_or_runtime_asset",
+      "publication": "private_only"
+    }
+  ],
   "candidates": [],
-  "approved_by_user": false,
+  "approved_by_user": true,
   "reference_folder": "Project Epoch/ART-04/remake/references",
   "candidate_folder": "Project Epoch/ART-04/remake/candidates",
   "legacy_index": "ART04_REFERENCE_INDEX.json",
-  "legacy_use": "historical and existing runtime only; never automatic fallback",
-  "generator_reference": "not_tested_no_new_reference",
+  "legacy_use": "歷史索引仍為歷史，只有本索引明確核准的三張原圖可作新版畫風依據；舊成品不是新版造型或正式素材",
+  "generator_reference": "not_tested_no_generation_requested; verify actual reference input before generation",
   "gates": [
-    "retrieve and decode actual selected original; record filename dimensions format SHA256 and private location",
-    "confirm generator can reference original",
-    "analyze technique, linework, color, material, lighting, detail, angle, padding",
-    "produce limited candidates only when directed and necessary",
-    "user accepts candidate or specifies confirmed reference; record exact approved version",
-    "then Batch01 roster and eligibility QA; then Batch02 production"
-  ]
+    "Batch00 style master approved and original bytes verified",
+    "Batch01 check roster and eligibility, no new gameplay IDs",
+    "before generation verify actual reference input and per-item design/QA",
+    "Batch02 production only after roster gate"
+  ],
+  "approval_date": "2026-12-04",
+  "approval_scope": "兩張圖集共同畫風母圖，海報為正式技法規範；僅重新授權風格，全面重製、獨立Asset ID、禁復活排除項、舊runtime保留等決策不變。圖片雜湊與歷史V4.1相同，未宣稱新風格版本。"
 }

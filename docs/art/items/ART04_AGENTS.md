@@ -1,3 +1,6 @@
+# 最新指示｜重新指定V4.1為重製版畫風
+讀取 ART04_REMAKE_REFERENCE_INDEX.json 的三張已批准原圖，驗證檔案及生成器引用；不得因風格相同沿用舊成品或復活排除項。Batch00母圖已批准，下一步Batch01，未過門檻不量產。
+
 # ART-04 永久工作入口｜全面重製（最新有效）
 先讀 ART04_REMAKE_DECISION.md、ART04_REMAKE_REFERENCE_INDEX.json、ART04_REMAKE_ITEM_REGISTRY.json、ART04_HANDOFF.md。V4.1原圖僅歷史；新Master未批准不得量產，原有遊戲ID不變，舊圖不需重傳。新版獨立美術ID與舊序號不混用；已排除項不復活。其餘根AGENTS、分支、跨部門、QA、交付及即時交接仍有效。
 

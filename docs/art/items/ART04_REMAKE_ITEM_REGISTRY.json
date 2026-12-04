@@ -5,7 +5,7 @@
   "open_pr_head": "4fb9ec232f2b6e49aefe59f6810bfc71f8b8b483",
   "scope": "initial inventory of 25 current provisional game definitions; Batch01 final eligibility and deduplication pending",
   "namespace": "ART04-RM-<existing internal key>; independent from historical numeric art serials, not a new game ID; IDs reserved for non-excluded rows only",
-  "new_style_version": null,
+  "new_style_version": "V4.1",
   "legacy_serial_status": "unverified historical serial retained, does not block rebuilding known game IDs in separate namespace; new future items must be deduplicated and assigned approved game IDs by development",
   "source_files": {
     "src/data/items.ts": "beb1ca919bdc21b62ebf13eed16609911d1c5452",
@@ -736,5 +736,6 @@
       "related_departments": [],
       "notes": "保留舊遊戲ID；停止新採集工具及其圖紙美術量產，遷移由開發處理"
     }
-  ]
+  ],
+  "style_approval_scope": "style only; individual new asset versions, paths and approvals remain unassigned"
 }

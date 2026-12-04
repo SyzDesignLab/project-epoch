@@ -24,14 +24,14 @@
   "reserved_ids": [],
   "candidates": [],
   "preflight": {
-    "original_master": false,
+    "original_master": true,
     "generator_reference": false,
     "registry_complete": false,
     "duplicate_check": false,
     "biosafety": false,
     "worldview": false,
     "production_authorized": false,
-    "new_master_user_approved": false,
+    "new_master_user_approved": true,
     "batch01_roster_approved": false,
     "art_id_namespace_verified": false
   },
@@ -45,6 +45,6 @@
     "stored": 0,
     "integrated": 0
   },
-  "next_step": "Batch00: await new reference or explicit candidate direction; no mass production",
-  "master_version": null
+  "next_step": "Batch01: verify current game roster, exclusions, biosafety, categories and duplicates; generator reference remains untested",
+  "master_version": "V4.1"
 }
