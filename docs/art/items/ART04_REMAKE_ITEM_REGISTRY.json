@@ -118,7 +118,7 @@
     {
       "game_item_id": "item.resin",
       "new_asset_id": "ART04-RM-resin",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "樹脂",
       "internal_name": "resin",
       "aliases": [],
@@ -129,7 +129,7 @@
       "resource_or_processed": "raw",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-resin.png",
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-resin.png",
       "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
@@ -137,7 +137,7 @@
       "production_eligibility": "art_preflight_eligible",
       "production_progress": "technical_qa_pass_candidate",
       "user_approval": "pending",
-      "developer_replacement": "not_started",
+      "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.resin",
       "related_departments": [],
@@ -146,12 +146,17 @@
       "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
       "batch": "ART04-Batch02-A",
       "source_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-resin.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-resin.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
     },
     {
       "game_item_id": "item.stone",
       "new_asset_id": "ART04-RM-stone",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "石頭",
       "internal_name": "stone",
       "aliases": [],
@@ -162,7 +167,7 @@
       "resource_or_processed": "raw",
       "old_asset_path": "public/assets/icons/items/primitive/stone.png",
       "old_asset_status": "runtime_mapping_verified_keep_unchanged",
-      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-stone.png",
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-stone.png",
       "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
@@ -170,7 +175,7 @@
       "production_eligibility": "art_preflight_eligible",
       "production_progress": "technical_qa_pass_candidate",
       "user_approval": "pending",
-      "developer_replacement": "not_started",
+      "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.stone",
       "related_departments": [],
@@ -179,12 +184,17 @@
       "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
       "batch": "ART04-Batch02-A",
       "source_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-stone.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-stone.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
     },
     {
       "game_item_id": "item.wood",
       "new_asset_id": "ART04-RM-wood",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "遠古木",
       "internal_name": "wood",
       "aliases": [
@@ -198,15 +208,15 @@
       "resource_or_processed": "raw",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: review_hold/512/ART04-RM-wood.png",
-      "new_art_version": "v0.1",
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-wood.png",
+      "new_art_version": "v0.2",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
       "worldview": "preliminary_art_pass",
       "production_eligibility": "art_preflight_eligible",
-      "production_progress": "review_hold",
+      "production_progress": "technical_qa_pass_candidate",
       "user_approval": "pending",
-      "developer_replacement": "not_started",
+      "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.wood",
       "related_departments": [],
@@ -215,12 +225,17 @@
       "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
       "batch": "ART04-Batch02-A",
       "source_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "batch02_notes": "疑似苔蘚色斑，需修正；不計初審合格"
+      "batch02_notes": "局部疑似苔蘚色斑暖木色修正；Alpha與輪廓不變，v0.1封存；非重繪，待使用者檢視。",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-wood.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-wood.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
     },
     {
       "game_item_id": "item.bone",
       "new_asset_id": "ART04-RM-bone",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "恐龍骨",
       "internal_name": "bone",
       "aliases": [],
@@ -231,7 +246,7 @@
       "resource_or_processed": "raw",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-bone.png",
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-bone.png",
       "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "pending_or_dependency_hold",
@@ -239,7 +254,7 @@
       "production_eligibility": "hold_review",
       "production_progress": "technical_qa_pass_candidate",
       "user_approval": "pending",
-      "developer_replacement": "not_started",
+      "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.bone",
       "related_departments": [],
@@ -248,12 +263,17 @@
       "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
       "batch": "ART04-Batch02-A",
       "source_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-bone.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-bone.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
     },
     {
       "game_item_id": "item.fiber",
       "new_asset_id": "ART04-RM-fiber",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "植物纖維",
       "internal_name": "fiber",
       "aliases": [],
@@ -264,7 +284,7 @@
       "resource_or_processed": "raw",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-fiber.png",
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-fiber.png",
       "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "pending_or_dependency_hold",
@@ -272,7 +292,7 @@
       "production_eligibility": "hold_review",
       "production_progress": "technical_qa_pass_candidate",
       "user_approval": "pending",
-      "developer_replacement": "not_started",
+      "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.fiber",
       "related_departments": [],
@@ -281,7 +301,12 @@
       "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
       "batch": "ART04-Batch02-A",
       "source_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-fiber.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-fiber.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
     },
     {
       "game_item_id": "item.dinosaur_meat",
@@ -316,7 +341,7 @@
     {
       "game_item_id": "item.flint",
       "new_asset_id": "ART04-RM-flint",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "燧石",
       "internal_name": "flint",
       "aliases": [],
@@ -327,7 +352,7 @@
       "resource_or_processed": "raw",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-flint.png",
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-flint.png",
       "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
@@ -335,7 +360,7 @@
       "production_eligibility": "art_preflight_eligible",
       "production_progress": "technical_qa_pass_candidate",
       "user_approval": "pending",
-      "developer_replacement": "not_started",
+      "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.flint",
       "related_departments": [],
@@ -344,12 +369,17 @@
       "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
       "batch": "ART04-Batch02-A",
       "source_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-flint.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-flint.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
     },
     {
       "game_item_id": "item.clay",
       "new_asset_id": "ART04-RM-clay",
-      "asset_id_status": "reserved_metadata_only",
+      "asset_id_status": "candidate_asset_saved",
       "name_zh_tw": "黏土",
       "internal_name": "clay",
       "aliases": [],
@@ -360,7 +390,7 @@
       "resource_or_processed": "raw",
       "old_asset_path": null,
       "old_asset_status": "no_current_icon_mapping_historical_files_not_verified",
-      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02A_v0.1_partial.zip :: raw_resources/512/ART04-RM-clay.png",
+      "new_asset_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: raw_resources/512/ART04-RM-clay.png",
       "new_art_version": "v0.1",
       "master_version": "V4.1",
       "biosafety": "art_preliminary_pass_not_transfer_approval",
@@ -368,7 +398,7 @@
       "production_eligibility": "art_preflight_eligible",
       "production_progress": "technical_qa_pass_candidate",
       "user_approval": "pending",
-      "developer_replacement": "not_started",
+      "developer_replacement": "not_integrated",
       "qa": "pass",
       "source_game_id": "item.clay",
       "related_departments": [],
@@ -377,7 +407,12 @@
       "design_card_path": "docs/art/items/batch01/ITEM_CARDS.json",
       "batch": "ART04-Batch02-A",
       "source_atlas_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png",
-      "batch02_notes": "獨立透明圖示技術初審；使用者尚未驗收，正式安全分級未確立"
+      "batch02_notes": "原A三尺寸PNG與v0.1 ZIP逐位元組相同；維持技術初審候選，待使用者驗收。",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/256/ART04-RM-clay.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip :: optimized/128/ART04-RM-clay.png"
+      ],
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch02A_source.png"
     },
     {
       "game_item_id": "item.berries",
@@ -815,5 +850,13 @@
     "excluded_legacy": 7
   },
   "batch01_status": "inventory_complete_with_9_review_holds",
-  "batch01_source_commit": "d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+  "batch01_source_commit": "d8a60fb8b94ad85fba2d9c187d1f9a1987761edd",
+  "batch02_candidate_snapshot": {
+    "version": "v0.2",
+    "package": "Project Epoch/ART-04/remake/deliveries/ART04_Batch02_v0.2_candidates.zip",
+    "sha256": "d92a1140424d734e6bd1d3190ede37e536504fda6e022a3da5df219ef11e0e53",
+    "items_updated": 7,
+    "user_approved": 0,
+    "integrated": 0
+  }
 }
