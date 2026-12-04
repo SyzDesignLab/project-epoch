@@ -1242,3 +1242,6 @@ docs/art/raptor/
 當我提供既有生物素材或正式製作指令後，再開始實際美術工作。
 
 請直接開始。
+
+## 補充規範｜2026-12-04
+最新正式共用畫風確認及既有生物候選驗收門檻見 ART02_SHARED_STYLE_STANDARD.md（含使用者原文）、ART02_SHARED_STYLE_REFERENCE_INDEX.json；不取代原始25章或已核准共用母圖。每次生成前查驗原圖與實際引用能力。

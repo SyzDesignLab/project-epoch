@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "department": "ART-02",
+  "rule": "ART02_SHARED_STYLE_STANDARD.md",
+  "sharedStyleVersion": "1.1",
+  "originalArtworkVersion": "1.0",
+  "approval": "user_confirmed_2026-12-04",
+  "canonical": {
+    "branch": "art/ART-01-initialization",
+    "path": "docs/art/MASTER_ART_REFERENCE_INDEX.json"
+  },
+  "storage": {
+    "type": "private_user_library",
+    "folder": "Project Epoch/ART-01",
+    "archive": "ART01_Batch00_NPC_reference_V1.zip",
+    "sha256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
+    "sizeBytes": 29640192,
+    "publicRedistribution": "not_confirmed"
+  },
+  "references": [
+    {
+      "referenceId": "HUM-0001-normal-illustration",
+      "originalFilename": "第零號旅人.png",
+      "path": "characters/HUM-0001/references/normal_illustration.png",
+      "sha256": "b0b89e5dd3df5106886138aeb5d9a1ab17d2aa432d20cc8ca9ea528a7e1eba6e",
+      "width": 941,
+      "height": 1671,
+      "role": "master",
+      "styleApproval": "approved"
+    },
+    {
+      "referenceId": "HUM-0001-normal-turnaround",
+      "originalFilename": "第零號旅人-人物三視圖.png",
+      "path": "characters/HUM-0001/references/normal_turnaround.png",
+      "sha256": "a44fb7008344ffe7c6adb86ee71fcbd1079edfa2ac5a019a717906d7e7d10a63",
+      "width": 1672,
+      "height": 941,
+      "role": "same_variant_support",
+      "styleApproval": "approved"
+    },
+    {
+      "referenceId": "HUM-0002-normal-illustration",
+      "originalFilename": "莉瑟蕾.png",
+      "path": "characters/HUM-0002/references/normal_illustration.png",
+      "sha256": "43f673feb8a63619585952be304db953e8b0e70486b312bcecd59f7c4aee2414",
+      "width": 941,
+      "height": 1671,
+      "role": "master",
+      "styleApproval": "approved"
+    },
+    {
+      "referenceId": "HUM-0002-normal-turnaround",
+      "originalFilename": "月季花-人物三視圖.png",
+      "path": "characters/HUM-0002/references/normal_turnaround.png",
+      "sha256": "bbe2c9519aede7447350eb2d01af3f9087cee38a29f7cf9001b13fc8ef284dd8",
+      "width": 1448,
+      "height": 1086,
+      "role": "same_variant_support",
+      "styleApproval": "approved"
+    },
+    {
+      "referenceId": "HUM-0001-chibi-illustration",
+      "originalFilename": "第零號旅人-Q版.png",
+      "path": "characters/HUM-0001/references/chibi_illustration.png",
+      "sha256": "e7dd05316cc2000189b157de9aa97856063e4723aaf63777c5490d07fb25b166",
+      "width": 1127,
+      "height": 1396,
+      "role": "master",
+      "styleApproval": "approved"
+    },
+    {
+      "referenceId": "HUM-0001-chibi-turnaround",
+      "originalFilename": "第零號旅人-人物三視圖-Q版.png",
+      "path": "characters/HUM-0001/references/chibi_turnaround.png",
+      "sha256": "7f17efd397e73575e0e9c9c98f6573bc73e83e6fa96cbca395f52842750b4083",
+      "width": 1774,
+      "height": 887,
+      "role": "same_variant_support",
+      "styleApproval": "approved"
+    },
+    {
+      "referenceId": "HUM-0002-chibi-illustration",
+      "originalFilename": "莉瑟蕾-Q版.png",
+      "path": "characters/HUM-0002/references/chibi_illustration.png",
+      "sha256": "28c3ec8ee373993facd1a3574e574cd19b8a594f8feec90728e4215f49d522d8",
+      "width": 1086,
+      "height": 1448,
+      "role": "master",
+      "styleApproval": "approved"
+    },
+    {
+      "referenceId": "HUM-0002-chibi-turnaround",
+      "originalFilename": "莉瑟蕾-人物三視圖-Q版.png",
+      "path": "characters/HUM-0002/references/chibi_turnaround.png",
+      "sha256": "802285792f92e3ad6d1046292c776c80644099ff4247d62831c09ef48142ff90",
+      "width": 1448,
+      "height": 1086,
+      "role": "same_variant_support",
+      "styleApproval": "approved"
+    }
+  ],
+  "lastVerification": {
+    "date": "2026-12-04",
+    "retrievedFromLibrary": true,
+    "zipCRCVerified": true,
+    "archiveSha256Verified": true,
+    "decoded": 8,
+    "sha256Matches": 8,
+    "generatorReference": "not_tested_no_generation"
+  },
+  "policy": "Shared rendering technique only; each creature identity independent. Existing creature candidate requires explicit user approval before master replacement. Reverify actual originals and generator input each session."
+}

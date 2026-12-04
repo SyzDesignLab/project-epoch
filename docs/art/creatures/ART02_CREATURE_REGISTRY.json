@@ -10,7 +10,21 @@
     "archive": "ART01_Batch00_NPC_reference_V1.zip",
     "archiveSHA256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
     "verifiedFiles": 8,
-    "generatorReference": "not_tested"
+    "generatorReference": "not_tested",
+    "departmentRule": "ART02_SHARED_STYLE_STANDARD.md",
+    "departmentIndex": "ART02_SHARED_STYLE_REFERENCE_INDEX.json",
+    "userConfirmedDate": "2026-12-04",
+    "identityIndependent": true,
+    "legacyRestyleApprovalRequired": true,
+    "lastVerification": {
+      "date": "2026-12-04",
+      "retrieved": true,
+      "archiveSha256Verified": true,
+      "zipCRCVerified": true,
+      "decoded": 8,
+      "sha256Matches": 8,
+      "generatorReference": "not_tested_no_generation"
+    }
   },
   "creatures": [
     {
@@ -35,7 +49,8 @@
       "animationStates": 36,
       "legacyPR": 74,
       "legacyPRDisposition": "draft_hold_do_not_merge",
-      "newArtCount": 0
+      "newArtCount": 0,
+      "restyleGate": "preserve_original_identity_and_features_candidate_user_approval_required"
     }
   ]
 }
