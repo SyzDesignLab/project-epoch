@@ -6546,5 +6546,27 @@
       384
     ],
     "commonScale": 0.8
+  },
+  "masterRedraw": {
+    "stage": "pilot-art-generation-prepared",
+    "directions": [
+      "S",
+      "SW"
+    ],
+    "status": "pending-generation-and-review",
+    "sourceFiles": [
+      "docs/art/raptor/reference/original/master-multiview.webp",
+      "docs/art/raptor/reference/original/master-basic-poses.webp"
+    ],
+    "approved": 0,
+    "remainingDirections": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "W",
+      "NW"
+    ],
+    "rejectPreviousPackage": true
   }
 }
