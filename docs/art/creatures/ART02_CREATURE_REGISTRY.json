@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "waiting_for_production_instruction_and_new_identity",
+      "status": "redesign_authorized_waiting_explicit_production_instruction",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -50,7 +50,23 @@
       "legacyPR": 74,
       "legacyPRDisposition": "draft_hold_do_not_merge",
       "newArtCount": 0,
-      "restyleGate": "preserve_original_identity_and_features_candidate_user_approval_required"
+      "restyleGate": "superseded_for_raptor_only_full_redesign_candidate_requires_user_approval",
+      "redesignDecision": {
+        "date": "2026-12-04",
+        "document": "ART02_RAPTOR_REDESIGN_DECISION.md",
+        "mode": "full_redesign",
+        "oldArtRole": "history_error_cases_and_preserved_runtime_only",
+        "oldArtMandatoryIdentity": false,
+        "oldArtMandatoryPalette": false,
+        "oldArtMandatoryBodyProportions": false,
+        "oldArtStyleReference": false,
+        "newDesignApproved": false,
+        "productionAuthorized": false,
+        "retainTechnicalRequirements": true,
+        "retainLegacyRuntime": true,
+        "formalReplacementOwner": "game_development_after_asset_approval",
+        "developerBranchSynced": false
+      }
     }
   ]
 }
