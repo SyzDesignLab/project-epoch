@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "batch01_partial_fullbody_ready_turnaround_revision_required",
+      "status": "batch01_four_transparent_review_views_pending_approval_and_qa",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -96,7 +96,7 @@
       },
       "batch01": {
         "document": "raptor/BATCH01_BASE_ART_PROGRESS.md",
-        "stage": "partial",
+        "stage": "four_view_review_drafts_ready",
         "originalIllustration": "reuse_approved_master",
         "fullbody": {
           "status": "technical_padding_complete",
@@ -124,7 +124,35 @@
         "generatedOutputs": 2,
         "rejectedComposite": 1,
         "referenceInput": "not_independently_verified",
-        "next": "correct_four_independent_views_before_batch02"
+        "next": "review_four_views_and_resolve_identity_and_side_independence_before_batch02",
+        "revision2": {
+          "archive": "Project Epoch/ART-02/ART02_RAPTOR_Batch01_R2_review.zip",
+          "sha256": "cda2fb069d96d624168eea0aee12355b96970d7c967a4dfe55ae20326a72daf2",
+          "generatedSheets": 4,
+          "selectedSheets": 1,
+          "independentPngFiles": 4,
+          "canvas": [
+            1100,
+            880
+          ],
+          "reviewBaselineY": 748,
+          "formalApproved": 0,
+          "mirrorSilhouetteIoU": 0.9363819452671485,
+          "independentGenerationVerified": false,
+          "approval": "pending",
+          "issues": [
+            "tail curl",
+            "forearm feathers",
+            "rear tail projection",
+            "independent side generation not verified"
+          ],
+          "files": [
+            "RAPTOR_B01_FRONT_DRAFT_V0.2.png",
+            "RAPTOR_B01_LEFT_DRAFT_V0.2.png",
+            "RAPTOR_B01_RIGHT_DRAFT_V0.2.png",
+            "RAPTOR_B01_BACK_DRAFT_V0.2.png"
+          ]
+        }
       }
     }
   ]
