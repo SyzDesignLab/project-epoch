@@ -6616,7 +6616,7 @@
       "reason": "Proportion and texture drift; visible red/yellow contamination"
     },
     "sourceExtraction": {
-      "status": "implemented-not-verified",
+      "status": "five-candidates-extracted-ci-verified-visual-review-pending-approval",
       "directions": [
         "N",
         "NE",
@@ -6634,7 +6634,12 @@
       ],
       "scale": 1,
       "artifactPath": "hud-browser-results/raptor-source-candidates/",
-      "approved": 0
+      "approved": 0,
+      "verifiedRun": 47262182483,
+      "artifactId": 15807688544,
+      "artifactExpires": "2027-03-04",
+      "indexPath": "docs/art/raptor/candidates/source-extraction-index.json",
+      "binaryCommitted": false
     }
   },
   "runtimeDirectionCoverage": {
