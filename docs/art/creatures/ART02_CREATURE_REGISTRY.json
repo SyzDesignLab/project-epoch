@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "redesign_authorized_waiting_explicit_production_instruction",
+      "status": "batch00_candidate_design_authorized_pending_output",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -61,11 +61,26 @@
         "oldArtMandatoryBodyProportions": false,
         "oldArtStyleReference": false,
         "newDesignApproved": false,
-        "productionAuthorized": false,
+        "productionAuthorized": true,
         "retainTechnicalRequirements": true,
         "retainLegacyRuntime": true,
         "formalReplacementOwner": "game_development_after_asset_approval",
         "developerBranchSynced": false
+      },
+      "batch00": {
+        "plan": "raptor/BATCH00_CANDIDATE_PLAN.md",
+        "plannedCandidates": 3,
+        "generatedVerifiedCount": 0,
+        "approvedCount": 0,
+        "stage": "candidate_planning_before_generation",
+        "originalsVerifiedCount": 8,
+        "originalMainImagesOpened": 4,
+        "generatorActualInputAndOutput": "pending",
+        "candidateIds": [
+          "RAPTOR_B00_A_V01",
+          "RAPTOR_B00_B_V01",
+          "RAPTOR_B00_C_V01"
+        ]
       }
     }
   ]
