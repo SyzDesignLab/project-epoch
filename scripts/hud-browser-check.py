@@ -1,5 +1,7 @@
 import re
 import json
+import base64
+import hashlib
 """Exercise the built game in Chromium with an isolated temporary browser save."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
@@ -623,6 +625,28 @@ try:
             expect(original.locator('[data-master-approved="false"]')).to_have_count(8)
             lab.get_by_label("原圖淺色背景",exact=True).uncheck()
             original.screenshot(path="hud-browser-results/raptor-original-"+str(viewport["width"])+".png")
+            lab.get_by_label("處理後PNG候選",exact=True).check()
+            extracted=original.locator("img[data-source-png]")
+            expect(extracted).to_have_count(5)
+            lab.wait_for_function("""()=>Array.from(document.querySelectorAll('img[data-source-png]')).every(i=>i.complete&&i.naturalWidth===512&&i.naturalHeight===512)""")
+            png_rows=extracted.evaluate_all("""imgs=>imgs.map(img=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.drawImage(img,0,0);const p=x.getImageData(0,0,512,512).data;let count=0,edge=0,fringe=0;for(let k=0;k<p.length;k+=4){if(!p[k+3])continue;count++;const i=k/4,xx=i%512,yy=Math.floor(i/512);if(xx===0||xx===511||yy===0||yy===511)edge++;const r=p[k],g=p[k+1],b=p[k+2];if((r>=180&&r-g>=100&&r-b>=100)||(r>=180&&g>=160&&Math.min(r,g)-b>=120))fringe++;}return {direction:img.dataset.sourcePng,src:img.src,count,edge,fringe};})""")
+            assert len({row["src"] for row in png_rows})==5
+            artifact=Path("hud-browser-results/raptor-source-candidates")
+            artifact.mkdir(exist_ok=True)
+            records=[]
+            for row in png_rows:
+                assert row["count"]>1000 and row["edge"]==0 and row["fringe"]==0,{k:v for k,v in row.items() if k!="src"}
+                raw=base64.b64decode(row.pop("src").split(",",1)[1],validate=True)
+                assert raw[:8]==b"\x89PNG\r\n\x1a\n"
+                name="raptor_source_"+row["direction"].lower()+".png"
+                if viewport["width"]==1366:
+                    (artifact/name).write_bytes(raw)
+                else:
+                    assert (artifact/name).read_bytes()==raw,"Desktop/mobile candidate extraction differs"
+                records.append({**row,"file":name,"sha256":hashlib.sha256(raw).hexdigest(),"approved":False})
+            if viewport["width"]==1366:
+                (artifact/"candidate-index.json").write_text(json.dumps({"status":"unapproved-source-extraction","canvas":[512,512],"anchor":[256,384],"poses":records},indent=2),encoding="utf-8")
+            original.screenshot(path="hud-browser-results/raptor-source-extracted-"+str(viewport["width"])+".png")
             lab.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)

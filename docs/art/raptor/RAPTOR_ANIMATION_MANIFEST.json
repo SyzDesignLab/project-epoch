@@ -6548,12 +6548,12 @@
     "commonScale": 0.8
   },
   "masterRedraw": {
-    "stage": "original-reference-first",
+    "stage": "original-source-candidate-extraction",
     "directions": [
       "S",
       "SW"
     ],
-    "status": "six-runtime-directions-missing; all-eight-independent-masters-unapproved",
+    "status": "source-extraction-implemented-awaiting-ci-artifacts",
     "sourceFiles": [
       "docs/art/raptor/reference/original/master-multiview.webp",
       "docs/art/raptor/reference/original/master-basic-poses.webp"
@@ -6604,7 +6604,38 @@
       "E",
       "SE",
       "NW"
-    ]
+    ],
+    "lastGeneratedCandidateReview": {
+      "directions": [
+        "E",
+        "SE",
+        "NW"
+      ],
+      "sha256": "ed9da0cf87813798e0acfa52694d426dee5e555ae35299117ed80651052e0e06",
+      "approved": false,
+      "reason": "Proportion and texture drift; visible red/yellow contamination"
+    },
+    "sourceExtraction": {
+      "status": "implemented-not-verified",
+      "directions": [
+        "N",
+        "NE",
+        "W",
+        "SW",
+        "S"
+      ],
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        384
+      ],
+      "scale": 1,
+      "artifactPath": "hud-browser-results/raptor-source-candidates/",
+      "approved": 0
+    }
   },
   "runtimeDirectionCoverage": {
     "displayCategories": 2,
