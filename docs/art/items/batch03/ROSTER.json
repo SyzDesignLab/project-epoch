@@ -1,0 +1,135 @@
+{
+  "batch": "ART04-Batch03",
+  "scope": "four existing inventory icons only",
+  "version": "v0.1",
+  "master_version": "V4.1",
+  "progress": {
+    "target": 4,
+    "separated": 4,
+    "technical_qa_pass_candidates": 4,
+    "user_approved": 0,
+    "integrated": 0
+  },
+  "rows": [
+    {
+      "index": 1,
+      "row": 1,
+      "column": 1,
+      "key": "wood_table",
+      "name_zh_tw": "遠古木桌",
+      "game_item_id": "item.wood_table",
+      "asset_id": "ART04-RM-wood_table",
+      "resource_or_processed": "processed",
+      "category": "家具",
+      "visual_description": "乾燥木板、木柱及纖維綁帶；背包圖示，場景模型另由ART05協調",
+      "art_status": "technical_qa_pass_candidate",
+      "art_version": "v0.1",
+      "master_version": "V4.1",
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: processed_items/512/ART04-RM-wood_table.png",
+      "png_sha256": "d2813e786a51b339474a9df574bace9ca5c51c6684b42a297e46fdce6e2b8e58",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-wood_table.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-wood_table.png"
+      ],
+      "technical_qa": "pass",
+      "user_approval": "pending",
+      "integration": "not_integrated"
+    },
+    {
+      "index": 2,
+      "row": 1,
+      "column": 2,
+      "key": "stone_stool",
+      "name_zh_tw": "石製矮凳",
+      "game_item_id": "item.stone_stool",
+      "asset_id": "ART04-RM-stone_stool",
+      "resource_or_processed": "processed",
+      "category": "家具",
+      "visual_description": "厚實石材矮凳；場景模型另由ART05協調",
+      "art_status": "technical_qa_pass_candidate",
+      "art_version": "v0.1",
+      "master_version": "V4.1",
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: processed_items/512/ART04-RM-stone_stool.png",
+      "png_sha256": "17acadfd3e9391b484af1a4f3137aef00ae31918e2ecd60017e6f9636bd19209",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-stone_stool.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-stone_stool.png"
+      ],
+      "technical_qa": "pass",
+      "user_approval": "pending",
+      "integration": "not_integrated"
+    },
+    {
+      "index": 3,
+      "row": 2,
+      "column": 1,
+      "key": "stone_blade",
+      "name_zh_tw": "石刀",
+      "game_item_id": "item.stone_blade",
+      "asset_id": "ART04-RM-stone_blade",
+      "resource_or_processed": "processed",
+      "category": "武器",
+      "visual_description": "燧石刀身、木柄、纖維綁帶；背包圖示而非持握動畫或採集工具",
+      "art_status": "technical_qa_pass_candidate",
+      "art_version": "v0.1",
+      "master_version": "V4.1",
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: processed_items/512/ART04-RM-stone_blade.png",
+      "png_sha256": "68f92057387b84b10da4f03dee2134a0386706b65a6dc8ffb5915e1c092a80e5",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-stone_blade.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-stone_blade.png"
+      ],
+      "technical_qa": "pass",
+      "user_approval": "pending",
+      "integration": "not_integrated"
+    },
+    {
+      "index": 4,
+      "row": 2,
+      "column": 2,
+      "key": "blueprint_blade",
+      "name_zh_tw": "石刀圖紙",
+      "game_item_id": "item.blueprint_blade",
+      "asset_id": "ART04-RM-blueprint_blade",
+      "resource_or_processed": "other",
+      "category": "圖紙",
+      "visual_description": "紙張與刀具結構示意線、無文字；不修改稀有度",
+      "art_status": "technical_qa_pass_candidate",
+      "art_version": "v0.1",
+      "master_version": "V4.1",
+      "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+      "png_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: other_items/512/ART04-RM-blueprint_blade.png",
+      "png_sha256": "1f1f0c907a86f98b5494749ed5d7a1340b08b4a137e356fe5e4b878e75eb9469",
+      "optimized_paths": [
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/256/ART04-RM-blueprint_blade.png",
+        "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip :: optimized/128/ART04-RM-blueprint_blade.png"
+      ],
+      "technical_qa": "pass",
+      "user_approval": "pending",
+      "integration": "not_integrated"
+    }
+  ],
+  "delivery": {
+    "status": "candidate_package_saved_verified",
+    "private_zip_path": "Project Epoch/ART-04/remake/deliveries/ART04_Batch03_v0.1_candidates.zip",
+    "sha256": "2f99e750711be32e57d6fe8e1db68aa6645805d9c5130268771741227b858a83",
+    "size_bytes": 2853100,
+    "source_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_source.png",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "source_sha256": "331f19d8ea7cbb70014618381623c0f65d88ee77c2d18fda152ff4963663fc05",
+    "preview_path": "Project Epoch/ART-04/remake/candidates/ART04_Batch03_dark_preview.png",
+    "active_png_count": 12,
+    "private_readback_verified": true,
+    "zip_crc_verified": true,
+    "manifest_inside_zip": "data/manifest.json",
+    "qa_inside_zip": "qa/QA_REPORT.md"
+  },
+  "limitations": "exact generator reference binding unavailable; inventory icon only, scene/weapon body not included; wood table exceeds nominal cell but components intact",
+  "next_step": "user review four icons; only approved items enter queue"
+}
