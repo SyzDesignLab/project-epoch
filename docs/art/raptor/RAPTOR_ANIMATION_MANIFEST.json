@@ -6548,25 +6548,39 @@
     "commonScale": 0.8
   },
   "masterRedraw": {
-    "stage": "pilot-art-generation-prepared",
+    "stage": "original-reference-first",
     "directions": [
       "S",
       "SW"
     ],
-    "status": "pending-generation-and-review",
+    "status": "pilot-rejected-proportion-drift; missing-directions-generation-prepared",
     "sourceFiles": [
       "docs/art/raptor/reference/original/master-multiview.webp",
       "docs/art/raptor/reference/original/master-basic-poses.webp"
     ],
     "approved": 0,
     "remainingDirections": [
-      "N",
-      "NE",
       "E",
       "SE",
-      "W",
       "NW"
     ],
-    "rejectPreviousPackage": true
+    "rejectPreviousPackage": true,
+    "pilotReview": {
+      "sha256": "5055dd1f4747095846cfc13be9ef1d992b9537a37f843447145f0ec198872a61",
+      "directions": [
+        "S",
+        "SW"
+      ],
+      "handsRestored": true,
+      "approved": false,
+      "reason": "Feet, eyes, neck proportions and texture drift from original"
+    },
+    "sourceDirectionReview": {
+      "N": 0,
+      "NE": 1,
+      "W": 2,
+      "SW": 3,
+      "S": 4
+    }
   }
 }

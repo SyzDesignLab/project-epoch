@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {assetUrl} from '../data/assets';
+import {RaptorOriginalReferencePanel} from './RaptorOriginalReferencePanel';
 const directions=['N','NE','E','SE','S','SW','W','NW'] as const;
 const path='assets/sprites/creatures/raptor/master/';
 const url=(name:string)=>assetUrl({key:'raptor.master.'+name,path:path+name});
@@ -44,5 +45,6 @@ export function RaptorMasterCandidatePanel(){
     </div>)}
    </div>
   </>}
+  <RaptorOriginalReferencePanel/>
  </section>;
 }

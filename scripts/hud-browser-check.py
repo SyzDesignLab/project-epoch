@@ -611,6 +611,15 @@ try:
                 expect(candidate).to_have_attribute("data-status","missing")
                 expect(candidate.locator("img[data-master-direction]")).to_have_count(0)
                 print("DRAFT ONLY: Master image acceptance blocked by missing archive",flush=True)
+            original=lab.get_by_test_id("raptor-original-reference")
+            expect(original).to_have_attribute("data-status","ready")
+            expect(original.locator('[data-source-kind="original-crop"]')).to_have_count(5)
+            expect(original.locator('[data-source-kind="missing"]')).to_have_count(3)
+            assert original.locator('[data-source-kind="missing"]').evaluate_all("(els)=>els.map(e=>e.dataset.sourceDirection)")==["E","SE","NW"]
+            boxes=original.locator("svg[role=img]").evaluate_all("(els)=>els.map(e=>e.getAttribute('viewBox'))")
+            assert len(set(boxes))==5,boxes
+            lab.get_by_label("原圖淺色背景",exact=True).uncheck()
+            original.screenshot(path="hud-browser-results/raptor-original-"+str(viewport["width"])+".png")
             lab.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
