@@ -1,4 +1,6 @@
 # ART-01 Batch00 NPC 原圖建檔｜2026-12-04
+## 最新狀態
+2026-12-04 使用者已正式指定兩位角色正常及Q版原圖為共同風格母板，未指定主輔。下方候選及待批准描述屬建檔歷史，現以 ../CHARACTER_CREATURE_MASTER_ART_REFERENCE.md 和最新登錄表為準；遊戲素材仍未驗收。
 ## 實際來源及驗證
 - NPC.zip：13張圖片，8張現用、5張使用者標為廢棄；CRC正常，每張可讀。
 - 私有整理包 ART01_Batch00_NPC_reference_V1.zip，29,640,192 bytes，SHA256 2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a；13張原始圖逐檔SHA256比對全相同。已保存使用者非公開檔案庫 Project Epoch/ART-01，重新開對話時以檔名查找，不要求重傳已能取得的原圖。未公開任何圖片。

@@ -1,24 +1,108 @@
 {
   "department": "ART-01",
-  "version": "1.0",
+  "version": "1.1",
   "updated": "2026-12-04",
   "styleMasters": {
     "normal": {
-      "status": "candidates_pending_user_approval",
-      "path": null,
-      "sha256": null,
-      "candidateCharacterIds": [
-        "HUM-0002",
-        "HUM-0001"
+      "status": "approved",
+      "approvedDate": "2026-12-04",
+      "priority": "joint_no_primary_secondary_designated",
+      "characterIds": [
+        "HUM-0001",
+        "HUM-0002"
+      ],
+      "references": [
+        {
+          "characterId": "HUM-0001",
+          "variant": "normal",
+          "kind": "illustration",
+          "path": "characters/HUM-0001/references/normal_illustration.png",
+          "sha256": "b0b89e5dd3df5106886138aeb5d9a1ab17d2aa432d20cc8ca9ea528a7e1eba6e",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        },
+        {
+          "characterId": "HUM-0001",
+          "variant": "normal",
+          "kind": "turnaround",
+          "path": "characters/HUM-0001/references/normal_turnaround.png",
+          "sha256": "a44fb7008344ffe7c6adb86ee71fcbd1079edfa2ac5a019a717906d7e7d10a63",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        },
+        {
+          "characterId": "HUM-0002",
+          "variant": "normal",
+          "kind": "illustration",
+          "path": "characters/HUM-0002/references/normal_illustration.png",
+          "sha256": "43f673feb8a63619585952be304db953e8b0e70486b312bcecd59f7c4aee2414",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        },
+        {
+          "characterId": "HUM-0002",
+          "variant": "normal",
+          "kind": "turnaround",
+          "path": "characters/HUM-0002/references/normal_turnaround.png",
+          "sha256": "bbe2c9519aede7447350eb2d01af3f9087cee38a29f7cf9001b13fc8ef284dd8",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        }
       ]
     },
     "chibi": {
-      "status": "candidates_pending_user_approval",
-      "path": null,
-      "sha256": null,
-      "candidateCharacterIds": [
-        "HUM-0002",
-        "HUM-0001"
+      "status": "approved",
+      "approvedDate": "2026-12-04",
+      "priority": "joint_no_primary_secondary_designated",
+      "characterIds": [
+        "HUM-0001",
+        "HUM-0002"
+      ],
+      "references": [
+        {
+          "characterId": "HUM-0001",
+          "variant": "chibi",
+          "kind": "illustration",
+          "path": "characters/HUM-0001/references/chibi_illustration.png",
+          "sha256": "e7dd05316cc2000189b157de9aa97856063e4723aaf63777c5490d07fb25b166",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        },
+        {
+          "characterId": "HUM-0001",
+          "variant": "chibi",
+          "kind": "turnaround",
+          "path": "characters/HUM-0001/references/chibi_turnaround.png",
+          "sha256": "7f17efd397e73575e0e9c9c98f6573bc73e83e6fa96cbca395f52842750b4083",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        },
+        {
+          "characterId": "HUM-0002",
+          "variant": "chibi",
+          "kind": "illustration",
+          "path": "characters/HUM-0002/references/chibi_illustration.png",
+          "sha256": "28c3ec8ee373993facd1a3574e574cd19b8a594f8feec90728e4215f49d522d8",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        },
+        {
+          "characterId": "HUM-0002",
+          "variant": "chibi",
+          "kind": "turnaround",
+          "path": "characters/HUM-0002/references/chibi_turnaround.png",
+          "sha256": "802285792f92e3ad6d1046292c776c80644099ff4247d62831c09ef48142ff90",
+          "styleApproval": "approved",
+          "runtimeApproval": "not_approved",
+          "publicRedistributionApproval": "not_confirmed"
+        }
       ]
     }
   },
@@ -33,7 +117,8 @@
       "approvedGameAssets": 0,
       "approvedDirections": 0,
       "approvedAnimations": 0,
-      "status": "references_registered_pending_approval"
+      "status": "style_reference_approved_runtime_pending",
+      "styleReferenceApproval": "approved"
     },
     {
       "id": "HUM-0002",
@@ -45,7 +130,8 @@
       "approvedGameAssets": 0,
       "approvedDirections": 0,
       "approvedAnimations": 0,
-      "status": "references_registered_pending_approval"
+      "status": "style_reference_approved_runtime_pending",
+      "styleReferenceApproval": "approved"
     }
   ],
   "existingRuntimeCandidates": [
@@ -66,7 +152,7 @@
       "approvedAssets": 0
     }
   ],
-  "notes": "使用者原圖已建檔。角色ID為暫定，不與現有程式NPC自動建立對應。原始圖留在非公開素材包，GitHub僅保存索引與交接；未批准正式母板/遊戲素材。",
+  "notes": "兩角色正常/Q版已由使用者指定為共同永久畫風母板，不是遊戲素材批准。角色ID仍暫定，runtime未對應。原圖私有，公開再分發尚未確認。",
   "referenceArchive": {
     "filename": "ART01_Batch00_NPC_reference_V1.zip",
     "sha256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
@@ -74,5 +160,6 @@
     "originalImageCount": 13,
     "referenceCount": 8,
     "discardedCount": 5
-  }
+  },
+  "sharedStandard": "docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md"
 }
