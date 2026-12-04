@@ -1,4 +1,12 @@
 # ART-01 永久交接｜2026-12-04
+## 最新：Batch00 NPC 原始素材建檔
+- 來源 NPC.zip 已實際解壓、CRC及13張原圖完整性檢查通過。已登錄兩角色；8張現用、5張廢棄。私有素材包已保存，重新開對話可在使用者檔案庫 Project Epoch/ART-01 查找 ART01_Batch00_NPC_reference_V1.zip；29,640,192 bytes，SHA256 2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a。13張原始圖位元組完整保留，未將圖片上傳公開Repo。詳 ART01_BATCH00_NPC_INTAKE.md 和包內manifest/角色文件。
+- 當前母板候選：莉瑟蕾正常版與Q版主參考、第零號旅人正常版與Q版補充參考；待使用者確認，角色外觀與風格分離。正式母板、相機/比例/色票/畫布/定位均未鎖定。正常三視圖一張不透明，五張透明圖低alpha邊緣待精修。兩角色正式方向各0/8，正式動畫0，未重畫。
+- 本分支 art/ART-01-initialization；main d8a60fb8b94ad85fba2d9c187d1f9a1987761edd、PR74 draft HEAD 4fb9ec232f2b6e49aefe59f6810bfc71f8b8b483保持不變。僅部門文件保存；無新PR、無runtime修改、無實機測試。
+- 下一步：請使用者確認雙母板候選策略；之後完成Batch00色票、比例與相機等正式規範，Batch01優先處理現有四圖透明與一致性。無需重新上傳可取得的NPC圖。不可把前置素材視為正式遊戲素材。
+- 交接安全：已取得素材與本批資料實際保存在非公開檔案庫及GitHub索引；尚未取得使用者母板核准，不是假稱已鎖定。無未保存新生成素材。新對話先讀本文件、索引、MASTER_STANDARD並取得私有素材包，再繼續；重新查main與PR74。
+
+## 歷史初始化紀錄（以下待原圖說明已被最新建檔取代）
 - 階段：初始化文件；無已開始的角色製作或圖像生成。基準 main d8a60fb8b94ad85fba2d9c187d1f9a1987761edd。保存分支 art/ART-01-initialization，提交後核對分支 HEAD。無ART-01整合PR，main不改。
 - 開發部門 PR74 draft/open，HEAD 4fb9ec232f2b6e49aefe59f6810bfc71f8b8b483；CI 47278170729 success；不合併，不修改。轉換交接：該分支 docs/art/CHARACTER_CREATURE_ART_TRANSITION.md 及 HANDOFF.md。舊 raptor 0/8 正式Master與0/288動畫不屬ART-01進度；保留其歷史。
 - 已查 main/工作分支樹：未有 docs/art/humanoid；GDD、ASSET_PIPELINE、ANIMATION_SPEC、NPC_DIALOGUE、src/data/npcs.ts、EXPLORATION_V2、AGENTS、ROADMAP、HANDOFF 已讀取相關內容；尚無可識別正式NPC圖像檔。現有程式NPC npc.merchant（朔）、npc.wanderer（澪）為暫定資料及文字頭像，未與使用者自創角色建立身份對應。登錄為既有程式候選，非已確認角色設計。

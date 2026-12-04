@@ -4,17 +4,50 @@
   "updated": "2026-12-04",
   "styleMasters": {
     "normal": {
-      "status": "awaiting_reference",
+      "status": "candidates_pending_user_approval",
       "path": null,
-      "sha256": null
+      "sha256": null,
+      "candidateCharacterIds": [
+        "HUM-0002",
+        "HUM-0001"
+      ]
     },
     "chibi": {
-      "status": "awaiting_reference",
+      "status": "candidates_pending_user_approval",
       "path": null,
-      "sha256": null
+      "sha256": null,
+      "candidateCharacterIds": [
+        "HUM-0002",
+        "HUM-0001"
+      ]
     }
   },
-  "characters": [],
+  "characters": [
+    {
+      "id": "HUM-0001",
+      "displayName": "第零號旅人",
+      "artIdStatus": "provisional",
+      "runtimeId": null,
+      "referenceCount": 4,
+      "discardedCount": 2,
+      "approvedGameAssets": 0,
+      "approvedDirections": 0,
+      "approvedAnimations": 0,
+      "status": "references_registered_pending_approval"
+    },
+    {
+      "id": "HUM-0002",
+      "displayName": "莉瑟蕾",
+      "artIdStatus": "provisional",
+      "runtimeId": null,
+      "referenceCount": 4,
+      "discardedCount": 3,
+      "approvedGameAssets": 0,
+      "approvedDirections": 0,
+      "approvedAnimations": 0,
+      "status": "references_registered_pending_approval"
+    }
+  ],
   "existingRuntimeCandidates": [
     {
       "runtimeId": "npc.merchant",
@@ -33,5 +66,13 @@
       "approvedAssets": 0
     }
   ],
-  "notes": "不假設現有NPC對應使用者創作角色；首次參考確認才登錄。"
+  "notes": "使用者原圖已建檔。角色ID為暫定，不與現有程式NPC自動建立對應。原始圖留在非公開素材包，GitHub僅保存索引與交接；未批准正式母板/遊戲素材。",
+  "referenceArchive": {
+    "filename": "ART01_Batch00_NPC_reference_V1.zip",
+    "sha256": "2c92441ec7f2a53a7e96cc9e94ef63d1592e5c866f4244fc6bac354fde49478a",
+    "storage": "user private file library; not public repository",
+    "originalImageCount": 13,
+    "referenceCount": 8,
+    "discardedCount": 5
+  }
 }
