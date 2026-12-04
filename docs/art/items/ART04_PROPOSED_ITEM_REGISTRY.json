@@ -9,9 +9,1015 @@
   "source_registry": "ART04_REMAKE_ITEM_REGISTRY.json",
   "exclusion_registry": "ART04_REJECTED_ITEMS.json",
   "card_template": "templates/ITEM_DESIGN_CARD.json",
-  "items": [],
+  "items": [
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.ancient_bark",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-ancient_bark",
+      "name_zh_tw": "遠古樹皮",
+      "name_en": null,
+      "internal_name": "ancient_bark",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "乾燥剝離樹皮片",
+      "primary_materials": [
+        "植物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "覆材、纖維研究"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "覆材、纖維研究"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "非活體乾燥",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.deadwood",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-deadwood",
+      "name_zh_tw": "枯木",
+      "name_en": null,
+      "internal_name": "deadwood",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "枯枝段，裂紋及乾枯分叉",
+      "primary_materials": [
+        "植物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "木作及燃料材料"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "木作及燃料材料"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "無活苔及真菌",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.climbing_vine",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-climbing_vine",
+      "name_zh_tw": "攀援藤蔓",
+      "name_en": null,
+      "internal_name": "climbing_vine",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "乾燥斷藤，無葉芽或根",
+      "primary_materials": [
+        "植物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "綁紮材料"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "綁紮材料"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "非活體不可繁殖",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.dry_leaf",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-dry_leaf",
+      "name_zh_tw": "乾燥落葉",
+      "name_en": null,
+      "internal_name": "dry_leaf",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "枯褐葉片，無種子孢子",
+      "primary_materials": [
+        "植物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "填充與材料研究"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "填充與材料研究"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "非活體",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.quartz",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-quartz",
+      "name_zh_tw": "石英",
+      "name_en": null,
+      "internal_name": "quartz",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "半透明乳白晶簇",
+      "primary_materials": [
+        "礦物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "精密材料與研究"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "精密材料與研究"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "非生物",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.pyrite",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-pyrite",
+      "name_zh_tw": "黃鐵礦",
+      "name_en": null,
+      "internal_name": "pyrite",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "黃銅色立方晶簇",
+      "primary_materials": [
+        "礦物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "礦物研究、加工材料"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "礦物研究、加工材料"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "非生物",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.hematite",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-hematite",
+      "name_zh_tw": "赤鐵礦",
+      "name_en": null,
+      "internal_name": "hematite",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "暗紅褐金屬質感礦塊",
+      "primary_materials": [
+        "礦物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "金屬研究與加工"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "金屬研究與加工"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "非生物",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.dinosaur_tooth",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-dinosaur_tooth",
+      "name_zh_tw": "恐龍牙齒",
+      "name_en": null,
+      "internal_name": "dinosaur_tooth",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "單枚脫落乾燥牙齒",
+      "primary_materials": [
+        "動物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "研究、工藝"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "研究、工藝"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "無活組織",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.dinosaur_claw",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-dinosaur_claw",
+      "name_zh_tw": "恐龍利爪",
+      "name_en": null,
+      "internal_name": "dinosaur_claw",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "單枚乾燥彎爪",
+      "primary_materials": [
+        "動物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "工藝及研究"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "工藝及研究"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "無活組織",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.dinosaur_skull",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-dinosaur_skull",
+      "name_zh_tw": "恐龍頭骨",
+      "name_en": null,
+      "internal_name": "dinosaur_skull",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "乾燥小型恐龍頭骨",
+      "primary_materials": [
+        "動物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "研究、收藏"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "研究、收藏"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "無活組織",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.dinosaur_feather",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-dinosaur_feather",
+      "name_zh_tw": "恐龍羽毛",
+      "name_en": null,
+      "internal_name": "dinosaur_feather",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "單枚脫落乾燥羽毛",
+      "primary_materials": [
+        "動物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "纖維研究、裝飾"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "纖維研究、裝飾"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "無活組織",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.broken_eggshell",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-broken_eggshell",
+      "name_zh_tw": "破碎蛋殼",
+      "name_en": null,
+      "internal_name": "broken_eggshell",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "空心破碎蛋殼片，不是完整蛋",
+      "primary_materials": [
+        "動物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "鈣質材料研究"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "鈣質材料研究"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "無胚胎、蛋液或活組織",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.natural_amber",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-natural_amber",
+      "name_zh_tw": "天然琥珀",
+      "name_en": null,
+      "internal_name": "natural_amber",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "透明金黃化石樹脂，無包裹昆蟲",
+      "primary_materials": [
+        "化石標本"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "收藏、研究"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "收藏、研究"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "與現行樹脂區分為化石",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.insect_amber",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-insect_amber",
+      "name_zh_tw": "昆蟲琥珀",
+      "name_en": null,
+      "internal_name": "insect_amber",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "金黃化石內封死昆蟲剪影",
+      "primary_materials": [
+        "化石標本"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "收藏、研究"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "收藏、研究"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "封存化石非活昆蟲",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": "art04.proposal.fern_fossil",
+      "game_item_id": null,
+      "asset_id": "ART04-NEW-fern_fossil",
+      "name_zh_tw": "蕨葉化石",
+      "name_en": null,
+      "internal_name": "fern_fossil",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "灰褐石片蕨葉壓印",
+      "primary_materials": [
+        "化石標本"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [
+        "研究、收藏"
+      ],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "研究、收藏"
+        ]
+      },
+      "settings_status": "suggested_not_official",
+      "major_decision_required": false,
+      "major_decision_status": "not_reviewed",
+      "biosafety": {
+        "status": "art_design_preliminary_only",
+        "notes": "非活體無孢子",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "user_specified_art_scope",
+        "notes": "正式功能與取得方式未確認"
+      },
+      "duplicate_check": {
+        "status": "current_registry_checked_historical_complete_index_unverified",
+        "notes": "同名歷史圖不重用為新版素材"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "not_confirmed",
+        "evidence": null
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch02"
+    }
+  ],
   "counts": {
-    "proposed": 0,
+    "proposed": 15,
     "art_approved": 0,
     "design_approved": 0,
     "integrated": 0
