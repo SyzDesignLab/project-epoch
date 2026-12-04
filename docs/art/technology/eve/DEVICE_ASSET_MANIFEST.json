@@ -410,14 +410,54 @@
           "qa": "Manual alpha edges inspected; possible residual background at side and rear contours, not final QA."
         }
       ]
+    },
+    {
+      "batch": "01D",
+      "status": "generated_board_rejected_as_production_asset",
+      "generatedImages": 1,
+      "formalSixViews": 0,
+      "sourceViews": 3,
+      "reviewCrops": 6,
+      "inferredViews": [
+        "top",
+        "bottom"
+      ],
+      "packagePath": "Project Epoch/ART-03/EVE/Batch01D/EVE_B01D_review_package.zip",
+      "packageSha256": "a094eed7cae22af946d43686739f4661ebb646e26575cd991e7314607120c867",
+      "sourceSha256": "9a554ed6802db8da58d97578773306fe823857e157f6a20070f003d1f9dfd412",
+      "generatedBoardSha256": "b1326bc11e7235333172474bfca0f0037f597f62b2dc5ed29fc44cfa7cf0cfad",
+      "runtimeApproved": false,
+      "limitations": [
+        "wrong format",
+        "both sides face left",
+        "top/bottom inferred",
+        "review crops not transparent",
+        "unapproved specifications"
+      ]
     }
   ],
   "latestAttempt": {
     "batch": "01D",
-    "status": "blocked_generator_input_not_started",
-    "generatedImages": 0,
-    "newAssets": 0,
+    "status": "generated_board_rejected_as_production_asset",
+    "generatedImages": 1,
     "formalSixViews": 0,
-    "reason": "generator cannot see tool results"
+    "sourceViews": 3,
+    "reviewCrops": 6,
+    "inferredViews": [
+      "top",
+      "bottom"
+    ],
+    "packagePath": "Project Epoch/ART-03/EVE/Batch01D/EVE_B01D_review_package.zip",
+    "packageSha256": "a094eed7cae22af946d43686739f4661ebb646e26575cd991e7314607120c867",
+    "sourceSha256": "9a554ed6802db8da58d97578773306fe823857e157f6a20070f003d1f9dfd412",
+    "generatedBoardSha256": "b1326bc11e7235333172474bfca0f0037f597f62b2dc5ed29fc44cfa7cf0cfad",
+    "runtimeApproved": false,
+    "limitations": [
+      "wrong format",
+      "both sides face left",
+      "top/bottom inferred",
+      "review crops not transparent",
+      "unapproved specifications"
+    ]
   }
 }
