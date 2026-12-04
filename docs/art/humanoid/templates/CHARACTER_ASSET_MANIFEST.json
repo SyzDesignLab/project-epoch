@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "characterId": null,
+  "styleMasterRefs": {
+    "normal": null,
+    "chibi": null
+  },
+  "canvas": null,
+  "anchor": null,
+  "worldRenderSize": null,
+  "assets": [],
+  "assetEntryTemplate": {
+    "id": null,
+    "kind": null,
+    "variant": null,
+    "direction": null,
+    "action": null,
+    "frame": null,
+    "path": null,
+    "sha256": null,
+    "width": null,
+    "height": null,
+    "alpha": null,
+    "anchor": null,
+    "source": null,
+    "license": null,
+    "version": null,
+    "qa": "not_checked",
+    "userApproval": null,
+    "status": "not_started"
+  },
+  "animations": [],
+  "animationEntryTemplate": {
+    "id": null,
+    "direction": null,
+    "frameIds": [],
+    "fps": null,
+    "loop": null,
+    "eventFrames": [],
+    "atlasPath": null,
+    "previewPath": null,
+    "status": "not_started"
+  }
+}
