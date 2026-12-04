@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "batch01_back_long_tail_r3_pending_review",
+      "status": "batch02_candidate_exploration_after_back_visual_approval",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -96,7 +96,7 @@
       },
       "batch01": {
         "document": "raptor/BATCH01_BASE_ART_PROGRESS.md",
-        "stage": "back_revision3_review_pending",
+        "stage": "back_visual_approved_other_views_technical_pending",
         "originalIllustration": "reuse_approved_master",
         "fullbody": {
           "status": "technical_padding_complete",
@@ -168,7 +168,21 @@
             "proportion consistency pending"
           ],
           "otherViewsUnchanged": true
+        },
+        "approvedBack": {
+          "source": "Project Epoch/ART-02/RAPTOR_B01_BACK_APPROVED_V1.0.png",
+          "sha256": "8ffaf9ba6005eeab1ceaab2b6766fdca2e6c347a2e561ebb10c89c4f6a3d4dc0",
+          "padded": "Project Epoch/ART-02/RAPTOR_B01_BACK_V1.0.png",
+          "paddedSHA256": "e1c5592bc2565a1e4e1218766771bb3ee187199615d3dd219d6e1b1926e74d02",
+          "approval": "user_visual_approved",
+          "technicalDirectionApproval": false
         }
+      },
+      "batch02": {
+        "plan": "raptor/BATCH02_DIRECTION_PLAN.md",
+        "stage": "candidate_planning",
+        "planned": 8,
+        "approved": 0
       }
     }
   ]
