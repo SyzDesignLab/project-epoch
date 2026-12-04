@@ -1,0 +1,2999 @@
+{
+  "source_commit": "d8a60fb8b94ad85fba2d9c187d1f9a1987761edd",
+  "scope": "existing runtime data snapshots and separate preliminary art notes",
+  "items": [
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.wood_table",
+      "asset_id": "ART04-RM-wood_table",
+      "name_zh_tw": "遠古木桌",
+      "name_en": null,
+      "internal_name": "wood_table",
+      "aliases": [
+        "原木長桌"
+      ],
+      "era": "primitive",
+      "art_category": "I",
+      "resource_or_processed": "processed",
+      "description": "遠古木製成的桌子。文明進步的第一步：終於不用把東西放在地上。",
+      "primary_materials": [
+        "木材"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "商店裝飾"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "僅物品圖示；場景造型與尺寸另由ART05協調。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "僅物品圖示；場景造型與尺寸另由ART05協調。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "decoration",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 8,
+        "npc_buy_price": 12,
+        "recipe": null,
+        "acquisition": [
+          "NPC商店現有庫存：4",
+          "初始商店裝飾清單"
+        ],
+        "uses": [
+          "商店裝飾"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "僅物品圖示；場景造型與尺寸另由ART05協調。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.stone_stool",
+      "asset_id": "ART04-RM-stone_stool",
+      "name_zh_tw": "石製矮凳",
+      "name_en": null,
+      "internal_name": "stone_stool",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "I",
+      "resource_or_processed": "processed",
+      "description": "一張石製矮凳。坐久了你會發現，屁股比文明更需要進化。",
+      "primary_materials": [
+        "石材"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "商店裝飾"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "僅物品圖示；場景造型與尺寸另由ART05協調。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "僅物品圖示；場景造型與尺寸另由ART05協調。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "decoration",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 5,
+        "npc_buy_price": 8,
+        "recipe": null,
+        "acquisition": [
+          "NPC商店現有庫存：6",
+          "初始商店裝飾清單"
+        ],
+        "uses": [
+          "商店裝飾"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "僅物品圖示；場景造型與尺寸另由ART05協調。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.fern_planter",
+      "asset_id": "ART04-RM-fern_planter",
+      "name_zh_tw": "蕨類盆栽",
+      "name_en": null,
+      "internal_name": "fern_planter",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "I",
+      "resource_or_processed": "processed",
+      "description": "把蕨類搬進店裡。恭喜，你花了材料來模仿外面免費的風景。",
+      "primary_materials": [
+        "蕨類及盆器"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "商店裝飾測試；活體來源未確認"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "活體植物家具的來源及合法性未確定；不擅改為仿真盆栽。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "活體植物家具的來源及合法性未確定；不擅改為仿真盆栽。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "decoration",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 6,
+        "npc_buy_price": 9,
+        "recipe": null,
+        "acquisition": [
+          "NPC商店現有庫存：4",
+          "初始商店裝飾清單"
+        ],
+        "uses": [
+          "商店裝飾測試；活體來源未確認"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "活體植物家具的來源及合法性未確定；不擅改為仿真盆栽。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.resin",
+      "asset_id": "ART04-RM-resin",
+      "name_zh_tw": "樹脂",
+      "name_en": null,
+      "internal_name": "resin",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "從植物取得的黏性材料。黏得住東西，黏不住你花掉的時間。",
+      "primary_materials": [
+        "植物樹脂（離體樹脂外觀）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "石刀及舊石斧可選材料（測試效果）"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術只畫離體樹脂、不附活體植物或昆蟲；不宣稱正式回收許可。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術只畫離體樹脂、不附活體植物或昆蟲；不宣稱正式回收許可。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 3,
+        "npc_buy_price": 5,
+        "recipe": null,
+        "acquisition": [
+          "NPC商店現有庫存：10",
+          "任務 quest.merchant_supplies 獎勵2（優良）"
+        ],
+        "uses": [
+          "石刀及舊石斧可選材料（測試效果）"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "初步美術只畫離體樹脂、不附活體植物或昆蟲；不宣稱正式回收許可。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.stone",
+      "asset_id": "ART04-RM-stone",
+      "name_zh_tw": "石頭",
+      "name_en": null,
+      "internal_name": "stone",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "常見的石器製作材料。看起來很普通，沒它你連把像樣的破刀都做不出來。",
+      "primary_materials": [
+        "岩石"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_blade",
+        "item.stone_axe",
+        "item.bone_blade",
+        "item.stone_shovel",
+        "item.stone_pickaxe"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [
+          "item.stone_blade",
+          "item.stone_axe",
+          "item.bone_blade",
+          "item.stone_shovel",
+          "item.stone_pickaxe"
+        ],
+        "consumption_or_use": [
+          "石刀、骨鳴刃及舊石工具配方",
+          "石器工藝、文明曙光研究",
+          "旅人的第一筆訂單"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 2,
+        "npc_buy_price": 3,
+        "recipe": null,
+        "acquisition": [
+          "白堊紀資源點（現行測試）",
+          "古文明地圖沿用相同ID（現行測試）",
+          "古文明遺跡守衛戰利品：4（現行測試）",
+          "NPC商店現有庫存：30",
+          "測試物資領取：12"
+        ],
+        "uses": [
+          "石刀、骨鳴刃及舊石工具配方",
+          "石器工藝、文明曙光研究",
+          "旅人的第一筆訂單"
+        ],
+        "preview_supply": {
+          "quantity": 12,
+          "rarity": "common"
+        },
+        "blueprint_rarity": null,
+        "old_icon_path": "public/assets/icons/items/primitive/stone.png"
+      },
+      "art_design_note": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.wood",
+      "asset_id": "ART04-RM-wood",
+      "name_zh_tw": "遠古木",
+      "name_en": null,
+      "internal_name": "wood",
+      "aliases": [
+        "木材",
+        "木頭"
+      ],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "來自遠古的木材。它活了很久，直到遇見一個缺材料的渡界者。",
+      "primary_materials": [
+        "木材（非活體木料外觀）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_blade",
+        "item.stone_axe",
+        "item.stone_shovel",
+        "item.stone_pickaxe"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [
+          "item.stone_blade",
+          "item.stone_axe",
+          "item.stone_shovel",
+          "item.stone_pickaxe"
+        ],
+        "consumption_or_use": [
+          "石刀及舊石工具配方",
+          "石器工藝、火種利用、聚落發展、文明曙光研究"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術審查只畫非活體木料、不附活苔；正式安全等級及處理仍由企劃確認。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術審查只畫非活體木料、不附活苔；正式安全等級及處理仍由企劃確認。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 2,
+        "npc_buy_price": 3,
+        "recipe": null,
+        "acquisition": [
+          "白堊紀資源點（現行測試）",
+          "古文明地圖沿用相同ID（現行測試）",
+          "NPC商店現有庫存：30",
+          "測試物資領取：8"
+        ],
+        "uses": [
+          "石刀及舊石工具配方",
+          "石器工藝、火種利用、聚落發展、文明曙光研究"
+        ],
+        "preview_supply": {
+          "quantity": 8,
+          "rarity": "common"
+        },
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "初步美術審查只畫非活體木料、不附活苔；正式安全等級及處理仍由企劃確認。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.bone",
+      "asset_id": "ART04-RM-bone",
+      "name_zh_tw": "恐龍骨",
+      "name_en": null,
+      "internal_name": "bone",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "恐龍留下的骨骼材料。前主人已經沒意見了，請放心使用。",
+      "primary_materials": [
+        "骨骼"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.bone_blade"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [
+          "item.bone_blade"
+        ],
+        "consumption_or_use": [
+          "骨鳴刃配方",
+          "冶煉先驅研究",
+          "森林深處的迴響任務",
+          "石刀/舊石斧可選材料"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "骨骼須確認非活體、污染處理及可回收狀態。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "骨骼須確認非活體、污染處理及可回收狀態。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 4,
+        "npc_buy_price": null,
+        "recipe": null,
+        "acquisition": [
+          "迅猛龍戰利品：每次勝利2（現行測試）",
+          "測試物資領取：3"
+        ],
+        "uses": [
+          "骨鳴刃配方",
+          "冶煉先驅研究",
+          "森林深處的迴響任務",
+          "石刀/舊石斧可選材料"
+        ],
+        "preview_supply": {
+          "quantity": 3,
+          "rarity": "uncommon"
+        },
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "骨骼須確認非活體、污染處理及可回收狀態。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.fiber",
+      "asset_id": "ART04-RM-fiber",
+      "name_zh_tw": "植物纖維",
+      "name_en": null,
+      "internal_name": "fiber",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "從植物取得的纖維。文明的進步，有時候只是把一堆草綁得更緊。",
+      "primary_materials": [
+        "植物纖維"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_blade",
+        "item.stone_axe",
+        "item.bone_blade",
+        "item.stone_shovel",
+        "item.stone_pickaxe"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [
+          "item.stone_blade",
+          "item.stone_axe",
+          "item.bone_blade",
+          "item.stone_shovel",
+          "item.stone_pickaxe"
+        ],
+        "consumption_or_use": [
+          "石刀、骨鳴刃及舊工具配方",
+          "火種利用研究"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "現行可直接採集，歸原始資源；正式回收需確認是否非活體及處理方式，不擅改為加工品。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "現行可直接採集，歸原始資源；正式回收需確認是否非活體及處理方式，不擅改為加工品。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 1,
+        "npc_buy_price": 2,
+        "recipe": null,
+        "acquisition": [
+          "白堊紀資源點（現行測試）",
+          "古文明地圖沿用相同ID（現行測試）",
+          "NPC商店現有庫存：30",
+          "測試物資領取：6"
+        ],
+        "uses": [
+          "石刀、骨鳴刃及舊工具配方",
+          "火種利用研究"
+        ],
+        "preview_supply": {
+          "quantity": 6,
+          "rarity": "common"
+        },
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "現行可直接採集，歸原始資源；正式回收需確認是否非活體及處理方式，不擅改為加工品。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.dinosaur_meat",
+      "asset_id": "ART04-RM-dinosaur_meat",
+      "name_zh_tw": "恐龍肉",
+      "name_en": null,
+      "internal_name": "dinosaur_meat",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "取自恐龍的生肉。曾經想吃掉你的東西，現在輪到你考慮菜單。",
+      "primary_materials": [
+        "生肉"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.roasted_meat"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [
+          "item.roasted_meat"
+        ],
+        "consumption_or_use": [
+          "烤恐龍肉配方"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "生肉回收/污染處理未有正式批准。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "生肉回收/污染處理未有正式批准。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 5,
+        "npc_buy_price": null,
+        "recipe": null,
+        "acquisition": [
+          "迅猛龍戰利品：每次勝利4（現行測試）",
+          "測試物資領取：4"
+        ],
+        "uses": [
+          "烤恐龍肉配方"
+        ],
+        "preview_supply": {
+          "quantity": 4,
+          "rarity": "common"
+        },
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "生肉回收/污染處理未有正式批准。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.flint",
+      "asset_id": "ART04-RM-flint",
+      "name_zh_tw": "燧石",
+      "name_en": null,
+      "internal_name": "flint",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "適合製作石器的堅硬材料。比你的求生計畫還可靠一點。",
+      "primary_materials": [
+        "燧石"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_blade",
+        "item.stone_axe",
+        "item.stone_shovel",
+        "item.stone_pickaxe"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [
+          "item.stone_blade",
+          "item.stone_axe",
+          "item.stone_shovel",
+          "item.stone_pickaxe"
+        ],
+        "consumption_or_use": [
+          "石刀及舊石工具配方",
+          "冶煉先驅研究",
+          "石刀可選材料（測試效果）"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 3,
+        "npc_buy_price": 5,
+        "recipe": null,
+        "acquisition": [
+          "白堊紀資源點（現行測試）",
+          "古文明地圖沿用相同ID（現行測試）",
+          "古文明遺跡守衛戰利品：2（現行測試）",
+          "NPC商店現有庫存：10"
+        ],
+        "uses": [
+          "石刀及舊石工具配方",
+          "冶煉先驅研究",
+          "石刀可選材料（測試效果）"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.clay",
+      "asset_id": "ART04-RM-clay",
+      "name_zh_tw": "黏土",
+      "name_en": null,
+      "internal_name": "clay",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "柔軟的泥質材料。至少它願意被塑造成你想要的樣子。",
+      "primary_materials": [
+        "泥質礦物"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "農耕雛形研究"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 2,
+        "npc_buy_price": null,
+        "recipe": null,
+        "acquisition": [
+          "白堊紀資源點（現行測試）",
+          "古文明地圖沿用相同ID（現行測試）"
+        ],
+        "uses": [
+          "農耕雛形研究"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.berries",
+      "asset_id": "ART04-RM-berries",
+      "name_zh_tw": "遠骨漿果",
+      "name_en": null,
+      "internal_name": "berries",
+      "aliases": [
+        "野生莓果"
+      ],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "遠古植物結出的漿果。顏色很討喜，別因此擅自把安全報告當食譜。",
+      "primary_materials": [
+        "漿果"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "農耕雛形研究",
+          "烤恐龍肉可選材料（測試效果）"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "可能含可繁殖種子；不把測試白名單當批准。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "可能含可繁殖種子；不把測試白名單當批准。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 2,
+        "npc_buy_price": 3,
+        "recipe": null,
+        "acquisition": [
+          "白堊紀資源點（現行測試）",
+          "古文明地圖沿用相同ID（現行測試）",
+          "NPC商店現有庫存：15"
+        ],
+        "uses": [
+          "農耕雛形研究",
+          "烤恐龍肉可選材料（測試效果）"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "可能含可繁殖種子；不把測試白名單當批准。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.fern_shoot",
+      "asset_id": null,
+      "name_zh_tw": "蕨類嫩芽",
+      "name_en": null,
+      "internal_name": "fern_shoot",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "A",
+      "resource_or_processed": "raw",
+      "description": "尚未展開的蕨類嫩芽。它原本有遠大的生長計畫，現在沒有了。",
+      "primary_materials": [
+        "活體植物組織"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "既有採集及交易測試；停止新美術"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "excluded_by_user",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "使用者排除清單優先，測試白名單不構成正式回收批准。",
+        "runtime_preview_class": "0",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "excluded_or_legacy",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "使用者排除清單優先，測試白名單不構成正式回收批准。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "material",
+        "max_stack": 99,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 2,
+        "npc_buy_price": null,
+        "recipe": null,
+        "acquisition": [
+          "白堊紀資源點（現行測試）"
+        ],
+        "uses": [
+          "既有採集及交易測試；停止新美術"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "使用者排除清單優先，測試白名單不構成正式回收批准。",
+      "production_eligibility": "excluded_legacy"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.stone_blade",
+      "asset_id": "ART04-RM-stone_blade",
+      "name_zh_tw": "石刀",
+      "name_en": null,
+      "internal_name": "stone_blade",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "D",
+      "resource_or_processed": "processed",
+      "description": "以石材製成的基礎刀具。看起來寒酸，但對你的工藝而言已是重大突破。",
+      "primary_materials": [
+        "石材、木材、纖維、燧石"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.blueprint_blade",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [
+          {
+            "id": "item.stone",
+            "quantity": 2
+          },
+          {
+            "id": "item.wood",
+            "quantity": 1
+          },
+          {
+            "id": "item.fiber",
+            "quantity": 1
+          },
+          {
+            "id": "item.flint",
+            "quantity": 1
+          }
+        ],
+        "outputs": [],
+        "consumption_or_use": [
+          "武器類現有配方成品",
+          "旅人的第一筆訂單要求親手製造"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "現有武器非ARK替代採集工具；可先畫非活體成品，植物纖維的正式取得/回收待審，不改配方。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "現有武器非ARK替代採集工具；可先畫非活體成品，植物纖維的正式取得/回收待審，不改配方。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "weapon",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [
+          {
+            "kind": "attack",
+            "value": 5
+          },
+          {
+            "kind": "durability",
+            "value": 20
+          }
+        ],
+        "base_sell_value": 8,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_blade",
+          "blueprint": "item.blueprint_blade",
+          "rarity": "common",
+          "smithing": "0",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 2
+            },
+            {
+              "id": "item.wood",
+              "quantity": 1
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 1
+            },
+            {
+              "id": "item.flint",
+              "quantity": 1
+            }
+          ],
+          "output": "item.stone_blade",
+          "optional_slots": 1
+        },
+        "acquisition": [
+          "測試物資領取：1",
+          "工坊配方 recipe.stone_blade"
+        ],
+        "uses": [
+          "武器類現有配方成品",
+          "旅人的第一筆訂單要求親手製造"
+        ],
+        "preview_supply": {
+          "quantity": 1,
+          "rarity": "common"
+        },
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "現有武器非ARK替代採集工具；可先畫非活體成品，植物纖維的正式取得/回收待審，不改配方。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.stone_axe",
+      "asset_id": null,
+      "name_zh_tw": "石斧",
+      "name_en": null,
+      "internal_name": "stone_axe",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "歷史採集工具",
+      "resource_or_processed": "processed",
+      "description": "石製工具。若木頭有意見，建議它先學會逃跑。",
+      "primary_materials": [
+        "石材、木材、纖維、燧石"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.blueprint_axe",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [
+          {
+            "id": "item.stone",
+            "quantity": 3
+          },
+          {
+            "id": "item.wood",
+            "quantity": 2
+          },
+          {
+            "id": "item.fiber",
+            "quantity": 2
+          },
+          {
+            "id": "item.flint",
+            "quantity": 1
+          }
+        ],
+        "outputs": [],
+        "consumption_or_use": [
+          "舊採集工具；停止新美術"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "legacy_tool_excluded",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "excluded_or_legacy",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "tool",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [
+          {
+            "kind": "attack",
+            "value": 3
+          },
+          {
+            "kind": "durability",
+            "value": 20
+          }
+        ],
+        "base_sell_value": 10,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_axe",
+          "blueprint": "item.blueprint_axe",
+          "rarity": "rare",
+          "smithing": "1",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 3
+            },
+            {
+              "id": "item.wood",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            },
+            {
+              "id": "item.flint",
+              "quantity": 1
+            }
+          ],
+          "output": "item.stone_axe",
+          "optional_slots": 1
+        },
+        "acquisition": [
+          "工坊配方 recipe.stone_axe"
+        ],
+        "uses": [
+          "舊採集工具；停止新美術"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+      "production_eligibility": "excluded_legacy"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.roasted_meat",
+      "asset_id": "ART04-RM-roasted_meat",
+      "name_zh_tw": "烤恐龍肉",
+      "name_en": null,
+      "internal_name": "roasted_meat",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "E",
+      "resource_or_processed": "processed",
+      "description": "經過烹調的恐龍肉。恭喜，這次至少想起來要生火。",
+      "primary_materials": [
+        "熟肉"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.blueprint_roast",
+        "item.dinosaur_meat"
+      ],
+      "resource_cycle": {
+        "inputs": [
+          {
+            "id": "item.dinosaur_meat",
+            "quantity": 1
+          }
+        ],
+        "outputs": [],
+        "consumption_or_use": [
+          "消耗品類現有配方成品；實際食用效果不得推定"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "依賴待審恐龍肉；料理安全及來源待定。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "依賴待審恐龍肉；料理安全及來源待定。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "consumable",
+        "max_stack": 20,
+        "tradeable": true,
+        "base_effects": [],
+        "base_sell_value": 7,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.roasted_meat",
+          "blueprint": "item.blueprint_roast",
+          "rarity": "uncommon",
+          "smithing": null,
+          "ingredients": [
+            {
+              "id": "item.dinosaur_meat",
+              "quantity": 1
+            }
+          ],
+          "output": "item.roasted_meat",
+          "optional_slots": 1
+        },
+        "acquisition": [
+          "測試物資領取：2",
+          "工坊配方 recipe.roasted_meat"
+        ],
+        "uses": [
+          "消耗品類現有配方成品；實際食用效果不得推定"
+        ],
+        "preview_supply": {
+          "quantity": 2,
+          "rarity": "common"
+        },
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "依賴待審恐龍肉；料理安全及來源待定。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.bone_blade",
+      "asset_id": "ART04-RM-bone_blade",
+      "name_zh_tw": "骨鳴刃",
+      "name_en": null,
+      "internal_name": "bone_blade",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "D",
+      "resource_or_processed": "processed",
+      "description": "以骨骼製成的刀刃。讓前主人以另一種形式繼續參與戰鬥。",
+      "primary_materials": [
+        "骨骼、石材、纖維"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.blueprint_bone_blade",
+        "item.bone",
+        "item.stone",
+        "item.fiber"
+      ],
+      "resource_cycle": {
+        "inputs": [
+          {
+            "id": "item.bone",
+            "quantity": 3
+          },
+          {
+            "id": "item.stone",
+            "quantity": 2
+          },
+          {
+            "id": "item.fiber",
+            "quantity": 2
+          }
+        ],
+        "outputs": [],
+        "consumption_or_use": [
+          "武器類現有配方成品"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "依賴待審恐龍骨、纖維；先保留資料，不進本輪美術。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "依賴待審恐龍骨、纖維；先保留資料，不進本輪美術。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "weapon",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [
+          {
+            "kind": "attack",
+            "value": 8
+          },
+          {
+            "kind": "durability",
+            "value": 24
+          }
+        ],
+        "base_sell_value": 16,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.bone_blade",
+          "blueprint": "item.blueprint_bone_blade",
+          "rarity": "epic",
+          "smithing": "1",
+          "ingredients": [
+            {
+              "id": "item.bone",
+              "quantity": 3
+            },
+            {
+              "id": "item.stone",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            }
+          ],
+          "output": "item.bone_blade",
+          "optional_slots": 0
+        },
+        "acquisition": [
+          "工坊配方 recipe.bone_blade"
+        ],
+        "uses": [
+          "武器類現有配方成品"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "依賴待審恐龍骨、纖維；先保留資料，不進本輪美術。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.blueprint_bone_blade",
+      "asset_id": "ART04-RM-blueprint_bone_blade",
+      "name_zh_tw": "骨鳴刃圖紙",
+      "name_en": null,
+      "internal_name": "blueprint_bone_blade",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "H",
+      "resource_or_processed": "other",
+      "description": "記錄骨鳴刃的製作方法。看懂圖紙不代表你就有一雙巧手。",
+      "primary_materials": [
+        "文件媒材（美術建議，未定案）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.bone_blade",
+        "item.bone",
+        "item.stone",
+        "item.fiber"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "學習 recipe.bone_blade；圖紙不入圖鑑"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "對應骨鳴刃待審，先暫停美術；圖紙本身不等同生物風險。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "對應骨鳴刃待審，先暫停美術；圖紙本身不等同生物風險。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "blueprint",
+        "max_stack": 1,
+        "tradeable": false,
+        "base_effects": [],
+        "base_sell_value": null,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.bone_blade",
+          "blueprint": "item.blueprint_bone_blade",
+          "rarity": "epic",
+          "smithing": "1",
+          "ingredients": [
+            {
+              "id": "item.bone",
+              "quantity": 3
+            },
+            {
+              "id": "item.stone",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            }
+          ],
+          "output": "item.bone_blade",
+          "optional_slots": 0
+        },
+        "acquisition": [
+          "隱藏任務 quest.wanderer_echo 獎勵"
+        ],
+        "uses": [
+          "學習 recipe.bone_blade；圖紙不入圖鑑"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": "epic",
+        "old_icon_path": null
+      },
+      "art_design_note": "對應骨鳴刃待審，先暫停美術；圖紙本身不等同生物風險。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.blueprint_blade",
+      "asset_id": "ART04-RM-blueprint_blade",
+      "name_zh_tw": "石刀圖紙",
+      "name_en": null,
+      "internal_name": "blueprint_blade",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "H",
+      "resource_or_processed": "other",
+      "description": "記錄石刀製法的圖紙。人類終於決定不再隨便敲兩塊石頭碰運氣。",
+      "primary_materials": [
+        "文件媒材（美術建議，未定案）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_blade",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "學習 recipe.stone_blade；圖紙不入圖鑑"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "art_preliminary_pass_not_transfer_approval",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "preliminary_art_pass",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "初步美術可行；不是正式世界觀安全分級或功能確認。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "blueprint",
+        "max_stack": 1,
+        "tradeable": false,
+        "base_effects": [],
+        "base_sell_value": null,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_blade",
+          "blueprint": "item.blueprint_blade",
+          "rarity": "common",
+          "smithing": "0",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 2
+            },
+            {
+              "id": "item.wood",
+              "quantity": 1
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 1
+            },
+            {
+              "id": "item.flint",
+              "quantity": 1
+            }
+          ],
+          "output": "item.stone_blade",
+          "optional_slots": 1
+        },
+        "acquisition": [
+          "工坊測試圖紙領取"
+        ],
+        "uses": [
+          "學習 recipe.stone_blade；圖紙不入圖鑑"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": "common",
+        "old_icon_path": null
+      },
+      "art_design_note": "初步美術可行；不是正式世界觀安全分級或功能確認。",
+      "production_eligibility": "art_preflight_eligible"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.blueprint_axe",
+      "asset_id": null,
+      "name_zh_tw": "石斧圖紙",
+      "name_en": null,
+      "internal_name": "blueprint_axe",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "H",
+      "resource_or_processed": "other",
+      "description": "石斧的製造指引。樹木對這項技術進步表示遺憾。",
+      "primary_materials": [
+        "文件媒材（美術建議，未定案）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_axe",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "學習 recipe.stone_axe；圖紙不入圖鑑"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "legacy_tool_excluded",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "excluded_or_legacy",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "blueprint",
+        "max_stack": 1,
+        "tradeable": false,
+        "base_effects": [],
+        "base_sell_value": null,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_axe",
+          "blueprint": "item.blueprint_axe",
+          "rarity": "rare",
+          "smithing": "1",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 3
+            },
+            {
+              "id": "item.wood",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            },
+            {
+              "id": "item.flint",
+              "quantity": 1
+            }
+          ],
+          "output": "item.stone_axe",
+          "optional_slots": 1
+        },
+        "acquisition": [
+          "測試物資領取：1",
+          "工坊測試圖紙領取"
+        ],
+        "uses": [
+          "學習 recipe.stone_axe；圖紙不入圖鑑"
+        ],
+        "preview_supply": {
+          "quantity": 1,
+          "rarity": "rare"
+        },
+        "blueprint_rarity": "rare",
+        "old_icon_path": null
+      },
+      "art_design_note": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+      "production_eligibility": "excluded_legacy"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.blueprint_roast",
+      "asset_id": "ART04-RM-blueprint_roast",
+      "name_zh_tw": "烤肉配方",
+      "name_en": null,
+      "internal_name": "blueprint_roast",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "H",
+      "resource_or_processed": "other",
+      "description": "記錄烤肉方法的配方。原來生肉和焦炭之間還有第三種選擇。",
+      "primary_materials": [
+        "文件媒材（美術建議，未定案）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.roasted_meat",
+        "item.dinosaur_meat"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "學習 recipe.roasted_meat；圖紙不入圖鑑"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": true,
+      "major_decision_status": "pending_review",
+      "biosafety": {
+        "status": "pending_or_dependency_hold",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "對應烤恐龍肉待審，先暫停美術；圖紙本身不等同生物風險。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "pending_dependency_or_safety",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "對應烤恐龍肉待審，先暫停美術；圖紙本身不等同生物風險。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "blueprint",
+        "max_stack": 1,
+        "tradeable": false,
+        "base_effects": [],
+        "base_sell_value": null,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.roasted_meat",
+          "blueprint": "item.blueprint_roast",
+          "rarity": "uncommon",
+          "smithing": null,
+          "ingredients": [
+            {
+              "id": "item.dinosaur_meat",
+              "quantity": 1
+            }
+          ],
+          "output": "item.roasted_meat",
+          "optional_slots": 1
+        },
+        "acquisition": [
+          "工坊測試圖紙領取"
+        ],
+        "uses": [
+          "學習 recipe.roasted_meat；圖紙不入圖鑑"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": "uncommon",
+        "old_icon_path": null
+      },
+      "art_design_note": "對應烤恐龍肉待審，先暫停美術；圖紙本身不等同生物風險。",
+      "production_eligibility": "hold_review"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.stone_shovel",
+      "asset_id": null,
+      "name_zh_tw": "石鏟",
+      "name_en": null,
+      "internal_name": "stone_shovel",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "歷史採集工具",
+      "resource_or_processed": "processed",
+      "description": "石製挖掘工具。用來挖土，不是幫你把過去的失敗埋起來。",
+      "primary_materials": [
+        "石材、木材、纖維、燧石"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.blueprint_shovel",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [
+          {
+            "id": "item.stone",
+            "quantity": 3
+          },
+          {
+            "id": "item.wood",
+            "quantity": 2
+          },
+          {
+            "id": "item.fiber",
+            "quantity": 2
+          },
+          {
+            "id": "item.flint",
+            "quantity": 1
+          }
+        ],
+        "outputs": [],
+        "consumption_or_use": [
+          "舊採集工具；停止新美術"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "legacy_tool_excluded",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "excluded_or_legacy",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "tool",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [
+          {
+            "kind": "attack",
+            "value": 2
+          },
+          {
+            "kind": "durability",
+            "value": 20
+          }
+        ],
+        "base_sell_value": 10,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_shovel",
+          "blueprint": "item.blueprint_shovel",
+          "rarity": "uncommon",
+          "smithing": "0",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 3
+            },
+            {
+              "id": "item.wood",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            },
+            {
+              "id": "item.flint",
+              "quantity": 1
+            }
+          ],
+          "output": "item.stone_shovel",
+          "optional_slots": 0
+        },
+        "acquisition": [
+          "工坊配方 recipe.stone_shovel"
+        ],
+        "uses": [
+          "舊採集工具；停止新美術"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+      "production_eligibility": "excluded_legacy"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.stone_pickaxe",
+      "asset_id": null,
+      "name_zh_tw": "石鎬",
+      "name_en": null,
+      "internal_name": "stone_pickaxe",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "歷史採集工具",
+      "resource_or_processed": "processed",
+      "description": "石製採掘工具。石頭的壞消息，工坊的好消息。",
+      "primary_materials": [
+        "石材、木材、纖維、燧石"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.blueprint_pickaxe",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [
+          {
+            "id": "item.stone",
+            "quantity": 4
+          },
+          {
+            "id": "item.wood",
+            "quantity": 2
+          },
+          {
+            "id": "item.fiber",
+            "quantity": 2
+          },
+          {
+            "id": "item.flint",
+            "quantity": 2
+          }
+        ],
+        "outputs": [],
+        "consumption_or_use": [
+          "舊採集工具；停止新美術"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "legacy_tool_excluded",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "excluded_or_legacy",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "tool",
+        "max_stack": 1,
+        "tradeable": true,
+        "base_effects": [
+          {
+            "kind": "attack",
+            "value": 4
+          },
+          {
+            "kind": "durability",
+            "value": 24
+          }
+        ],
+        "base_sell_value": 12,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_pickaxe",
+          "blueprint": "item.blueprint_pickaxe",
+          "rarity": "rare",
+          "smithing": "1",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 4
+            },
+            {
+              "id": "item.wood",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            },
+            {
+              "id": "item.flint",
+              "quantity": 2
+            }
+          ],
+          "output": "item.stone_pickaxe",
+          "optional_slots": 0
+        },
+        "acquisition": [
+          "工坊配方 recipe.stone_pickaxe"
+        ],
+        "uses": [
+          "舊採集工具；停止新美術"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": null,
+        "old_icon_path": null
+      },
+      "art_design_note": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+      "production_eligibility": "excluded_legacy"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.blueprint_shovel",
+      "asset_id": null,
+      "name_zh_tw": "石鏟圖紙",
+      "name_en": null,
+      "internal_name": "blueprint_shovel",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "H",
+      "resource_or_processed": "other",
+      "description": "石鏟的製造圖紙。終於有文件證明挖坑也需要技術。",
+      "primary_materials": [
+        "文件媒材（美術建議，未定案）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_shovel",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "學習 recipe.stone_shovel；圖紙不入圖鑑"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "legacy_tool_excluded",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "excluded_or_legacy",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "blueprint",
+        "max_stack": 1,
+        "tradeable": false,
+        "base_effects": [],
+        "base_sell_value": null,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_shovel",
+          "blueprint": "item.blueprint_shovel",
+          "rarity": "uncommon",
+          "smithing": "0",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 3
+            },
+            {
+              "id": "item.wood",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            },
+            {
+              "id": "item.flint",
+              "quantity": 1
+            }
+          ],
+          "output": "item.stone_shovel",
+          "optional_slots": 0
+        },
+        "acquisition": [
+          "工坊測試圖紙領取"
+        ],
+        "uses": [
+          "學習 recipe.stone_shovel；圖紙不入圖鑑"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": "uncommon",
+        "old_icon_path": null
+      },
+      "art_design_note": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+      "production_eligibility": "excluded_legacy"
+    },
+    {
+      "schema_version": "1.0",
+      "temporary_item_id": null,
+      "game_item_id": "item.blueprint_pickaxe",
+      "asset_id": null,
+      "name_zh_tw": "石鎬圖紙",
+      "name_en": null,
+      "internal_name": "blueprint_pickaxe",
+      "aliases": [],
+      "era": "primitive",
+      "art_category": "H",
+      "resource_or_processed": "other",
+      "description": "石鎬製造圖紙。讀完它，石頭仍然不會自己走進你的背包。",
+      "primary_materials": [
+        "文件媒材（美術建議，未定案）"
+      ],
+      "suggested_acquisition": [],
+      "suggested_uses": [],
+      "suggested_recipes": [],
+      "suggested_rarity": null,
+      "related_items": [
+        "item.stone_pickaxe",
+        "item.stone",
+        "item.wood",
+        "item.fiber",
+        "item.flint"
+      ],
+      "resource_cycle": {
+        "inputs": [],
+        "outputs": [],
+        "consumption_or_use": [
+          "學習 recipe.stone_pickaxe；圖紙不入圖鑑"
+        ]
+      },
+      "settings_status": "existing_runtime_snapshot_and_separate_art_suggestions_not_final_game_design",
+      "major_decision_required": false,
+      "major_decision_status": "not_required_for_art_preflight",
+      "biosafety": {
+        "status": "legacy_tool_excluded",
+        "evidence": "src/core/biosafety/edenEye.ts + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+        "runtime_preview_class": "X",
+        "canonical_class": null
+      },
+      "worldview": {
+        "status": "excluded_or_legacy",
+        "evidence": "ROADMAP.md P1 + ART04_REJECTED_ITEMS.json",
+        "notes": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。"
+      },
+      "duplicate_check": {
+        "status": "current_ids_names_aliases_checked",
+        "compared_sources": [
+          "current 25 IDs",
+          "ART04_REMAKE_ITEM_REGISTRY.json",
+          "ART04_PROPOSED_ITEM_REGISTRY.json (0)",
+          "ART04_REJECTED_ITEMS.json"
+        ],
+        "notes": "舊歷史全量素材未核實；不影響既有ID一對一重製；新提案另查。"
+      },
+      "art_master_version": "V4.1",
+      "art_asset_version": null,
+      "original_image_path": null,
+      "transparent_png_path": null,
+      "optimized_paths": [],
+      "qa_status": "not_tested",
+      "art_user_approval": {
+        "status": "not_started",
+        "date": null,
+        "evidence": null
+      },
+      "official_design_approval": {
+        "status": "existing_runtime_definition_not_final_balance",
+        "evidence": "src/data/items.ts @ d8a60fb8b94ad85fba2d9c187d1f9a1987761edd"
+      },
+      "integration": {
+        "status": "not_integrated",
+        "evidence": null
+      },
+      "batch": "ART04-Batch01",
+      "runtime_snapshot": {
+        "origin_era": "primitive",
+        "required_use_era": "primitive",
+        "category": "blueprint",
+        "max_stack": 1,
+        "tradeable": false,
+        "base_effects": [],
+        "base_sell_value": null,
+        "npc_buy_price": null,
+        "recipe": {
+          "id": "recipe.stone_pickaxe",
+          "blueprint": "item.blueprint_pickaxe",
+          "rarity": "rare",
+          "smithing": "1",
+          "ingredients": [
+            {
+              "id": "item.stone",
+              "quantity": 4
+            },
+            {
+              "id": "item.wood",
+              "quantity": 2
+            },
+            {
+              "id": "item.fiber",
+              "quantity": 2
+            },
+            {
+              "id": "item.flint",
+              "quantity": 2
+            }
+          ],
+          "output": "item.stone_pickaxe",
+          "optional_slots": 0
+        },
+        "acquisition": [
+          "工坊測試圖紙領取"
+        ],
+        "uses": [
+          "學習 recipe.stone_pickaxe；圖紙不入圖鑑"
+        ],
+        "preview_supply": null,
+        "blueprint_rarity": "rare",
+        "old_icon_path": null
+      },
+      "art_design_note": "舊採集工具或圖紙不再新增美術，保留現行ID供遷移。",
+      "production_eligibility": "excluded_legacy"
+    }
+  ]
+}

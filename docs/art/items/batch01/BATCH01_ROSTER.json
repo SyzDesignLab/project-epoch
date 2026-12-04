@@ -1,0 +1,56 @@
+{
+  "batch": "ART04-Batch01",
+  "source_main": "d8a60fb8b94ad85fba2d9c187d1f9a1987761edd",
+  "source_pr74": "4fb9ec232f2b6e49aefe59f6810bfc71f8b8b483",
+  "status": "complete_inventory_and_preliminary_art_review",
+  "counts": {
+    "art_preflight_eligible": 9,
+    "hold_review": 9,
+    "excluded_legacy": 7
+  },
+  "ready_ids": [
+    "item.stone",
+    "item.wood",
+    "item.resin",
+    "item.flint",
+    "item.clay",
+    "item.wood_table",
+    "item.stone_stool",
+    "item.stone_blade",
+    "item.blueprint_blade"
+  ],
+  "hold_ids": [
+    "item.bone",
+    "item.fiber",
+    "item.dinosaur_meat",
+    "item.berries",
+    "item.fern_planter",
+    "item.roasted_meat",
+    "item.bone_blade",
+    "item.blueprint_bone_blade",
+    "item.blueprint_roast"
+  ],
+  "excluded_ids": [
+    "item.fern_shoot",
+    "item.stone_axe",
+    "item.stone_shovel",
+    "item.stone_pickaxe",
+    "item.blueprint_axe",
+    "item.blueprint_shovel",
+    "item.blueprint_pickaxe"
+  ],
+  "next_batch": {
+    "id": "ART04-Batch02",
+    "target": 50,
+    "priority_existing": 9,
+    "new_proposals_target_if_all_eligible": 41,
+    "actual_new_proposals": 0,
+    "planned_total_not_yet_confirmed": 50,
+    "gate": "re-read actual V4.1 originals and verify generator reference; autonomous proposals require independent cards, deduplication, meaningful uses, world/safety screening; do not fill with blocked items"
+  },
+  "notes": [
+    "No canonical biosafety classes assigned. All approvals here are preliminary art eligibility only.",
+    "Nine holds include six direct safety issues and three dependent outputs/documents.",
+    "No new game definitions or assets."
+  ]
+}

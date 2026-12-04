@@ -1,0 +1,185 @@
+{
+  "source_commit": "d8a60fb8b94ad85fba2d9c187d1f9a1987761edd",
+  "relations": [
+    {
+      "from_id": "item.stone",
+      "to_id": "item.stone_blade",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_blade",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "art_preflight"
+    },
+    {
+      "from_id": "item.wood",
+      "to_id": "item.stone_blade",
+      "type": "ingredient_of",
+      "quantity": 1,
+      "recipe_id": "recipe.stone_blade",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "art_preflight"
+    },
+    {
+      "from_id": "item.fiber",
+      "to_id": "item.stone_blade",
+      "type": "ingredient_of",
+      "quantity": 1,
+      "recipe_id": "recipe.stone_blade",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "art_preflight"
+    },
+    {
+      "from_id": "item.flint",
+      "to_id": "item.stone_blade",
+      "type": "ingredient_of",
+      "quantity": 1,
+      "recipe_id": "recipe.stone_blade",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "art_preflight"
+    },
+    {
+      "from_id": "item.stone",
+      "to_id": "item.stone_axe",
+      "type": "ingredient_of",
+      "quantity": 3,
+      "recipe_id": "recipe.stone_axe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.wood",
+      "to_id": "item.stone_axe",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_axe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.fiber",
+      "to_id": "item.stone_axe",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_axe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.flint",
+      "to_id": "item.stone_axe",
+      "type": "ingredient_of",
+      "quantity": 1,
+      "recipe_id": "recipe.stone_axe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.dinosaur_meat",
+      "to_id": "item.roasted_meat",
+      "type": "ingredient_of",
+      "quantity": 1,
+      "recipe_id": "recipe.roasted_meat",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "hold"
+    },
+    {
+      "from_id": "item.bone",
+      "to_id": "item.bone_blade",
+      "type": "ingredient_of",
+      "quantity": 3,
+      "recipe_id": "recipe.bone_blade",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "hold"
+    },
+    {
+      "from_id": "item.stone",
+      "to_id": "item.bone_blade",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.bone_blade",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "hold"
+    },
+    {
+      "from_id": "item.fiber",
+      "to_id": "item.bone_blade",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.bone_blade",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "hold"
+    },
+    {
+      "from_id": "item.stone",
+      "to_id": "item.stone_shovel",
+      "type": "ingredient_of",
+      "quantity": 3,
+      "recipe_id": "recipe.stone_shovel",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.wood",
+      "to_id": "item.stone_shovel",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_shovel",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.fiber",
+      "to_id": "item.stone_shovel",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_shovel",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.flint",
+      "to_id": "item.stone_shovel",
+      "type": "ingredient_of",
+      "quantity": 1,
+      "recipe_id": "recipe.stone_shovel",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.stone",
+      "to_id": "item.stone_pickaxe",
+      "type": "ingredient_of",
+      "quantity": 4,
+      "recipe_id": "recipe.stone_pickaxe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.wood",
+      "to_id": "item.stone_pickaxe",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_pickaxe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.fiber",
+      "to_id": "item.stone_pickaxe",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_pickaxe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    },
+    {
+      "from_id": "item.flint",
+      "to_id": "item.stone_pickaxe",
+      "type": "ingredient_of",
+      "quantity": 2,
+      "recipe_id": "recipe.stone_pickaxe",
+      "settings_status": "existing_runtime_provisional_not_changed",
+      "production_status": "legacy"
+    }
+  ]
+}

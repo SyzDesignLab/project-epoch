@@ -26,14 +26,14 @@
   "preflight": {
     "original_master": true,
     "generator_reference": false,
-    "registry_complete": false,
+    "registry_complete": true,
     "duplicate_check": false,
     "biosafety": false,
     "worldview": false,
     "production_authorized": false,
     "new_master_user_approved": true,
-    "batch01_roster_approved": false,
-    "art_id_namespace_verified": false,
+    "batch01_roster_approved": true,
+    "art_id_namespace_verified": true,
     "item_cards_complete": false,
     "reasonable_use_and_resource_relations": false,
     "major_decisions_resolved": false
@@ -51,7 +51,7 @@
     "official_design_approved": 0,
     "handed_off": 0
   },
-  "next_step": "Batch01: verify current game roster, exclusions, biosafety, categories and duplicates; generator reference remains untested",
+  "next_step": "Batch02: 9 existing art-preflight items plus up to 41 screened new proposals; actual master retrieval/reference gate pending. No formal game approvals implied.",
   "master_version": "V4.1",
   "item_card_paths": [],
   "proposal_ids": [],
