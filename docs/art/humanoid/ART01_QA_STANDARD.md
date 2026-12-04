@@ -8,3 +8,5 @@
 - 實際檢查/視覺、機器驗證、使用者批准、Git入庫、開發整合及遊戲驗收分開。每項記 pass/fail/not_checked/not_applicable 及證據。批准才標✅。
 
 2026-12-04：畫風QA以兩位NPC的對應正常/Q版原圖共同基準為準（../CHARACTER_CREATURE_MASTER_ART_REFERENCE.md），逐項檢查線稿/筆觸/材質/色彩處理/光影/繪本風格；身份QA檢查各角色或物種本身造型/比例/配色，不要求複製母板角色外觀。風格來源批准與runtime QA分開。
+
+V1.1 強制前置 QA：依 ../MASTER_ART_REFERENCE_ACCESS_STANDARD.md 及 ../MASTER_ART_REFERENCE_INDEX.json 實際讀取適用共用及身份原圖，核驗版本/批准/sha256/解碼，另外確認生成器直接引用能力。未取得或未確認不得以文字猜測生成；每次交接填保存、取得、引用分開狀態。

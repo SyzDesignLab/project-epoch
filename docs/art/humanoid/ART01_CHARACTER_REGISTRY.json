@@ -1,6 +1,6 @@
 {
   "department": "ART-01",
-  "version": "1.1",
+  "version": "1.2",
   "updated": "2026-12-04",
   "styleMasters": {
     "normal": {
@@ -20,7 +20,28 @@
           "sha256": "b0b89e5dd3df5106886138aeb5d9a1ab17d2aa432d20cc8ca9ea528a7e1eba6e",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0001-normal-illustration",
+          "originalZipEntry": "第零號旅人/第零號旅人.png",
+          "originalFilename": "第零號旅人.png",
+          "width": 941,
+          "height": 1671,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "master",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "人物立繪",
+            "NPC對話",
+            "劇情演出",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         },
         {
           "characterId": "HUM-0001",
@@ -30,7 +51,28 @@
           "sha256": "a44fb7008344ffe7c6adb86ee71fcbd1079edfa2ac5a019a717906d7e7d10a63",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0001-normal-turnaround",
+          "originalZipEntry": "第零號旅人/第零號旅人-人物三視圖.png",
+          "originalFilename": "第零號旅人-人物三視圖.png",
+          "width": 1672,
+          "height": 941,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "same_variant_support",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "人物立繪",
+            "NPC對話",
+            "劇情演出",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         },
         {
           "characterId": "HUM-0002",
@@ -40,7 +82,28 @@
           "sha256": "43f673feb8a63619585952be304db953e8b0e70486b312bcecd59f7c4aee2414",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0002-normal-illustration",
+          "originalZipEntry": "莉瑟蕾/莉瑟蕾.png",
+          "originalFilename": "莉瑟蕾.png",
+          "width": 941,
+          "height": 1671,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "master",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "人物立繪",
+            "NPC對話",
+            "劇情演出",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         },
         {
           "characterId": "HUM-0002",
@@ -50,7 +113,28 @@
           "sha256": "bbe2c9519aede7447350eb2d01af3f9087cee38a29f7cf9001b13fc8ef284dd8",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0002-normal-turnaround",
+          "originalZipEntry": "莉瑟蕾/月季花-人物三視圖.png",
+          "originalFilename": "月季花-人物三視圖.png",
+          "width": 1448,
+          "height": 1086,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "same_variant_support",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "人物立繪",
+            "NPC對話",
+            "劇情演出",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         }
       ]
     },
@@ -71,7 +155,27 @@
           "sha256": "e7dd05316cc2000189b157de9aa97856063e4723aaf63777c5490d07fb25b166",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0001-chibi-illustration",
+          "originalZipEntry": "第零號旅人/第零號旅人-Q版.png",
+          "originalFilename": "第零號旅人-Q版.png",
+          "width": 1127,
+          "height": 1396,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "master",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "地圖角色",
+            "適用動畫",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         },
         {
           "characterId": "HUM-0001",
@@ -81,7 +185,27 @@
           "sha256": "7f17efd397e73575e0e9c9c98f6573bc73e83e6fa96cbca395f52842750b4083",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0001-chibi-turnaround",
+          "originalZipEntry": "第零號旅人/第零號旅人-人物三視圖-Q版.png",
+          "originalFilename": "第零號旅人-人物三視圖-Q版.png",
+          "width": 1774,
+          "height": 887,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "same_variant_support",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "地圖角色",
+            "適用動畫",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         },
         {
           "characterId": "HUM-0002",
@@ -91,7 +215,27 @@
           "sha256": "28c3ec8ee373993facd1a3574e574cd19b8a594f8feec90728e4215f49d522d8",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0002-chibi-illustration",
+          "originalZipEntry": "莉瑟蕾/莉瑟蕾-Q版.png",
+          "originalFilename": "莉瑟蕾-Q版.png",
+          "width": 1086,
+          "height": 1448,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "master",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "地圖角色",
+            "適用動畫",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         },
         {
           "characterId": "HUM-0002",
@@ -101,7 +245,27 @@
           "sha256": "802285792f92e3ad6d1046292c776c80644099ff4247d62831c09ef48142ff90",
           "styleApproval": "approved",
           "runtimeApproval": "not_approved",
-          "publicRedistributionApproval": "not_confirmed"
+          "publicRedistributionApproval": "not_confirmed",
+          "referenceId": "HUM-0002-chibi-turnaround",
+          "originalZipEntry": "莉瑟蕾/莉瑟蕾-人物三視圖-Q版.png",
+          "originalFilename": "莉瑟蕾-人物三視圖-Q版.png",
+          "width": 1448,
+          "height": 1086,
+          "sourceArchive": "NPC.zip",
+          "savedArchive": "ART01_Batch00_NPC_reference_V1.zip",
+          "referenceRole": "same_variant_support",
+          "artReferenceVersion": "1.1",
+          "userApprovedDate": "2026-12-04",
+          "scope": [
+            "地圖角色",
+            "適用動畫",
+            "生物風格參考"
+          ],
+          "lastActualRead": "2026-12-04",
+          "sha256Verified": true,
+          "decoded": true,
+          "originalByteMatch": true,
+          "generatorReferenceAvailability": "not_tested_for_generation"
         }
       ]
     }
@@ -161,5 +325,20 @@
     "referenceCount": 8,
     "discardedCount": 5
   },
-  "sharedStandard": "docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md"
+  "sharedStandard": "docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md",
+  "masterArtReferenceVersion": "1.1",
+  "accessStandard": "docs/art/MASTER_ART_REFERENCE_ACCESS_STANDARD.md",
+  "referenceIndex": "docs/art/MASTER_ART_REFERENCE_INDEX.json",
+  "lastReferenceAccessVerification": {
+    "date": "2026-12-04",
+    "libraryListed": true,
+    "rawArchiveRetrievedFromLibrary": true,
+    "archiveSha256Verified": true,
+    "zipCRCVerified": true,
+    "decodedReferences": 8,
+    "sha256Matches": 8,
+    "byteIdenticalToSource": 8,
+    "generatorReferenceAvailability": "not_tested_no_generation_requested",
+    "crossConversationFutureAvailability": "must_reverify_per_session"
+  }
 }

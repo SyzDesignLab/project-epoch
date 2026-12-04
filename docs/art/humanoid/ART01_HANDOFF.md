@@ -1,4 +1,11 @@
 # ART-01 永久交接｜2026-12-04
+## 最新：Batch00-B 共用參考圖存取規範 V1.1
+- 使用者指示所有美術部門共用已確認原始Master；docs/art/MASTER_ART_REFERENCE_ACCESS_STANDARD.md、docs/art/MASTER_ART_REFERENCE_INDEX.json為強制入口，docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md保留原版風格。V1.1只更新規範/存取，不換圖。四張完整原圖及四張三視圖均已批准風格來源，五張廢棄原圖排除。
+- 私有檔案庫 Project Epoch/ART-01/ART01_Batch00_NPC_reference_V1.zip 已重新實際取回，ZIP SHA256/CRC及8/8圖像解碼、SHA256、與原NPC.zip逐位元組比對全通過。本次未生成，生成器能否直接引用原圖未測；換對話須再查實際原圖及生成器引用能力，成功後直接繼續、不重傳，受阻只補缺件。
+- main d8a60fb8b94ad85fba2d9c187d1f9a1987761edd、PR74 draft HEAD 4fb9ec232f2b6e49aefe59f6810bfc71f8b8b483 查詢時不變；本分支僅規範及索引更新，不代Merge，不公開原圖，不修改其他部門分支。尚未合併main。
+- 交接：持久保存已驗證；生成引用尚未驗證，不視為已可生成。新對話先讀規範/索引、取回原始圖及專屬造型基準，必要時確認工具引用。下一步仍Batch00-C獨立角色規範，不重畫、不重新批准共同畫風。
+
+## 歷史紀錄（本次存取規範優先）
 ## 最新：Batch00-B 永久共同畫風基準正式鎖定
 - 使用者明確指定第零號旅人及莉瑟蕾正常版與Q版原始美術共同作為人物及生物永久Master Art Reference，不指定主輔；正常版立繪/對話/劇情，Q版地圖玩家/NPC/適用動畫。延續技法而非複製角色造型、配色、比例。詳 docs/art/CHARACTER_CREATURE_MASTER_ART_REFERENCE.md（本分支）及登錄表；8張現用來源SHA256重新核對8/8。舊候選主輔及待批准狀態已失效。
 - 原始私有包 ART01_Batch00_NPC_reference_V1.zip 保留，位於使用者檔案庫 Project Epoch/ART-01；原包內建檔狀態為歷史，讀取本分支最新規範/registry覆蓋舊狀態。無新圖、無公開圖提交、未批准runtime、八方向各0/8、動畫0。

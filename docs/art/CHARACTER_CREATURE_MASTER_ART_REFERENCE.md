@@ -1,6 +1,8 @@
 # Project Epoch｜人物與生物永久美術風格基準 V1.0
 2026-12-04｜使用者正式指定｜跨部門共用｜已批准畫風
 
+**V1.1 存取規範補充（原始畫風 V1.0 不變）：** 所有美術部門與遊戲開發部門強制先讀 [MASTER_ART_REFERENCE_ACCESS_STANDARD.md](MASTER_ART_REFERENCE_ACCESS_STANDARD.md) 與 [MASTER_ART_REFERENCE_INDEX.json](MASTER_ART_REFERENCE_INDEX.json)。每批實際取得原圖、核對雜湊、另行確認生成器引用能力；未經同意不更新、替換、刪除或公開原圖。
+
 ## 使用者原文（最高依據）
 我指定第零號旅人和莉瑟蕾角色的正常版及Q版原始美術，作為 Project Epoch 的永久角色美術風格基準（Master Art Reference）。
 
