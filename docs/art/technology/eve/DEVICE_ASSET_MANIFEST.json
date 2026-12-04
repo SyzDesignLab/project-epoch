@@ -48,6 +48,27 @@
       "qa": "Light/dark preview inspected; minor edge refinement may be needed; user approval pending",
       "packagePath": "Project Epoch/ART-03/EVE/Batch01A/EVE_B01A_candidate_package.zip",
       "packageSha256": "bea1cdfed629743961356a7eb262e47e69f812b2e76aeea32ab0d2139486678c"
+    },
+    {
+      "assetId": "eve.b01c.body.generated_candidate",
+      "batch": "01C",
+      "status": "candidate_pending_user_approval",
+      "masterVersion": "1.0",
+      "fileName": "eve_b01c_body_candidate.png",
+      "privateLibraryPath": "Project Epoch/ART-03/EVE/Batch01C/eve_b01c_body_candidate.png",
+      "sha256": "bdcc3e27117bfa2d1446474cd4ea34eb7c8c597b32df4d88c22008dd3489ee94",
+      "width": 1686,
+      "height": 1686,
+      "contentWidth": 1180,
+      "contentHeight": 885,
+      "format": "RGBA PNG",
+      "sourceReferenceId": "EVE-MASTER-V1.0",
+      "generatedSourceSha256": "fa5bbfcec847b7040a95a1e942636c1940db66fb180743d81b17899b03a2fc5c",
+      "method": "generated prior turn after EVE direct attachment; alpha <=8 cleared, >=250 normalized, padded without resampling",
+      "runtimeApproved": false,
+      "qa": "Light/dark composites inspected, no obvious background artifacts. Fine structure and user approval pending.",
+      "packagePath": "Project Epoch/ART-03/EVE/Batch01C/EVE_B01C_body_package.zip",
+      "packageSha256": "a0902710d6f444fbe6cb142d972471fa865adbc28cbc5f7d58d4cec18a41f052"
     }
   ],
   "formalRuntimeAssets": 0,
@@ -393,16 +414,8 @@
   ],
   "latestAttempt": {
     "batch": "01C",
-    "status": "blocked_generator_input_not_started",
-    "sourceFilesVerified": 4,
-    "sourceImagesDecoded": 3,
-    "previousZipCrc": "pass",
-    "generatedImages": 0,
-    "newAssets": 0,
-    "formalBodyApproved": false,
-    "formalSixViews": 0,
-    "formalEightDirections": 0,
-    "reason": "Image generation did not start; tool reported inability to see tool results. Direct original-reference binding remains unverified.",
-    "next": "Retry high-resolution isolated body only with directly attached original EVE master; ARK style reference optional unless needed by actual tool. After body QA, complete missing opposite side, top, bottom as candidate views, not approved new structure."
+    "status": "generated_candidate_saved",
+    "generatedImages": 1,
+    "formalAssets": 0
   }
 }
