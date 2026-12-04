@@ -413,9 +413,11 @@
     }
   ],
   "latestAttempt": {
-    "batch": "01C",
-    "status": "generated_candidate_saved",
-    "generatedImages": 1,
-    "formalAssets": 0
+    "batch": "01D",
+    "status": "blocked_generator_input_not_started",
+    "generatedImages": 0,
+    "newAssets": 0,
+    "formalSixViews": 0,
+    "reason": "generator cannot see tool results"
   }
 }

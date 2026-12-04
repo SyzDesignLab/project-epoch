@@ -20,7 +20,7 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "batch01c_high_resolution_candidate_saved_pending_approval",
+      "status": "batch01d_generation_not_started",
       "referenceFiles": [
         {
           "referenceId": "EVE-MASTER-V1.0",
@@ -316,7 +316,7 @@
       "intakeChecks": 34,
       "nextBatch": "01",
       "generatorReference": "generation_succeeded_after_direct_eve_attachment_binding_not_independently_verified",
-      "currentBatch": "01C",
+      "currentBatch": "01D",
       "styleReferenceIndex": "ART03_STYLE_REFERENCE_INDEX.json",
       "styleMasterVersion": "1.0",
       "latestCandidate": {
@@ -422,18 +422,12 @@
         ]
       },
       "latestAttempt": {
-        "batch": "01C",
+        "batch": "01D",
         "status": "blocked_generator_input_not_started",
-        "sourceFilesVerified": 4,
-        "sourceImagesDecoded": 3,
-        "previousZipCrc": "pass",
         "generatedImages": 0,
         "newAssets": 0,
-        "formalBodyApproved": false,
         "formalSixViews": 0,
-        "formalEightDirections": 0,
-        "reason": "Image generation did not start; tool reported inability to see tool results. Direct original-reference binding remains unverified.",
-        "next": "Retry high-resolution isolated body only with directly attached original EVE master; ARK style reference optional unless needed by actual tool. After body QA, complete missing opposite side, top, bottom as candidate views, not approved new structure."
+        "reason": "generator cannot see tool results"
       }
     },
     {
