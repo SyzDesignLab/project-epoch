@@ -20,7 +20,7 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "batch01a_source_extract_candidate_pending_review",
+      "status": "batch01b_source_views_extracted_pending_review",
       "referenceFiles": [
         {
           "referenceId": "EVE-MASTER-V1.0",
@@ -316,7 +316,7 @@
       "intakeChecks": 34,
       "nextBatch": "01",
       "generatorReference": "attempted_generated_wrong_format_reference_binding_unverified",
-      "currentBatch": "01A",
+      "currentBatch": "01B",
       "styleReferenceIndex": "ART03_STYLE_REFERENCE_INDEX.json",
       "styleMasterVersion": "1.0",
       "latestCandidate": {
@@ -339,6 +339,87 @@
         "qa": "Light/dark preview inspected; minor edge refinement may be needed; user approval pending",
         "packagePath": "Project Epoch/ART-03/EVE/Batch01A/EVE_B01A_candidate_package.zip",
         "packageSha256": "bea1cdfed629743961356a7eb262e47e69f812b2e76aeea32ab0d2139486678c"
+      },
+      "latestReferenceBatch": {
+        "batch": "01B",
+        "status": "source_views_extracted_pending_review",
+        "packagePath": "Project Epoch/ART-03/EVE/Batch01B/EVE_B01B_reference_package.zip",
+        "packageSha256": "36abb8f2b543daad90c00809c02c8c834a27d7dcbfb8aadbacd8e1e1f6b47e97",
+        "packageBytes": 482999,
+        "sourceViews": 3,
+        "formalSixViews": 0,
+        "formalEightDirections": 0,
+        "formalBodyApproved": false,
+        "sourceMaster": "EVE-MASTER-V1.0",
+        "sourceSha256": "9a554ed6802db8da58d97578773306fe823857e157f6a20070f003d1f9dfd412",
+        "newGeneratedImages": 0,
+        "missing": [
+          "opposite_side",
+          "top",
+          "bottom"
+        ],
+        "assets": [
+          {
+            "assetId": "eve.b01b.front.source_candidate",
+            "file": "candidates/eve_front_source_candidate.png",
+            "view": "front",
+            "sha256": "ec1cc48207bc68a67d68e91c524553db5836c9347fce96c54644de07279577f7",
+            "sourceCrop": [
+              660,
+              82,
+              848,
+              213
+            ],
+            "canvas": [
+              256,
+              256
+            ],
+            "status": "reference_candidate_only",
+            "opaquePixelsMatchSource": true,
+            "runtimeApproved": false,
+            "qa": "Manual alpha edges inspected; possible residual background at side and rear contours, not final QA."
+          },
+          {
+            "assetId": "eve.b01b.side_unassigned.source_candidate",
+            "file": "candidates/eve_side_unassigned_source_candidate.png",
+            "view": "side_unassigned",
+            "sha256": "78f56090bf3969c5268a30059439a1f8e194ef46e27ccdd7d7248512a489b21e",
+            "sourceCrop": [
+              851,
+              84,
+              1017,
+              212
+            ],
+            "canvas": [
+              256,
+              256
+            ],
+            "status": "reference_candidate_only",
+            "opaquePixelsMatchSource": true,
+            "runtimeApproved": false,
+            "qa": "Manual alpha edges inspected; possible residual background at side and rear contours, not final QA."
+          },
+          {
+            "assetId": "eve.b01b.back.source_candidate",
+            "file": "candidates/eve_back_source_candidate.png",
+            "view": "back",
+            "sha256": "3f581cf3e57f8f58cca9f33b7113225f2cedcda7bd8156d2908e5007cd939c39",
+            "sourceCrop": [
+              1016,
+              80,
+              1188,
+              213
+            ],
+            "canvas": [
+              256,
+              256
+            ],
+            "status": "reference_candidate_only",
+            "opaquePixelsMatchSource": true,
+            "runtimeApproved": false,
+            "qa": "Manual alpha edges inspected; possible residual background at side and rear contours, not final QA."
+          }
+        ]
       }
     },
     {
