@@ -21,44 +21,132 @@
   ],
   "masterDirections": {
     "N": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_n.png",
+      "candidateSHA256": "5475a8e39921aceaf1e5d206f5f4960e07ebe5305500e8d4616e9c4c2204e883",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     },
     "NE": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_ne.png",
+      "candidateSHA256": "fb4ccc853ac02bee0ef94d00d877d0f78ed5279338e291e22a6e3744f100563f",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     },
     "E": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_e.png",
+      "candidateSHA256": "f06d1e17bfeb7e4aff8f512ce8136f49ec7cb86f359bc6d4dd124aa4382115f8",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     },
     "SE": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_se.png",
+      "candidateSHA256": "afd078abf03be078e7a04f3ad42d6b123c71372f779f84e7414102f17bc87cf9",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     },
     "S": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_s.png",
+      "candidateSHA256": "e425e89541e080167fc735fff0ddd9982e86569434fff08ea8f0e4ce2c6e71e5",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     },
     "SW": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_sw.png",
+      "candidateSHA256": "a352e4cf63737f0113ae23ef74b0d056864f58a411411f3cd8b2c02409410909",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     },
     "W": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_w.png",
+      "candidateSHA256": "c8bb08deca682b256d2cfd9dbda6d83c7a6972f9d094afaa9ebf1968a5f4b150",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     },
     "NW": {
-      "status": "not-started",
+      "status": "candidate-prepared-awaiting-upload",
       "file": null,
-      "approved": false
+      "approved": false,
+      "candidateArchive": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+      "candidateEntry": "raptor_master_nw.png",
+      "candidateSHA256": "6325eb338d0b82c458f24ab50814eaaf04b1c7e9f6b4a6d30cf335bbe06b066c",
+      "candidateGenerated": true,
+      "candidateSeparated": true,
+      "candidateTechnicalQA": true,
+      "artQA": false,
+      "anatomyQA": false,
+      "alphaAndSizeQA": false,
+      "integrated": false,
+      "tested": false
     }
   },
   "legacy": {
@@ -6428,5 +6516,21 @@
       "scope": "A02",
       "description": "Raised hind foot appears to kick backward; redraw natural weight-bearing, swing forward and full-body gait after Master approval."
     }
-  ]
+  ],
+  "masterCandidatePackage": {
+    "path": "docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip",
+    "sha256": "3f9b28af895522fc7b418116b803859fd90e12f06bade8058b32a8eabbb15918",
+    "status": "awaiting-upload",
+    "directions": 8,
+    "approved": 0,
+    "canvas": [
+      512,
+      512
+    ],
+    "anchor": [
+      256,
+      384
+    ],
+    "commonScale": 0.8
+  }
 }

@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import Phaser from 'phaser';
+import {RaptorMasterCandidatePanel} from './RaptorMasterCandidatePanel';
 import {RAPTOR_ATLAS,preloadRaptorArt,hasRaptorArt,raptorMirror} from '../game/entities/raptorAtlas';
 import {RAPTOR_ALERT_ATLAS,preloadRaptorAlert,prepareRaptorAlert,hasRaptorAlert} from '../game/entities/raptorAlertAtlas';
 import {RAPTOR_COMBAT_PACKED_KEY,preloadRaptorCombat,prepareRaptorCombat,hasRaptorCombat,combatTextureKey} from '../game/entities/raptorCombatAtlas';
@@ -111,5 +112,6 @@ export function RaptorLabPage(){
   <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',textAlign:'center',gap:4}}><strong>普通（既有）</strong><strong>警戒（唯一基準）</strong><strong>選定動作（既有）</strong></div>
   <div className="raptor-lab-preview" ref={host} style={{width:'100%',aspectRatio:'16/9',overflow:'hidden',background:controls.background==='transparent'?'transparent':undefined}}/>
   <p>青線：腳底與碰撞半徑17；橘框：固定身體鎖定區；粉線：血條高度。預覽使用實際載入貼圖及共同渲染函式，不會修改存檔。完整八方向原畫與新動畫尚未通過驗收。</p>
+  <RaptorMasterCandidatePanel/>
  </div>;
 }

@@ -15,10 +15,11 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "preview": "vite preview",
-    "predev": "node scripts/prepare-hud-assets.mjs && node scripts/prepare-terrain-assets.mjs",
-    "prebuild": "node scripts/prepare-hud-assets.mjs && node scripts/prepare-terrain-assets.mjs",
+    "predev": "node scripts/prepare-hud-assets.mjs && node scripts/prepare-terrain-assets.mjs && node scripts/prepare-raptor-master.mjs",
+    "prebuild": "node scripts/prepare-hud-assets.mjs && node scripts/prepare-terrain-assets.mjs && node scripts/prepare-raptor-master.mjs",
     "hud:verify": "node scripts/prepare-hud-assets.mjs --require",
-    "terrain:verify": "node scripts/prepare-terrain-assets.mjs --require"
+    "terrain:verify": "node scripts/prepare-terrain-assets.mjs --require",
+    "raptor:master:verify": "node scripts/prepare-raptor-master.mjs --require"
   },
   "dependencies": {
     "react": "19.1.1",

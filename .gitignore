@@ -11,3 +11,7 @@ coverage/
 
 # Generated from the verified terrain archive
 /public/assets/terrain/cretaceous/*.png
+
+# Generated candidate-only Master preview from verified ZIP
+/public/assets/sprites/creatures/raptor/master/raptor_master_*.png
+/public/assets/sprites/creatures/raptor/master/candidate-status.json

@@ -591,6 +591,20 @@ try:
             lab.get_by_role("button",name="上一幀").click()
             expect(canvas).to_have_attribute("data-raptor-lab-frame",str(base+10))
             lab.screenshot(path="hud-browser-results/raptor-tail-step-"+str(viewport["width"])+".png")
+            candidate=lab.get_by_test_id("raptor-master-candidate")
+            archive=Path("docs/art/raptor/candidates/Project_Epoch_Raptor_Master_Candidates_00a.zip")
+            if archive.is_file():
+                expect(candidate).to_have_attribute("data-status","candidate-unapproved")
+                images=candidate.locator("img[data-master-direction]")
+                expect(images).to_have_count(8)
+                lab.wait_for_function("""()=>Array.from(document.querySelectorAll('img[data-master-direction]')).length===8&&Array.from(document.querySelectorAll('img[data-master-direction]')).every(i=>i.complete&&i.naturalWidth===512&&i.naturalHeight===512)""")
+                assert len(set(images.evaluate_all("(imgs)=>imgs.map(i=>i.src)")))==8
+                lab.get_by_label("淺色背景",exact=True).check()
+                candidate.screenshot(path="hud-browser-results/raptor-master-"+str(viewport["width"])+".png")
+            else:
+                expect(candidate).to_have_attribute("data-status","missing")
+                expect(candidate.locator("img[data-master-direction]")).to_have_count(0)
+                print("DRAFT ONLY: Master image acceptance blocked by missing archive",flush=True)
             lab.close()
         browser.close()
         print("HUD Chromium regression checks passed: desktop wheel/keys/clicks, touch, action feedback and avatar geometry.", flush=True)
