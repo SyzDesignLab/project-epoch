@@ -23,7 +23,7 @@
       "idStatus": "existing_runtime_skin_id_not_new_canonical_device_id",
       "type": "floating_ai_companion",
       "batch": "00",
-      "status": "batch01a_started_reference_gate_pending",
+      "status": "batch01a_blocked_generator_reference",
       "referenceFiles": [
         {
           "referenceId": "EVE-MASTER-V1.0",
@@ -318,7 +318,7 @@
       "formalAnimations": 0,
       "intakeChecks": 34,
       "nextBatch": "01",
-      "generatorReference": "pending_actual_input_confirmation",
+      "generatorReference": "blocked_tool_cannot_see_retrieved_reference_images",
       "currentBatch": "01A"
     },
     {
