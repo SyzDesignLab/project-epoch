@@ -1,0 +1,31 @@
+{
+  "template": true,
+  "assetId": null,
+  "sceneId": null,
+  "itemId": null,
+  "type": null,
+  "concept": null,
+  "views": [],
+  "gameAngle": null,
+  "worldSize": null,
+  "gridFootprint": null,
+  "rotations": [],
+  "layers": {
+    "foundation": [],
+    "walls": [],
+    "roof": [],
+    "floor": [],
+    "doors": [],
+    "windows": [],
+    "light": [],
+    "shadow": [],
+    "foreground": []
+  },
+  "placementAnchor": null,
+  "entrances": [],
+  "collision": null,
+  "interactionPoints": [],
+  "characterPoseRefs": [],
+  "states": [],
+  "approval": "pending"
+}

@@ -1,0 +1,22 @@
+{
+  "template": true,
+  "assetId": null,
+  "epoch": null,
+  "biomes": [],
+  "terrainTypes": [],
+  "worldSize": null,
+  "footprint": null,
+  "collision": null,
+  "suggestedDensity": null,
+  "gatherable": null,
+  "blocksMovement": null,
+  "overlapAllowed": null,
+  "suggestedMinSpacing": null,
+  "sortAnchor": null,
+  "variants": [],
+  "generationRestrictions": [],
+  "spawnClearance": null,
+  "accessibility": null,
+  "combatSpace": null,
+  "authority": "art_suggestion_only"
+}

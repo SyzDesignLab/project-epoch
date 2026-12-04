@@ -1,0 +1,28 @@
+{
+  "template": true,
+  "sceneId": null,
+  "terrainId": null,
+  "sourcePx": null,
+  "worldTileSize": null,
+  "chunkSize": null,
+  "adjacencyRule": null,
+  "baseTiles": [],
+  "variants": [],
+  "outerEdges": [],
+  "innerEdges": [],
+  "outerCorners": [],
+  "innerCorners": [],
+  "transitions": [],
+  "atlasPadding": null,
+  "tests": {
+    "repeat": "not_tested",
+    "neighbors": "not_tested",
+    "innerOuterCorners": "not_tested",
+    "mixedLargeArea": "not_tested",
+    "edgePixels": "not_tested",
+    "textureScale": "not_tested",
+    "colorBleed": "not_tested"
+  },
+  "previewPaths": [],
+  "notes": "不預設47格，依現行遮罩或開發確認的tile規則"
+}

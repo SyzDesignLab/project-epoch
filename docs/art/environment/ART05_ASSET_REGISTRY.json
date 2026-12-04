@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-04",
+  "records": [
+    {
+      "assetId": "ART05-LEG-T1",
+      "sceneId": "ART05-SCN-0001",
+      "name": "fern-ground",
+      "type": "terrain",
+      "runtimeKey": "terrain.fern-ground",
+      "path": "assets/terrain/cretaceous/fern-ground.png",
+      "sourceSizeDocumented": [
+        512,
+        512
+      ],
+      "status": "registered_runtime_path_pixels_not_inspected",
+      "approval": "not_verified"
+    },
+    {
+      "assetId": "ART05-LEG-T2",
+      "sceneId": "ART05-SCN-0001",
+      "name": "moss-ground",
+      "type": "terrain",
+      "runtimeKey": "terrain.moss-ground",
+      "path": "assets/terrain/cretaceous/moss-ground.png",
+      "sourceSizeDocumented": [
+        512,
+        512
+      ],
+      "status": "registered_runtime_path_pixels_not_inspected",
+      "approval": "not_verified"
+    },
+    {
+      "assetId": "ART05-LEG-T3",
+      "sceneId": "ART05-SCN-0001",
+      "name": "dirt-ground",
+      "type": "terrain",
+      "runtimeKey": "terrain.dirt-ground",
+      "path": "assets/terrain/cretaceous/dirt-ground.png",
+      "sourceSizeDocumented": [
+        512,
+        512
+      ],
+      "status": "registered_runtime_path_pixels_not_inspected",
+      "approval": "not_verified"
+    },
+    {
+      "assetId": "ART05-LEG-T4",
+      "sceneId": "ART05-SCN-0001",
+      "name": "needle-litter",
+      "type": "terrain",
+      "runtimeKey": "terrain.needle-litter",
+      "path": "assets/terrain/cretaceous/needle-litter.png",
+      "sourceSizeDocumented": [
+        512,
+        512
+      ],
+      "status": "registered_runtime_path_pixels_not_inspected",
+      "approval": "not_verified"
+    },
+    {
+      "assetId": "ART05-LEG-R1",
+      "sceneId": "ART05-SCN-0001",
+      "type": "resource_node",
+      "itemId": "item.stone",
+      "runtimeKey": "resource.stone.a",
+      "path": "assets/sprites/resources/primitive/stone-a.png",
+      "status": "registered_runtime_path_pixels_not_inspected"
+    },
+    {
+      "assetId": "ART05-LEG-R2",
+      "sceneId": "ART05-SCN-0001",
+      "type": "resource_node",
+      "itemId": "item.stone",
+      "runtimeKey": "resource.stone.b",
+      "path": "assets/sprites/resources/primitive/stone-b.png",
+      "status": "registered_runtime_path_pixels_not_inspected"
+    },
+    {
+      "assetId": "ART05-LEG-R3",
+      "sceneId": "ART05-SCN-0001",
+      "type": "resource_node",
+      "itemId": "item.stone",
+      "runtimeKey": "resource.stone.c",
+      "path": "assets/sprites/resources/primitive/stone-c.png",
+      "status": "registered_runtime_path_pixels_not_inspected"
+    },
+    {
+      "assetId": "ART05-LEG-R4",
+      "sceneId": "ART05-SCN-0001",
+      "type": "resource_node",
+      "itemId": "item.stone",
+      "runtimeKey": "resource.stone.d",
+      "path": "assets/sprites/resources/primitive/stone-d.png",
+      "status": "registered_runtime_path_pixels_not_inspected"
+    },
+    {
+      "assetId": "ART05-LEG-O1",
+      "sceneId": "ART05-SCN-0001",
+      "type": "obstacle",
+      "runtimeKey": "obstacle.rock.a",
+      "path": "assets/environments/primitive/rocks/rock-large-a.png",
+      "status": "registered_runtime_path_pixels_not_inspected"
+    },
+    {
+      "assetId": "ART05-LEG-O2",
+      "sceneId": "ART05-SCN-0001",
+      "type": "obstacle",
+      "runtimeKey": "obstacle.rock.b",
+      "path": "assets/environments/primitive/rocks/rock-large-b.png",
+      "status": "registered_runtime_path_pixels_not_inspected"
+    },
+    {
+      "assetId": "ART05-LEG-F1",
+      "sceneId": "ART05-SCN-0003",
+      "type": "furniture",
+      "itemId": "item.wood_table",
+      "path": null,
+      "status": "runtime_symbol_placeholder",
+      "gridSize": [
+        2,
+        1
+      ]
+    },
+    {
+      "assetId": "ART05-LEG-F2",
+      "sceneId": "ART05-SCN-0003",
+      "type": "furniture",
+      "itemId": "item.stone_stool",
+      "path": null,
+      "status": "runtime_symbol_placeholder",
+      "gridSize": [
+        1,
+        1
+      ]
+    },
+    {
+      "assetId": "ART05-LEG-F3",
+      "sceneId": "ART05-SCN-0003",
+      "type": "furniture",
+      "itemId": "item.fern_planter",
+      "path": null,
+      "status": "runtime_symbol_placeholder",
+      "gridSize": [
+        1,
+        2
+      ]
+    }
+  ],
+  "note": "只登錄可核對的runtime索引與符號；不計新美術、實際PNG品質未驗證。"
+}

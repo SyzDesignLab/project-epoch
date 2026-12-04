@@ -1,0 +1,33 @@
+{
+  "template": true,
+  "assetId": null,
+  "coordinateSystem": null,
+  "canvasPx": null,
+  "worldSize": null,
+  "groundAnchor": null,
+  "center": null,
+  "sortAnchor": null,
+  "visibleBounds": null,
+  "collision": {
+    "shape": null,
+    "points": [],
+    "approval": "pending"
+  },
+  "occlusion": {
+    "layers": [],
+    "mask": null,
+    "shape": null,
+    "points": []
+  },
+  "interaction": {
+    "points": [],
+    "range": null
+  },
+  "doorEntrances": [],
+  "walkableRegions": [],
+  "characterStandingPoints": [],
+  "placementAnchor": null,
+  "gatherPoint": null,
+  "effectAnchors": [],
+  "status": "candidate_only"
+}

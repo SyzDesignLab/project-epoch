@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-04",
+  "records": [
+    {
+      "sceneId": "ART05-SCN-0001",
+      "name": "白堊紀森林",
+      "epoch": "白堊紀",
+      "status": "existing_runtime_prototype",
+      "master": null,
+      "approval": "pending",
+      "production": "not_started",
+      "reference": "docs/architecture/PROCEDURAL_MAP.md"
+    },
+    {
+      "sceneId": "ART05-SCN-0002",
+      "name": "霓虹紀元城市",
+      "epoch": "霓虹紀元",
+      "status": "worldbuilding_candidate",
+      "master": null,
+      "approval": "pending",
+      "production": "not_started"
+    },
+    {
+      "sceneId": "ART05-SCN-0003",
+      "name": "我的店鋪",
+      "epoch": null,
+      "status": "existing_grid_prototype",
+      "master": null,
+      "approval": "pending",
+      "production": "not_started"
+    },
+    {
+      "sceneId": "ART05-SCN-0004",
+      "name": "古文明遺跡",
+      "epoch": "古文明（現行測試）",
+      "status": "legacy_runtime_prototype_not_new_epoch_approval",
+      "master": null,
+      "approval": "pending",
+      "production": "not_started"
+    }
+  ],
+  "note": "ART05管理ID為初始化候選，非新增遊戲ID或定案場景。"
+}

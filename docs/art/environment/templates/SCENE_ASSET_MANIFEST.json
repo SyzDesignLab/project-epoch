@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "template": true,
+  "assetId": null,
+  "sceneId": null,
+  "name": null,
+  "epoch": null,
+  "biome": null,
+  "type": null,
+  "referenceIds": [],
+  "masterVersion": null,
+  "designVersion": null,
+  "original": {
+    "path": null,
+    "width": null,
+    "height": null,
+    "sha256": null
+  },
+  "optimized": {
+    "path": null,
+    "width": null,
+    "height": null,
+    "sha256": null,
+    "trimOffset": null,
+    "atlasRect": null
+  },
+  "preview": null,
+  "worldSize": null,
+  "anchor": null,
+  "depthAnchor": null,
+  "collision": null,
+  "occlusion": null,
+  "interactionPoints": [],
+  "compatibleTerrain": [],
+  "directions": [],
+  "variants": [],
+  "animation": {
+    "method": null,
+    "states": []
+  },
+  "itemId": null,
+  "relatedCharacters": [],
+  "approval": {
+    "concept": "not_started",
+    "generated": "not_started",
+    "processed": "not_started",
+    "qa": "not_tested",
+    "user": "pending",
+    "storage": "not_saved",
+    "integration": "not_started",
+    "runtime": "not_tested"
+  }
+}
