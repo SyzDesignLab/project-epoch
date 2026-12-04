@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "batch00_design_selected_master_saved_batch01_pending",
+      "status": "batch01_partial_fullbody_ready_turnaround_revision_required",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -93,6 +93,38 @@
         ],
         "referenceImageRegistration": "failed_image_unavailable",
         "formalDirectionApproved": 0
+      },
+      "batch01": {
+        "document": "raptor/BATCH01_BASE_ART_PROGRESS.md",
+        "stage": "partial",
+        "originalIllustration": "reuse_approved_master",
+        "fullbody": {
+          "status": "technical_padding_complete",
+          "path": "Project Epoch/ART-02/RAPTOR_B01_FULLBODY_V1.0.png",
+          "dimensions": [
+            1599,
+            1985
+          ],
+          "sha256": "1d6bdb2fb2909a27d6f7c2a8911a55da9db7ac85dc3ce48555a32b5340772cba",
+          "originalPixelsIdentical": true
+        },
+        "turnaround": {
+          "status": "draft_needs_revision_not_approved",
+          "path": "Project Epoch/ART-02/RAPTOR_B01_TURNAROUND_DRAFT_V0.1.png",
+          "dimensions": [
+            2172,
+            724
+          ],
+          "sha256": "1498211c2747354e1231d624311a6c2610fd5c47f827201f2efcaa50d6bf6e5a",
+          "draftViews": 4,
+          "formalApproved": 0,
+          "required": 4,
+          "transparent": false
+        },
+        "generatedOutputs": 2,
+        "rejectedComposite": 1,
+        "referenceInput": "not_independently_verified",
+        "next": "correct_four_independent_views_before_batch02"
       }
     }
   ]
