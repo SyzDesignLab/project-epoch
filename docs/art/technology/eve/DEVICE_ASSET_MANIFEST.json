@@ -499,5 +499,41 @@
       "runtimeApproved": false,
       "qa": "24 atlas cells match separate PNGs pixel-for-pixel, no clipping, translated sprite unchanged, loop boundary 1px, GIF decoded duration 2s with identical adjacent frames coalesced; archive CRC passed and saved copy byte-identical."
     }
+  ],
+  "technicalParts": [
+    {
+      "batch": "T02",
+      "status": "technical_visible_pixel_partition_only",
+      "sourceAssetId": "eve.b01c.body.generated_candidate",
+      "sourceSha256": "bdcc3e27117bfa2d1446474cd4ea34eb7c8c597b32df4d88c22008dd3489ee94",
+      "packagePath": "Project Epoch/ART-03/EVE/BatchT02/EVE_T02_visible_parts.zip",
+      "packageSha256": "223367e0cd7dd75e15d9e8ff25bbc92c93c763731ad8dbe142f2ff3f5fa05f6d",
+      "canvas": [
+        1686,
+        1686
+      ],
+      "groups": [
+        "body_residual",
+        "ring_left_visible",
+        "ring_right_visible",
+        "arc_upper_visible",
+        "arc_lower_visible",
+        "energy_dashes_visible"
+      ],
+      "reassemblyExactRGBA": true,
+      "overlapPixels": 0,
+      "unassignedVisiblePixels": 0,
+      "physicalPartCount": null,
+      "rotationValidated": false,
+      "formalParts": 0,
+      "formalSixViews": 0,
+      "formalEightDirections": 0,
+      "runtimeApproved": false,
+      "limitations": [
+        "Estimated mask boundaries; ring traces remain in body residual.",
+        "Missing occluded shell and ring continuation.",
+        "No independent complete body, rings, physical pivots or emissive mask."
+      ]
+    }
   ]
 }
