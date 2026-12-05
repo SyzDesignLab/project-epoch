@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-05",
   "records": [
     {
       "assetId": "ART05-LEG-T1",
@@ -145,6 +145,24 @@
         1,
         2
       ]
+    },
+    {
+      "assetId": "ART05-B00-REVIEW-001",
+      "sceneId": "ART05-SCN-0001",
+      "type": "review_board",
+      "filename": "白堊紀森林自然地形素材表.png",
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG RGB",
+      "bytes": 2390248,
+      "sha256": "8d6ceb93673e992c8fe66d5547efc07d1631ac821b6955ee020835e906ad7ec1",
+      "privatePath": "Project Epoch/ART-05/candidates/Batch00/白堊紀森林自然地形素材表.png",
+      "sourceReference": "ART05-MAR-NATURE-001",
+      "storage": "saved_and_byte_verified",
+      "qa": "review_board_only_rejected_as_runtime_tileset",
+      "userApproval": "not_approved",
+      "integration": "not_started",
+      "notes": "帶字、邊框、底色；單格非原生512，無透明裝飾、未做無縫測試；保留歷史，不作新母圖"
     }
   ],
   "note": "只登錄可核對的runtime索引與符號；不計新美術、實際PNG品質未驗證。"

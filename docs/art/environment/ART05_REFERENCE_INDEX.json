@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-05",
+  "references": [
+    {
+      "referenceId": "ART05-MAR-NATURE-001",
+      "version": "1.0",
+      "epoch": "白堊紀",
+      "category": "自然環境",
+      "approval": "user_confirmed",
+      "filename": "白堊紀森林地形素材包(3).webp",
+      "width": 1536,
+      "height": 1024,
+      "format": "WebP RGB",
+      "bytes": 563748,
+      "sha256": "ee5c888a1464c68489518252ba90c761a0bf68de4d76d0c09494c91922cfe52d",
+      "privatePath": "Project Epoch/ART-05/references/V1.0/白堊紀森林地形素材包(3).webp",
+      "readback": "2026-12-05 byte-identical and decoded",
+      "publicRedistribution": "not_authorized",
+      "scope": [
+        "基礎地表",
+        "地形過渡",
+        "自然地表裝飾",
+        "白堊紀森林環境質感"
+      ],
+      "generator": "previous reference-image request recorded; actual internal conditioning not independently verified; verify access each session"
+    }
+  ],
+  "categories": {
+    "自然環境": "confirmed_cretaceous_V1.0",
+    "城市環境": "pending",
+    "建築": "pending",
+    "室內": "pending",
+    "家具": "pending",
+    "其他紀元": "pending"
+  },
+  "rules": "僅適用分類及紀元；未經批准不得替換、刪除或公開原圖。每次生成前實際讀圖及確認工具可引用。"
+}

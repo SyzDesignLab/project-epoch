@@ -1,16 +1,18 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-05",
   "records": [
     {
       "sceneId": "ART05-SCN-0001",
       "name": "白堊紀森林",
       "epoch": "白堊紀",
       "status": "existing_runtime_prototype",
-      "master": null,
-      "approval": "pending",
-      "production": "not_started",
-      "reference": "docs/architecture/PROCEDURAL_MAP.md"
+      "master": "ART05-MAR-NATURE-001",
+      "approval": "pending_scene_asset_acceptance",
+      "production": "batch00_in_progress",
+      "reference": "docs/architecture/PROCEDURAL_MAP.md",
+      "masterVersion": "1.0",
+      "masterApproval": "user_confirmed"
     },
     {
       "sceneId": "ART05-SCN-0002",
