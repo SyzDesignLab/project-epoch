@@ -31,7 +31,7 @@
       "creatureId": "raptor",
       "displayName": "迅猛龍",
       "idBasis": "existing repository asset directory; not new formal designation",
-      "status": "batch02_eight_direction_visual_review_only_generation_blocker",
+      "status": "batch02_single_direction_generation_blocked_by_repeated_presentation_sheets",
       "existingSpecDirectory": "docs/art/raptor/",
       "latestSpecBranch": "batch/00a-raptor-master-eight-directions",
       "existingReferenceArchive": "docs/art/raptor/reference/Project_Epoch_Raptor_Master_References.zip",
@@ -186,13 +186,13 @@
       },
       "batch02": {
         "plan": "raptor/BATCH02_DIRECTION_PLAN.md",
-        "stage": "eight_direction_visual_draft_not_runtime",
+        "stage": "single_NE_generation_blocked",
         "planned": 8,
         "approved": 0,
-        "attempts": 6,
+        "attempts": 8,
         "validCandidates": 0,
-        "rejectedOutputs": 5,
-        "next": "single_NE_true_overhead_isolated_transparent_candidate",
+        "rejectedOutputs": 7,
+        "next": "fresh_single_direction_generation_context_with_approved_originals",
         "runtimeChanged": false,
         "visualDraftViews": 8,
         "review": {
@@ -208,6 +208,13 @@
           ],
           "transparent": false,
           "formal": false
+        },
+        "lastAttempt": {
+          "date": "2026-12-05",
+          "generated": 2,
+          "accepted": 0,
+          "referenceInput": "not_independently_verified",
+          "reason": "repeated_multi_view_UI_boards_no_true_transparency"
         }
       }
     }
